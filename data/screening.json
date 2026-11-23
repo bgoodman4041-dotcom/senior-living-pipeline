@@ -1,5 +1,5 @@
 {
- "screened_at": "2026-11-16T17:01:57.546Z",
+ "screened_at": "2026-11-23T19:18:36.205Z",
  "sources": {
   "fema": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
   "nwi": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0",
@@ -45,8 +45,8 @@
    ],
    "flood_site": [
     "X (0.2%)",
-    "X",
-    "AE"
+    "AE",
+    "X"
    ],
    "sfha_site": true,
    "nwi_site": [
@@ -162,14 +162,13 @@
   "CT-06": {
    "radius_m": 205,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": [
-    "X"
-   ],
-   "flood_site": [
-    "A",
-    "X"
-   ],
-   "sfha_site": true,
+   "flood_pin": {
+    "err": "fetch failed"
+   },
+   "flood_site": {
+    "err": "fetch failed"
+   },
+   "sfha_site": null,
    "nwi_site": [
     "Lake",
     "Freshwater Forested/Shrub Wetland",
@@ -311,9 +310,13 @@
   "CT-12": {
    "radius_m": 255,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": [],
-   "flood_site": [],
-   "sfha_site": false,
+   "flood_pin": {
+    "err": "fetch failed"
+   },
+   "flood_site": {
+    "err": "fetch failed"
+   },
+   "sfha_site": null,
    "nwi_site": [
     "Freshwater Forested/Shrub Wetland",
     "Freshwater Pond",
@@ -476,8 +479,8 @@
     "X"
    ],
    "flood_site": [
-    "X",
-    "A"
+    "A",
+    "X"
    ],
    "sfha_site": true,
    "nwi_site": [
@@ -644,7 +647,9 @@
   "NJ-06": {
    "radius_m": 72,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": [],
+   "flood_pin": {
+    "err": "fetch failed"
+   },
    "flood_site": [],
    "sfha_site": false,
    "nwi_site": [
@@ -1031,9 +1036,7 @@
     }
    },
    "ny": {
-    "dec_wetlands_within_100ft": {
-     "err": "Unable to perform query. Too many requests."
-    }
+    "dec_wetlands_within_100ft": 0
    }
   },
   "NY-02": {
@@ -1323,8 +1326,8 @@
     "X"
    ],
    "flood_site": [
-    "X (0.2%)",
     "AE",
+    "X (0.2%)",
     "X"
    ],
    "sfha_site": true,
@@ -1426,10 +1429,10 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": [
-    "X"
-   ],
-   "sfha_site": false,
+   "flood_site": {
+    "err": "fetch failed"
+   },
+   "sfha_site": null,
    "nwi_site": [],
    "nwi_100ft": 0,
    "epa": {
@@ -1453,9 +1456,9 @@
   "NY-15": {
    "radius_m": 385,
    "pin_basis": "Street or landmark level",
-   "flood_pin": [
-    "X"
-   ],
+   "flood_pin": {
+    "err": "fetch failed"
+   },
    "flood_site": [
     "A",
     "X"
