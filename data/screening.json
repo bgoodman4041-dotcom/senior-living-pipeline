@@ -1,5 +1,5 @@
 {
- "screened_at": "2026-11-30T20:06:36.010Z",
+ "screened_at": "2026-12-02T04:13:51.620Z",
  "sources": {
   "fema": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
   "nwi": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0",
@@ -24,16 +24,20 @@
    "nwi_100ft": 2,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -56,45 +60,55 @@
    "nwi_100ft": 2,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "NORDEN SYSTEMS RIVERVIEW"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
   "CT-03": {
    "radius_m": 183,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "fetch failed"
-   },
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_pin": [
+    "X"
+   ],
+   "flood_site": [
+    "X"
+   ],
+   "sfha_site": false,
    "nwi_site": [
     "Freshwater Forested/Shrub Wetland"
    ],
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -115,16 +129,20 @@
    "nwi_100ft": 3,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -146,16 +164,20 @@
    "nwi_100ft": 3,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -179,16 +201,20 @@
    "nwi_100ft": 7,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -208,16 +234,20 @@
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -227,24 +257,28 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "Unexpected token '<', \"<html>\r\n<h\"... is not valid JSON"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "X"
+   ],
+   "sfha_site": false,
    "nwi_site": [],
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -262,16 +296,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -281,10 +319,12 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "A",
+    "X",
+    "X (0.2%)"
+   ],
+   "sfha_site": true,
    "nwi_site": [
     "Freshwater Forested/Shrub Wetland",
     "Freshwater Pond",
@@ -293,25 +333,31 @@
    "nwi_100ft": 5,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 3,
+     "names": [
+      "ITW SHINEMARK",
+      "SYNTAC COATED PRODUCTS LLC",
+      "COATING SCIENCES INC"
+     ]
     }
    }
   },
   "CT-12": {
    "radius_m": 255,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "fetch failed"
-   },
+   "flood_pin": [],
    "flood_site": [],
    "sfha_site": false,
    "nwi_site": [
@@ -322,16 +368,20 @@
    "nwi_100ft": 5,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -350,29 +400,37 @@
    "nwi_100ft": 48,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "CUMBERLAND FARMS 4769 0820"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
   "CT-14": {
    "radius_m": 249,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "Unexpected token '<', \"<html>\r\n<h\"... is not valid JSON"
-   },
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_pin": [
+    "X"
+   ],
+   "flood_site": [
+    "AE",
+    "X (0.2%)",
+    "X"
+   ],
+   "sfha_site": true,
    "nwi_site": [
     "Freshwater Forested/Shrub Wetland",
     "Riverine"
@@ -380,16 +438,20 @@
    "nwi_100ft": 4,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
@@ -413,25 +475,29 @@
    "nwi_100ft": 8,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    }
   },
   "NJ-01": {
    "radius_m": 221,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "The operation was aborted due to timeout"
-   },
+   "flood_pin": [
+    "X"
+   ],
    "flood_site": [
     "X"
    ],
@@ -442,16 +508,20 @@
    "nwi_100ft": 2,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -473,10 +543,11 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "Unexpected token '<', \"<html>\r\n<h\"... is not valid JSON"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "A",
+    "X"
+   ],
+   "sfha_site": true,
    "nwi_site": [
     "Freshwater Emergent Wetland",
     "Freshwater Forested/Shrub Wetland",
@@ -485,16 +556,20 @@
    "nwi_100ft": 8,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -527,16 +602,20 @@
    "nwi_100ft": 2,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -573,16 +652,25 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 4,
+     "names": [
+      "OHAUS CORP",
+      "SMITH IND",
+      "AUTOMATIC SWITCH CO",
+      "MIRION TECHNOLOGIES CAPINTEC INC"
+     ]
     }
    },
    "nj": {
@@ -608,16 +696,25 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 5,
+     "names": [
+      "HOLLAND MFG CO",
+      "JIM NORRIS SONS TOWING INC",
+      "ROLLINS LEASING CORP 231",
+      "TOOHEY WISHNOW CURTIS TURNER"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -650,16 +747,20 @@
    "nwi_100ft": 3,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -689,16 +790,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -732,16 +837,29 @@
    "nwi_100ft": 2,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 3,
+     "names": [
+      "PHILIPS CONSUMER COMMUNICATIONS",
+      "TOWNSEND CO",
+      "GENERAL PLUMBING SUPPLY DISTRIBUTION CO"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 7,
+     "names": [
+      "L B RUSSELL CORP",
+      "LOREAL USA PRODUCTS INC",
+      "REXAM BEVERAGE CAN CO PISCATAWAY NJ FACILITY",
+      "COSMAIR INC"
+     ]
     }
    },
    "nj": {
@@ -761,10 +879,8 @@
    "radius_m": 172,
    "pin_basis": "Verified address or owner parcel",
    "flood_pin": [],
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_site": [],
+   "sfha_site": false,
    "nwi_site": [
     "Freshwater Forested/Shrub Wetland",
     "Riverine"
@@ -772,16 +888,22 @@
    "nwi_100ft": 5,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "SISTERS OF CHRISTIAN CHARITY"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -809,16 +931,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -840,10 +966,10 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "X"
+   ],
+   "sfha_site": false,
    "nwi_site": [
     "Freshwater Emergent Wetland",
     "Freshwater Forested/Shrub Wetland",
@@ -852,16 +978,20 @@
    "nwi_100ft": 8,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -891,16 +1021,25 @@
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 7,
+     "names": [
+      "ELECTRO NUCLEONICS INC",
+      "MBA PRINTED CIRCUITS INC",
+      "S L INDUSTRIES INC WAYNE SITE",
+      "USACE WAYNE INTERIM STORAGE"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -911,9 +1050,9 @@
     "in_sewer_service_area": false,
     "cafra": false,
     "historic": [
-     "White House Designs for Life- Living / IDENTIFIED_INDV / OEM Recon 2025",
-     "Al-Ghazaly Jr/Sr High School / IDENTIFIED_INDV / OEM Recon 2025",
-     "879 Black Oak Ridge Rd / IDENTIFIED_INDV / OEM Recon 2025"
+     "White House Designs for Life- Living / IDENTIFIED_INDV",
+     "Al-Ghazaly Jr/Sr High School-An IEF School / IDENTIFIED_INDV",
+     "879 Black Oak Ridge Rd / IDENTIFIED_INDV"
     ],
     "overburdened_community": false
    }
@@ -932,16 +1071,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -971,16 +1114,25 @@
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 4,
+     "names": [
+      "EATONTOWN BOROUGH OF",
+      "EATONTOWN CENTRAL OFFICE NJ BELL",
+      "GETTY SS 56935",
+      "EATONTOWN SEWERAGE AUTH"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "nj": {
@@ -1006,9 +1158,9 @@
   "NY-01": {
    "radius_m": 149,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "The operation was aborted due to timeout"
-   },
+   "flood_pin": [
+    "X"
+   ],
    "flood_site": [
     "X"
    ],
@@ -1017,16 +1169,22 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "CON EDISON"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1036,27 +1194,34 @@
   "NY-02": {
    "radius_m": 102,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "fetch failed"
-   },
-   "flood_site": {
-    "err": "Unexpected token '<', \"<html>\r\n<h\"... is not valid JSON"
-   },
-   "sfha_site": null,
+   "flood_pin": [
+    "X"
+   ],
+   "flood_site": [
+    "X"
+   ],
+   "sfha_site": false,
    "nwi_site": [],
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 2,
+     "names": [
+      "WESTCHESTER MEDICAL CENTER",
+      "WESTCHESTER MEDICAL CENTER DO NOT USE USE NYD010966935"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1077,16 +1242,22 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "U S ARMY NATIONAL GUARD CAMP SMITH TRAINING SITE RANGES"
+     ]
     }
    },
    "ny": {
@@ -1096,9 +1267,9 @@
   "NY-04": {
    "radius_m": 112,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "fetch failed"
-   },
+   "flood_pin": [
+    "X"
+   ],
    "flood_site": [
     "X"
    ],
@@ -1109,16 +1280,22 @@
    "nwi_100ft": 2,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "NEW YORK PRESBYTERIAN HUDSON VALLEY HOSPITAL"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1141,16 +1318,25 @@
    "nwi_100ft": 3,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 7,
+     "names": [
+      "GYRODYNE CO OF AMERICA INC",
+      "CDM DYNAMICS",
+      "BIOTHOTIC INC",
+      "STONY BROOK UNIVERSITY HOSPITAL CABINET SHOP"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1163,24 +1349,28 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "X"
+   ],
+   "sfha_site": false,
    "nwi_site": [],
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1201,16 +1391,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1220,29 +1414,38 @@
   "NY-08": {
    "radius_m": 190,
    "pin_basis": "Street or landmark level",
-   "flood_pin": {
-    "err": "fetch failed"
-   },
-   "flood_site": {
-    "err": "The operation was aborted due to timeout"
-   },
-   "sfha_site": null,
+   "flood_pin": [
+    "X"
+   ],
+   "flood_site": [
+    "AE",
+    "X (0.2%)",
+    "X"
+   ],
+   "sfha_site": true,
    "nwi_site": [
     "Riverine"
    ],
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 2,
+     "names": [
+      "ASTRA CO",
+      "MOBIL OIL CORP SS GAK"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1252,9 +1455,9 @@
   "NY-09": {
    "radius_m": 179,
    "pin_basis": "Verified address or owner parcel",
-   "flood_pin": {
-    "err": "fetch failed"
-   },
+   "flood_pin": [
+    "X"
+   ],
    "flood_site": [
     "X"
    ],
@@ -1265,16 +1468,20 @@
    "nwi_100ft": 5,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1295,16 +1502,22 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "MID HUDSON REGIONAL HOSPITAL AT WESTCHESTER MEDICAL CENTER"
+     ]
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1317,10 +1530,12 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "AE",
+    "X (0.2%)",
+    "X"
+   ],
+   "sfha_site": true,
    "nwi_site": [
     "Freshwater Pond",
     "Riverine"
@@ -1328,16 +1543,20 @@
    "nwi_100ft": 8,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1350,10 +1569,12 @@
    "flood_pin": [
     "X"
    ],
-   "flood_site": {
-    "err": "fetch failed"
-   },
-   "sfha_site": null,
+   "flood_site": [
+    "AE",
+    "X (0.2%)",
+    "X"
+   ],
+   "sfha_site": true,
    "nwi_site": [
     "Freshwater Emergent Wetland",
     "Freshwater Forested/Shrub Wetland",
@@ -1363,16 +1584,22 @@
    "nwi_100ft": 7,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 1,
+     "names": [
+      "NEPERA CHEMICAL CO INC"
+     ]
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1395,16 +1622,20 @@
    "nwi_100ft": 1,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1425,16 +1656,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1459,16 +1694,20 @@
    "nwi_100ft": 3,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
@@ -1489,16 +1728,20 @@
    "nwi_100ft": 0,
    "epa": {
     "npl_1mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "brownfield_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "rcra_adjacent": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     },
     "tri_half_mi": {
-     "err": "service error"
+     "n": 0,
+     "names": []
     }
    },
    "ny": {
