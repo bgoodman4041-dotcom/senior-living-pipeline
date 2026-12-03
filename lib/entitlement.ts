@@ -123,7 +123,7 @@ const list = (x: any) => (Array.isArray(x) ? x : []);
 
 function environmental(s: any, sc: Screening | null): Item[] {
   const r = s.research || {};
-  if (!sc) return [{ k: "Screening", v: "Official GIS screening not yet run for this site; refreshed with the weekly data job.", flag: "watch" }];
+  if (!sc) return [{ k: "Screening", v: "Official GIS screening not yet run for this site; refreshed with the monthly data job.", flag: "watch" }];
   const out: Item[] = [];
   const fz = list(sc.flood_site).join(", ") || "none mapped";
   out.push({ k: "FEMA flood zone", v: isErr(sc.flood_site) ? "FEMA service did not respond at screening" : sc.sfha_site ? `Special Flood Hazard Area touches the site area (${fz}); at the pin: ${list(sc.flood_pin).join(", ") || "n/a"}. Keep the building out of the SFHA or budget flood-hazard permits and elevation.` : `Outside the 1% annual-chance floodplain (${fz}).`, flag: sc.sfha_site ? "risk" : "ok", src: "FEMA NFHL" });

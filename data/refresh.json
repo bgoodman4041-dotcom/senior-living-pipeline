@@ -1,4 +1,4 @@
 {
   "updated": "2026-12-03",
-  "note": "Date of the latest data refresh. The weekly 'Refresh live data' GitHub Action (nearby places, environmental screening) and the weekly market and news refresh both set it. Underwriting inputs keep their own as-of date in site-data.json."
+  "note": "Date of the latest data refresh. The monthly 'Refresh live data' GitHub Action (nearby places, environmental screening) and the monthly market and news refresh both set it. Underwriting inputs keep their own as-of date in site-data.json."
 }

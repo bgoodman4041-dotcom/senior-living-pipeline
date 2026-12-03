@@ -235,8 +235,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .verdict-bar > div { padding: 14px 16px; border-left: 1px solid var(--rule); }
 .verdict-bar > div:first-child { border-left: 0; }
 .verdict-bar .label { color: var(--ink-3); }
-.verdict-bar .big { font-family: var(--sans); font-size: 28px; font-weight: 300; color: var(--ink); line-height: 1.15; margin-top: 4px; }
-.verdict-bar .big.reason { font-size: 17px; font-weight: 400; }
+.verdict-bar .big { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 28px; font-weight: 500; color: var(--ink); line-height: 1.15; margin-top: 4px; }
+.verdict-bar .big.reason { font-family: var(--sans); font-size: 17px; font-weight: 400; }
 .verdict-bar .cap { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 .verdict-bar .cap b { color: var(--ink); font-weight: 500; }
 .verdict-bar .good { color: var(--pursue); }
@@ -247,7 +247,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .need-bar > div:first-child { border-left: 0; display: flex; flex-direction: column; justify-content: center; }
 .need-bar .label { color: var(--ink-3); }
 .need-bar .need-title .label { color: var(--brand-navy); font-weight: 700; font-size: 13px; }
-.need-bar .big { font-family: var(--sans); font-size: 24px; font-weight: 400; color: var(--brand-navy); line-height: 1.15; margin-top: 4px; }
+.need-bar .big { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 25px; font-weight: 500; color: var(--brand-navy); line-height: 1.15; margin-top: 4px; }
 .need-bar .cap { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 @media (max-width: 900px) { .need-bar { grid-template-columns: repeat(2, 1fr); } .need-bar > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--rule); } .need-bar > div:nth-child(2), .need-bar > div:nth-child(4), .need-bar > div:nth-child(6) { border-left: 0; } .need-bar > div:nth-child(n+2):nth-child(-n+5) { border-bottom: 1px solid var(--rule); } }
 .subnav { position: sticky; top: 80px; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--rule); }
@@ -698,7 +698,7 @@ h2.as-h3 { font-size: 18px; line-height: 1.3; font-weight: 600; }
 .footer-affiliate { margin-top: 16px; }
 .memo-foot:has(.foot-affiliate) { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .foot-affiliate { flex: none; gap: 8px; color: #5c6467; }
-.foot-affiliate .affiliate-label { font-size: 8.5px; }
+.foot-affiliate .affiliate-label { font-size: 8.5px; color: #4A5668; opacity: 1; }
 @media (max-width: 640px) { .memo-foot:has(.foot-affiliate) { flex-direction: column; align-items: flex-start; gap: 8px; } }
 .foot-affiliate .affiliate-chip { padding: 0; }
 @media (max-width: 640px) { .memo-head { flex-wrap: wrap; gap: 10px; } .memo-head .gcg-logo { height: 38px; } .memo-head > div { text-align: left !important; } }
@@ -726,3 +726,11 @@ a:hover { color: var(--gcg-navy); }
 .site-hero { background: var(--gcg-granite); border-bottom: 1px solid var(--gcg-brass); }
 @media (min-width: 901px) and (max-width: 1279px) { .header .brand-logo { height: 14px; } }
 @media (max-width: 400px) { .header .brand-logo { height: 13px; } }
+
+/* print: carry the GCG brand onto any printed page (the site header is hidden in print) */
+.print-brand { display: none; }
+@media print {
+  .print-brand { display: flex; justify-content: space-between; align-items: center; padding: 0 28px 10px; margin-bottom: 14px; border-bottom: 2px solid #0F1D33; box-shadow: 0 3px 0 -2px #B08D3F; font-family: var(--serif); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: #4A5668; }
+  .print-brand img { height: 14px; width: auto; }
+  body:has(.memo-page) .print-brand { display: none; }
+}
