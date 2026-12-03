@@ -1,4 +1,4 @@
-# Operator Partners: Who ATCO Should Build With
+# Operator Partners: Who GCG Should Build With
 
 Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspring-model.md`. Facts are sourced and linked; anything marked **(inferred)** is our judgment and needs a call to confirm.
 
@@ -16,14 +16,14 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 
 ## 2. Recommended partners at a glance
 
-| Rank | Operator | Role for ATCO | Regional footprint | Product | Typical structure | Signals |
+| Rank | Operator | Role for GCG | Regional footprint | Product | Typical structure | Signals |
 |---|---|---|---|---|---|---|
 | 1 | **Benchmark Senior Living + National Development** | Operator and co-GP on rental AL/MC pads | 68 Northeast; 21 CT (9 Fairfield). Recent: Mount Pleasant NY (opened 2025), Scotch Plains NJ (86 u, opening fall 2026), East Islip NY (90 u, $41.1M construction loan Jul 2026), Newtown CT (71 u acquired) | AL/MC, some IL | Development JV (ND capital + Benchmark affiliate), Benchmark manages | Active builder now; bank construction debt available to them in 2026 |
 | 2 | **Engel Burman (The Bristal)** | Operator-developer on the AL/MC pad inside an age-restricted plan | 23 Bristal communities: Long Island, Westchester (White Plains, Armonk), Manhattan, North NJ (Englewood, Woodcliff Lake, Paramus) | AL/MC plus age-restricted IL ("look-alike CCRC") | Owner-operator, Harrison Street and Northwinds capital, in-house construction | Mid-90s occupancy (2019 report); Harrison Street bought back into the chain with them |
 | 3 | **Sunrise Senior Living** | Manager or JV partner on luxury AL/MC; buyer of entitled sites | 230+ communities in the US and Canada. NY metro: The Apsley UWS (Hines/Welltower), Battery Park (taken over 2024), Bridgewater and Franklin Lakes NJ; contract vendee at Rye Brook | Luxury AL/MC, some IL | Management contracts and JV equity (both used in 2024–25) | Most communities at or above 90% occupancy, with waitlists; new owner funding a 50+ community pipeline |
 | 4 | **LCS (Life Care Services / LCS Development)** | Developer-manager for nonprofit or institutional entrance-fee campuses | LCS Family runs 139 communities in 30+ states; Broadview at Purchase College (Westchester) | Entrance-fee life plan, rental (Delaney brand) | Fee development and management for nonprofit or institutional owners; JV | Broadview: 60% presold before construction, 90%+ reserved at opening (2024) |
 | — | **Epoch Senior Living (Bridges, Rivermere)** | Memory-care operator, CT | 18 communities; 5 in CT incl. Bridges at Trumbull and Norwalk, Rivermere Orange and Brookfield (bought 2026) | Memory care, AL/MC | Owner-operator; has partnered with National Development before | Expanding in CT, NJ, NY, MA (Aug 2026) |
-| — | **The Arbor Company** | NJ operator for developer-capital JVs | 45+ communities in 11 states, 11–12 in NJ | AL/MC | Operator for developer + capital JVs (Braemar/GEM at Florham Park) | Exactly the structure ATCO would use, but it is now our competitor at Florham Park |
+| — | **The Arbor Company** | NJ operator for developer-capital JVs | 45+ communities in 11 states, 11–12 in NJ | AL/MC | Operator for developer + capital JVs (Braemar/GEM at Florham Park) | Exactly the structure GCG would use, but it is now our competitor at Florham Park |
 | — | **Brightview (Shelter Group)** | Buyer of entitled pads, or co-GP | 19 in the tri-state: 11 NJ, 6 NY, 2 CT; 4 in development (Brick, Joy's Farm NJ; Greenburgh, Tarrytown NY) | IL/AL/MC | Self-develops and operates; recapitalized 5 assets with Harrison Street (Sept 2024) | 94% average occupancy on the 5 recapped assets |
 | — | **Juniper Communities** | Middle-market NJ operator | 28 communities in 5 states, incl. NJ (Paramus for NHI) | AL/MC | Manages for REIT owners (NHI) | Fallback for a middle-market NJ pad |
 | — | **Atria** | Manager for IL-heavy product | Several Westchester communities incl. Rye Brook, Briarcliff, Armonk, White Plains, Ossining | IL/AL | Management contracts for Ventas and others | Competitor next to 900 King St |
@@ -50,18 +50,18 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 | **Whippany** (NJ-06, 85 Whippany Rd, JMF) | 114 u AL/MC pad | **Benchmark/ND**: the Scotch Plains template (86 u AL/MC, NJ) | Sunrise | Same Arbor overlap; Brightview Randolph nearby **(inferred: same primary market)**. Pick Florham Park or Whippany, not both, unless demand supports two |
 | **Montville** (NJ-10, Brookside, Diversified) | AL/MC pad next to 266 age-restricted | **Engel Burman** | Juniper | Erickson's Cedar Crest (Pompton Plains) and Brightview Wayne pull from the same 75+ base |
 | **Poughkeepsie** (NY-10, Hudson Heritage, EFG/Saber) | AL/MC pad in an approved master plan | **Benchmark/ND** **(inferred: middle-market rents fit their suburban format)** | Juniper or a regional middle-market operator | Thinner operator bench in Dutchess. Ask EFG/Saber who they have already talked to |
-| **Cortlandt** (NY-03, Evergreen Manor, VS Construction) | AL/MC near NYP Hudson Valley Hospital | **Benchmark is already in**: VS's attorney told the Planning Board (Feb 3, 2026) Benchmark wants a 100-unit, 118-bed AL | — | ATCO's angle is capital or GC alongside VS and Benchmark, not a separate operator. For our own MOD deal, use NY-04 (Gyrodyne medical park) and pitch Sunrise or Brightview |
+| **Cortlandt** (NY-03, Evergreen Manor, VS Construction) | AL/MC near NYP Hudson Valley Hospital | **Benchmark is already in**: VS's attorney told the Planning Board (Feb 3, 2026) Benchmark wants a 100-unit, 118-bed AL | — | GCG's angle is capital or GC alongside VS and Benchmark, not a separate operator. For our own MOD deal, use NY-04 (Gyrodyne medical park) and pitch Sunrise or Brightview |
 | **Trumbull** (CT-02, former Oxford Health HQ) | 193 IL/AL/MC conversion + 147 active adult | **Epoch** (CT memory-care growth) for the MC component | Benchmark (21 CT communities) | Owner Mark De Pecol also runs KindCare and said in 2023 he would "sell it or joint-venture with an operator." Bridges by Epoch already operates in Trumbull |
-| **Rye Brook** (NY-01, 900 King St) | 126 IL / 85 AL / 20 townhomes (approved) | **Sunrise**, the contract vendee: offer ATCO as GC or fee developer | **LCS + The Osborn** (nonprofit entrance-fee route) | For-profit the deal loses about $7.9M; nonprofit-sponsored it makes about $26M with a $6.7M ATCO fee (see QA notes). Either way ATCO's money is in fees and construction, not ownership |
+| **Rye Brook** (NY-01, 900 King St) | 126 IL / 85 AL / 20 townhomes (approved) | **Sunrise**, the contract vendee: offer GCG as GC or fee developer | **LCS + The Osborn** (nonprofit entrance-fee route) | For-profit the deal loses about $7.9M; nonprofit-sponsored it makes about $26M with a $6.7M GCG fee (see QA notes). Either way GCG's money is in fees and construction, not ownership |
 
 ---
 
 ## 4. Deal structures to offer
 
-| Structure | Who uses it | ATCO economics | When to use |
+| Structure | Who uses it | GCG economics | When to use |
 |---|---|---|---|
-| **Management contract on an ATCO-owned asset** | Sunrise, Atria, Juniper, Benchmark | Keep 90–100% of equity; pay roughly 5% of revenue plus an incentive fee **(inferred, industry norm)** | Where ATCO wants the long-term hold and lender-approved operator |
-| **Development JV with operator affiliate** | Benchmark + National Development; Arbor + Braemar/GEM | ATCO as developer/GC and co-GP; operator co-invests a small slice **(inferred: 5–10%)**; institutional LP equity | The default for the NJ and NY pads. Lenders financing Benchmark at East Islip show the model is bankable in 2026 |
+| **Management contract on an GCG-owned asset** | Sunrise, Atria, Juniper, Benchmark | Keep 90–100% of equity; pay roughly 5% of revenue plus an incentive fee **(inferred, industry norm)** | Where GCG wants the long-term hold and lender-approved operator |
+| **Development JV with operator affiliate** | Benchmark + National Development; Arbor + Braemar/GEM | GCG as developer/GC and co-GP; operator co-invests a small slice **(inferred: 5–10%)**; institutional LP equity | The default for the NJ and NY pads. Lenders financing Benchmark at East Islip show the model is bankable in 2026 |
 | **Sale of an entitled pad, or ground lease** | Brightview, Engel Burman, Sunrise | Land profit plus GC contract where negotiable | Where the operator insists on control (Brightview and Engel Burman self-build) |
 | **Fee development for a nonprofit sponsor** | LCS + Purchase College; ID2 at River's Edge | Development fee of about 4–5% of cost, plus GC and possibly a ground rent | Rye Brook and any institutional land. Tax-exempt bonds need a 501(c)(3) borrower |
 | **Triple-net lease to an operator** | Now rare for new builds; REITs prefer RIDEA management structures | Fixed rent, but the strong operators won't sign | Don't lead with it |
@@ -70,7 +70,7 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 
 ## 5. Next steps (suggested order)
 
-1. **Benchmark / National Development:** pitch Whippany and Poughkeepsie as a two-site program; ask about their stance on Cortlandt and whether ATCO can come in as capital or GC.
+1. **Benchmark / National Development:** pitch Whippany and Poughkeepsie as a two-site program; ask about their stance on Cortlandt and whether GCG can come in as capital or GC.
 2. **Engel Burman:** pitch Florham Park and Montville as look-alike CCRC pads with the age-restricted builders already approved.
 3. **Sunrise:** open a conversation on Rye Brook (GC or fee-development role) and their Westchester pipeline, given the new BDT & MSD capital.
 4. **LCS + The Osborn:** test appetite for a nonprofit entrance-fee version of Rye Brook, as the fallback if Sunrise doesn't close.
@@ -81,7 +81,7 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 
 ## 6. Market backdrop
 
-- NIC MAP Q3 2026: occupancy across the 31 primary markets was **90.4%** (stabilized 90.8%), up 180 bps year over year, the 21st straight quarterly gain and the first time above 90% since before 2008. New supply has stalled. That is why operators are hungry for well-located, entitled sites, and why ATCO's entitled pads are the leverage in every conversation.
+- NIC MAP Q3 2026: occupancy across the 31 primary markets was **90.4%** (stabilized 90.8%), up 180 bps year over year, the 21st straight quarterly gain and the first time above 90% since before 2008. New supply has stalled. That is why operators are hungry for well-located, entitled sites, and why GCG's entitled pads are the leverage in every conversation.
 
 ---
 

@@ -174,9 +174,9 @@
    {
     "key": "fee",
     "label": "Fee development for a nonprofit",
-    "what": "A tax-exempt sponsor owns and finances it; ATCO earns a 4.5% development fee plus the GC contract",
+    "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "ATCO's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $15.6M.",
+    "note": "GCG's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $15.6M.",
     "availability": null,
     "coverage": null,
     "base": {
@@ -358,9 +358,9 @@
    {
     "key": "fee",
     "label": "Fee development for a nonprofit",
-    "what": "A tax-exempt sponsor owns and finances it; ATCO earns a 4.5% development fee plus the GC contract",
+    "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "ATCO's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $9.6M.",
+    "note": "GCG's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $9.6M.",
     "availability": null,
     "coverage": null,
     "base": {
@@ -492,9 +492,9 @@
    {
     "key": "fee",
     "label": "Fee development for a nonprofit",
-    "what": "A tax-exempt sponsor owns and finances it; ATCO earns a 4.5% development fee plus the GC contract",
+    "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "ATCO's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $8.1M.",
+    "note": "GCG's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $8.1M.",
     "availability": null,
     "coverage": null,
     "base": {
@@ -521,7 +521,7 @@
   "hold": false,
   "lead": "Recommended: Fee development for a nonprofit",
   "nothing": false,
-  "verdict": "No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps $3.6M of profit even in the downside, and ATCO earns about $2.9M of fees with no ownership equity.",
+  "verdict": "No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps $3.6M of profit even in the downside, and GCG earns about $2.9M of fees with no ownership equity.",
   "opts": [
    {
     "key": "none",
@@ -626,9 +626,9 @@
    {
     "key": "fee",
     "label": "Fee development for a nonprofit",
-    "what": "A tax-exempt sponsor owns and finances it; ATCO earns a 4.5% development fee plus the GC contract",
+    "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "ATCO's fee is about $2.9M with no ownership equity. The sponsor's downside profit is $3.6M.",
+    "note": "GCG's fee is about $2.9M with no ownership equity. The sponsor's downside profit is $3.6M.",
     "availability": null,
     "coverage": null,
     "base": {

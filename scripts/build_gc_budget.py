@@ -1,6 +1,6 @@
 """Florham Park (NJ-04) GC budget outline: the model's hard cost spread across CSI divisions, with columns for a GC to price.
 
-    python3 scripts/build_gc_budget.py   -> public/models/ATCO-NJ-04-GC-budget.xlsx
+    python3 scripts/build_gc_budget.py   -> public/models/GCG-NJ-04-GC-budget.xlsx
 Division shares are planning allocations for a 3-4 story AL/MC building [I]; the GC's numbers replace them.
 """
 import json
@@ -9,7 +9,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from atco_xlsx import brand  # noqa: E402
+from brand_xlsx import brand  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data" / "site-data.json").read_text())
@@ -41,10 +41,10 @@ assert abs(sum(d[3] for d in DIVS) - 1) < 1e-9
 
 wb = Workbook(); ws = wb.active; ws.title = "GC Budget"
 B = Font(name="Arial", bold=True); N = Font(name="Arial"); H = Font(name="Arial", bold=True, color="FFFFFFFF"); IN = Font(name="Arial", bold=True, color="FF0070C0")
-HF = PatternFill("solid", fgColor="FF403393"); SF = PatternFill("solid", fgColor="FFEFEEF6")
+HF = PatternFill("solid", fgColor="FF1E2B45"); SF = PatternFill("solid", fgColor="FFEEF0F4")
 ws["B2"] = f"Florham Park AL/MC pad: GC budget outline ({s['name']})".upper(); ws["B2"].font = Font(name="Arial", size=14, bold=True, color="FF292929")
 ws["B3"] = (f"{u['units']} units ({', '.join(str(l['units']) + ' ' + l['care'] for l in u['lines'])}), {u['gsf']:,.0f} GSF. Model building hard cost ${u['hard']:,.0f} "
-            f"(${u['hard'] / u['gsf']:,.0f}/GSF). Division shares are ATCO planning allocations; GC enters its price in column G.")
+            f"(${u['hard'] / u['gsf']:,.0f}/GSF). Division shares are GCG planning allocations; GC enters its price in column G.")
 ws["B3"].font = Font(name="Arial", italic=True, size=9)
 hdr = ["Div.", "Scope", "Includes", "Share", "Model budget", "$/GSF", "GC price", "Variance", "GC notes / exclusions"]
 for i, h in enumerate(hdr):
@@ -88,5 +88,5 @@ for col, w in {"A": 2, "B": 7, "C": 34, "D": 52, "E": 8, "F": 14, "G": 9, "H": 1
     ws.column_dimensions[col].width = w
 ws.freeze_panes = "B6"
 wb.calculation.fullCalcOnLoad = True
-out = ROOT / "public" / "models" / "ATCO-NJ-04-GC-budget.xlsx"
-brand(wb, "ATCO Properties & Management · Confidential · Planning allocations for GC pricing").save(out); print("wrote", out)
+out = ROOT / "public" / "models" / "GCG-NJ-04-GC-budget.xlsx"
+brand(wb, "Great Captain Group · In affiliation with ATCO Properties & Management · Confidential · Planning allocations for GC pricing").save(out); print("wrote", out)

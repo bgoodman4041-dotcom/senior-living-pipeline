@@ -4,6 +4,8 @@ import ms from "@/data/market-studies.json";
 import { siteById } from "@/lib/data";
 import { rentEvidence } from "@/components/RentComps";
 import { pct, int, longDate } from "@/lib/format";
+import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
+import { GCG, AFFILIATE, NOT_AFFILIATED } from "@/lib/brand";
 
 type Run = { demand: number; unmet: number; capture: number | null };
 type Study = (typeof ms.studies)["NJ-04"] & { il: any; local_comps: any; local_comps_src: any; tract: any; occupancy_doh: number | null; with_contingent: Run | null; supply_src_url: string | null };
@@ -48,7 +50,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
       "Cortlandt itself has no Class A AL. The model's $9,680 equals the Class A median, which comes from Briarcliff and Thornwood, 10–13 miles south.",
       "Weighted 65+ household income is about $97,000; Peekskill ($64,000) and Croton ($74,000) pull it down, Yorktown, Briarcliff and Chappaqua lift it.",
       "Benchmark at Mount Pleasant (114 units, opened November 2025) is the live comp: 46 residents seven months in. Benchmark is also the operator VS Construction has named for this site.",
-      "Certified beds overstate operating units (semi-private rooms, wings held offline), so true unit occupancy is higher than 72%. A NIC MAP pull would settle it; NIC MAP is not available to ATCO today.",
+      "Certified beds overstate operating units (semi-private rooms, wings held offline), so true unit occupancy is higher than 72%. A NIC MAP pull would settle it; NIC MAP is not available to GCG today.",
     ],
     absorb: "The model's 29 months (about 3.5 a month) is at the norm. Benchmark Mount Pleasant's first seven months (about 6.5 a month gross) show a new Class A building can lease faster than older stock, but its absorption comes partly from this market.",
     next: ["Stay in the partner or fee role (capital or GC to VS Construction and Benchmark) rather than sponsor.", "Ask Benchmark for Mount Pleasant's lease-up curve and rate card.", "Track the Planning Board hearing on the MOD site plan."],
@@ -71,7 +73,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
       "The model's $11,550 AL rate is about 18% above the Class A median ($9,800), at the top of the 15–20% band CBRE gives for new product. Only The Ambassador at Scarsdale has listed higher.",
       "Brightview Harrison opened in November 2024 and reported 71 of 99 beds filled in mid-2026, about 3.7 a month. High Point at Broadview (an LCS campus) reported 20 of 68 after about 16 months.",
       "If Erickson's 834 units go ahead, IL capture at the high propensity case rises from about 7% to about 12%, still workable, but the two campuses would presell to the same households at the same time.",
-      "Sunrise is already the contract vendee at 900 King Street, so ATCO's path is fee development or GC with a nonprofit sponsor, not ownership.",
+      "Sunrise is already the contract vendee at 900 King Street, so GCG's path is fee development or GC with a nonprofit sponsor, not ownership.",
     ],
     absorb: "As an entrance-fee campus, the test is presales: 70% of IL reserved before construction. River's Edge in Riverdale shows deep presale demand for a well-capitalized nonprofit sponsor in this region; the comparison is to the sponsor model, not to its numbers. The AL wing at $11,550 should be underwritten with a 30-month fill, not 24.",
     next: ["Track Erickson's SEQRA review; a denial or downsizing is the single biggest swing in this study.", "Rate shop The Ambassador, Brightview Harrison and Waterstone, including IL monthly fees.", "Keep the role to fee development and GC unless a nonprofit sponsor signs."],
@@ -99,13 +101,13 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
   const treat: Record<string, string> = { counted: "Counted", counted_part: "Counted (AL/MC share)", contingent: "Contingent: sensitivity", secondary: "Outside PMA: not counted", subject: "This site" };
   return (
     <div className="memo">
-      <div className="memo-bar no-print"><a href="/diligence#market-studies">← LP diligence</a><a href={`/sites/${id}`}>Site dossier</a><a className="btn" href={`/studies/ATCO-${id}-market-study.pdf`} download>Download PDF</a></div>
+      <div className="memo-bar no-print"><a href="/diligence#market-studies">← LP diligence</a><a href={`/sites/${id}`}>Site dossier</a><a className="btn" href={`/studies/GCG-${id}-market-study.pdf`} download>Download PDF</a></div>
       <article className="memo-page study">
         <header className="memo-head">
-          <img src="/brand/atco-logo.png" alt="ATCO" width="94" height="46" />
+          <GcgLogo h={44} />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Internal market study · Confidential</div><div className="xs">{longDate(ms.as_of)} · Site {id}</div></div>
         </header>
-        <div className="study-flag">Prepared by ATCO for its own underwriting. This is not a third-party market study or an appraisal, and it is not a substitute for a NIC MAP pull or a study commissioned from CBRE, JLL or a similar firm.</div>
+        <div className="study-flag">Prepared by Great Captain Group for its own underwriting. This is not a third-party market study or an appraisal, and it is not a substitute for a NIC MAP pull or a study commissioned from CBRE, JLL or a similar firm.</div>
         <h1>Market study: {s.municipality}</h1>
         <div className="memo-sub">{s.name} · {s.county} County, {s.state} · {u.units} units ({mix}) · {s.acres} acres</div>
         <div className={`memo-rec ic-${r.tone}`}><b>Finding: {r.status}.</b> {r.lead}</div>
@@ -143,7 +145,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
           <tbody>{m.supply.map((x: any) => <tr key={x.name}><td>{x.name}</td><td>{x.town}</td><td>{x.type}</td><td className="num">{int(x.units)}{x.basis === "I" ? <span className="xs muted"> est.</span> : null}</td>{doh && <td className="num">{x.census ? `${x.census} (${pct(x.census / x.beds, 0)})` : "—"}</td>}<td className="num">{x.opened ?? "—"}</td></tr>)}
             <tr className="tot"><td colSpan={3}>Existing competitive AL/MC</td><td className="num">{int(m.existing)}</td>{doh && <td className="num">{m.occupancy_doh ? pct(m.occupancy_doh, 0) : ""}</td>}<td></td></tr>
           </tbody></table>
-        <p className="memo-note xs">Source: {m.supply_src_url ? <a href={m.supply_src_url} target="_blank" rel="noreferrer">{m.supply_src}</a> : m.supply_src}. &quot;est.&quot; marks ATCO estimates where capacity is not published.{m.excluded.length ? ` Excluded: ${m.excluded.map((e: any) => `${e[0]} (${e[1]})`).join("; ")}.` : ""}{doh ? " Census is residents reported to DOH against certified beds; certified beds exceed operating units, so this understates unit occupancy." : ""}</p>
+        <p className="memo-note xs">Source: {m.supply_src_url ? <a href={m.supply_src_url} target="_blank" rel="noreferrer">{m.supply_src}</a> : m.supply_src}. &quot;est.&quot; marks GCG estimates where capacity is not published.{m.excluded.length ? ` Excluded: ${m.excluded.map((e: any) => `${e[0]} (${e[1]})`).join("; ")}.` : ""}{doh ? " Census is residents reported to DOH against certified beds; certified beds exceed operating units, so this understates unit occupancy." : ""}</p>
         </div>
 
         <h2>4 · Pipeline</h2>
@@ -199,8 +201,8 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         </div>
 
         <h2>Method, sources and limits</h2>
-        <p className="memo-note xs" style={{ marginTop: 0 }}>Demand follows the standard AL/MC method: income-qualified 75+ households × share needing help with daily living ÷ share of move-ins from the PMA, less existing and pipeline competitive units (see /method). National context: NIC MAP reports senior housing occupancy above 90% in 3Q26 and the fewest units under construction since 2012; CBRE&apos;s H1 2026 survey puts Class A AL cap rates at 6.5% and says new development needs rents 15–20% above market. <b>NIC MAP PMA data (property-level occupancy, rents and pipeline) is not available to ATCO</b>; occupancy above comes from New York State DOH filings where they exist. CoStar was not used. Census API access was not available, so 75+ counts outside Florham Park are estimates calibrated to Florham Park&apos;s tract data. Every [est.] figure should be replaced by a NIC MAP pull or a third-party study before LOI. ATCO is not affiliated with RiverSpring Living; RiverSpring is referenced only as the inspiration for the program.</p>
-        <footer className="memo-foot">ATCO Properties &amp; Management · Internal market study for screening, not a third-party study, appraisal, offer or investment advice. Site dossier: senior-living-pipeline-1cia.vercel.app/sites/{id} · IC memo: /memos/ATCO-{id}-IC-memo.pdf</footer>
+        <p className="memo-note xs" style={{ marginTop: 0 }}>Demand follows the standard AL/MC method: income-qualified 75+ households × share needing help with daily living ÷ share of move-ins from the PMA, less existing and pipeline competitive units (see /method). National context: NIC MAP reports senior housing occupancy above 90% in 3Q26 and the fewest units under construction since 2012; CBRE&apos;s H1 2026 survey puts Class A AL cap rates at 6.5% and says new development needs rents 15–20% above market. <b>NIC MAP PMA data (property-level occupancy, rents and pipeline) is not available to GCG</b>; occupancy above comes from New York State DOH filings where they exist. CoStar was not used. Census API access was not available, so 75+ counts outside Florham Park are estimates calibrated to Florham Park&apos;s tract data. Every [est.] figure should be replaced by a NIC MAP pull or a third-party study before LOI. {NOT_AFFILIATED.replace(/\.$/, "")}; RiverSpring is referenced only as the inspiration for the program.</p>
+        <footer className="memo-foot"><span>{GCG.name} · Internal market study for screening, not a third-party study, appraisal, offer or investment advice. Site dossier: senior-living-pipeline-1cia.vercel.app/sites/{id} · IC memo: /memos/GCG-{id}-IC-memo.pdf</span><AtcoAffiliate h={18} className="foot-affiliate" /></footer>
       </article>
     </div>
   );

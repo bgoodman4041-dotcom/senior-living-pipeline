@@ -12,7 +12,7 @@ export default function News() {
       <section className="hero"><div className="wrap">
         <div className="eyebrow">Market news</div>
         <h1>The push into senior housing, as it is being reported</h1>
-        <p className="lede">Occupancy is at a cycle high, new supply has stalled, and capital is coming back. Every item below is dated, credited to its source and linked to the original, with a line on what it means for an ATCO site.</p>
+        <p className="lede">Occupancy is at a cycle high, new supply has stalled, and capital is coming back. Every item below is dated, credited to its source and linked to the original, with a line on what it means for a Great Captain Group site.</p>
         <div className="hero-meta">Updated {longDate(news.updated)} · {news.items.length} articles · {sources.length} sources</div>
       </div></section>
 
@@ -33,7 +33,7 @@ export default function News() {
       <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
         <div className="section-head"><div><h2 className="rule-title">Coverage</h2><p>Brokerage and data houses (NIC MAP, CBRE, JLL, Greystone, PwC/ULI), trade press (Senior Housing News, Bisnow, Commercial Observer) and the business press (Bloomberg). Filter by theme.</p></div></div>
         <NewsFeed items={news.items} />
-        <p className="xs muted" style={{ marginTop: 16 }}>Sources: {sources.join(", ")}. Headlines and figures are as published by each outlet; summaries are ATCO&apos;s. Some outlets require a subscription.</p>
+        <p className="xs muted" style={{ marginTop: 16 }}>Sources: {sources.join(", ")}. Headlines and figures are as published by each outlet; summaries are GCG&apos;s. Some outlets require a subscription.</p>
       </div></section>
     </>
   );

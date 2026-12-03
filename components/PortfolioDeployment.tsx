@@ -112,7 +112,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
               <td className="num">{ef ? <span className="muted">n/m</span> : pct(p.irrUnlevered, 1)}</td>
               <td className="num" style={{ fontWeight: 700 }}>{ef ? <span className="muted">n/m</span> : pct(p.irrLevered, 1)}</td>
               <td className="num">{ef ? <span className="muted">n/m</span> : mult(p.equityMultiple)}</td>
-              <td><a href={`/models/ATCO-${s.id}-proforma.xlsx`} download>.xlsx</a></td>
+              <td><a href={`/models/GCG-${s.id}-proforma.xlsx`} download>.xlsx</a></td>
             </tr>
           );
         })}</tbody>
@@ -135,7 +135,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
             <div className="kpi" style={{ padding: 0 }}><div className="label">As underwritten · levered IRR</div><div className="v" style={{ color: dIrr < 0 ? "#8a1a2a" : undefined }}>{pct(dIrr, 1)}</div>
               <div className="s">{dProfit >= 0 ? `${usdM(dProfit, 1)} portfolio profit` : `${usdM(-dProfit, 1)} portfolio loss`} vs. {pct(wIrrL, 1)} base. {dHold.length ? `Still profitable: ${dHold.join(", ")}.` : "No site stays profitable."}</div></div>
             <div className="kpi" style={{ padding: 0 }}><div className="label">With recommended structures · levered IRR</div><div className="v" style={{ color: sIrr < 0 ? "#8a1a2a" : "#33772a" }}>{pct(sIrr, 1)}</div>
-              <div className="s">{sProfit >= 0 ? `${usdM(sProfit, 1)} to ATCO and its investors` : `${usdM(-sProfit, 1)} loss`} on {usdM(sEq, 0)} of equity, fees included. {sBreak === st.length ? "Every active site at or above breakeven." : `${st.length - sBreak} site(s) still below breakeven.`}</div></div>
+              <div className="s">{sProfit >= 0 ? `${usdM(sProfit, 1)} to GCG and its investors` : `${usdM(-sProfit, 1)} loss`} on {usdM(sEq, 0)} of equity, fees included. {sBreak === st.length ? "Every active site at or above breakeven." : `${st.length - sBreak} site(s) still below breakeven.`}</div></div>
           </div>
           <div className="table-wrap"><table className="t">
             <thead><tr><th>Site</th><th>Recommended structure</th><th className="num">Downside profit, as underwritten</th><th className="num">Downside profit, structured</th><th className="hide-sm">Condition</th></tr></thead>
@@ -145,7 +145,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
                 <td className="small hide-sm">Excluded from both totals until a NIC MAP pull shows the demand</td></tr>) : (
               <tr key={r.s.id}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td>{x.rec.label}</td>
                 <td className="num" style={{ color: (d?.profit ?? 0) < 0 ? "#8a1a2a" : undefined }}>{d ? usdM(d.profit, 1) : "—"}</td>
-                <td className="num" style={{ fontWeight: 700, color: x.rec.atcoProfitDown < 0 ? "#8a1a2a" : "#33772a" }}>{usdM(x.rec.atcoProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">ATCO fee</div>}</td>
+                <td className="num" style={{ fontWeight: 700, color: x.rec.atcoProfitDown < 0 ? "#8a1a2a" : "#33772a" }}>{usdM(x.rec.atcoProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
                 <td className="small hide-sm">{x.rec.key === "fee" ? "Nonprofit sponsor willing to own it" : x.rec.key.includes("pilot") ? (x.rec.availability || "PILOT") : r.p.struct === "PILOT" ? "Signed PILOT term sheet" : "GMP signed at financial close"}</td></tr>))}</tbody>
           </table></div>
         </div>

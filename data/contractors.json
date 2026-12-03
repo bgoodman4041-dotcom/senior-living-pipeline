@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-03",
-  "note": "Every contractor below is named on a built or under-construction senior living project in the region, with the source linked. The pick for each site is ATCO's judgment from those comparables; confirm capacity, bonding and current backlog in preconstruction.",
+  "note": "Every contractor below is named on a built or under-construction senior living project in the region, with the source linked. The pick for each site is GCG's judgment from those comparables; confirm capacity, bonding and current backlog in preconstruction.",
   "gcs": {
     "KBE": { "name": "KBE Building Corporation", "hq": "Farmington, CT", "role": "Construction manager at risk",
       "projects": [
@@ -50,9 +50,9 @@
   },
   "atcoNear": ["NY Westchester", "NY Rockland", "NY Nassau", "NY Richmond", "NJ Bergen", "NJ Passaic", "NJ Morris", "NJ Somerset", "NJ Middlesex", "CT Fairfield"],
   "override": {
-    "NY-03": { "atco": "ATCO as GC or capital alongside the site owner, VS Construction, and Benchmark (already the named operator). Bring KBE's Benchmark at Mount Pleasant team as the pricing check.", "mode": "jv" },
-    "NY-01": { "atco": "Sunrise is the contract vendee and used KBE at Tarrytown. ATCO's best entry is as GC or fee developer; on the nonprofit route, ATCO builds for the sponsor.", "mode": "jv" },
-    "NJ-04": { "atco": "If Engel Burman takes the pad, they build in-house and ATCO's money is in the land. If ATCO keeps it, self-perform with IMC as the bid check; O.A. Peterson is building Arbor Terrace next door.", "mode": "self" },
-    "NJ-10": { "atco": "If Engel Burman takes the pad, they build in-house. If ATCO keeps it, self-perform with IMC as the bid check.", "mode": "self" }
+    "NY-03": { "atco": "GCG as GC or capital alongside the site owner, VS Construction, and Benchmark (already the named operator). Bring KBE's Benchmark at Mount Pleasant team as the pricing check.", "mode": "jv" },
+    "NY-01": { "atco": "Sunrise is the contract vendee and used KBE at Tarrytown. GCG's best entry is as GC or fee developer; on the nonprofit route, GCG builds for the sponsor.", "mode": "jv" },
+    "NJ-04": { "atco": "If Engel Burman takes the pad, they build in-house and GCG's money is in the land. If GCG keeps it, self-perform with IMC as the bid check; O.A. Peterson is building Arbor Terrace next door.", "mode": "self" },
+    "NJ-10": { "atco": "If Engel Burman takes the pad, they build in-house. If GCG keeps it, self-perform with IMC as the bid check.", "mode": "self" }
   }
 }

@@ -26,7 +26,7 @@ export default function NewsFeed({ items, limit }: { items: NewsItem[]; limit?: 
             <div className="news-src"><b>{n.source}</b> <span className="muted">· {n.kind}</span></div>
             <h3 className="news-title"><a href={n.url} target="_blank" rel="noreferrer">{n.title}</a></h3>
             <p className="small">{n.take}</p>
-            <p className="small news-why"><b>Why it matters for ATCO:</b> {n.why}</p>
+            <p className="small news-why"><b>Why it matters for GCG:</b> {n.why}</p>
             <a className="xs news-link" href={n.url} target="_blank" rel="noreferrer">Read at {n.source} ↗</a>
           </article>
         ))}

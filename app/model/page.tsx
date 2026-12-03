@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { assumptions as a, regulatory, comps, STATE_NAME } from "@/lib/data";
 import { readDoc, parseTable, Inline } from "@/lib/md";
 import { int } from "@/lib/format";
+import { NOT_AFFILIATED } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "The Model", description: "What RiverSpring Living's Riverdale campus teaches, what a developer can carry to suburban sites, the prototypes, the regulatory matrix and the underwriting assumptions." };
 
@@ -22,9 +23,9 @@ const RS: [string, string, [string, string][]][] = [
   ["Mission beyond housing", "The Harry and Jeanette Weinberg Center for Elder Justice, founded in 2005, was the first regional elder-abuse shelter based in a long-term care setting.", [S.weinberg]],
 ];
 const LEVERS: string[][] = [
-  ["Continuum of care", "Every level of care on one campus", "AL and memory care pads inside approved age-restricted communities (Florham Park, Montville)", "ATCO builds; operator runs care"],
-  ["Land", "Long-owned land, ground-leased for new housing", "Pads inside approved master plans, bought and owned fee simple for the long term", "ATCO, with landowners"],
-  ["Ownership and tax status", "Nonprofit ownership and tax-exempt bonds", "Entrance-fee campuses (Rye Brook, Trumbull) owned by a nonprofit sponsor; ATCO as fee developer", "Nonprofit partner"],
+  ["Continuum of care", "Every level of care on one campus", "AL and memory care pads inside approved age-restricted communities (Florham Park, Montville)", "GCG builds; operator runs care"],
+  ["Land", "Long-owned land, ground-leased for new housing", "Pads inside approved master plans, bought and owned fee simple for the long term", "GCG, with landowners"],
+  ["Ownership and tax status", "Nonprofit ownership and tax-exempt bonds", "Entrance-fee campuses (Rye Brook, Trumbull) owned by a nonprofit sponsor; GCG as fee developer", "Nonprofit partner"],
   ["Entrance fees", "Refundable entrance fees fund River's Edge", "Modeled on both campuses; fees must cover at least 70% of IL cost", "Nonprofit sponsor and manager"],
   ["Nursing care", "Existing licensed beds back the life-care promise", "New nursing beds are effectively unavailable in all three states; care by contract with an existing provider", "Operator or partner"],
   ["Clinical partnership", "Hauser Rehabilitation with NewYork-Presbyterian", "A clinical and referral partner named in each operator agreement", "Operator and partner"],
@@ -40,7 +41,7 @@ export default function Model() {
         <div className="eyebrow">The Model</div>
         <h1>Learning from RiverSpring Living</h1>
         <p className="lede">Founded in Harlem in 1917 as the Hebrew Home, RiverSpring Living today brings housing, assisted living, memory care, rehabilitation and nursing care together on a 32-acre campus on the Hudson in Riverdale. This page sets out what that model teaches a developer, what we can carry to suburban sites, and what belongs with a mission-driven partner.</p>
-        <p className="hero-note">ATCO is not affiliated with RiverSpring Living. Everything here comes from public sources, cited below.</p>
+        <p className="hero-note">{NOT_AFFILIATED} Everything here comes from public sources, cited below.</p>
       </div></section>
 
       <section className="section"><div className="wrap">

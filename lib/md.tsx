@@ -3,7 +3,7 @@ import path from "node:path";
 import React from "react";
 
 export const readDoc = (rel: string) =>
-  readFileSync(path.join(process.cwd(), rel), "utf8").replace(/\bBen's\b/g, "ATCO's").replace(/\bBen\b/g, "ATCO");
+  readFileSync(path.join(process.cwd(), rel), "utf8").replace(/\bBen's\b/g, "GCG's").replace(/\bBen\b/g, "GCG");
 
 /** Section of a markdown file between a heading that starts with `start` and the next heading of the same or higher level. */
 export function section(md: string, start: string): string {

@@ -1,7 +1,7 @@
 """
 Build the downloadable Excel pro formas: one workbook per site plus a portfolio workbook.
 
-Layout follows ATCO's in-house pro forma (106 Court): a One Page Summary with sources and
+Layout follows the 106 Court pro forma format (from ATCO): a One Page Summary with sources and
 uses, income, opex, NOIStruct, yield on cost, value, profit and IRRs; supporting tabs for the
 program, a monthly capital deployment schedule and a 10-year hold. Inputs are blue,
 everything else is a live formula. Logic mirrors lib/underwrite.ts and lib/capital.ts;
@@ -23,7 +23,7 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.datavalidation import DataValidation
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from atco_xlsx import brand  # noqa: E402
+from brand_xlsx import brand  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "models"
@@ -36,10 +36,10 @@ CAP = dict(predev=9, build={"A": 30, "B": 24, "C": 20}, leaseup={"A": 24, "B": 2
            perm_rate=0.06, perm_amort=35, trend=0.03, retainage=0.10, co_threshold=250000)
 MAXM = 96  # months 0..96 cover the longest schedule (9 + 30 + 48-month lease-up)
 
-# ---------- styles (106 Court layout in ATCO dress: Arial, purple headers, blue inputs, yellow key output) ----------
+# ---------- styles (106 Court layout in Great Captain Group dress: Arial, navy headers, blue inputs, yellow key output) ----------
 FONT = "Arial"
-HDR_FILL = PatternFill("solid", fgColor="FF403393")
-SUB_FILL = PatternFill("solid", fgColor="FFEFEEF6")
+HDR_FILL = PatternFill("solid", fgColor="FF1E2B45")
+SUB_FILL = PatternFill("solid", fgColor="FFEEF0F4")
 KEY_FILL = PatternFill("solid", fgColor="FFFFFF00")
 BAND = {"Predevelopment": "FFF3F2F9", "Construction": "FFEEF4FA", "Lease-up": "FFEDF6EB"}
 F_BASE = Font(name=FONT, size=11)
@@ -170,7 +170,7 @@ def build_site(s):
     S.widths({"A": 3, "B": 30, "C": 12, "D": 18, "E": 3, "F": 30, "G": 16, "H": 14, "I": 14, "J": 18, "K": 3, "L": 3, "M": 30, "N": 16, "O": 14, "P": 3, "Q": 26, "R": 16})
 
     S.put("B2", s["name"], font=F_TITLE)
-    S.put("B3", f"ATCO Senior Living · {s['municipality']}, {s['county']} County, {s['state']} · {u['prototype_name']} · Site {s['id']}", font=F_BOLD)
+    S.put("B3", f"Great Captain Group Senior Living · {s['municipality']}, {s['county']} County, {s['state']} · {u['prototype_name']} · Site {s['id']}", font=F_BOLD)
     S.put("B4", "Blue = input. Black = formula. Change any blue cell and the whole model recalculates.", font=F_NOTE)
 
     # Property information
@@ -229,7 +229,7 @@ def build_site(s):
     S.sub("F28", "J28", ["Uses", "Per unit", "Per GSF", "% Total", "Amount"])
     S.put("B29", "Senior construction loan"); S.inp("C29", A["debt"]["ltc"], PCT1, "LoanLTC"); S.calc("D29", "=LoanLTC*TotalCost", USD, "LoanCommit")
     S.put("B30", "LP equity"); S.calc("C30", "=(1-LoanLTC)*LPShare", PCT1); S.calc("D30", "=EquityCommit*LPShare", USD)
-    S.put("B31", "GP / ATCO co-invest"); S.calc("C31", "=(1-LoanLTC)*(1-LPShare)", PCT1); S.calc("D31", "=EquityCommit*(1-LPShare)", USD)
+    S.put("B31", "GP / GCG co-invest"); S.calc("C31", "=(1-LoanLTC)*(1-LPShare)", PCT1); S.calc("D31", "=EquityCommit*(1-LPShare)", USD)
     S.put("B32", "Total"); S.calc("C32", "=SUM(C29:C31)", PCT1); S.calc("D32", "=SUM(D29:D31)", USD); S.total_line("B32", "D32")
     S.put("B33", "Equity commitment"); S.calc("D33", "=TotalCost-LoanCommit", USD, "EquityCommit")
     uses = [
@@ -422,7 +422,7 @@ def build_capital(wb, s):
 
     S.header("B5", "E5", "Sources & Uses Summary")
     su = [("Total capitalization", "=TotalCost"), ("Senior construction loan", "=LoanCommit"), ("Equity commitment", "=EquityCommit"),
-          ("  LP equity", "=EquityCommit*LPShare"), ("  GP / ATCO co-invest", "=EquityCommit*(1-LPShare)"),
+          ("  LP equity", "=EquityCommit*LPShare"), ("  GP / GCG co-invest", "=EquityCommit*(1-LPShare)"),
           ("Capital at risk before entitlement", "=PredevTotal"), ("  as % of equity", "=PredevTotal/EquityCommit"),
           ("Peak equity month", "=MATCH(EquityCommit-1,M33:M129,1)-1"), ("Months to stabilization", "=MonthsN")]
     for i, (lab, f) in enumerate(su):
@@ -603,7 +603,7 @@ def build_readme(wb, s, struct):
     wb.active = 0
     S.widths({"A": 3, "B": 30, "C": 22, "D": 70})
     S.put("B2", f"{s['name']} · Pro Forma Model", font=F_TITLE)
-    S.put("B3", f"ATCO Properties & Management · Senior living site selection · {s['municipality']}, {s['county']} County, {s['state']} · Site {s['id']}", font=F_NOTE)
+    S.put("B3", f"Great Captain Group · Senior living site selection · {s['municipality']}, {s['county']} County, {s['state']} · Site {s['id']}", font=F_NOTE)
     S.header("B5", "D5", "What this model answers")
     qs = [
         "Does the project clear a 6.5% yield on cost at today's rents and the land basis? (One Page Summary)",
@@ -648,7 +648,7 @@ def build_readme(wb, s, struct):
     r += 1
     S.header(f"B{r}", f"D{r}", "Key assumptions"); r += 1
     cl = A["care_levels"]
-    ass = [("Hurdle yield on cost", f"{A['hurdle_yoc']:.1%}", "ATCO underwriting floor"),
+    ass = [("Hurdle yield on cost", f"{A['hurdle_yoc']:.1%}", "GCG underwriting floor"),
            ("Exit cap rate", f"{A['exit_cap']:.2%}", "Class A AL/MC trades, CBRE / NIC MAP range; sensitize on the One Page Summary"),
            ("Occupancy (IL / AL / MC)", f"{cl['IL']['stabilized_occupancy']:.0%} / {cl['AL']['stabilized_occupancy']:.0%} / {cl['MC']['stabilized_occupancy']:.0%}", "Stabilized, NIC MAP-style benchmarks"),
            ("Pre-tax NOI margin (IL / AL / MC)", f"{cl['IL']['noi_margin_pre_tax']:.0%} / {cl['AL']['noi_margin_pre_tax']:.0%} / {cl['MC']['noi_margin_pre_tax']:.0%}", "Operator benchmarks, before real estate tax"),
@@ -702,7 +702,7 @@ def build_portfolio():
     short.sort(key=lambda s: s["rank"])
     wb = Workbook(); ws = wb.active; ws.title = "Portfolio Summary"; S = Sheet(wb, ws); ws.sheet_view.showGridLines = False
     S.widths({"A": 3, "B": 40, "C": 12, "D": 14, "E": 10, "F": 16, "G": 16, "H": 12, "I": 16, "J": 16, "K": 16, "L": 16, "M": 12, "N": 12})
-    S.put("B2", "ATCO Senior Living: Shortlist Portfolio", font=F_TITLE)
+    S.put("B2", "Great Captain Group Senior Living: Shortlist Portfolio", font=F_TITLE)
     S.put("B3", "One row per shortlisted site; totals and weighted metrics are live formulas. Per-site detail lives in each site workbook (download from its dossier page).", font=F_NOTE)
     S.header("B5", "N5", "Portfolio Sources & Uses and Returns")
     S.sub("B6", "N6", ["Site", "State", "Structure", "Units", "Total cost", "NOI (as structured)", "YOC", "Senior loan", "Equity", "Land", "At risk pre-entitlement", "Site control (qtr)", "Stabilized (qtr)"])
@@ -799,9 +799,9 @@ def main():
     for s in D["sites"]:
         if only and s["id"] not in only:
             continue
-        brand(build_site(s)).save(OUT / f"ATCO-{s['id']}-proforma.xlsx")
+        brand(build_site(s)).save(OUT / f"GCG-{s['id']}-proforma.xlsx")
     if not only:
-        brand(build_portfolio()).save(OUT / "ATCO-senior-living-portfolio.xlsx")
+        brand(build_portfolio()).save(OUT / "GCG-senior-living-portfolio.xlsx")
     print("wrote", len(list(OUT.glob("*.xlsx"))), "workbooks to", OUT)
 
 

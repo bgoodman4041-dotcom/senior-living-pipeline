@@ -36,11 +36,11 @@ function steps(s: any, d: ReturnType<typeof dossier>): Step[] {
   const out: Step[] = [];
   let t = 0;
   const add = (x: Omit<Step, "start" | "end">, months: number, overlap = 0) => { const start = Math.max(0, t - overlap); const end = start + months; out.push({ ...x, start, end }); t = Math.max(t, end); };
-  add({ t: "Site control with an entitlement contingency", d: `LOI, then a fee-simple purchase contract or option with ${d.schedule.hi + 3}+ months of approval period, extension rights, seller cooperation on applications and a pursuit-cost cap of ${Math.round(d.budgetTotal / 1000)}k.`, who: "ATCO, owner, counsel", gate: true }, 1.5);
+  add({ t: "Site control with an entitlement contingency", d: `LOI, then a fee-simple purchase contract or option with ${d.schedule.hi + 3}+ months of approval period, extension rights, seller cooperation on applications and a pursuit-cost cap of ${Math.round(d.budgetTotal / 1000)}k.`, who: "GCG, owner, counsel", gate: true }, 1.5);
   add({ t: "Zoning opinion and concept", d: "Counsel's written zoning opinion; bulk check of the massing against the district; Phase I, wetlands flagging and survey ordered.", who: "Counsel, civil engineer, architect" }, 1.5);
   add({ t: "Staff pre-application meeting", d: st === "NJ" ? "Meet the land use administrator, planner and engineer; optional informal concept review before the board (N.J.S.A. 40:55D-10.1, non-binding)." : st === "NY" ? "Meet the planning director; ask how lead agency and SEQRA classification will be handled and which consultants review." : "Meet the town planner; for wetlands, the IWWA agent; optional informal pre-application review by the commission (CGS 8-7d(e)).", who: "Planning staff" }, 1);
   if (legislative) add({ t: "Brief elected leadership", d: `Private briefing of the ${govTitle(s).toLowerCase()} and the board majority before anything is public. Bring the fiscal summary and the operator.`, who: "Elected officials" }, 0.5);
-  add({ t: "Neighbor and community outreach", d: "Meet abutters (200-ft list from the assessor), HOAs, senior centers, clergy and the hospital before the first hearing; hold an open house with renderings.", who: "ATCO, operator, outreach consultant" }, 2, 0.5);
+  add({ t: "Neighbor and community outreach", d: "Meet abutters (200-ft list from the assessor), HOAs, senior centers, clergy and the hospital before the first hearing; hold an open house with renderings.", who: "GCG, operator, outreach consultant" }, 2, 0.5);
   if (st === "CT" && path !== "entitled") add({ t: "Inland wetlands permit", d: "Wetlands / upland-review-area application; the commission must decide before Planning & Zoning acts (CGS 8-3(g)).", who: "IWWA" }, 3);
   if (legislative) add({ t: path === "redev" ? "Redevelopment plan adoption / amendment" : path === "disposition" ? "Municipal disposition (RFP / referendum)" : path === "special" ? "Special permit / floating-zone application" : path === "amend" ? "Amend the existing approval" : "Zoning text or map amendment", d: d.pathDesc, who: d.boards[0]?.body || "Governing body" }, Math.max(3, Math.round((d.schedule.lo + d.schedule.hi) / 2) - 7));
   if (st === "NY" && path !== "entitled") add({ t: "SEQRA", d: d.review[0]?.v || "Environmental review", who: "Lead agency" }, d.schedule.adders.some((a) => /SEQRA/.test(a.t)) ? 8 : 3, 3);
@@ -48,7 +48,7 @@ function steps(s: any, d: ReturnType<typeof dossier>): Step[] {
   else   add({ t: "Site plan approval", d: st === "NJ" ? "Preliminary and final major site plan; 95-day decision clock after completeness; county planning board sign-off." : st === "NY" ? "Planning Board site plan with public hearing; GML 239-m county referral; ZBA area variances if needed." : "Special permit and site plan public hearing (CGS 8-3c); OSTA certificate if a major traffic generator.", who: st === "CT" ? "Planning & Zoning Commission" : "Planning Board", gate: true }, 4);
   add({ t: st === "NJ" ? "DOH expedited certificate of need" : st === "NY" ? "DOH ALR / EALR licensure" : "DPH ALSA / MRC licensing", d: d.licensing[0]?.v || "State licensing", who: st === "CT" ? "CT DPH" : `${st} DOH`, parallel: true }, st === "NJ" ? 12 : st === "NY" ? 12 : 6, 8);
   add({ t: "Appeal period and conditions", d: st === "NJ" ? "45 days from publication of the decision (R. 4:69-6); satisfy resolution conditions; developer's agreement and PILOT if any." : st === "NY" ? "Article 78 window of 30 days from filing of the decision (4 months for legislative acts); satisfy conditions." : "15 days from publication of the decision (CGS 8-8(b)); satisfy conditions; 12-65b abatement agreement.", who: "Counsel", gate: true }, 1.5);
-  add({ t: "Building permits and financial close", d: "Construction documents, permits, GMP, lender closing; the capital model's financial close.", who: "ATCO, GC, lender" }, 3);
+  add({ t: "Building permits and financial close", d: "Construction documents, permits, GMP, lender closing; the capital model's financial close.", who: "GCG, GC, lender" }, 3);
   return out;
 }
 
@@ -131,7 +131,7 @@ function loiTerms(s: any, d: ReturnType<typeof dossier>, plan: Step[], owner: st
     { k: "Seller cooperation", v: "Owner signs applications, joins in the petition and does not oppose or object; access for borings, survey and wetlands flagging" },
     { k: "Approval definition", v: `Final unappealed approvals for at least ${s.uw.units} units of the modeled mix on conditions acceptable to buyer, plus ${s.state === "NJ" ? "DOH certificate of need" : s.state === "NY" ? "DOH licensure path" : "DPH licensing path"} confirmed` },
     { k: "Price protection", v: "Price per approved unit, with a floor and a cap; credit for off-site improvements required as conditions" },
-    { k: "Pursuit budget", v: `About $${cap.toLocaleString("en-US")}k at risk before approval; ATCO controls consultants and the application` },
+    { k: "Pursuit budget", v: `About $${cap.toLocaleString("en-US")}k at risk before approval; GCG controls consultants and the application` },
     { k: "Exclusivity", v: "No-shop through approvals; right of first refusal on adjacent parcels and any later phase" },
   ];
 }

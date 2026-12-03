@@ -13,7 +13,7 @@ const page = await browser.newPage();
 for (const id of ids) {
   await page.goto(`${base}/memo/${id}`, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
-  const file = new URL(`ATCO-${id}-IC-memo.pdf`, out);
+  const file = new URL(`GCG-${id}-IC-memo.pdf`, out);
   await page.pdf({ path: file.pathname, format: "Letter", printBackground: true, preferCSSPageSize: true });
   console.log(id, fs.statSync(file).size);
 }

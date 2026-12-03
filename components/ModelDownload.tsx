@@ -13,7 +13,7 @@ const TABS: [string, string][] = [
 const FLOW = ["Program and unit mix", "Rents by care level", "Revenue less operating costs", "Real estate tax by structure", "NOI", "Hard, site, soft and carry costs", "Total development cost", "Yield on cost and max land", "Draws, take-out and IRR"];
 
 export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
-  const file = `ATCO-${site.id}-proforma.xlsx`;
+  const file = `GCG-${site.id}-proforma.xlsx`;
   let kb = 0;
   try { kb = Math.round(fs.statSync(path.join(process.cwd(), "public/models", file)).size / 1024); } catch {}
   const u = site.uw;
@@ -36,7 +36,7 @@ export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
           <p className="small" style={{ margin: 0, color: "rgba(255,255,255,.85)" }}>Every number on this page, with working formulas. Blue cells are inputs: change the rents, costs, land or cap rate and the whole model recalculates. Open the Read Me tab first.</p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
             <a className="btn btn-xl" href={`/models/${file}`} download>Download the Excel model</a>
-            <a className="btn btn-ghost" href="/models/ATCO-senior-living-portfolio.xlsx" download>Portfolio workbook (all 44)</a>
+            <a className="btn btn-ghost" href="/models/GCG-senior-living-portfolio.xlsx" download>Portfolio workbook (all 44)</a>
           </div>
         </div>
       </div>

@@ -132,7 +132,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 10 }}>
             <VerdictChip v={s.verdict} hold={onHold(s)} />
             <span className="small meta">Rank #{s.rank} of {sites.length}{isShortlist(s) ? " · Shortlist" : ""} · {trackOf(s)}</span>
-            <span className="hero-actions"><a className="btn btn-xl no-print" href={`/models/ATCO-${s.id}-proforma.xlsx`} download>Download Excel model</a>{isShortlist(s) && <a className="btn no-print" href={`/memos/ATCO-${s.id}-IC-memo.pdf`} download>IC memo PDF</a>}{s.id === "NJ-04" && <a className="btn no-print" href="/anchor">Anchor-deal package</a>}<a className="btn no-print hide-sm" href="#model">What is in it</a><PrintButton /></span>
+            <span className="hero-actions"><a className="btn btn-xl no-print" href={`/models/GCG-${s.id}-proforma.xlsx`} download>Download Excel model</a>{isShortlist(s) && <a className="btn no-print" href={`/memos/GCG-${s.id}-IC-memo.pdf`} download>IC memo PDF</a>}{s.id === "NJ-04" && <a className="btn no-print" href="/anchor">Anchor-deal package</a>}<a className="btn no-print hide-sm" href="#model">What is in it</a><PrintButton /></span>
           </div>
           <h1>{s.name}</h1>
           <div className="sub">{s.municipality} · {s.county} County, {STATE_NAME[s.state]} · {s.acres} acres · {s.drive_min_midtown} min to Midtown</div>
@@ -158,7 +158,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div className="cap">{Math.round((cp.equityCommit / cp.uses.total) * 100)}% equity · {Math.round((cp.loanCommit / cp.uses.total) * 100)}% debt · <a href="#capital" className="no-print">how it is deployed ›</a></div>
             </div>
             <div><div className="label">Total capitalization</div><div className="big">{usdM(cp.uses.total, 1)}</div><div className="cap">{usdK(cp.uses.total / u.units)} per unit · land {usdM(u.land_cost, 1)}</div></div>
-            <div><div className="label">Equity required</div><div className="big">{usdM(cp.equityCommit, 1)}</div><div className="cap">LP {usdM(cp.lp, 1)} · GP / ATCO {usdM(cp.gp, 1)}</div></div>
+            <div><div className="label">Equity required</div><div className="big">{usdM(cp.equityCommit, 1)}</div><div className="cap">LP {usdM(cp.lp, 1)} · GP / GCG {usdM(cp.gp, 1)}</div></div>
             <div><div className="label">Construction debt</div><div className="big">{usdM(cp.loanCommit, 1)}</div><div className="cap">{pct(assumptions.debt.ltc, 0)} LTC · funds after equity</div></div>
             <div><div className="label">Town approval</div><div className="big"><a href="#playbook" style={{ color: "inherit" }}>{pbk.like}%</a></div><div className="cap">{pbk.likeBand} · {pbk.d.pathLabel} · ~{Math.round(pbk.totalMonths)} mo to permits</div></div>
             <div><div className="label">At risk pre-approval</div><div className="big">{usdM(cp.atRiskPreEntitlement, 2)}</div><div className="cap">Deposit, design and entitlement, months 0–{cp.P - 1}</div></div>
@@ -412,7 +412,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="capital" n={N()} title="Capital deployment" sub={<>How the capital is raised, released and returned: sources and uses, the draw schedule, the gates that release each tranche, cost controls and returns per dollar. <a href={`/models/ATCO-${s.id}-proforma.xlsx`} download>Download the Excel model</a>.</>} />
+          <SectionHead id="capital" n={N()} title="Capital deployment" sub={<>How the capital is raised, released and returned: sources and uses, the draw schedule, the gates that release each tranche, cost controls and returns per dollar. <a href={`/models/GCG-${s.id}-proforma.xlsx`} download>Download the Excel model</a>.</>} />
           <CapitalDeployment site={s} a={assumptions} />
           <div id="downside" style={{ marginTop: 18 }}><Downside site={s} markets={markets} a={assumptions} /></div>
           <div id="structuring" style={{ marginTop: 18 }}><Structuring site={s} markets={markets} a={assumptions} /></div>
@@ -459,7 +459,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         )}
 
         <section className="section">
-          <SectionHead id="builder" n={N()} title="General contractor" sub="Who should build it, on the evidence of comparable senior living projects in the region, and where ATCO should self-perform." />
+          <SectionHead id="builder" n={N()} title="General contractor" sub="Who should build it, on the evidence of comparable senior living projects in the region, and where GCG should self-perform." />
           <div className="grid g-side">
             <div className="card card-pad">
               <div className="label">Recommended GC</div>
@@ -471,8 +471,8 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div className="small">{gcr.alt.comps.slice(0, 2).map((c, i) => <span key={c.p}>{i ? "; " : ""}<a href={c.url} target="_blank" rel="noreferrer">{c.p}</a> ({c.where})</span>)}.</div>
             </div>
             <div className="card card-pad">
-              <div className="label">ATCO&apos;s role in construction</div>
-              <div className={`gc-mode gc-${gcr.mode}`}>{gcr.mode === "self" ? "ATCO self-performs" : gcr.mode === "jv" ? "ATCO builds alongside a partner" : "Third-party GC, ATCO as owner's rep"}</div>
+              <div className="label">GCG&apos;s role in construction</div>
+              <div className={`gc-mode gc-${gcr.mode}`}>{gcr.mode === "self" ? "GCG self-performs" : gcr.mode === "jv" ? "GCG builds alongside a partner" : "Third-party GC, GCG as owner's rep"}</div>
               <p className="small">{gcr.atco}</p>
               <table className="kv small"><tbody>
                 <tr><td>Construction contract (hard, site work, contingency)</td><td className="tnum"><b>{usdM(u.hard + u.site_work + u.contingency, 1)}</b></td></tr>

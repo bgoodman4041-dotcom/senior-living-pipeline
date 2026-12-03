@@ -338,7 +338,7 @@
    ]
   ],
   "psf_src": "https://seniorhousingnews.com/2026/02/03/assisted-living-construction-costs-rise-in-2026-independent-living-costs-remain-flat/",
-  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342-360/SF hard cost sits in the upper part of Weitz's national mid-level AL range ($280-356) and below its high-level range ($363-452), before any New York-area premium; the +10% downside case takes it to about $376-396, the bottom of the high-level range, so a GC estimate is the remaining test (ATCO to commission)."
+  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342-360/SF hard cost sits in the upper part of Weitz's national mid-level AL range ($280-356) and below its high-level range ($363-452), before any New York-area premium; the +10% downside case takes it to about $376-396, the bottom of the high-level range, so a GC estimate is the remaining test (GCG to commission)."
  },
  "control": {
   "NJ-04": {
@@ -382,7 +382,7 @@
   "NY-03": {
    "owner": "VS Construction Corp. is the applicant (Gyrodyne shares the off-site improvements)",
    "status": "Site plan for a 100-unit, 118-bed AL (96,850 SF) in public hearing; Benchmark is the prospective operator.",
-   "path": "ATCO as capital partner or GC alongside VS and Benchmark, not as owner-developer.",
+   "path": "GCG as capital partner or GC alongside VS and Benchmark, not as owner-developer.",
    "src": [
     [
      "Cortlandt Planning Board minutes, Feb 3 2026",
@@ -491,7 +491,7 @@
   ]
  },
  "candidates": {
-  "_note": "New AL/MC pads in the geography found in NJ DOH certificate-of-need letters and planning-board records, checked 2026-11-03. Each already has an approval or a CN held by someone else, so ATCO's way in is as capital, JV partner, GC or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
+  "_note": "New AL/MC pads in the geography found in NJ DOH certificate-of-need letters and planning-board records, checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG's way in is as capital, JV partner, GC or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
   "rows": [
    {
     "name": "Woodmont Senior Living, 79 Interpace Pkwy",
@@ -513,7 +513,7 @@
     "place": "Peapack-Gladstone, Somerset County, NJ",
     "program": "96 units / 115 AL beds, 32 of them secured dementia; $57.2M project cost",
     "status": "Expedited CN granted July 10, 2026, valid to July 2031. Applicant is a local entity (Peapack Senior Living, Inc.).",
-    "fit": "Good fit: a high-income Somerset Hills market and a CN already in hand. About $596K a unit, close to ATCO's $547K pad.",
+    "fit": "Good fit: a high-income Somerset Hills market and a CN already in hand. About $596K a unit, close to GCG's $547K pad.",
     "route": "Offer construction (GMP) and preferred or co-GP equity. A local sponsor with a fresh CN is the likeliest to need both.",
     "tone": "go",
     "src": [

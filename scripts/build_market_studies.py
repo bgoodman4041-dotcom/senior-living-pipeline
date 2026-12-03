@@ -1,8 +1,8 @@
-"""Build data/market-studies.json: ATCO internal market studies for the shortlist sites.
+"""Build data/market-studies.json: GCG internal market studies for the shortlist sites.
 
 Inputs are hand-entered below with a source tag on every figure:
   V  = read from the cited public source (state licensing data, ACS via incomebyzipcode, listings)
-  I  = ATCO estimate (method stated)
+  I  = GCG estimate (method stated)
 Run: python3 scripts/build_market_studies.py
 """
 import json, math, os

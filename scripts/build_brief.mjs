@@ -9,7 +9,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto(`${base}/brief`, { waitUntil: "networkidle" });
 await page.emulateMedia({ media: "print" });
-const file = new URL("ATCO-senior-living-partnership-brief.pdf", out);
+const file = new URL("GCG-senior-living-partnership-brief.pdf", out);
 await page.pdf({ path: file.pathname, format: "Letter", printBackground: true, preferCSSPageSize: true });
 console.log("brief", fs.statSync(file).size);
 await browser.close();

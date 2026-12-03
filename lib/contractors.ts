@@ -13,8 +13,8 @@ export function gcFor(s: { id: string; state: string; county: string }) {
   const near = (gc.atcoNear as string[]).includes(key);
   const ov = (gc.override as Record<string, { atco: string; mode: string }>)[s.id];
   const atco = ov?.atco ?? (near
-    ? `Self-perform: ATCO builds as GC/CM, inside its New York metro subcontractor base. Take a competitive number from ${G[a].name} to benchmark price and lean on their senior-living preconstruction (licensure-driven MEP, nurse call, memory-care security).`
-    : `Hire ${G[a].name} as GC with ATCO as owner's rep and construction monitor; the site sits outside ATCO's core New York metro subcontractor base, so a contractor with a local senior-living record carries less schedule risk.`);
+    ? `Self-perform: GCG builds as GC/CM, drawing on its affiliate ATCO's New York metro subcontractor base. Take a competitive number from ${G[a].name} to benchmark price and lean on their senior-living preconstruction (licensure-driven MEP, nurse call, memory-care security).`
+    : `Hire ${G[a].name} as GC with GCG as owner's rep and construction monitor; the site sits outside the New York metro subcontractor base GCG draws on through ATCO, so a contractor with a local senior-living record carries less schedule risk.`);
   const mode = ov?.mode ?? (near ? "self" : "third");
   return { primary: { key: a, ...G[a], comps: comps(a) }, alt: { key: b, ...G[b], comps: comps(b) }, atco, mode, note: gc.note };
 }

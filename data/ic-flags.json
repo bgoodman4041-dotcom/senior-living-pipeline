@@ -14,13 +14,13 @@
  "NY-03": {
   "tone": "info",
   "label": "Partner role · PILOT + fee",
-  "text": "VS Construction controls the site and Benchmark is the prospective operator, so ATCO's role is capital or GC. Fully taxed YOC is 5.84% with comp-based rents and building size; a PILOT lifts it to 6.68%, but the combined downside holds only for a tax-exempt owner.",
+  "text": "VS Construction controls the site and Benchmark is the prospective operator, so GCG's role is capital or GC. Fully taxed YOC is 5.84% with comp-based rents and building size; a PILOT lifts it to 6.68%, but the combined downside holds only for a tax-exempt owner.",
   "href": "#structuring"
  },
  "NY-01": {
   "tone": "info",
-  "label": "Fee development only (pending ATCO)",
-  "text": "Entrance-fee coverage is 70%, right at the screen, so the verdict flips with small input changes. A for-profit owner loses about $14.6M even with entrance fees; a nonprofit sponsor makes about $18.3M, and ATCO earns about a $6.9M development fee plus the GC contract. Sunrise is the contract vendee.",
+  "label": "Fee development only (pending GCG)",
+  "text": "Entrance-fee coverage is 70%, right at the screen, so the verdict flips with small input changes. A for-profit owner loses about $14.6M even with entrance fees; a nonprofit sponsor makes about $18.3M, and GCG earns about a $6.9M development fee plus the GC contract. Sunrise is the contract vendee.",
   "href": "#capital"
  },
  "NY-10": {
@@ -32,7 +32,7 @@
  "CT-02": {
   "tone": "warn",
   "label": "Entrance-fee campus only",
-  "text": "As a rental it misses even with a PILOT (6.17%). As an entrance-fee life plan, fees cover 73% of IL cost; a nonprofit sponsor case makes about $28.9M and ATCO's development fee is about $4.9M.",
+  "text": "As a rental it misses even with a PILOT (6.17%). As an entrance-fee life plan, fees cover 73% of IL cost; a nonprofit sponsor case makes about $28.9M and GCG's development fee is about $4.9M.",
   "href": "#capital"
  },
  "NJ-10": {
