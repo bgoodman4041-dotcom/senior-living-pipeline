@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export type NewsItem = { date: string; source: string; kind: string; tag: string; title: string; url: string; take: string; why: string };
 const fmt = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const TAG_COLOR: Record<string, string> = { Capital: "#1e2b45", Supply: "#7a5a2b", Demand: "#2f6b4f", Costs: "#8E2C2C", Region: "#2f5a8a" };
+const TAG_COLOR: Record<string, string> = { Capital: "#0f1d33", Supply: "#7e6128", Demand: "#1f4e8c", Costs: "#A3282C", Region: "#8a5a33" };
 
 export default function NewsFeed({ items, limit }: { items: NewsItem[]; limit?: number }) {
   const tags = ["All", ...Array.from(new Set(items.map((i) => i.tag)))];
@@ -19,8 +19,8 @@ export default function NewsFeed({ items, limit }: { items: NewsItem[]; limit?: 
       <div className="news-grid">
         {list.map((n) => (
           <article key={n.url} className="card news-card">
-            <div className="news-top" style={{ borderTopColor: TAG_COLOR[n.tag] || "#2F5A8A" }}>
-              <span className="news-tag" style={{ color: TAG_COLOR[n.tag] || "#2F5A8A" }}>{n.tag}</span>
+            <div className="news-top" style={{ borderTopColor: TAG_COLOR[n.tag] || "#8A5A33" }}>
+              <span className="news-tag" style={{ color: TAG_COLOR[n.tag] || "#8A5A33" }}>{n.tag}</span>
               <time dateTime={n.date} className="xs muted">{fmt(n.date)}</time>
             </div>
             <div className="news-src"><b>{n.source}</b> <span className="muted">· {n.kind}</span></div>

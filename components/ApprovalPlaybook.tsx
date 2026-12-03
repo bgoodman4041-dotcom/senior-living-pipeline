@@ -2,7 +2,7 @@ import { usdK } from "@/lib/format";
 import { playbook, PLAYBOOK_DATE } from "@/lib/playbook";
 import ContactBook from "./ContactBook";
 
-const BAND_C: Record<string, string> = { "Very likely": "#2f6b4f", Likely: "#2f6b4f", Even: "#2F5A8A", Uphill: "#7a5a2b", Unlikely: "#8E2C2C" };
+const BAND_C: Record<string, string> = { "Very likely": "#1f4e8c", Likely: "#1f4e8c", Even: "#8A5A33", Uphill: "#7e6128", Unlikely: "#A3282C" };
 
 function Gauge({ v, c }: { v: number; c: string }) {
   const r = 70, cx = 90, cy = 86;
@@ -10,7 +10,7 @@ function Gauge({ v, c }: { v: number; c: string }) {
   const x = cx + r * Math.cos(a), y = cy - r * Math.sin(a);
   return (
     <svg viewBox="0 0 180 100" style={{ width: 180, height: 100 }} role="img" aria-label={`Approval likelihood ${v} percent`}>
-      <path d={`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`} fill="none" stroke="#e8ebf0" strokeWidth="14" strokeLinecap="round" />
+      <path d={`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`} fill="none" stroke="#E9E7E2" strokeWidth="14" strokeLinecap="round" />
       <path d={`M${cx - r},${cy} A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`} fill="none" stroke={c} strokeWidth="14" strokeLinecap="round" />
       <text x={cx} y={cy - 8} textAnchor="middle" fontSize="30" fontWeight="300" fill="#2D2D2D">{v}%</text>
     </svg>
@@ -29,7 +29,7 @@ function Timeline({ steps, total }: { steps: ReturnType<typeof playbook>["steps"
         <g key={s.t} className="tl-row">
           <title>{`${s.t} · months ${s.start.toFixed(1)}–${s.end.toFixed(1)} · ${s.who}\n${s.d}`}</title>
           <text x={8} y={top + i * row + 18} fontSize="12" fill="#2D2D2D">{i + 1}. {s.t.length > 40 ? s.t.slice(0, 39) + "…" : s.t}</text>
-          <rect x={x(s.start)} y={top + i * row + 6} width={Math.max(4, x(s.end) - x(s.start))} height={16} rx={3} fill={s.gate ? "#1e2b45" : s.parallel ? "#6F8F7A" : "#4A6B93"} opacity={0.9} />
+          <rect x={x(s.start)} y={top + i * row + 6} width={Math.max(4, x(s.end) - x(s.start))} height={16} rx={3} fill={s.gate ? "#0f1d33" : s.parallel ? "#8A5A33" : "#1F4E8C"} opacity={0.9} />
         </g>
       ))}
     </svg>
@@ -68,9 +68,9 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
         {p.pathNote && <p className="small" style={{ marginTop: 0 }}>{p.pathNote}</p>}
         <Timeline steps={p.steps} total={Math.ceil(p.totalMonths)} />
         <div className="xs muted tl-legend" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 4 }}>
-          <span><span className="sw-i" style={{ background: "#1e2b45" }} />Gate: go / no-go</span>
-          <span><span className="sw-i" style={{ background: "#4A6B93" }} />Step</span>
-          <span><span className="sw-i" style={{ background: "#6F8F7A" }} />Runs in parallel</span>
+          <span><span className="sw-i" style={{ background: "#0f1d33" }} />Gate: go / no-go</span>
+          <span><span className="sw-i" style={{ background: "#1F4E8C" }} />Step</span>
+          <span><span className="sw-i" style={{ background: "#8A5A33" }} />Runs in parallel</span>
           <span>Hover a bar for detail.</span>
         </div>
         <ol className="step-list">
@@ -83,7 +83,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
           <h3>Go / no-go gates and capital at risk</h3>
           <table className="t gates"><thead><tr><th>Gate</th><th className="num">By</th><th className="num">Spent if we walk</th></tr></thead>
             <tbody>{p.gates.map((g) => (
-              <tr key={g.name}><td><b>{g.name}</b><div className="xs muted"><span style={{ color: "#2f6b4f" }}>Go:</span> {g.test}</div><div className="xs muted"><span style={{ color: "#8E2C2C" }}>Stop:</span> {g.kill}</div></td><td className="num">M{Math.round(g.month)}</td><td className="num">{usdK(g.atRisk)}</td></tr>
+              <tr key={g.name}><td><b>{g.name}</b><div className="xs muted"><span style={{ color: "#1f4e8c" }}>Go:</span> {g.test}</div><div className="xs muted"><span style={{ color: "#A3282C" }}>Stop:</span> {g.kill}</div></td><td className="num">M{Math.round(g.month)}</td><td className="num">{usdK(g.atRisk)}</td></tr>
             ))}</tbody>
           </table>
           <div className="xs muted" style={{ marginTop: 8 }}>Cumulative share of the {usdK(p.d.budgetTotal)} pursuit budget spent by each gate. Land is not at risk until Gate 5.</div>

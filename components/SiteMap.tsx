@@ -54,12 +54,12 @@ export default function SiteMap(p: Props) {
         setBasemap(m, "satellite");
         m.addSource("rings", { type: "geojson", data: { type: "FeatureCollection", features: [1, 3, 5].map((r) => circle(center, r)) } });
         m.addLayer({ id: "rings", type: "line", source: "rings", paint: { "line-color": "#ffffff", "line-width": 1.4, "line-dasharray": [2, 2], "line-opacity": 0.9 } });
-        m.addLayer({ id: "rings-halo", type: "line", source: "rings", paint: { "line-color": "#1e2b45", "line-width": 3, "line-opacity": 0.25 } }, "rings");
+        m.addLayer({ id: "rings-halo", type: "line", source: "rings", paint: { "line-color": "#0f1d33", "line-width": 3, "line-opacity": 0.25 } }, "rings");
         m.addSource("envelope", { type: "geojson", data: circle(center, envelopeMi, 64) });
         m.addLayer({ id: "envelope", type: "line", source: "envelope", paint: { "line-color": "#eadfc8", "line-width": 2, "line-dasharray": [1.5, 1.2] } });
         m.addSource("flood", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         m.addLayer({ id: "flood-fill", type: "fill", source: "flood", layout: { visibility: "none" }, paint: { "fill-color": ["case", ["==", ["get", "SFHA_TF"], "T"], "#3d628f", "#a9b8cd"] as any, "fill-opacity": ["case", ["==", ["get", "SFHA_TF"], "T"], 0.42, 0.22] as any } });
-        m.addLayer({ id: "flood-line", type: "line", source: "flood", layout: { visibility: "none" }, paint: { "line-color": "#2f5a8a", "line-width": 1 } });
+        m.addLayer({ id: "flood-line", type: "line", source: "flood", layout: { visibility: "none" }, paint: { "line-color": "#1f4e8c", "line-width": 1 } });
         m.addSource("wetlands", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         m.addLayer({ id: "wetlands-fill", type: "fill", source: "wetlands", layout: { visibility: "none" }, paint: { "fill-color": "#2fb39a", "fill-opacity": 0.38 } });
         m.addLayer({ id: "wetlands-line", type: "line", source: "wetlands", layout: { visibility: "none" }, paint: { "line-color": "#0d7d69", "line-width": 1.2 } });
@@ -101,7 +101,7 @@ export default function SiteMap(p: Props) {
           const hit = m.queryRenderedFeatures(e.point, { layers: ["pois", "flood-fill", "wetlands-fill"].filter((l) => m.getLayer(l)) });
           if (!hit.length || hit[0].layer.id === "pois") return;
           const lines = hit.filter((f: any) => f.layer.id !== "pois").slice(0, 2).map((f: any) => f.layer.id === "flood-fill"
-            ? `<div class="label" style="color:#2f5a8a">FEMA flood zone</div><h4>Zone ${esc(f.properties.FLD_ZONE)}${f.properties.SFHA_TF === "T" ? " · 1% annual chance (SFHA)" : f.properties.ZONE_SUBTY ? " · " + esc(String(f.properties.ZONE_SUBTY).toLowerCase()) : ""}</h4>`
+            ? `<div class="label" style="color:#1f4e8c">FEMA flood zone</div><h4>Zone ${esc(f.properties.FLD_ZONE)}${f.properties.SFHA_TF === "T" ? " · 1% annual chance (SFHA)" : f.properties.ZONE_SUBTY ? " · " + esc(String(f.properties.ZONE_SUBTY).toLowerCase()) : ""}</h4>`
             : `<div class="label" style="color:#0d7d69">NWI wetland</div><h4>${esc(f.properties.WETLAND_TYPE)}</h4><div class="xs muted">${esc(f.properties.ATTRIBUTE || "")}</div>`).join("");
           new ml.Popup({ offset: 6, closeButton: false }).setLngLat(e.lngLat).setHTML(lines + '<div class="xs muted">Screening only; confirm by survey and delineation.</div>').addTo(m);
         });

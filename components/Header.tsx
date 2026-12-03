@@ -39,7 +39,7 @@ export default function Header() {
     <header className="header" ref={hdr}>
       <div className="wrap">
         <Link href="/" className="brand" aria-label={`${GCG.name} Senior Living home`}>
-          <GcgLogo h={46} className="brand-logo" />
+          <GcgLogo h={20} dark className="brand-logo" />
           <span className="brand-sub">Senior Living<br />Site Selection</span>
         </Link>
         <button ref={btn} type="button" className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>

@@ -38,8 +38,8 @@ MAXM = 96  # months 0..96 cover the longest schedule (9 + 30 + 48-month lease-up
 
 # ---------- styles (106 Court layout in Great Captain Group dress: Arial, navy headers, blue inputs, yellow key output) ----------
 FONT = "Arial"
-HDR_FILL = PatternFill("solid", fgColor="FF1E2B45")
-SUB_FILL = PatternFill("solid", fgColor="FFEEF0F4")
+HDR_FILL = PatternFill("solid", fgColor="FF0F1D33")
+SUB_FILL = PatternFill("solid", fgColor="FFF1EFE9")
 KEY_FILL = PatternFill("solid", fgColor="FFFFFF00")
 BAND = {"Predevelopment": "FFF2F4F7", "Construction": "FFEDF1F5", "Lease-up": "FFEEF3EF"}
 F_BASE = Font(name=FONT, size=11)

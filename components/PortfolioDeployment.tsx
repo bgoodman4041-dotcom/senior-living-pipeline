@@ -81,12 +81,12 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
               <g key={f}><line x1={pl} x2={W - pr} y1={y(f * max)} y2={y(f * max)} stroke="#e6e6e6" /><text x={pl - 6} y={y(f * max) + 4} textAnchor="end" fontSize="10.5" fill="#6f7779">{usdM(f * max, 0)}</text></g>
             ))}
             {years.map((m) => <text key={m} x={x(m)} y={H - 10} textAnchor="middle" fontSize="10.5" fill="#6f7779">Yr {m / 12}</text>)}
-            <path d={loanArea} fill="#1e2b45" opacity="0.85" />
-            <path d={eqArea} fill="#B08D57" opacity="0.9" />
+            <path d={loanArea} fill="#0f1d33" opacity="0.85" />
+            <path d={eqArea} fill="#B08D3F" opacity="0.9" />
           </svg>
           <div className="xs muted" style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 6 }}>
-            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#B08D57", marginRight: 6 }} />Equity</span>
-            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#1e2b45", marginRight: 6 }} />Senior construction loans</span>
+            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#B08D3F", marginRight: 6 }} />Equity</span>
+            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#0f1d33", marginRight: 6 }} />Senior construction loans</span>
           </div>
         </div>
         <div className="card card-pad">
@@ -123,7 +123,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
           <thead><tr><th>Year</th><th className="num">Equity called</th><th className="num">Construction loan drawn</th><th className="num">Distributions</th><th className="num">Cumulative net to equity</th><th className="hide-sm">Sales at stabilization</th></tr></thead>
           <tbody>{calRows.map((c) => (
             <tr key={c.y}><td>{c.y}</td><td className="num">{c.equity ? usdM(c.equity, 1) : "—"}</td><td className="num">{c.loan ? usdM(c.loan, 1) : "—"}</td>
-              <td className="num">{c.dist ? usdM(c.dist, 1) : "—"}</td><td className="num" style={{ fontWeight: 700, color: c.net < 0 ? "#7a2626" : "#2f6b4f" }}>{usdM(c.net, 1)}</td>
+              <td className="num">{c.dist ? usdM(c.dist, 1) : "—"}</td><td className="num" style={{ fontWeight: 700, color: c.net < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(c.net, 1)}</td>
               <td className="small hide-sm">{c.sales.join(", ") || "—"}</td></tr>))}</tbody>
         </table></div></div>
         <div className="card">
@@ -132,20 +132,20 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
             <p className="small" style={{ marginBottom: 0 }}>Every active rental site with rents −10%, hard costs +10%, exit cap +50 bps and lease-up +6 months, all at once.{held.length ? ` Excludes ${held.map((r) => r.s.municipality).join(", ")} (on hold).` : ""}</p>
           </div>
           <div className="grid g2" style={{ padding: "8px 24px 4px", gap: 18 }}>
-            <div className="kpi" style={{ padding: 0 }}><div className="label">As underwritten · levered IRR</div><div className="v" style={{ color: dIrr < 0 ? "#7a2626" : undefined }}>{pct(dIrr, 1)}</div>
+            <div className="kpi" style={{ padding: 0 }}><div className="label">As underwritten · levered IRR</div><div className="v" style={{ color: dIrr < 0 ? "#7e2023" : undefined }}>{pct(dIrr, 1)}</div>
               <div className="s">{dProfit >= 0 ? `${usdM(dProfit, 1)} portfolio profit` : `${usdM(-dProfit, 1)} portfolio loss`} vs. {pct(wIrrL, 1)} base. {dHold.length ? `Still profitable: ${dHold.join(", ")}.` : "No site stays profitable."}</div></div>
-            <div className="kpi" style={{ padding: 0 }}><div className="label">With recommended structures · levered IRR</div><div className="v" style={{ color: sIrr < 0 ? "#7a2626" : "#2f6b4f" }}>{pct(sIrr, 1)}</div>
+            <div className="kpi" style={{ padding: 0 }}><div className="label">With recommended structures · levered IRR</div><div className="v" style={{ color: sIrr < 0 ? "#7e2023" : "#1f4e8c" }}>{pct(sIrr, 1)}</div>
               <div className="s">{sProfit >= 0 ? `${usdM(sProfit, 1)} to GCG and its investors` : `${usdM(-sProfit, 1)} loss`} on {usdM(sEq, 0)} of equity, fees included. {sBreak === st.length ? "Every active site at or above breakeven." : `${st.length - sBreak} site(s) still below breakeven.`}</div></div>
           </div>
           <div className="table-wrap"><table className="t">
             <thead><tr><th>Site</th><th>Recommended structure</th><th className="num">Downside profit, as underwritten</th><th className="num">Downside profit, structured</th><th className="hide-sm">Condition</th></tr></thead>
             <tbody>{stAll.map(({ r, x, d, hold }) => hold ? (
-              <tr key={r.s.id} style={{ background: "#f6f6f8" }}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td><b>On hold</b> (absorption)<div className="xs muted">Contingency: {x.rec.label}</div></td>
+              <tr key={r.s.id} style={{ background: "#F3F1EC" }}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td><b>On hold</b> (absorption)<div className="xs muted">Contingency: {x.rec.label}</div></td>
                 <td className="num">{d ? usdM(d.profit, 1) : "—"}</td><td className="num">{usdM(x.rec.atcoProfitDown, 1)}<div className="xs muted">if revived</div></td>
                 <td className="small hide-sm">Excluded from both totals until a NIC MAP pull shows the demand</td></tr>) : (
               <tr key={r.s.id}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td>{x.rec.label}</td>
-                <td className="num" style={{ color: (d?.profit ?? 0) < 0 ? "#7a2626" : undefined }}>{d ? usdM(d.profit, 1) : "—"}</td>
-                <td className="num" style={{ fontWeight: 700, color: x.rec.atcoProfitDown < 0 ? "#7a2626" : "#2f6b4f" }}>{usdM(x.rec.atcoProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
+                <td className="num" style={{ color: (d?.profit ?? 0) < 0 ? "#7e2023" : undefined }}>{d ? usdM(d.profit, 1) : "—"}</td>
+                <td className="num" style={{ fontWeight: 700, color: x.rec.atcoProfitDown < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(x.rec.atcoProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
                 <td className="small hide-sm">{x.rec.key === "fee" ? "Nonprofit sponsor willing to own it" : x.rec.key.includes("pilot") ? (x.rec.availability || "PILOT") : r.p.struct === "PILOT" ? "Signed PILOT term sheet" : "GMP signed at financial close"}</td></tr>))}</tbody>
           </table></div>
         </div>

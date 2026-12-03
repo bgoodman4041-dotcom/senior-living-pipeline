@@ -4,7 +4,7 @@ import type { Row } from "./PipelineExplorer";
 
 const X0 = 0.03, X1 = 0.11;
 const xp = (v: number) => `${((Math.max(X0, Math.min(X1, v)) - X0) / (X1 - X0)) * 100}%`;
-const VERDICT_COLOR: Record<string, string> = { Pursue: "#2f6b4f", "Pursue-structured": "#2F5A8A", Watch: "#B08D57", Pass: "#A3A3A3" };
+const VERDICT_COLOR: Record<string, string> = { Pursue: "#1f4e8c", "Pursue-structured": "#8A5A33", Watch: "#B08D3F", Pass: "#A3A3A3" };
 
 export default function YocDotPlot({ rows, hurdle, target, highlight }: { rows: Row[]; hurdle: number; target: number; highlight: string }) {
   const [tip, setTip] = useState<{ x: number; y: number; r: Row } | null>(null);
@@ -13,11 +13,11 @@ export default function YocDotPlot({ rows, hurdle, target, highlight }: { rows: 
   return (
     <div className="svg-chart" style={{ position: "relative" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", fontSize: 12, color: "var(--ink-2)", marginBottom: 14 }}>
-        <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#1e2b45" /></svg> Fully taxed</span>
-        <span><svg width="12" height="12"><rect x="5" y="0" width="2.5" height="12" fill="#1e2b45" /></svg> PILOT</span>
-        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#fff" stroke="#1e2b45" strokeWidth="1.8" /></svg> Nonprofit exempt</span>
-        <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#8E2C2C" strokeWidth="1.6" strokeDasharray="4 3" /></svg> {(hurdle * 100).toFixed(1)}% floor</span>
-        <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#B08D57" strokeWidth="1.6" strokeDasharray="4 3" /></svg> {(target * 100).toFixed(1)}% target</span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#0f1d33" /></svg> Fully taxed</span>
+        <span><svg width="12" height="12"><rect x="5" y="0" width="2.5" height="12" fill="#0f1d33" /></svg> PILOT</span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#fff" stroke="#0f1d33" strokeWidth="1.8" /></svg> Nonprofit exempt</span>
+        <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#A3282C" strokeWidth="1.6" strokeDasharray="4 3" /></svg> {(hurdle * 100).toFixed(1)}% floor</span>
+        <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#B08D3F" strokeWidth="1.6" strokeDasharray="4 3" /></svg> {(target * 100).toFixed(1)}% target</span>
         <span className="muted">Name color = verdict. Active toggle: <b>{highlight === "full_tax" ? "Fully taxed" : highlight === "pilot" ? "PILOT" : "Nonprofit"}</b></span>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(120px, 260px) 1fr", columnGap: 14 }}>
@@ -36,12 +36,12 @@ export default function YocDotPlot({ rows, hurdle, target, highlight }: { rows: 
               <div style={{ position: "relative", borderTop: "1px solid var(--rule)", height: 28 }}
                 onMouseMove={(e) => setTip({ x: e.clientX, y: e.clientY, r })} onMouseLeave={() => setTip(null)}>
                 {ticks.map((t) => <span key={t} style={{ position: "absolute", left: xp(t), top: 0, bottom: 0, width: 1, background: "#f0ece4" }} />)}
-                <span style={{ position: "absolute", left: xp(hurdle), top: 0, bottom: 0, borderLeft: "1.6px dashed #8E2C2C" }} />
-                <span style={{ position: "absolute", left: xp(target), top: 0, bottom: 0, borderLeft: "1.6px dashed #B08D57" }} />
+                <span style={{ position: "absolute", left: xp(hurdle), top: 0, bottom: 0, borderLeft: "1.6px dashed #A3282C" }} />
+                <span style={{ position: "absolute", left: xp(target), top: 0, bottom: 0, borderLeft: "1.6px dashed #B08D3F" }} />
                 <span style={{ position: "absolute", left: xp(y.full_tax), width: `calc(${xp(y.nonprofit_exempt)} - ${xp(y.full_tax)})`, top: 13, height: 2, background: "#9aa6b8" }} />
-                <span style={{ position: "absolute", left: xp(y.pilot), top: 6, width: 3, height: 16, marginLeft: -1.5, background: "#1e2b45", outline: highlight === "pilot" ? "2px solid #B08D57" : "none", borderRadius: 1 }} />
-                <span style={{ position: "absolute", left: xp(y.nonprofit_exempt), top: 8, width: 12, height: 12, marginLeft: -6, borderRadius: "50%", background: "#fff", border: "2px solid #1e2b45", boxShadow: highlight === "nonprofit_exempt" ? "0 0 0 2px #B08D57" : "none" }} />
-                <span style={{ position: "absolute", left: xp(y.full_tax), top: 8, width: 12, height: 12, marginLeft: -6, borderRadius: "50%", background: "#1e2b45", border: "2px solid #fff", boxShadow: highlight === "full_tax" ? "0 0 0 2px #B08D57" : "0 0 0 1px #1e2b45" }} />
+                <span style={{ position: "absolute", left: xp(y.pilot), top: 6, width: 3, height: 16, marginLeft: -1.5, background: "#0f1d33", outline: highlight === "pilot" ? "2px solid #B08D3F" : "none", borderRadius: 1 }} />
+                <span style={{ position: "absolute", left: xp(y.nonprofit_exempt), top: 8, width: 12, height: 12, marginLeft: -6, borderRadius: "50%", background: "#fff", border: "2px solid #0f1d33", boxShadow: highlight === "nonprofit_exempt" ? "0 0 0 2px #B08D3F" : "none" }} />
+                <span style={{ position: "absolute", left: xp(y.full_tax), top: 8, width: 12, height: 12, marginLeft: -6, borderRadius: "50%", background: "#0f1d33", border: "2px solid #fff", boxShadow: highlight === "full_tax" ? "0 0 0 2px #B08D3F" : "0 0 0 1px #0f1d33" }} />
               </div>
             </div>
           );

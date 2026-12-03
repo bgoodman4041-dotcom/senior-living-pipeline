@@ -55,7 +55,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
       <div className="memo-bar no-print"><a href={`/sites/${s.id}`}>← Back to the dossier</a>{s.id === "NJ-04" && <a href="/anchor">Anchor-deal package</a>}<a className="btn" href={`/memos/GCG-${s.id}-IC-memo.pdf`} download>Download PDF</a></div>
       <article className="memo-page">
         <header className="memo-head">
-          <GcgLogo h={44} />
+          <GcgLogo h={46} stacked />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Investment committee memo · Confidential</div><div className="xs">{longDate(meta.as_of)} · Site {s.id} · Rank {s.rank}</div></div>
         </header>
         <h1>{s.name}</h1>

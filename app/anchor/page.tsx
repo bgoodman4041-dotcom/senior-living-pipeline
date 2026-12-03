@@ -25,7 +25,7 @@ function PlanSvg({ m, acres }: { m: ReturnType<typeof buildMassing>; acres: numb
   const xy = ([lon, lat]: number[]) => [(lon - m.center[0]) * mLon, -(lat - lat0) * mLat];
   const side = Math.sqrt(acres * 4046.86); // square-equivalent site, m
   const pad = side / 2 + 8;
-  const col: Record<string, string> = { AL: "#B08D57", MC: "#1e2b45", IL: "#4A6B93" };
+  const col: Record<string, string> = { AL: "#B08D3F", MC: "#0f1d33", IL: "#1F4E8C" };
   return (
     <svg viewBox={`${-pad} ${-pad} ${pad * 2} ${pad * 2}`} role="img" aria-label={`Plan-view test fit on a ${acres}-acre site`} style={{ width: "100%", maxWidth: 460, display: "block", margin: "0 auto" }}>
       <rect x={-side / 2} y={-side / 2} width={side} height={side} fill="none" stroke="var(--muted, #888)" strokeDasharray="4 3" strokeWidth={0.8} />
@@ -33,7 +33,7 @@ function PlanSvg({ m, acres }: { m: ReturnType<typeof buildMassing>; acres: numb
       {feats.map((f, i) => {
         const pts = f.geometry.coordinates[0].map(xy).map((p: number[]) => p.join(",")).join(" ");
         const k = f.properties.kind, c = f.properties.care;
-        return <polygon key={i} points={pts} fill={k === "building" ? col[c] || "#999" : k === "court" ? "#6F8F7A" : "#c9ccd3"} fillOpacity={k === "parking" ? 0.6 : 0.85} stroke="#fff" strokeWidth={0.6} />;
+        return <polygon key={i} points={pts} fill={k === "building" ? col[c] || "#999" : k === "court" ? "#8A5A33" : "#c9ccd3"} fillOpacity={k === "parking" ? 0.6 : 0.85} stroke="#fff" strokeWidth={0.6} />;
       })}
     </svg>
   );
@@ -80,7 +80,7 @@ export default function Anchor() {
     ["Lease-up to stabilization", P + B, N, "lse"],
     ["Sale or HUD 232 take-out", N - 1, N + 1, "cap"],
   ];
-  const gcol: Record<string, string> = { ctl: "#6F8F7A", ent: "#1e2b45", cap: "#4A6B93", bld: "#B08D57", lse: "#8E2C2C" };
+  const gcol: Record<string, string> = { ctl: "#8A5A33", ent: "#0f1d33", cap: "#1F4E8C", bld: "#B08D3F", lse: "#A3282C" };
   const span = N + 2;
 
   const pilot: [string, string, string][] = [
@@ -123,14 +123,14 @@ export default function Anchor() {
         <div className="callout" style={{ marginBottom: 24 }}><b>Where an LP will push.</b> (1) Absorption: about {pct(abBase.capture, 0)} capture of unmet demand, {pct(abWood.capture, 0)} if Woodmont builds, against a 10–15% lender norm; a NIC MAP pull decides it. (2) Rents and hard cost are public-comp checks, not a rate shop or a GC number. (3) No site control yet. (4) The thin {usdM(gmp.down.profit, 1)} GMP-only downside cushion widens to {usdM(gp.down.profit, 1)} only once the PILOT ordinance passes. Each has a gate below; nothing past pursuit cost is spent until they clear.</div>
 
         <h2 className="anchor as-h3" id="test-fit">1 · Test fit</h2>
-        <div className="card" style={{ marginBottom: 18, position: "relative", height: 340, background: "linear-gradient(#e3e8ef, #f4f1ea)", overflow: "hidden" }}>
+        <div className="card" style={{ marginBottom: 18, position: "relative", height: 340, background: "linear-gradient(#e9e7e2, #f4f1ea)", overflow: "hidden" }}>
           <AxonRender lat={Number(s.lat)} lon={Number(s.lon)} acres={Number(s.acres)} title="the Florham Park building" parking={parking} lines={lines}
             gsfPerUnit={Object.fromEntries(Object.entries<any>(a.care_levels).map(([k, v]) => [k, v.gsf_per_unit]))} />
           <span className="feature-cap">Concept massing from the unit mix (AL 3 stories, MC 2, courtyard, surface parking) · not a design</span>
         </div>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 18, marginBottom: 24 }}>
           <div className="card card-pad"><PlanSvg m={mass} acres={Number(s.acres)} />
-            <div className="xs muted" style={{ marginTop: 8 }}><span style={{ color: "#B08D57" }}>■</span> AL, 3 stories · <span style={{ color: "#1e2b45" }}>■</span> MC, 2 stories · <span style={{ color: "#6F8F7A" }}>■</span> courtyard · <span style={{ color: "#9aa0a6" }}>■</span> parking. Illustrative massing from the unit mix, not a site plan.</div></div>
+            <div className="xs muted" style={{ marginTop: 8 }}><span style={{ color: "#B08D3F" }}>■</span> AL, 3 stories · <span style={{ color: "#0f1d33" }}>■</span> MC, 2 stories · <span style={{ color: "#8A5A33" }}>■</span> courtyard · <span style={{ color: "#9aa0a6" }}>■</span> parking. Illustrative massing from the unit mix, not a site plan.</div></div>
           <div className="card"><div className="table-wrap"><table className="t">
             <tbody>
               {lines.map((l) => <tr key={l.care}><td>{l.care === "AL" ? "Assisted living" : l.care === "MC" ? "Memory care" : l.care} units</td><td className="num">{l.units}</td></tr>)}
@@ -173,9 +173,9 @@ export default function Anchor() {
               <div style={{ position: "relative", height: 16 }}>{Array.from({ length: Math.ceil(span / 12) + 1 }, (_, y) => <span key={y} style={{ position: "absolute", left: `${(y * 12 / span) * 100}%` }}>{START_YEAR + y}</span>)}</div>
             </div>
             {gantt.map(([t, a0, a1, k]) => (
-              <div key={t} style={{ display: "grid", gridTemplateColumns: "minmax(170px, 34%) 1fr", alignItems: "center", borderTop: "1px solid var(--line, #e5e7eb)", padding: "5px 0" }}>
+              <div key={t} style={{ display: "grid", gridTemplateColumns: "minmax(170px, 34%) 1fr", alignItems: "center", borderTop: "1px solid var(--line, #E2DFD8)", padding: "5px 0" }}>
                 <div className="small" style={{ paddingRight: 8 }}>{t}<div className="xs muted">{when(a0)} – {when(Math.max(a0, a1 - 1))}</div></div>
-                <div style={{ position: "relative", height: 14, background: "repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/" + span + "*12 - 1px), var(--line, #e5e7eb) calc(100%/" + span + "*12 - 1px), var(--line, #e5e7eb) calc(100%/" + span + "*12))" }}>
+                <div style={{ position: "relative", height: 14, background: "repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/" + span + "*12 - 1px), var(--line, #E2DFD8) calc(100%/" + span + "*12 - 1px), var(--line, #E2DFD8) calc(100%/" + span + "*12))" }}>
                   <div style={{ position: "absolute", left: `${(a0 / span) * 100}%`, width: `${Math.max(1.2, ((a1 - a0) / span) * 100)}%`, top: 1, bottom: 1, background: gcol[k], borderRadius: 3 }} />
                 </div>
               </div>))}

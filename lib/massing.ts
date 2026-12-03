@@ -12,7 +12,7 @@ export interface Massing {
 }
 
 export const CARE_STYLE: Record<string, { color: string; stories: number; label: string }> = {
-  IL: { color: "#9aabc4", stories: 4, label: "Independent living" },
+  IL: { color: "#a9beda", stories: 4, label: "Independent living" },
   AL: { color: "#d6be93", stories: 3, label: "Assisted living" },
   MC: { color: "#8c9ab3", stories: 2, label: "Memory care" },
   SNF: { color: "#c49a9a", stories: 2, label: "Skilled nursing" },
@@ -107,7 +107,7 @@ export function buildMassing(center: [number, number], lines: Line[], gsfPerUnit
   const toLL = ([x, y]: [number, number]): [number, number] => [center[0] + (x - cx) / mPerLon, center[1] + (y - cy) / mPerLat];
   const features: GeoJSON.Feature[] = local.map((p, n) => ({
     type: "Feature", id: n,
-    properties: { kind: p.kind, care: p.care || "", stories: p.stories || 0, height: p.height, base: p.base, color: p.kind === "building" ? CARE_STYLE[p.care!]?.color || "#ccc" : p.kind === "court" ? "#6F8F7A" : "#6b7280" },
+    properties: { kind: p.kind, care: p.care || "", stories: p.stories || 0, height: p.height, base: p.base, color: p.kind === "building" ? CARE_STYLE[p.care!]?.color || "#ccc" : p.kind === "court" ? "#8A5A33" : "#6b7280" },
     geometry: { type: "Polygon", coordinates: [p.coords.map(toLL)] },
   }));
 

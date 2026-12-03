@@ -24,7 +24,7 @@ export default function Downside({ site, markets, a }: { site: any; markets: any
         <tbody>{rows.map((r) => (
           <tr key={r.key} className={r.key === "base" ? "row-base" : r.key === "all" ? "row-down" : undefined}>
             <td>{r.label}</td>
-            <td className="num" style={{ fontWeight: 700, color: r.yoc < a.hurdle_yoc ? "#7a2626" : undefined }}>{pct(r.yoc)}</td>
+            <td className="num" style={{ fontWeight: 700, color: r.yoc < a.hurdle_yoc ? "#7e2023" : undefined }}>{pct(r.yoc)}</td>
             <td className="num">{r.key === "base" ? "—" : bps(r.yoc - b.yoc)}</td>
             <td className="num">{pct(r.irrU, 1)}</td>
             <td className="num">{Number.isFinite(r.irrL) ? pct(r.irrL, 1) : "n/m"}</td>
