@@ -1,7 +1,7 @@
 import { capitalPlan, quarterly, CAP } from "@/lib/capital";
 import { pct, usdM, usdK, mult } from "@/lib/format";
 
-const C = { equity: "#B08D57", loan: "#1e2b45", pre: "#edf0f4", build: "#ebeff4", lease: "#eef3ef" };
+const C = { equity: "#B08D3F", loan: "#0f1d33", pre: "#f1efe9", build: "#f1efe9", lease: "#eaf0f8" };
 
 function DrawChart({ plan }: { plan: ReturnType<typeof capitalPlan> }) {
   const q = quarterly(plan.months);

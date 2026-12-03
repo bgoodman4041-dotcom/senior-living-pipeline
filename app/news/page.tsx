@@ -17,7 +17,7 @@ export default function News() {
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">Market pulse</h2><p>The six numbers that frame the cycle, each with its source and period.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">Market pulse</h2><p>The numbers that frame the cycle, each with its source and period.</p></div></div>
         <div className="pulse-grid">
           {news.pulse.map((p) => (
             <div key={p.k} className="card kpi">

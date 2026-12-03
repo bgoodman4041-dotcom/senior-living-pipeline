@@ -104,7 +104,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
       <div className="memo-bar no-print"><a href="/diligence#market-studies">← LP diligence</a><a href={`/sites/${id}`}>Site dossier</a><a className="btn" href={`/studies/GCG-${id}-market-study.pdf`} download>Download PDF</a></div>
       <article className="memo-page study">
         <header className="memo-head">
-          <GcgLogo h={44} />
+          <GcgLogo h={46} stacked />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Internal market study · Confidential</div><div className="xs">{longDate(ms.as_of)} · Site {id}</div></div>
         </header>
         <div className="study-flag">Prepared by Great Captain Group for its own underwriting. This is not a third-party market study or an appraisal, and it is not a substitute for a NIC MAP pull or a study commissioned from CBRE, JLL or a similar firm.</div>

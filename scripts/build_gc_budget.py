@@ -41,7 +41,7 @@ assert abs(sum(d[3] for d in DIVS) - 1) < 1e-9
 
 wb = Workbook(); ws = wb.active; ws.title = "GC Budget"
 B = Font(name="Arial", bold=True); N = Font(name="Arial"); H = Font(name="Arial", bold=True, color="FFFFFFFF"); IN = Font(name="Arial", bold=True, color="FF0070C0")
-HF = PatternFill("solid", fgColor="FF1E2B45"); SF = PatternFill("solid", fgColor="FFEEF0F4")
+HF = PatternFill("solid", fgColor="FF0F1D33"); SF = PatternFill("solid", fgColor="FFF1EFE9")
 ws["B2"] = f"Florham Park AL/MC pad: GC budget outline ({s['name']})".upper(); ws["B2"].font = Font(name="Arial", size=14, bold=True, color="FF292929")
 ws["B3"] = (f"{u['units']} units ({', '.join(str(l['units']) + ' ' + l['care'] for l in u['lines'])}), {u['gsf']:,.0f} GSF. Model building hard cost ${u['hard']:,.0f} "
             f"(${u['hard'] / u['gsf']:,.0f}/GSF). Division shares are GCG planning allocations; GC enters its price in column G.")

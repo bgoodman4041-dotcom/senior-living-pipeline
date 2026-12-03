@@ -61,6 +61,7 @@ export default function HomeStory() {
             </div>
           </a>
         </div>
+        <span className="hero-credit">Great Captain Island, Long Island Sound · HAER CT-182, Library of Congress</span>
       </section>
 
       <section className="section mission">

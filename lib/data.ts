@@ -19,9 +19,9 @@ export const TARGET = 0.075; // business-plan target for owned rentals (recommen
 
 export const VERDICTS: Verdict[] = ["Pursue", "Pursue-structured", "Watch", "Pass"];
 export const VERDICT_COLOR: Record<Verdict, string> = {
-  Pursue: "#2f6b4f",
-  "Pursue-structured": "#2F5A8A",
-  Watch: "#B08D57",
+  Pursue: "#1f4e8c",
+  "Pursue-structured": "#8A5A33",
+  Watch: "#B08D3F",
   Pass: "#A3A3A3",
 };
 export const TAX_LABEL: Record<TaxKey, string> = { full_tax: "Fully taxed", pilot: "PILOT", nonprofit_exempt: "Nonprofit" };

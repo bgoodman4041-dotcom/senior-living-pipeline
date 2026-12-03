@@ -1,7 +1,8 @@
 // Raster brand exports for places that can't take SVG:
-//   public/brand/gcg-logo.png   Great Captain Group wordmark (Excel workbooks, row 1)
+//   public/brand/gcg-logo.png   Great Captain Group one-line wordmark (Excel workbooks, row 1)
 //   public/og.png               1200x630 link-preview image
-// Run after replacing public/brand/gcg-logo.svg:  node scripts/build_brand_png.mjs  (needs network for Google Fonts)
+// The wordmarks in public/brand are GCG's own artwork (copied from the GCG website repo). Run after replacing them:
+//   node scripts/build_brand_png.mjs
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,42 +10,44 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const brand = path.join(root, "public/brand");
 const uri = (f, type) => `data:${type};base64,${fs.readFileSync(path.join(brand, f)).toString("base64")}`;
-const GCG = uri("gcg-logo.svg", "image/svg+xml"), GCG_W = uri("gcg-logo-white.svg", "image/svg+xml"), ATCO = uri("atco-logo.png", "image/png");
-const NAVY = "#1E2B45", GOLD = "#B08D57";
-const fonts = `<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">`;
+const LINE = uri("gcg-wordmark-oneline-navy.svg", "image/svg+xml");
+const MARK_W = uri("gcg-wordmark-white.svg", "image/svg+xml");
+const ATCO = uri("atco-logo.png", "image/png");
+const ISLAND = uri("great-captain-island.webp", "image/webp");
+const PLAYFAIR = `data:font/woff2;base64,${fs.readFileSync(path.join(root, "app/fonts/playfair-display-latin-wght-normal.woff2")).toString("base64")}`;
+const NIGHT = "#05070B", BRASS = "#B08D3F", BRASS_SOFT = "#D9BF82", MIST = "#C7CDD6";
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 
-// 1) wordmark at 184px tall (4x its 46px size in Excel)
-await page.setContent(`<body style="margin:0;background:transparent"><img id="x" src="${GCG}" style="display:block;height:184px"></body>`, { waitUntil: "load" });
+// 1) one-line wordmark at 64px tall (4x its 16px size in Excel)
+await page.setContent(`<body style="margin:0;background:transparent"><img id="x" src="${LINE}" style="display:block;height:64px"></body>`, { waitUntil: "load" });
 await page.locator("#x").screenshot({ path: path.join(brand, "gcg-logo.png"), omitBackground: true });
 console.log("wrote public/brand/gcg-logo.png");
 
-// 2) share image
-const rule = `linear-gradient(90deg, ${NAVY} 0 78%, ${GOLD} 78% 100%)`;
-await page.setContent(`<!doctype html><html><head>${fonts}<style>
-  *{box-sizing:border-box} body{margin:0;width:1200px;height:630px;font-family:Roboto,Arial,sans-serif;background:#fff;position:relative;overflow:hidden}
-  .top{height:14px;background:${rule}}
-  .main{padding:56px 80px 0}
-  .logo{height:120px;display:block}
-  .eyebrow{display:flex;align-items:center;gap:16px;margin:30px 0 14px;font:700 20px 'Open Sans';letter-spacing:.28em;text-transform:uppercase;color:${NAVY}}
-  .eyebrow:before{content:"";width:70px;height:6px;background:${rule}}
-  h1{margin:0;font:600 66px/1.08 'Open Sans';letter-spacing:.06em;text-transform:uppercase;color:#2D2D2D}
-  .sub{margin-top:14px;font:300 25px Roboto;color:#5c6467}
-  .band{position:absolute;left:0;right:0;bottom:0;height:120px;background:${NAVY};border-top:6px solid ${GOLD};display:flex;align-items:center;justify-content:space-between;padding:0 80px}
-  .states{font:600 21px 'Open Sans';letter-spacing:.16em;text-transform:uppercase;color:#fff}
-  .aff{display:flex;align-items:center;gap:14px;font:600 13px 'Open Sans';letter-spacing:.16em;text-transform:uppercase;color:#d9dde5}
-  .chip{background:#fff;padding:6px 8px;border-radius:2px;line-height:0}.chip img{height:44px;display:block}
+// 2) share image: night black over Great Captain Island, as on the GCG website
+await page.setContent(`<!doctype html><html><head><style>
+  @font-face{font-family:Playfair;src:url(${PLAYFAIR}) format("woff2");font-weight:400 900}
+  *{box-sizing:border-box} body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;color:#fff;font-family:Playfair,Georgia,serif;
+    background:linear-gradient(90deg,rgba(5,7,11,.96) 0%,rgba(5,7,11,.86) 48%,rgba(5,7,11,.55) 100%),url(${ISLAND}) 70% 45%/cover no-repeat,${NIGHT}}
+  .main{position:absolute;left:80px;top:70px;right:80px}
+  .logo{height:96px;display:block}
+  .eyebrow{display:flex;align-items:center;gap:16px;margin:44px 0 14px;font-size:19px;letter-spacing:.3em;text-transform:uppercase;color:${BRASS_SOFT}}
+  .eyebrow:before{content:"";width:56px;height:1px;background:${BRASS}}
+  h1{margin:0;font-weight:400;font-size:68px;line-height:1.05}
+  .sub{margin-top:16px;font-size:24px;color:${MIST}}
+  .band{position:absolute;left:0;right:0;bottom:0;height:96px;border-top:1px solid ${BRASS};display:flex;align-items:center;justify-content:space-between;padding:0 80px;background:rgba(5,7,11,.85)}
+  .states{font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:#E9E7E2}
+  .aff{display:flex;align-items:center;gap:14px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:${MIST}}
+  .chip{background:#fff;padding:5px 7px;border-radius:2px;line-height:0}.chip img{height:36px;display:block}
 </style></head><body>
-  <div class="top"></div>
   <div class="main">
-    <img class="logo" src="${GCG}" alt="">
+    <img class="logo" src="${MARK_W}" alt="">
     <div class="eyebrow">Senior living platform</div>
-    <h1>Senior living<br>site selection</h1>
-    <div class="sub">Underwritten sites, markets and capital plans across the New York metro</div>
+    <h1>Senior living site selection</h1>
+    <div class="sub">Underwritten sites, markets and capital plans across the New York region</div>
   </div>
   <div class="band"><div class="states">New York · New Jersey · Connecticut</div><div class="aff">In affiliation with<span class="chip"><img src="${ATCO}" alt=""></span></div></div>
-</body></html>`, { waitUntil: "networkidle" });
+</body></html>`, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: path.join(root, "public/og.png") });
 console.log("wrote public/og.png");

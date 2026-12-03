@@ -1,10 +1,9 @@
 """Great Captain Group brand pass for every downloadable workbook.
 
 Great Captain Group is the lead brand; ATCO Properties is credited as the affiliate in the
-page footer. Row 1 carries the Great Captain Group wordmark (public/brand/gcg-logo.png, made by
-scripts/build_brand_png.mjs; a placeholder until the real logo arrives) over a navy and gold rule.
-Open Sans and Roboto are not installed with Office, so workbooks use Arial (the closest font every
-Excel install has). Modeling conventions stay: blue inputs, black formulas, yellow key output.
+page footer. Row 1 carries GCG's one-line wordmark (public/brand/gcg-logo.png, rendered from GCG's own
+SVG by scripts/build_brand_png.mjs) over a navy rule with a brass end. Playfair Display and Inter are not
+installed with Office, so workbooks use Arial (the font every Excel install has). Modeling conventions stay: blue inputs, black formulas, yellow key output.
 """
 from __future__ import annotations
 
@@ -13,22 +12,22 @@ from pathlib import Path
 from openpyxl.drawing.image import Image
 from openpyxl.styles import Border, Side
 
-NAVY, GOLD = "FF1E2B45", "FFB08D57"
+NAVY, GOLD = "FF0F1D33", "FFB08D3F"  # GCG navy and brass
 INK = "FF292929"
 FONT = "Arial"
 LOGO = Path(__file__).resolve().parent.parent / "public" / "brand" / "gcg-logo.png"
-LOGO_H = 46  # px
+LOGO_H = 17  # px
 STRIPE_COLS = 18  # the rule spans at most this many columns from B
 BRAND = "Great Captain Group"
 AFFILIATE = "In affiliation with ATCO Properties"
 
 
 def brand(wb, footer: str = f"{BRAND} · {AFFILIATE} · Confidential · Screening model, not an appraisal or offer"):
-    """Row 1 of every sheet: the Great Captain Group wordmark over a navy rule with a gold end. Rows 2+ are untouched."""
+    """Row 1 of every sheet: the Great Captain Group wordmark over a navy rule with a brass end. Rows 2+ are untouched."""
     wb.properties.creator = BRAND
     wb.properties.lastModifiedBy = BRAND
     for ws in wb.worksheets:
-        ws.row_dimensions[1].height = 40
+        ws.row_dimensions[1].height = 30
         img = Image(str(LOGO))
         w, h = img.width, img.height
         img.height = LOGO_H

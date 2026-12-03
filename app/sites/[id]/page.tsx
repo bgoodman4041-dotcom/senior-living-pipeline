@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return s ? { title: `${s.name}, ${s.municipality}`, description: `${s.verdict}: ${s.verdict_reason}. YOC ${(s.uw.yoc * 100).toFixed(2)}% fully taxed.` } : {};
 }
 
-const COST_COLORS = ["#1e2b45", "#5b6f8f", "#4A6B93", "#9aabc4", "#6F8F7A", "#b8c9bd", "#B08D57", "#8E2C2C"];
+const COST_COLORS = ["#0f1d33", "#4A5668", "#1F4E8C", "#a9beda", "#8A5A33", "#d9bf82", "#B08D3F", "#A3282C"];
 
 function Hbar({ items, max, hurdle, target }: { items: { label: string; v: number; note?: string }[]; max: number; hurdle: number; target?: number }) {
   const x = (v: number) => `${Math.max(0, Math.min(1, v / max)) * 100}%`;
@@ -47,13 +47,13 @@ function Hbar({ items, max, hurdle, target }: { items: { label: string; v: numbe
             <b className="tnum" style={{ color: it.v >= hurdle ? "var(--pursue)" : "var(--danger)" }}>{pct(it.v)}</b>
           </div>
           <div style={{ position: "relative", height: 14, background: "#ececec", borderRadius: 4 }}>
-            <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: x(it.v), background: it.v >= hurdle ? "#2f6b4f" : "#A3A3A3", borderRadius: 4 }} />
-            <div title={`${pct(hurdle, 1)} floor`} style={{ position: "absolute", left: x(hurdle), top: -3, bottom: -3, borderLeft: "2px dashed #8E2C2C" }} />
-            {target && <div title={`${pct(target, 1)} target`} style={{ position: "absolute", left: x(target), top: -3, bottom: -3, borderLeft: "2px dashed #B08D57" }} />}
+            <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: x(it.v), background: it.v >= hurdle ? "#1f4e8c" : "#A3A3A3", borderRadius: 4 }} />
+            <div title={`${pct(hurdle, 1)} floor`} style={{ position: "absolute", left: x(hurdle), top: -3, bottom: -3, borderLeft: "2px dashed #A3282C" }} />
+            {target && <div title={`${pct(target, 1)} target`} style={{ position: "absolute", left: x(target), top: -3, bottom: -3, borderLeft: "2px dashed #B08D3F" }} />}
           </div>
         </div>
       ))}
-      <div className="xs muted"><span style={{ borderLeft: "2px dashed #8E2C2C", paddingLeft: 6 }}>{pct(hurdle, 1)} floor</span>{target && <span style={{ borderLeft: "2px dashed #B08D57", paddingLeft: 6, marginLeft: 14 }}>{pct(target, 1)} target</span>}</div>
+      <div className="xs muted"><span style={{ borderLeft: "2px dashed #A3282C", paddingLeft: 6 }}>{pct(hurdle, 1)} floor</span>{target && <span style={{ borderLeft: "2px dashed #B08D3F", paddingLeft: 6, marginLeft: 14 }}>{pct(target, 1)} target</span>}</div>
     </div>
   );
 }
@@ -185,7 +185,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                       <span style={{ fontWeight: 600 }}>{g.k} <span className="xs muted">· weight {pct(g.w, 0)}</span></span>
                       <span style={{ fontFamily: "var(--serif)", fontSize: 24, fontWeight: 600 }}>{g.v}</span>
                     </div>
-                    <Bar value={g.v} color={g.v >= 75 ? "#2f6b4f" : g.v >= 55 ? "#2F5A8A" : g.v >= 35 ? "#B08D57" : "#A3A3A3"} />
+                    <Bar value={g.v} color={g.v >= 75 ? "#1f4e8c" : g.v >= 55 ? "#8A5A33" : g.v >= 35 ? "#B08D3F" : "#A3A3A3"} />
                     <div className="xs muted">{g.d}</div>
                   </div>
                 ))}
@@ -295,7 +295,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div className="label" style={{ marginBottom: 8 }}>Unit mix</div>
               <div style={{ display: "flex", height: 34, borderRadius: 5, overflow: "hidden", gap: 2, background: "#fff" }}>
                 {mix.map((l, i) => (
-                  <div key={l.care} title={`${l.care}: ${l.units} units`} style={{ flex: l.units, background: ["#1e2b45", "#34567f", "#2f6b4f", "#7a5a2b"][i % 4], color: "#fff", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 600 }}>
+                  <div key={l.care} title={`${l.care}: ${l.units} units`} style={{ flex: l.units, background: ["#0f1d33", "#1f4e8c", "#8a5a33", "#7e6128"][i % 4], color: "#fff", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 600 }}>
                     {l.care} {l.units}
                   </div>
                 ))}

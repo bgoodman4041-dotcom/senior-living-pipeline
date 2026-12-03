@@ -61,7 +61,7 @@ export default function Massing3D(p: Props) {
         });
         mm.setLayoutProperty("mass-3d", "visibility", "none");
         try { mm.setLight({ anchor: "map", position: [1.4, 215, 35], color: "#f9f6ef", intensity: 0.42 }); } catch {}
-        try { (mm as any).setSky({ "sky-color": "#b3c0d2", "horizon-color": "#eef2f5", "fog-color": "#eef2f5", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.92, "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 14, 1, 18, 0.4] }); } catch {}
+        try { (mm as any).setSky({ "sky-color": "#b3c0d2", "horizon-color": "#f3f1ec", "fog-color": "#f3f1ec", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.92, "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 14, 1, 18, 0.4] }); } catch {}
         for (const id of ["mass-3d", "render-3d"]) {
           mm.on("mousemove", id, (e: any) => {
             const f = e.features?.find((x: any) => x.properties.care); mm.getCanvas().style.cursor = f ? "pointer" : "";
@@ -172,7 +172,7 @@ export default function Massing3D(p: Props) {
           {Array.from(new Set(s.wings.map((w) => w.care))).map((c) => (
             <div className="row" key={c}><span style={{ width: 14, height: 10, background: look === "render" ? FACADE[c]?.body : CARE_STYLE[c]?.color, border: "1px solid rgba(0,0,0,.25)", flex: "none" }} />{CARE_STYLE[c]?.label} · {CARE_STYLE[c]?.stories} st{look === "render" ? ` · ${FACADE[c]?.label.toLowerCase()}` : ""}</div>
           ))}
-          <div className="row"><span style={{ width: 14, height: 10, background: "#6F8F7A", flex: "none" }} />Courtyard</div>
+          <div className="row"><span style={{ width: 14, height: 10, background: "#8A5A33", flex: "none" }} />Courtyard</div>
           <div className="row"><span style={{ width: 14, height: 10, background: "#6b7280", flex: "none" }} />Surface parking</div>
         </div>
       </div>

@@ -2,7 +2,8 @@ import "./globals.css";
 // map styles stay global: split per page, Next prefetches them on pages without a map and Chrome warns about the unused preload
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Metadata, Viewport } from "next";
-import { Open_Sans, Roboto } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 import BackToTop from "@/components/BackToTop";
 import FastLinks from "@/components/FastLinks";
@@ -12,9 +13,17 @@ import { longDate } from "@/lib/format";
 import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
 import { GCG, ATCO, AFFILIATE, NOT_AFFILIATED } from "@/lib/brand";
 
-// Brand type, self-hosted at build time (no third-party font request, no layout shift while fonts load)
-const openSans = Open_Sans({ subsets: ["latin"], display: "swap", variable: "--font-open-sans" });
-const roboto = Roboto({ subsets: ["latin"], display: "swap", variable: "--font-roboto" });
+// Great Captain Group type: Playfair Display for headings (the same self-hosted file as the GCG website) and Inter
+// for body text, tables and figures (the GCG logo kit's body face). Both self-hosted at build time.
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-display-latin-wght-normal.woff2", style: "normal", weight: "400 900" },
+    { path: "./fonts/playfair-display-latin-wght-italic.woff2", style: "italic", weight: "400 900" },
+  ],
+  variable: "--font-playfair",
+  display: "swap",
+});
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 const SITE_URL = "https://senior-living-pipeline-1cia.vercel.app";
 const DESCRIPTION = `${GCG.name} senior living site pipeline, inspired by the RiverSpring model (${NOT_AFFILIATED.replace(/\.$/, "")}): ${sites.length} underwritten sites across NY, NJ and CT, screened against a 6.5% yield-on-cost floor.`;
@@ -34,11 +43,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   formatDetection: { telephone: false, address: false, email: false },
 };
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#05070B", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${openSans.variable} ${roboto.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`} data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://server.arcgisonline.com" crossOrigin="" />
       </head>
@@ -55,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="footer">
           <div className="wrap">
             <div>
-              <GcgLogo h={52} dark className="footer-logo" />
+              <GcgLogo h={56} dark stacked className="footer-logo" />
               <div style={{ marginTop: 8, maxWidth: 520 }}>
                 Senior living site selection in New York, New Jersey and Connecticut, inspired by the RiverSpring model. {NOT_AFFILIATED}{" "}
                 Underwriting figures are model outputs for screening, not appraisals or offers. Indices marked

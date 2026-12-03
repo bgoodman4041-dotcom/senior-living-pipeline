@@ -31,7 +31,7 @@ export default function Brief() {
       <div className="memo-bar no-print"><a href="/">← Back to the site</a><a className="btn" href="/briefs/GCG-senior-living-partnership-brief.pdf" download>Download PDF</a></div>
       <article className="memo-page">
         <header className="memo-head">
-          <GcgLogo h={44} />
+          <GcgLogo h={46} stacked />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Senior living · Partnership brief</div><div className="xs">{longDate(meta.as_of)} · Confidential</div></div>
         </header>
         <h1>Care close to home, where families already live</h1>

@@ -22,7 +22,7 @@ export function baseStyle(): any {
         esri: { type: "raster", tiles: mbTiles("satellite-streets-v12"), tileSize: 512, maxzoom: 22, attribution: ATTR_MAPBOX },
       },
       layers: [
-        { id: "bg", type: "background", paint: { "background-color": "#e9ece9" } },
+        { id: "bg", type: "background", paint: { "background-color": "#e9edf4" } },
         { id: "carto", type: "raster", source: "carto" },
         { id: "esri", type: "raster", source: "esri", layout: { visibility: "none" } },
       ],
@@ -55,7 +55,7 @@ export function baseStyle(): any {
       },
     },
     layers: [
-      { id: "bg", type: "background", paint: { "background-color": "#e9ece9" } },
+      { id: "bg", type: "background", paint: { "background-color": "#e9edf4" } },
       { id: "carto", type: "raster", source: "carto", paint: { "raster-saturation": -0.45, "raster-contrast": -0.04, "raster-brightness-min": 0.04 } },
       { id: "esri", type: "raster", source: "esri", layout: { visibility: "none" } },
       { id: "esriRoads", type: "raster", source: "esriRoads", maxzoom: 17, layout: { visibility: "none" }, paint: { "raster-opacity": 0.75 } },
