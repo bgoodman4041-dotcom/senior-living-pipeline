@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ev from "@/data/lp-evidence.json";
 import icFlags from "@/data/ic-flags.json";
 import { siteById, markets, assumptions, HURDLE } from "@/lib/data";
-import { capitalPlan, CAP } from "@/lib/capital";
+import { capitalPlan, CAP, permRate } from "@/lib/capital";
 import { underwrite } from "@/lib/underwrite";
 import { structuring } from "@/lib/structuring";
 import { waterfall } from "@/lib/waterfall";
@@ -99,7 +99,7 @@ export default function Anchor() {
     ["PILOT not granted", "Med", "Low", `The deal clears ${pct(HURDLE, 1)} fully taxed; a PILOT is upside (YOC ${pct(u.yoc_by_tax_structure.pilot)}), not a condition.`, "Land-use counsel"],
     ["CN delay or Medicaid condition", "Low", "Med", "Expedited CN track for AL; the 10% Medicaid occupancy within 3 years is already in the underwriting.", "GCG / operator"],
     ["Land price above max land", "Low", "High", `Land is underwritten at ${usdM(u.land_cost, 1)} (county comp per unit) against a max land of ${usdM(u.max_land, 1)}. Garden Homes' recorded basis is about $${int(Math.round(33.43e6 / 55 / 1000))}K–$${int(Math.round(45.81e6 / 55 / 1000))}K an acre, or ${usdM(33.43e6 / 55 * Number(s.acres), 1)}–${usdM(45.81e6 / 55 * Number(s.acres), 1)} for ${s.acres} acres pro rata, so the model's land price leaves room for Garden Homes' profit. Fix the price in the LOI.`, "GCG"],
-    ["Rates and exit cap", "Med", "Med", `Exit at ${pct(a.exit_cap, 1)}; the +50 bps case is in the downside. Buy a rate cap at close; HUD 232 take-out at DSCR ${ft.perm.dscr.toFixed(2)}x.`, "GCG capital markets"],
+    ["Rates and exit cap", "Med", "Med", `Exit at ${pct(a.exit_cap, 1)}; the +50 bps case is in the downside. Buy a rate cap at close. HUD 232 take-out sized to ${ft.perm.dscr.toFixed(2)}x DSCR at ${pct(permRate(), 2)} all-in (rate plus MIP): ${usdM(ft.perm.loan, 1)}, returning ${usdM(Math.max(0, ft.perm.cashOut), 1)} of equity.`, "GCG capital markets"],
   ];
   const rc = { High: "bad", Med: "warn", Low: "go" } as const;
 

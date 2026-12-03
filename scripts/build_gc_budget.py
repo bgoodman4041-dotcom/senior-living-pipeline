@@ -89,4 +89,4 @@ for col, w in {"A": 2, "B": 7, "C": 34, "D": 52, "E": 8, "F": 14, "G": 9, "H": 1
 ws.freeze_panes = "B6"
 wb.calculation.fullCalcOnLoad = True
 out = ROOT / "public" / "models" / "GCG-NJ-04-GC-budget.xlsx"
-brand(wb, "Great Captain Group · In affiliation with ATCO Properties · Confidential · Planning allocations for GC pricing").save(out); print("wrote", out)
+brand(wb, "Great Captain Group · Confidential · Planning allocations for GC pricing").save(out); print("wrote", out)

@@ -34,6 +34,9 @@ for f in files:
             if ev is None or ev != ev:  # NaN in TS
                 continue
             if not isinstance(got[k], (int, float)) or abs(got[k] - ev) > 2e-4: bad.append((k, got[k], ev))
+        # HUD 232 take-out: rows 68 (loan) and 72 (cash out) of the One Page Summary
+        for k, cell in (("permLoan", "D68"), ("cashOut", "D72")):
+            if abs((s[cell].value or 0) - t[k]) > max(2, abs(t["permLoan"]) * 1e-6): bad.append((k, s[cell].value, t[k]))
         if got["check"] != 0: bad.append(("draw check", got["check"], 0))
         if bad:
             fail += 1; print("MISMATCH", sid, bad)

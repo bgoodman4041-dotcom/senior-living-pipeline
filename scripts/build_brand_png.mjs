@@ -12,7 +12,6 @@ const brand = path.join(root, "public/brand");
 const uri = (f, type) => `data:${type};base64,${fs.readFileSync(path.join(brand, f)).toString("base64")}`;
 const LINE = uri("gcg-wordmark-oneline-navy.svg", "image/svg+xml");
 const MARK_W = uri("gcg-wordmark-white.svg", "image/svg+xml");
-const ATCO = uri("atco-logo.png", "image/png");
 const ISLAND = uri("great-captain-island.webp", "image/webp");
 const PLAYFAIR = `data:font/woff2;base64,${fs.readFileSync(path.join(root, "app/fonts/playfair-display-latin-wght-normal.woff2")).toString("base64")}`;
 const NIGHT = "#05070B", BRASS = "#B08D3F", BRASS_SOFT = "#D9BF82", MIST = "#C7CDD6";
@@ -37,8 +36,7 @@ await page.setContent(`<!doctype html><html><head><style>
   .sub{margin-top:16px;font-size:24px;color:${MIST}}
   .band{position:absolute;left:0;right:0;bottom:0;height:96px;border-top:1px solid ${BRASS};display:flex;align-items:center;justify-content:space-between;padding:0 80px;background:rgba(5,7,11,.85)}
   .states{font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:#E9E7E2}
-  .aff{display:flex;align-items:center;gap:14px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:${MIST}}
-  .chip{background:#fff;padding:5px 7px;border-radius:2px;line-height:0}.chip img{height:36px;display:block}
+  .tag{font-size:19px;font-style:italic;letter-spacing:.04em;color:${BRASS_SOFT}}
 </style></head><body>
   <div class="main">
     <img class="logo" src="${MARK_W}" alt="">
@@ -46,7 +44,7 @@ await page.setContent(`<!doctype html><html><head><style>
     <h1>Senior living site selection</h1>
     <div class="sub">Underwritten sites, markets and capital plans across the New York region</div>
   </div>
-  <div class="band"><div class="states">New York · New Jersey · Connecticut</div><div class="aff">In affiliation with<span class="chip"><img src="${ATCO}" alt=""></span></div></div>
+  <div class="band"><div class="states">New York · New Jersey · Connecticut</div><div class="tag">Built to Stand. Built to Guide.</div></div>
 </body></html>`, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: path.join(root, "public/og.png") });

@@ -1,4 +1,4 @@
-import { capitalPlan, quarterly, CAP } from "@/lib/capital";
+import { capitalPlan, quarterly, CAP, permRate } from "@/lib/capital";
 import { pct, usdM, usdK, mult } from "@/lib/format";
 
 const C = { equity: "#B08D3F", loan: "#0f1d33", pre: "#f1efe9", build: "#f1efe9", lease: "#eaf0f8" };
@@ -159,7 +159,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           <ul className="list-clean small">
             <li><b>Land cushion</b> {usdM(p.landCushion, 1)}: max land at {pct(a.hurdle_yoc, 1)} is {usdM(p.maxLand, 1)} against a {usdM(u.land_cost, 1)} basis.</li>
             <li><b>Stress:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
-            <li><b>Take-out:</b> HUD 232-style perm at a {pct(CAP.permDebtYield, 0)} debt yield, {mult(p.perm.dscr)} DSCR, returns {usdM(Math.max(0, p.perm.cashOut), 1)} of equity at refinance.</li>
+            <li><b>Take-out:</b> HUD 232/223(f) perm of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV); {p.perm.cashOut >= 0 ? <>returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, so the hold case needs that much more equity at refinance.</>}</li>
             <li><b>Investors get</b> a quarterly report (budget vs actual, draw log, schedule, occupancy, rate, labor %) and annual audited financials.</li>
           </ul>
         </div>

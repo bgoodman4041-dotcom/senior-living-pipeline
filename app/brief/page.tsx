@@ -6,7 +6,7 @@ import { absorptionFor } from "@/components/Absorption";
 import AxonRender from "@/components/AxonRender";
 import ab from "@/data/absorption.json";
 import { pct, usdM, int, longDate } from "@/lib/format";
-import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
+import { GcgLogo } from "@/components/BrandLockup";
 import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Partnership brief", description: "One-page leave-behind: Great Captain Group's senior living pipeline, the Florham Park lead opportunity, and where a mission-driven partner fits.", robots: { index: false } };
@@ -88,7 +88,7 @@ export default function Brief() {
             <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span className="ph">[phone] · [email]</span></p>
           </div>
         </div>
-        <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. Owned-rental floor {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span><AtcoAffiliate h={18} className="foot-affiliate" /></div>
+        <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. Owned-rental floor {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span></div>
       </article>
     </div>
   );

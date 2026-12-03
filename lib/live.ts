@@ -232,7 +232,7 @@ function anyOf<T>(ps: Promise<T>[]): Promise<T> {
 }
 
 type PoiResult = { pois: Poi[]; fetchedAt: string; source: string };
-const CACHE_V = "atco-poi-v6";
+const CACHE_V = "gcg-poi-v7";
 /** Browser side: browser cache, the committed snapshot (when the page says one exists), Esri places, then our cached API route
  *  with the public Overpass mirrors queried directly if the route fails or is slow. */
 export async function fetchPois(id: string, lat: number, lon: number, opts: { snapshot?: boolean } = {}): Promise<PoiResult> {

@@ -16,7 +16,7 @@ export const STRUCT = {
 
 export type OptKey = "none" | "gmp" | "gmp_pilot" | "gmp_ground" | "gmp_pilot_ground" | "gmp_lease" | "fee";
 export interface Case { yoc: number; irrL: number; irrL50: number; profit: number; equity: number; total: number }
-export interface Opt { key: OptKey; label: string; what: string; base: Case; down: Case; ok: boolean; atcoProfitDown: number; note?: string; coverage?: number; available: boolean; availability?: string }
+export interface Opt { key: OptKey; label: string; what: string; base: Case; down: Case; ok: boolean; sponsorProfitDown: number; note?: string; coverage?: number; available: boolean; availability?: string }
 
 const dsW = (a: any, base: any, hardShare = 1) => ({
   rentIndex: base.rent_index * (1 + SHOCKS.rent),
@@ -67,7 +67,7 @@ export function structuring(s: any, markets: any[], a: any): { opts: Opt[]; rec:
     const ub = f(s.uw), ud = f(uwOf(dsW(a, b0, hardShare)));
     const base = toCase(run(s, ub, a, struct), run(s, ub, a, struct, 0, STRUCT.lowLtc));
     const down = toCase(run(s, ud, a, struct, x), run(s, ud, a, struct, x, STRUCT.lowLtc));
-    return { key, label, what, base, down, ok: down.profit >= 0, atcoProfitDown: down.profit, available: true, ...extra };
+    return { key, label, what, base, down, ok: down.profit >= 0, sponsorProfitDown: down.profit, available: true, ...extra };
   };
   const opts: Opt[] = [];
   opts.push(mk("none", "As underwritten", "Base structure, no mitigants", baseStruct, (u) => u, 1));
@@ -86,14 +86,14 @@ export function structuring(s: any, markets: any[], a: any): { opts: Opt[]; rec:
     const down = toCase(run(s, ud, a, "Fully taxed", p + x), run(s, ud, a, "Fully taxed", p + x, STRUCT.lowLtc));
     const opNoiDown = baseStruct === "PILOT" ? uDraw.noi + uDraw.taxes * (1 - a.tax_structures.pilot) : uDraw.noi;
     const coverage = opNoiDown / fixedRent;
-    opts.push({ key: "gmp_lease", label: "GMP + operator master lease", what: `Triple-net lease to the operator at ${Math.round(STRUCT.leaseRentShare * 100)}% of base NOI from delivery; sold at a cap ${Math.round(p * 10000)} bps wider`, base, down, ok: down.profit >= 0 && coverage >= STRUCT.minCoverage, atcoProfitDown: down.profit, coverage, available: true,
+    opts.push({ key: "gmp_lease", label: "GMP + operator master lease", what: `Triple-net lease to the operator at ${Math.round(STRUCT.leaseRentShare * 100)}% of base NOI from delivery; sold at a cap ${Math.round(p * 10000)} bps wider`, base, down, ok: down.profit >= 0 && coverage >= STRUCT.minCoverage, sponsorProfitDown: down.profit, coverage, available: true,
       note: `Operator rent coverage in the downside: ${coverage.toFixed(2)}x${coverage < STRUCT.minCoverage ? ", below 1.0x, so the lease itself is at risk" : ""}.` });
   }
   // nonprofit fee development: a tax-exempt sponsor owns it; GCG earns the development fee and builds it
   {
     const o = mk("fee", "Fee development for a nonprofit", `A tax-exempt sponsor owns and finances it; GCG earns a ${(a.entrance_fee.developer_fee_pct * 100).toFixed(1)}% development fee plus the GC contract`, "Nonprofit exempt", (u) => u, STRUCT.gmpOwnerShare);
     const fee = s.uw.total_cost * a.entrance_fee.developer_fee_pct;
-    opts.push({ ...o, ok: o.down.profit >= 0, atcoProfitDown: fee, note: `GCG's fee is about $${(fee / 1e6).toFixed(1)}M with no ownership equity. The sponsor's downside profit is $${(o.down.profit / 1e6).toFixed(1)}M${o.down.profit < 0 ? ", so a sponsor is unlikely to take it on" : ""}.` });
+    opts.push({ ...o, ok: o.down.profit >= 0, sponsorProfitDown: fee, note: `GCG's fee is about $${(fee / 1e6).toFixed(1)}M with no ownership equity. The sponsor's downside profit is $${(o.down.profit / 1e6).toFixed(1)}M${o.down.profit < 0 ? ", so a sponsor is unlikely to take it on" : ""}.` });
   }
   // a GMP at close is standard practice, so the recommendation starts there
   const order: OptKey[] = ["gmp", "gmp_pilot", "gmp_ground", "gmp_pilot_ground", "gmp_lease", "fee"];
@@ -108,7 +108,7 @@ export function structVerdict(r: NonNullable<ReturnType<typeof structuring>>, si
   const o = r.rec, d = o.down;
   const m = (v: number) => `$${(Math.abs(v) / 1e6).toFixed(1)}M`;
   if (r.nothing) return `Nothing keeps ${site.municipality} at breakeven, even fee development: the nonprofit sponsor would lose ${m(d.profit)} in the downside. Take it only as GC, or pass.`;
-  if (o.key === "fee") return `No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps ${m(d.profit)} of profit even in the downside, and GCG earns about ${m(o.atcoProfitDown)} of fees with no ownership equity.`;
+  if (o.key === "fee") return `No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps ${m(d.profit)} of profit even in the downside, and GCG earns about ${m(o.sponsorProfitDown)} of fees with no ownership equity.`;
   const cond = o.availability && o.key.includes("pilot") ? ` Condition: ${o.availability}` : r.baseStruct === "PILOT" ? ` Condition: ${pilotPath(site).note}` : "";
   return `${o.label}${r.baseStruct === "PILOT" ? ", on top of the PILOT already in the base case," : ""} holds breakeven: the combined downside still returns ${m(d.profit)} of profit (${(d.yoc * 100).toFixed(2)}% YOC, ${(d.irrL * 100).toFixed(1)}% levered IRR).${cond}`;
 }

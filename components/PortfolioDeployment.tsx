@@ -53,7 +53,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
   const owned = st.filter((y) => y.x.rec.key !== "fee");
   const sEq = owned.reduce((acc, y) => acc + y.x.rec.down.equity, 0);
   const sIrr = owned.reduce((acc, y) => acc + y.x.rec.down.equity * y.x.rec.down.irrL, 0) / (sEq || 1);
-  const sProfit = st.reduce((acc, y) => acc + y.x.rec.atcoProfitDown, 0);
+  const sProfit = st.reduce((acc, y) => acc + y.x.rec.sponsorProfitDown, 0);
   const sBreak = st.filter((y) => y.x.rec.ok).length;
 
   const W = 760, H = 220, pl = 58, pr = 12, pt = 12, pb = 30;
@@ -141,11 +141,11 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
             <thead><tr><th>Site</th><th>Recommended structure</th><th className="num">Downside profit, as underwritten</th><th className="num">Downside profit, structured</th><th className="hide-sm">Condition</th></tr></thead>
             <tbody>{stAll.map(({ r, x, d, hold }) => hold ? (
               <tr key={r.s.id} style={{ background: "#F3F1EC" }}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td><b>On hold</b> (absorption)<div className="xs muted">Contingency: {x.rec.label}</div></td>
-                <td className="num">{d ? usdM(d.profit, 1) : "—"}</td><td className="num">{usdM(x.rec.atcoProfitDown, 1)}<div className="xs muted">if revived</div></td>
+                <td className="num">{d ? usdM(d.profit, 1) : "—"}</td><td className="num">{usdM(x.rec.sponsorProfitDown, 1)}<div className="xs muted">if revived</div></td>
                 <td className="small hide-sm">Excluded from both totals until a NIC MAP pull shows the demand</td></tr>) : (
               <tr key={r.s.id}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td>{x.rec.label}</td>
                 <td className="num" style={{ color: (d?.profit ?? 0) < 0 ? "#7e2023" : undefined }}>{d ? usdM(d.profit, 1) : "—"}</td>
-                <td className="num" style={{ fontWeight: 700, color: x.rec.atcoProfitDown < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(x.rec.atcoProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
+                <td className="num" style={{ fontWeight: 700, color: x.rec.sponsorProfitDown < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(x.rec.sponsorProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
                 <td className="small hide-sm">{x.rec.key === "fee" ? "Nonprofit sponsor willing to own it" : x.rec.key.includes("pilot") ? (x.rec.availability || "PILOT") : r.p.struct === "PILOT" ? "Signed PILOT term sheet" : "GMP signed at financial close"}</td></tr>))}</tbody>
           </table></div>
         </div>

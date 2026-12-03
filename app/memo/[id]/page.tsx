@@ -13,8 +13,8 @@ import { playbook } from "@/lib/playbook";
 import { gcFor } from "@/lib/contractors";
 import { absorptionFor } from "@/components/Absorption";
 import { pct, usdM, mult, int, longDate } from "@/lib/format";
-import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
-import { GCG, AFFILIATE } from "@/lib/brand";
+import { GcgLogo } from "@/components/BrandLockup";
+import { GCG } from "@/lib/brand";
 
 export function generateStaticParams() { return shortlist.map((s) => ({ id: s.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -130,7 +130,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
           <li>{clean(s.next_step)}.</li>
           {pb.gates.slice(0, 2).map((gt) => <li key={gt.name}>{gt.name} by month {gt.month}, {usdM(gt.atRisk, 2)} at risk. {clean(gt.test)}.</li>)}
         </ol>
-        <footer className="memo-foot"><span>{GCG.name} · Model outputs for screening, not an appraisal, offer or investment advice. Estimates are replaced with NIC MAP and assessor data before LOI. Full dossier: senior-living-pipeline-1cia.vercel.app/sites/{s.id}. Excel model: senior-living-pipeline-1cia.vercel.app/models/GCG-{s.id}-proforma.xlsx</span><AtcoAffiliate h={18} className="foot-affiliate" /></footer>
+        <footer className="memo-foot"><span>{GCG.name} · Model outputs for screening, not an appraisal, offer or investment advice. Estimates are replaced with NIC MAP and assessor data before LOI. Full dossier: senior-living-pipeline-1cia.vercel.app/sites/{s.id}. Excel model: senior-living-pipeline-1cia.vercel.app/models/GCG-{s.id}-proforma.xlsx</span></footer>
       </article>
     </div>
   );
