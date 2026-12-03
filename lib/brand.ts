@@ -1,4 +1,4 @@
-// Brand: Great Captain Group is the sponsor and lead brand; ATCO Properties & Management appears as an affiliate.
+// Brand: Great Captain Group is the sponsor and lead brand; ATCO Properties appears as an affiliate ("In affiliation with ATCO Properties", Ben 2026-12-03).
 // Every brand name and logo on the site and in the downloads reads from here.
 //
 // THE GREAT CAPTAIN GROUP LOGO IS A PLACEHOLDER. public/brand/gcg-logo.svg (and gcg-logo-white.svg for dark
@@ -16,7 +16,7 @@ export const GCG = {
 } as const;
 
 export const ATCO = {
-  name: "ATCO Properties & Management",
+  name: "ATCO Properties",
   short: "ATCO",
   logo: "/brand/atco-logo.png",
   ratio: 655 / 322,

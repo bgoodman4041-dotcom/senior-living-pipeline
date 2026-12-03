@@ -1,8 +1,8 @@
 import { dossier, type Item } from "@/lib/entitlement";
 import { usdM, usdK } from "@/lib/format";
 
-const FLAG = { ok: { c: "#33772a", t: "Clear" }, watch: { c: "#d9780c", t: "Watch" }, risk: { c: "#BB2034", t: "Issue" } };
-const BAND_C: Record<string, string> = { Low: "#33772a", Moderate: "#3079B3", Elevated: "#a85a06", High: "#BB2034" };
+const FLAG = { ok: { c: "#2f6b4f", t: "Clear" }, watch: { c: "#a07a3c", t: "Watch" }, risk: { c: "#8E2C2C", t: "Issue" } };
+const BAND_C: Record<string, string> = { Low: "#2f6b4f", Moderate: "#2F5A8A", Elevated: "#7a5a2b", High: "#8E2C2C" };
 
 function Items({ items }: { items: Item[] }) {
   return (

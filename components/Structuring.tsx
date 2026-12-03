@@ -21,7 +21,7 @@ export default function Structuring({ site, markets, a }: { site: any; markets: 
             <td style={{ minWidth: 220 }}><b>{o.label}</b><div className="xs muted">{o.what}</div>{o.note && <div className="xs" style={{ marginTop: 2 }}>{o.note}</div>}</td>
             <td className="num">{pct(o.base.yoc)}</td><td className="num">{pct(o.base.irrL, 1)}</td><td className="num">{usdM(o.base.profit, 1)}</td>
             <td className="num">{pct(o.down.yoc)}</td><td className="num">{pct(o.down.irrL, 1)}</td>
-            <td className="num" style={{ fontWeight: 700, color: o.down.profit < 0 ? "#8a1a2a" : "#33772a" }}>{usdM(o.down.profit, 1)}</td>
+            <td className="num" style={{ fontWeight: 700, color: o.down.profit < 0 ? "#7a2626" : "#2f6b4f" }}>{usdM(o.down.profit, 1)}</td>
             <td className="num">{usdM(o.base.equity, 1)}{o.key === "fee" && <div className="xs muted">sponsor&apos;s</div>}</td>
             <td>{o.ok ? (o.available ? "Yes" : "Yes, if available") : "No"}</td>
           </tr>))}</tbody>

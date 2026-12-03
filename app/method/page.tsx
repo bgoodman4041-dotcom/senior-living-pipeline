@@ -103,7 +103,7 @@ export default function Method() {
         </section>
 
         <section className="section anchor" id="disclaimer">
-          <div className="card card-pad prose" style={{ borderLeft: "4px solid var(--atco-purple)" }}>
+          <div className="card card-pad prose" style={{ borderLeft: "4px solid var(--brand-navy)" }}>
             <h3>Important notice</h3>
             <p className="small">This site and the linked Excel models are a screening tool prepared by {GCG.name}, {AFFILIATE.charAt(0).toLowerCase() + AFFILIATE.slice(1)}, for internal discussion with prospective partners. They are not an offer to sell or a solicitation of an offer to buy any security or interest, and they are not investment, tax, legal or accounting advice. Figures are model outputs built on stated assumptions, many of them calibrated estimates marked [I]; they are not appraisals, market studies, bids or guarantees of future results. Rents, costs, taxes, absorption, entitlement odds and returns will differ from what is shown, possibly materially. Site information comes from public records, news reports and third-party data believed reliable but not independently verified; neither Great Captain Group nor ATCO has an agreement with any landowner, operator or contractor named unless stated. Verify every figure before relying on it.</p>
           </div>

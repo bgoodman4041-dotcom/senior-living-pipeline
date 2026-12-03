@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import BackToTop from "@/components/BackToTop";
 import FastLinks from "@/components/FastLinks";
 import ScrollRegions from "@/components/ScrollRegions";
-import { meta, sites } from "@/lib/data";
+import { dataUpdated, sites } from "@/lib/data";
 import { longDate } from "@/lib/format";
 import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
 import { GCG, ATCO, AFFILIATE, NOT_AFFILIATED } from "@/lib/brand";
@@ -40,7 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${openSans.variable} ${roboto.variable}`} data-scroll-behavior="smooth">
       <head>
-        <link rel="preconnect" href="https://images.squarespace-cdn.com" />
         <link rel="preconnect" href="https://server.arcgisonline.com" crossOrigin="" />
       </head>
       <body>
@@ -48,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="topbar" role="region" aria-label="Platform">
           <div className="wrap">
             <span>{GCG.name}<span className="hide-sm"> · {AFFILIATE}</span></span>
-            <span className="hide-sm hide-md">Senior Living Platform · Data as of {longDate(meta.as_of)}</span>
+            <span className="hide-sm hide-md">Senior Living Platform · Data updated {longDate(dataUpdated)}</span>
           </div>
         </div>
         <Header />

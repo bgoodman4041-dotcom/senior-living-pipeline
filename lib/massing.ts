@@ -12,10 +12,10 @@ export interface Massing {
 }
 
 export const CARE_STYLE: Record<string, { color: string; stories: number; label: string }> = {
-  IL: { color: "#8fb9e0", stories: 4, label: "Independent living" },
-  AL: { color: "#f6b56a", stories: 3, label: "Assisted living" },
-  MC: { color: "#9a90d3", stories: 2, label: "Memory care" },
-  SNF: { color: "#d97585", stories: 2, label: "Skilled nursing" },
+  IL: { color: "#9aabc4", stories: 4, label: "Independent living" },
+  AL: { color: "#d6be93", stories: 3, label: "Assisted living" },
+  MC: { color: "#8c9ab3", stories: 2, label: "Memory care" },
+  SNF: { color: "#c49a9a", stories: 2, label: "Skilled nursing" },
 };
 const FT = 0.3048, SF = 0.09290304;
 const DEPTH = 20;            // m, double-loaded corridor wing (~65 ft)
@@ -107,7 +107,7 @@ export function buildMassing(center: [number, number], lines: Line[], gsfPerUnit
   const toLL = ([x, y]: [number, number]): [number, number] => [center[0] + (x - cx) / mPerLon, center[1] + (y - cy) / mPerLat];
   const features: GeoJSON.Feature[] = local.map((p, n) => ({
     type: "Feature", id: n,
-    properties: { kind: p.kind, care: p.care || "", stories: p.stories || 0, height: p.height, base: p.base, color: p.kind === "building" ? CARE_STYLE[p.care!]?.color || "#ccc" : p.kind === "court" ? "#76B96A" : "#6b7280" },
+    properties: { kind: p.kind, care: p.care || "", stories: p.stories || 0, height: p.height, base: p.base, color: p.kind === "building" ? CARE_STYLE[p.care!]?.color || "#ccc" : p.kind === "court" ? "#6F8F7A" : "#6b7280" },
     geometry: { type: "Polygon", coordinates: [p.coords.map(toLL)] },
   }));
 
@@ -143,8 +143,8 @@ export const FACADE: Record<string, { body: string; label: string }> = {
   MC: { body: "#bcc6cf", label: "Gray-blue board and batten" },
   SNF: { body: "#d9cbbd", label: "Buff masonry" },
 };
-const SLATE = ["#5a5f66", "#62676e", "#6a6f76", "#72777e", "#7a7f86"], ASPHALT = "#3d4146", STRIPE = "#f2f2ee", PAVER = "#d9d1c1", LAWN = "#7da066", WATER = "#5d8fb3", RAIL = "#dfe6ea";
-const STONE = "#9d958a", GLASS = "#2f4356", ROOF = "#8e9298", CORNICE = "#f4f2ec", RTU = "#8d939a", CANOPY = "#f7f5f0", TREE = ["#4f7a3f", "#5d8a47", "#46703a"];
+const SLATE = ["#5a5f66", "#62676e", "#6a6f76", "#72777e", "#7a7f86"], ASPHALT = "#3d4146", STRIPE = "#f2f2ee", PAVER = "#d9d1c1", LAWN = "#7e9a88", WATER = "#6b82a3", RAIL = "#dfe6ea";
+const STONE = "#9d958a", GLASS = "#2f4356", ROOF = "#8e9298", CORNICE = "#f4f2ec", RTU = "#8d939a", CANOPY = "#f7f5f0", TREE = ["#3b6a52", "#4a7a60", "#2f6b4f"];
 
 function renderParts(
   wings: { care: string; stories: number; a: [number, number]; e: [number, number]; dir: [number, number] }[],

@@ -26,10 +26,10 @@ export default function RentComps({ id, compact = false }: { id: string; compact
       <div className="table-wrap"><table className="t">
         <thead><tr><th>Community</th><th className="hide-sm">Town</th><th className="num">Starting price</th>{!compact && <th className="hide-sm" style={{ width: "34%" }}><span className="sr-only">Price against the model rent</span></th>}<th className="hide-sm">Note</th></tr></thead>
         <tbody>
-          <tr className="row-base"><td><b>This site (model)</b></td><td className="hide-sm">—</td><td className="num"><b>${int(r.model)}</b></td>{!compact && <td className="hide-sm"><div style={{ height: 10, width: `${(r.model / max) * 100}%`, background: "#403393" }} /></td>}<td className="hide-sm xs">Private-pay AL base rent</td></tr>
+          <tr className="row-base"><td><b>This site (model)</b></td><td className="hide-sm">—</td><td className="num"><b>${int(r.model)}</b></td>{!compact && <td className="hide-sm"><div style={{ height: 10, width: `${(r.model / max) * 100}%`, background: "#1e2b45" }} /></td>}<td className="hide-sm xs">Private-pay AL base rent</td></tr>
           {(b.comps || []).map((c) => (
             <tr key={c[0]}><td>{c[0]}</td><td className="hide-sm">{c[1]}</td><td className="num">{c[2] ? `$${int(c[2])}` : <span className="muted">not published</span>}</td>
-              {!compact && <td className="hide-sm">{c[2] ? <div style={{ height: 10, width: `${(c[2] / max) * 100}%`, background: /Class A/.test(c[3]) ? "#F7901E" : "#c9cdd0" }} /> : null}</td>}<td className="hide-sm xs">{c[3]}</td></tr>))}
+              {!compact && <td className="hide-sm">{c[2] ? <div style={{ height: 10, width: `${(c[2] / max) * 100}%`, background: /Class A/.test(c[3]) ? "#B08D57" : "#c9cdd0" }} /> : null}</td>}<td className="hide-sm xs">{c[3]}</td></tr>))}
           {(b.area_avg || []).map((x) => <tr key={x[0]}><td className="small muted">{x[0]}</td><td className="hide-sm"></td><td className="num muted">${int(x[1])}</td>{!compact && <td className="hide-sm" />}<td className="hide-sm" /></tr>)}
         </tbody>
       </table></div>

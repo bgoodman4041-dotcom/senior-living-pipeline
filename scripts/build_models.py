@@ -41,7 +41,7 @@ FONT = "Arial"
 HDR_FILL = PatternFill("solid", fgColor="FF1E2B45")
 SUB_FILL = PatternFill("solid", fgColor="FFEEF0F4")
 KEY_FILL = PatternFill("solid", fgColor="FFFFFF00")
-BAND = {"Predevelopment": "FFF3F2F9", "Construction": "FFEEF4FA", "Lease-up": "FFEDF6EB"}
+BAND = {"Predevelopment": "FFF2F4F7", "Construction": "FFEDF1F5", "Lease-up": "FFEEF3EF"}
 F_BASE = Font(name=FONT, size=11)
 F_BOLD = Font(name=FONT, size=11, bold=True)
 F_HDR = Font(name=FONT, size=11, bold=True, color="FFFFFFFF")

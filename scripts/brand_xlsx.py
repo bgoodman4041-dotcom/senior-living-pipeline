@@ -1,6 +1,6 @@
 """Great Captain Group brand pass for every downloadable workbook.
 
-Great Captain Group is the lead brand; ATCO Properties & Management is credited as the affiliate in the
+Great Captain Group is the lead brand; ATCO Properties is credited as the affiliate in the
 page footer. Row 1 carries the Great Captain Group wordmark (public/brand/gcg-logo.png, made by
 scripts/build_brand_png.mjs; a placeholder until the real logo arrives) over a navy and gold rule.
 Open Sans and Roboto are not installed with Office, so workbooks use Arial (the closest font every
@@ -20,7 +20,7 @@ LOGO = Path(__file__).resolve().parent.parent / "public" / "brand" / "gcg-logo.p
 LOGO_H = 46  # px
 STRIPE_COLS = 18  # the rule spans at most this many columns from B
 BRAND = "Great Captain Group"
-AFFILIATE = "In affiliation with ATCO Properties & Management"
+AFFILIATE = "In affiliation with ATCO Properties"
 
 
 def brand(wb, footer: str = f"{BRAND} · {AFFILIATE} · Confidential · Screening model, not an appraisal or offer"):
