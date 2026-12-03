@@ -6,8 +6,10 @@ import { absorptionFor } from "@/components/Absorption";
 import AxonRender from "@/components/AxonRender";
 import ab from "@/data/absorption.json";
 import { pct, usdM, int, longDate } from "@/lib/format";
+import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
+import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Partnership brief", description: "One-page leave-behind: ATCO's senior living pipeline, the Florham Park lead opportunity, and where a mission-driven partner fits.", robots: { index: false } };
+export const metadata: Metadata = { title: "Partnership brief", description: "One-page leave-behind: Great Captain Group's senior living pipeline, the Florham Park lead opportunity, and where a mission-driven partner fits.", robots: { index: false } };
 
 export default function Brief() {
   const a = assumptions;
@@ -26,14 +28,14 @@ export default function Brief() {
   });
   return (
     <div className="memo brief">
-      <div className="memo-bar no-print"><a href="/">← Back to the site</a><a className="btn" href="/briefs/ATCO-senior-living-partnership-brief.pdf" download>Download PDF</a></div>
+      <div className="memo-bar no-print"><a href="/">← Back to the site</a><a className="btn" href="/briefs/GCG-senior-living-partnership-brief.pdf" download>Download PDF</a></div>
       <article className="memo-page">
         <header className="memo-head">
-          <img src="/brand/atco-logo.png" alt="ATCO" width="94" height="46" />
+          <GcgLogo h={44} />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Senior living · Partnership brief</div><div className="xs">{longDate(meta.as_of)} · Confidential</div></div>
         </header>
         <h1>Care close to home, where families already live</h1>
-        <p className="memo-sub" style={{ fontSize: 13 }}>ATCO Properties &amp; Management is building a pipeline of assisted living and memory care communities in the suburbs of New York, New Jersey and Connecticut, drawing on what RiverSpring Living has shown in Riverdale: care in one place, land held for the long term, mission ownership where it matters, and a hospital partner close by.</p>
+        <p className="memo-sub" style={{ fontSize: 13 }}>Great Captain Group is building a pipeline of assisted living and memory care communities in the suburbs of New York, New Jersey and Connecticut, drawing on what RiverSpring Living has shown in Riverdale: care in one place, land held for the long term, mission ownership where it matters, and a hospital partner close by.</p>
 
         <div className="brief-top">
           <div className="brief-render"><AxonRender lat={Number(fp.lat)} lon={Number(fp.lon)} acres={Number(fp.acres)} title="the Florham Park building" parking={Math.round(fp.uw.units * 0.25 + Math.round(fp.uw.units * 0.35) * 0.5)}
@@ -59,7 +61,7 @@ export default function Brief() {
           <thead><tr><th>Role</th><th>Sites</th><th>What the numbers say</th></tr></thead>
           <tbody>
             <tr><td><b>Operator and co-owner</b> of AL / memory care</td><td>Florham Park, Montville (NJ)</td><td>{pct(fp.uw.yoc)} fully taxed at Florham Park; {pct(mv.uw.yoc_by_tax_structure.pilot)} at Montville with a PILOT. Management fee subordinated through lease-up.</td></tr>
-            <tr><td><b>Nonprofit sponsor</b> of a life plan community</td><td>Rye Brook, NY ({rb.uw.units} apts); Trumbull, CT ({tb.uw.units})</td><td>Profit if nonprofit-owned: {m(cpRB.efCase!.nonprofit.profit)} and {m(cpTB.efCase!.nonprofit.profit)}; if for-profit-owned: {m(cpRB.efCase!.taxable.profit)} and {m(cpTB.efCase!.taxable.profit)}. ATCO develops and builds for a fee, with no ownership.</td></tr>
+            <tr><td><b>Nonprofit sponsor</b> of a life plan community</td><td>Rye Brook, NY ({rb.uw.units} apts); Trumbull, CT ({tb.uw.units})</td><td>Profit if nonprofit-owned: {m(cpRB.efCase!.nonprofit.profit)} and {m(cpTB.efCase!.nonprofit.profit)}; if for-profit-owned: {m(cpRB.efCase!.taxable.profit)} and {m(cpTB.efCase!.taxable.profit)}. GCG develops and builds for a fee, with no ownership.</td></tr>
             <tr><td><b>Clinical and memory care partner</b></td><td>All {int(mcUnits)} memory care apartments</td><td>Programming, rehabilitation and referral pathways for communities a commercial operator runs. Terms to shape together.</td></tr>
           </tbody>
         </table>
@@ -74,19 +76,19 @@ export default function Brief() {
             </table>
           </div>
           <div>
-            <h2>What ATCO brings</h2>
+            <h2>What Great Captain Group brings</h2>
             <ul>
-              <li>Land and approvals: ATCO buys and owns the land fee simple, on pads inside approved master plans, with a playbook for each town</li>
+              <li>Land and approvals: GCG buys and owns the land fee simple, on pads inside approved master plans, with a playbook for each town</li>
               <li>Construction at a guaranteed maximum price, with open books</li>
               <li>Capital: equity and construction debt, released in gates</li>
               <li>Underwriting a partner can check: every input sourced, Excel models for each site</li>
             </ul>
             <h2>Next step</h2>
             <p className="memo-note" style={{ marginTop: 0 }}>A working session on Florham Park and the two life plan campuses: which role fits, and what a partner would need to see.</p>
-            <p className="memo-note"><b>Contact:</b> Ben Goodman, CEO, ATCO Properties &amp; Management · <span className="ph">[phone] · [email]</span></p>
+            <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span className="ph">[phone] · [email]</span></p>
           </div>
         </div>
-        <div className="memo-foot">Figures are screening outputs from ATCO&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. Owned-rental floor {pct(HURDLE, 1)} yield on cost. ATCO is not affiliated with RiverSpring Living; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</div>
+        <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. Owned-rental floor {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span><AtcoAffiliate h={18} className="foot-affiliate" /></div>
       </article>
     </div>
   );

@@ -1,16 +1,20 @@
 /* ATCO Properties & Management design system */
 :root {
   /* ATCO Properties & Management brand, taken from atco.us (logo blocks, type, link colour) */
-  --atco-purple: #403393;
+  --atco-purple: #1E2B45; /* primary accent, now Great Captain Group navy (name kept for existing references) */
   --atco-orange: #F7901E;
   --atco-green: #76B96A;
   --atco-blue: #3D86C6;
   --atco-red: #BB2034;
   --atco-link: #3079B3;
   --atco-stripe: linear-gradient(90deg, #403393 0 20%, #F7901E 20% 40%, #76B96A 40% 60%, #3D86C6 60% 80%, #BB2034 80% 100%);
+  /* Great Captain Group: lead brand. Navy and gold are placeholders until the real palette arrives */
+  --gcg-navy: #1E2B45;
+  --gcg-gold: #B08D57;
+  --brand-stripe: linear-gradient(90deg, var(--gcg-navy) 0 78%, var(--gcg-gold) 78% 100%);
   /* legacy token names, remapped to the ATCO palette */
   --navy-900: #2D2D2D;
-  --navy-800: #403393;
+  --navy-800: #1E2B45;
   --navy-700: #352a80;
   --navy-600: #3079B3;
   --brass: #3079B3;
@@ -65,11 +69,11 @@ p { margin: 0 0 12px; }
 @media (max-width: 720px) { .wrap { padding: 0 16px; } }
 
 /* Header */
-.topbar { background: #2D2D2D; color: #d8d8d8; font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.topbar { background: #1E2B45; color: #d8d8d8; font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
 .topbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 7px; padding-bottom: 7px; }
 .topbar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header { background: #fff; color: var(--ink); position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 0 var(--rule); }
-.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--atco-stripe); }
+.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--gcg-gold); }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
 .brand { display: flex; align-items: center; gap: 16px; color: var(--ink); }
 .brand:hover { color: var(--ink); }
@@ -97,7 +101,7 @@ p { margin: 0 0 12px; }
 .hero .lede { color: #e4e4e4; font-weight: 300; font-size: 17px; max-width: 780px; margin-top: 18px; }
 .eyebrow { font-family: var(--serif); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--atco-purple); font-weight: 600; margin-bottom: 12px; }
 .hero .eyebrow { color: #fff; display: inline-flex; align-items: center; gap: 12px; }
-.hero .eyebrow::before { content: ""; width: 60px; height: 4px; background: var(--atco-stripe); flex: none; }
+.hero .eyebrow::before { content: ""; width: 60px; height: 4px; background: var(--gcg-gold); flex: none; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 28px; font-size: 13px; color: #cfcfcf; }
 .hero-meta b { color: #fff; font-weight: 500; }
 
@@ -107,7 +111,7 @@ p { margin: 0 0 12px; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .section-head p { color: var(--ink-2); max-width: 760px; margin: 6px 0 0; }
 .rule-title { display: flex; align-items: center; gap: 14px; }
-.rule-title::before { content: ""; width: 40px; height: 3px; background: var(--atco-stripe); flex: none; }
+.rule-title::before { content: ""; width: 40px; height: 3px; background: var(--brand-stripe); flex: none; }
 
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card-pad { padding: 22px; }
@@ -212,7 +216,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .site-hero .sub { color: var(--ink-2); margin-top: 8px; font-size: 15px; font-weight: 300; }
 .site-hero .meta { color: var(--ink-2); }
 .verdict-bar { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 0; margin-top: 22px; background: #fff; border: 1px solid var(--rule); box-shadow: var(--shadow); position: relative; }
-.verdict-bar::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 4px; background: var(--atco-stripe); }
+.verdict-bar::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 4px; background: var(--brand-stripe); }
 .verdict-bar > div { padding-top: 18px !important; }
 .verdict-bar > div { padding: 14px 16px; border-left: 1px solid var(--rule); }
 .verdict-bar > div:first-child { border-left: 0; }
@@ -266,8 +270,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .shortcard .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--rule); padding-top: 12px; margin-top: auto; }
 .shortcard .stats .v { font-family: var(--sans); font-weight: 400; font-size: 19px; }
 
-.footer { background: #2D2D2D; color: #b4b4b4; font-size: 12.5px; margin-top: 40px; position: relative; }
-.footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--atco-stripe); }
+.footer { background: #1E2B45; color: #b4b4b4; font-size: 12.5px; margin-top: 40px; position: relative; }
+.footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--gcg-gold); }
 .footer .wrap { padding-top: 34px; padding-bottom: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 .footer-logo { height: 46px; width: auto; background: #fff; padding: 6px 8px; border-radius: 2px; }
 .footer nav a, .footer .links a { font-family: var(--serif); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
@@ -280,6 +284,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .svg-chart text { font-family: var(--sans); }
 .tip { position: fixed; pointer-events: none; z-index: 100; background: #2D2D2D; color: #fff; font-size: 12px; padding: 8px 10px; border-radius: 5px; box-shadow: var(--shadow); max-width: 280px; line-height: 1.45; }
 .hide-sm { }
+@media (max-width: 1100px) { .hide-md { display: none !important; } }
 @media (max-width: 720px) { .hide-sm { display: none !important; } }
 .only-sm { display: none; }
 @media (max-width: 720px) { .only-sm { display: block; } }
@@ -383,9 +388,9 @@ button.chip[aria-pressed="true"]{background:var(--atco-purple);border-color:var(
 
 /* ---- Excel model download ---- */
 .model-dl-main{display:flex;gap:20px;align-items:flex-start;padding:24px 26px;border-radius:4px;color:#fff;
-  background:radial-gradient(120% 140% at 100% 0%,#3D86C6 0%,rgba(61,134,198,0) 55%),linear-gradient(135deg,#2a2166 0%,#403393 60%,#4b3fa6 100%);
+  background:radial-gradient(120% 140% at 100% 0%,#3D86C6 0%,rgba(61,134,198,0) 55%),linear-gradient(135deg,#2a2166 0%,#1E2B45 60%,#4b3fa6 100%);
   box-shadow:0 14px 40px rgba(64,51,147,.25);position:relative;overflow:hidden}
-.model-dl-main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--atco-stripe)}
+.model-dl-main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brand-stripe)}
 .xl-icon{flex:none;width:58px;height:66px;border-radius:6px;background:#1d6f42;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25);position:relative}
 .xl-icon::before{content:"";position:absolute;inset:8px 8px 8px 22px;background:repeating-linear-gradient(#ffffff40 0 2px,transparent 2px 9px)}
 .xl-icon span{position:relative;font:700 28px/1 var(--serif);color:#fff}
@@ -460,10 +465,10 @@ button.chip[aria-pressed="true"]{background:var(--atco-purple);border-color:var(
 .memo{background:#eef0f1;padding:20px 16px 48px}
 .memo-bar{max-width:816px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .memo-page{max-width:816px;margin:0 auto;background:#fff;padding:44px 52px;box-shadow:0 2px 14px rgba(0,0,0,.08);font-size:12.5px;line-height:1.5;color:#1d2224}
-.memo-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #403393;padding-bottom:10px;margin-bottom:16px}
-.memo-eyebrow{font-family:var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#403393}
+.memo-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1E2B45;padding-bottom:10px;margin-bottom:16px}
+.memo-eyebrow{font-family:var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#1E2B45}
 .memo h1{font-size:24px;margin:0 0 2px}
-.memo h2{font-family:var(--serif);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#403393;margin:16px 0 6px;border-bottom:1px solid #e3e3e3;padding-bottom:3px}
+.memo h2{font-family:var(--serif);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#1E2B45;margin:16px 0 6px;border-bottom:1px solid #e3e3e3;padding-bottom:3px}
 .memo-sub{color:#5c6467;margin-bottom:12px}
 .memo-rec{border-left:5px solid #33772a;background:#f1f7ef;padding:9px 12px;margin-bottom:12px}
 .memo-rec.ic-warn{border-color:#F7901E;background:#fff6ec}.memo-rec.ic-bad{border-color:#BB2034;background:#fbf0f1}.memo-rec.ic-info{border-color:#3D86C6;background:#eef5fb}
@@ -509,7 +514,7 @@ html, body { overflow-x: clip; }
 .feature-card { display: block; background: #fff; color: var(--ink); border-radius: 4px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); transition: transform .2s ease, box-shadow .2s ease; }
 .feature-card:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 24px 60px rgba(0,0,0,.42); }
 .feature-img { height: 210px; background: #3a3a3a center / cover no-repeat; position: relative; }
-.feature-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--atco-stripe); }
+.feature-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--brand-stripe); }
 .feature-tag { position: absolute; top: 14px; left: 14px; background: var(--atco-orange); color: #fff; font-family: var(--serif); font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px; }
 .feature-body { padding: 18px 20px 20px; }
 .feature-place { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--ink-3); }
@@ -573,7 +578,7 @@ html, body { overflow-x: clip; }
 .hero-link:hover { color: var(--atco-orange); }
 .memo-bar a:not(.btn){color:#23608f}
 /* internal market studies */
-.study-flag{border:1px solid #e3e3e3;border-top:4px solid transparent;border-image:var(--atco-stripe) 1;border-image-slice:1;background:#fafafa;padding:7px 10px;margin:0 0 12px;font-size:11px;color:#3b4245}
+.study-flag{border:1px solid #e3e3e3;border-top:4px solid transparent;border-image:var(--brand-stripe) 1;border-image-slice:1;background:#fafafa;padding:7px 10px;margin:0 0 12px;font-size:11px;color:#3b4245}
 .study h1{font-family:var(--serif);text-transform:uppercase;letter-spacing:.02em}
 .study .memo-kpis b{font-size:14px}
 
@@ -663,3 +668,21 @@ h2.as-h3 { font-size: 15.5px; line-height: 1.4; letter-spacing: 0.065em; }
 .nf h1 { margin: 6px 0 12px; }
 .nf .links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 @media print { .to-top, .skip-link { display: none !important; } }
+
+/* Great Captain Group brand (lib/brand.ts); ATCO appears only as the affiliate credit */
+.gcg-logo { display: block; width: auto; }
+.brand-sub { white-space: nowrap; }
+@media (max-width: 1279px) { .header .brand-sub { display: none; } }
+@media (max-width: 400px) { .header .brand-logo { height: 38px; } }
+.footer-logo { height: 52px; width: auto; background: none; padding: 0; margin-bottom: 14px; }
+.affiliate { display: inline-flex; align-items: center; gap: 10px; }
+.affiliate-label { font-family: var(--serif); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: inherit; opacity: .85; white-space: nowrap; }
+.affiliate-chip { display: inline-flex; background: #fff; padding: 4px 6px; border-radius: 2px; line-height: 0; }
+.affiliate-chip img { display: block; width: auto; }
+.footer-affiliate { margin-top: 16px; }
+.memo-foot:has(.foot-affiliate) { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.foot-affiliate { flex: none; gap: 8px; color: #5c6467; }
+.foot-affiliate .affiliate-label { font-size: 8.5px; }
+@media (max-width: 640px) { .memo-foot:has(.foot-affiliate) { flex-direction: column; align-items: flex-start; gap: 8px; } }
+.foot-affiliate .affiliate-chip { padding: 0; }
+@media (max-width: 640px) { .memo-head { flex-wrap: wrap; gap: 10px; } .memo-head .gcg-logo { height: 38px; } .memo-head > div { text-align: left !important; } }

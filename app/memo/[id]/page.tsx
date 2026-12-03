@@ -13,6 +13,8 @@ import { playbook } from "@/lib/playbook";
 import { gcFor } from "@/lib/contractors";
 import { absorptionFor } from "@/components/Absorption";
 import { pct, usdM, mult, int, longDate } from "@/lib/format";
+import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
+import { GCG, AFFILIATE } from "@/lib/brand";
 
 export function generateStaticParams() { return shortlist.map((s) => ({ id: s.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -50,10 +52,10 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
   ];
   return (
     <div className="memo">
-      <div className="memo-bar no-print"><a href={`/sites/${s.id}`}>← Back to the dossier</a>{s.id === "NJ-04" && <a href="/anchor">Anchor-deal package</a>}<a className="btn" href={`/memos/ATCO-${s.id}-IC-memo.pdf`} download>Download PDF</a></div>
+      <div className="memo-bar no-print"><a href={`/sites/${s.id}`}>← Back to the dossier</a>{s.id === "NJ-04" && <a href="/anchor">Anchor-deal package</a>}<a className="btn" href={`/memos/GCG-${s.id}-IC-memo.pdf`} download>Download PDF</a></div>
       <article className="memo-page">
         <header className="memo-head">
-          <img src="/brand/atco-logo.png" alt="ATCO" width="94" height="46" />
+          <GcgLogo h={44} />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Investment committee memo · Confidential</div><div className="xs">{longDate(meta.as_of)} · Site {s.id} · Rank {s.rank}</div></div>
         </header>
         <h1>{s.name}</h1>
@@ -78,7 +80,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
           <li><b>Approvability.</b> {clean(s.approval_case)}. Opposition risk is {String(s.opposition_risk).toLowerCase()}.</li>
           <li><b>Deal route.</b> {clean(s.deal_route)}. {clean(s.land_note)}.</li>
           <li><b>Need and rents.</b> Need {s.scores.need}, rent support {s.scores.rent_support} and approval {s.scores.approval} on a 100-point scale.{ab ? ` About ${int(Math.round(ab.q))} age- and income-qualified households 75+ in the 7-mile market.` : ""}</li>
-          {ef ? <li><b>Returns.</b> Judged as an entrance-fee life plan, not a rental: first-generation fees cover {Math.round(u.entrance_fee.coverage * 100)}% of IL cost against a 70% screen. Owned tax-exempt by a nonprofit sponsor it makes {usdM(ef.nonprofit.profit, 1)}; ATCO&apos;s development fee is about {usdM(u.entrance_fee.developer_fee, 1)}, plus the GC contract.</li> :
+          {ef ? <li><b>Returns.</b> Judged as an entrance-fee life plan, not a rental: first-generation fees cover {Math.round(u.entrance_fee.coverage * 100)}% of IL cost against a 70% screen. Owned tax-exempt by a nonprofit sponsor it makes {usdM(ef.nonprofit.profit, 1)}; GCG&apos;s development fee is about {usdM(u.entrance_fee.developer_fee, 1)}, plus the GC contract.</li> :
           <li><b>Returns.</b> {pct(cp.yoc)} yield on cost against a {pct(HURDLE, 1)} floor. Value at a {pct(a.exit_cap)} exit cap is {usdM(cp.value, 1)} on trended NOI of {usdM(cp.noiTrended, 2)}. Max land at the floor is {usdM(u.max_land, 1)} against a {usdM(u.land_cost, 1)} basis. LP net IRR after an 8% pref and 80/20 split: {wf ? pct(wf.lpIrr, 1) : "n/m"}.</li>}
         </ul>
         <div className="memo-cols">
@@ -128,7 +130,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
           <li>{clean(s.next_step)}.</li>
           {pb.gates.slice(0, 2).map((gt) => <li key={gt.name}>{gt.name} by month {gt.month}, {usdM(gt.atRisk, 2)} at risk. {clean(gt.test)}.</li>)}
         </ol>
-        <footer className="memo-foot">Model outputs for screening, not an appraisal, offer or investment advice. Estimates are replaced with NIC MAP and assessor data before LOI. Full dossier: senior-living-pipeline-1cia.vercel.app/sites/{s.id}. Excel model: senior-living-pipeline-1cia.vercel.app/models/ATCO-{s.id}-proforma.xlsx</footer>
+        <footer className="memo-foot"><span>{GCG.name} · Model outputs for screening, not an appraisal, offer or investment advice. Estimates are replaced with NIC MAP and assessor data before LOI. Full dossier: senior-living-pipeline-1cia.vercel.app/sites/{s.id}. Excel model: senior-living-pipeline-1cia.vercel.app/models/GCG-{s.id}-proforma.xlsx</span><AtcoAffiliate h={18} className="foot-affiliate" /></footer>
       </article>
     </div>
   );

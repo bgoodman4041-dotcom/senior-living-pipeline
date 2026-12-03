@@ -7,6 +7,7 @@ import { absorptionFor } from "@/components/Absorption";
 import ab from "@/data/absorption.json";
 import { pct, usdM, int } from "@/lib/format";
 import AxonRender from "@/components/AxonRender";
+import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 
 const CARE: Record<string, string> = { IL: "independent living", AL: "assisted living", MC: "memory care" };
 
@@ -31,14 +32,14 @@ export default function HomeStory() {
       <section className="hero hero-story">
         <div className="wrap hero-grid">
           <div>
-            <div className="eyebrow">ATCO Senior Living · New York region</div>
+            <div className="eyebrow"><span>{GCG.name} · Senior Living<span className="hide-sm"> · New York region</span></span></div>
             <h1>Care close to home, where families already live.</h1>
-            <p className="lede">For more than a century, RiverSpring Living has shown what a full continuum of care on one campus does for older New Yorkers. ATCO is bringing that idea to the suburbs of New York, New Jersey and Connecticut. Every site is tested on three things before an LOI: the town will approve it, residents need it and can afford it, and it pays for itself.</p>
+            <p className="lede">For more than a century, RiverSpring Living has shown what a full continuum of care on one campus does for older New Yorkers. Great Captain Group is bringing that idea to the suburbs of New York, New Jersey and Connecticut. Every site is tested on three things before an LOI: the town will approve it, residents need it and can afford it, and it pays for itself.</p>
             <div className="hero-ctas">
               <a className="btn btn-xl" href="/anchor">The Florham Park plan</a>
               <a className="btn btn-ghost" href="#partner">Where a partner fits</a>
             </div>
-            <p className="hero-note"><a href="/briefs/ATCO-senior-living-partnership-brief.pdf" className="hero-link">Download the one-page partnership brief (PDF)</a><br />ATCO is not affiliated with RiverSpring Living. We refer to its public record with respect, as the model we learn from.</p>
+            <p className="hero-note"><a href="/briefs/GCG-senior-living-partnership-brief.pdf" className="hero-link">Download the one-page partnership brief (PDF)</a><br />{NOT_AFFILIATED} We refer to its public record with respect, as the model we learn from.</p>
           </div>
           <a className="feature-card" href="/anchor" aria-label="Lead opportunity: Florham Park, New Jersey">
             <div className="feature-img feature-render">
@@ -83,8 +84,8 @@ export default function HomeStory() {
           <div className="grid g4">
             {[
               ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside approved age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care complete a continuum next door."],
-              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "ATCO buys and owns its pads fee simple, inside approved master plans, and holds them for the long term."],
-              ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and ATCO develops and builds for a fee."],
+              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG buys and owns its pads fee simple, inside approved master plans, and holds them for the long term."],
+              ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
               ["Clinical partnership", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus.", "Each operator agreement would name a clinical and referral partner, as Hauser does with NewYork-Presbyterian."],
             ].map(([t, rs, us]) => (
               <div key={t} className="card card-pad lesson">
@@ -102,7 +103,7 @@ export default function HomeStory() {
           <div className="section-head"><div>
             <div className="eyebrow">Where a partner fits</div>
             <h2>Three roles for a mission-driven operator</h2>
-            <p>ATCO brings land, approvals, construction at a guaranteed maximum price, and capital. A partner brings care, licensing and the trust of families. These are the places where the numbers say a partner changes the outcome.</p>
+            <p>Great Captain Group brings land, approvals, construction at a guaranteed maximum price, and capital. A partner brings care, licensing and the trust of families. These are the places where the numbers say a partner changes the outcome.</p>
           </div></div>
           <div className="grid g3">
             <div className="card role">
@@ -130,7 +131,7 @@ export default function HomeStory() {
                 <tr><td>&nbsp;&nbsp;Profit if nonprofit-owned</td><td className="num">{usdM(cpTB.efCase!.nonprofit.profit, 1)}</td></tr>
                 <tr><td>&nbsp;&nbsp;Profit if for-profit-owned</td><td className="num">{usdM(cpTB.efCase!.taxable.profit, 1)}</td></tr>
               </tbody></table>
-              <p className="xs muted">ATCO develops and builds for a fee (about {usdM(fee(rb), 1)} and {usdM(fee(tb), 1)}) and holds no ownership. Rye Brook&apos;s site is under contract to Sunrise; Trumbull&apos;s approved plan is called &ldquo;Rivers Edge&rdquo; and is unrelated to RiverSpring.</p>
+              <p className="xs muted">GCG develops and builds for a fee (about {usdM(fee(rb), 1)} and {usdM(fee(tb), 1)}) and holds no ownership. Rye Brook&apos;s site is under contract to Sunrise; Trumbull&apos;s approved plan is called &ldquo;Rivers Edge&rdquo; and is unrelated to RiverSpring.</p>
               <a href="/sites/NY-01#fees" className="role-link">Entrance-fee test →</a>
             </div>
             <div className="card role">

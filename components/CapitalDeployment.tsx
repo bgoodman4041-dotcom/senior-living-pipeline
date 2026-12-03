@@ -76,14 +76,14 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           </tbody></table></div>
           <div className={`callout${p.efCase.taxable.profit < 0 ? " warn" : ""}`} style={{ marginTop: 12 }}>
             {p.efCase.taxable.profit < 0
-              ? <>As a for-profit owner this campus does not return its cost even with entrance fees. It works the way River&apos;s Edge and Broadview did: a nonprofit sponsor owns it tax-exempt, and ATCO earns the {usdM(u.entrance_fee.developer_fee, 1)} development fee ({pct(a.entrance_fee.developer_fee_pct, 1)} of cost) with limited capital at risk.</>
-              : <>Entrance fees retire most of the construction loan, so the equity is back early. A nonprofit sponsor structure adds about {pct(p.efCase.nonprofit.irrL - p.efCase.taxable.irrL, 1)} of levered IRR; ATCO&apos;s development fee would be {usdM(u.entrance_fee.developer_fee, 1)}.</>}
+              ? <>As a for-profit owner this campus does not return its cost even with entrance fees. It works the way River&apos;s Edge and Broadview did: a nonprofit sponsor owns it tax-exempt, and GCG earns the {usdM(u.entrance_fee.developer_fee, 1)} development fee ({pct(a.entrance_fee.developer_fee_pct, 1)} of cost) with limited capital at risk.</>
+              : <>Entrance fees retire most of the construction loan, so the equity is back early. A nonprofit sponsor structure adds about {pct(p.efCase.nonprofit.irrL - p.efCase.taxable.irrL, 1)} of levered IRR; GCG&apos;s development fee would be {usdM(u.entrance_fee.developer_fee, 1)}.</>}
           </div>
         </div>
       )}
       <div className="grid g4">
         <div className="card kpi"><div className="label">Total capitalization</div><div className="v">{usdM(p.uses.total)}</div><div className="s">{usdK(p.uses.total / u.units)} per unit</div></div>
-        <div className="card kpi"><div className="label">Equity commitment</div><div className="v">{usdM(p.equityCommit)}</div><div className="s">LP {usdM(p.lp)} · GP / ATCO {usdM(p.gp)}</div></div>
+        <div className="card kpi"><div className="label">Equity commitment</div><div className="v">{usdM(p.equityCommit)}</div><div className="s">LP {usdM(p.lp)} · GP / GCG {usdM(p.gp)}</div></div>
         <div className="card kpi"><div className="label">Senior construction loan</div><div className="v">{usdM(p.loanCommit)}</div><div className="s">{pct(a.debt.ltc, 0)} LTC, funds after equity is fully in</div></div>
         <div className="card kpi"><div className="label">At risk before entitlement</div><div className="v">{usdM(p.atRiskPreEntitlement)}</div><div className="s">{pct(p.atRiskPreEntitlement / p.equityCommit, 1)} of equity: deposit plus design and approvals</div></div>
       </div>
@@ -105,7 +105,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
             <tr className="total"><td>Total uses</td><td className="num">{usdM(p.uses.total, 2)}</td><td /></tr>
             <tr><td>Senior loan</td><td className="num">{usdM(p.loanCommit, 2)}</td><td className="num muted" style={{ fontWeight: 400 }}>{pct(a.debt.ltc, 0)}</td></tr>
             <tr><td>LP equity</td><td className="num">{usdM(p.lp, 2)}</td><td className="num muted" style={{ fontWeight: 400 }}>{pct((1 - a.debt.ltc) * CAP.lpShare, 0)}</td></tr>
-            <tr><td>GP / ATCO co-invest</td><td className="num">{usdM(p.gp, 2)}</td><td className="num muted" style={{ fontWeight: 400 }}>{pct((1 - a.debt.ltc) * (1 - CAP.lpShare), 0)}</td></tr>
+            <tr><td>GP / GCG co-invest</td><td className="num">{usdM(p.gp, 2)}</td><td className="num muted" style={{ fontWeight: 400 }}>{pct((1 - a.debt.ltc) * (1 - CAP.lpShare), 0)}</td></tr>
           </tbody></table>
         </div>
       </div>
@@ -164,7 +164,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           </ul>
         </div>
       </div>
-      <div className="xs muted">Schedule and release rules are ATCO standard terms applied to this site&apos;s underwriting; the Excel model shows every month and lets you change any input.</div>
+      <div className="xs muted">Schedule and release rules are GCG standard terms applied to this site&apos;s underwriting; the Excel model shows every month and lets you change any input.</div>
     </div>
   );
 }

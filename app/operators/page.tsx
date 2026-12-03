@@ -5,7 +5,7 @@ import { longDate } from "@/lib/format";
 import { allGCs } from "@/lib/contractors";
 import gcData from "@/data/contractors.json";
 
-export const metadata: Metadata = { title: "Operator partners", description: "Which senior living operators and nonprofit sponsors ATCO should build with, site by site, with the deal structure for each." };
+export const metadata: Metadata = { title: "Operator partners", description: "Which senior living operators and nonprofit sponsors Great Captain Group should build with, site by site, with the deal structure for each." };
 
 export default function Operators() {
   // only sites still on the shortlist, in rank order (a site that drops to Watch or Pass leaves this table)
@@ -17,7 +17,7 @@ export default function Operators() {
     <>
       <section className="hero"><div className="wrap">
         <div className="eyebrow">Operator partners</div>
-        <h1>Who ATCO should build with</h1>
+        <h1>Who Great Captain Group should build with</h1>
         <p className="lede">{ops.bottomLine}</p>
         <div className="hero-meta">Updated {longDate(ops.updated)} · {ops.partners.length} lead partners · {ops.bench.length} on the bench · {ops.sponsors.length} nonprofit sponsors</div>
       </div></section>
@@ -76,22 +76,22 @@ export default function Operators() {
       </div></section>
 
       <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">Deal structures to offer</h2><p>Where ATCO&apos;s money is made in each form.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">Deal structures to offer</h2><p>Where GCG&apos;s money is made in each form.</p></div></div>
         <div className="card"><div className="table-wrap"><table className="t">
-          <thead><tr><th>Structure</th><th>Who uses it</th><th>ATCO economics</th><th className="hide-sm">When to use</th></tr></thead>
+          <thead><tr><th>Structure</th><th>Who uses it</th><th>GCG economics</th><th className="hide-sm">When to use</th></tr></thead>
           <tbody>{ops.structures.map((x) => <tr key={x.t}><td style={{ minWidth: 170 }}><b>{x.t}</b></td><td className="small" style={{ minWidth: 150 }}>{x.who}</td><td className="small" style={{ minWidth: 200 }}>{x.econ}</td><td className="small hide-sm">{x.when}</td></tr>)}</tbody>
         </table></div></div>
         <div className="card card-pad" style={{ marginTop: 18 }}>
           <h3>Next calls, in order</h3>
           <ol className="small" style={{ paddingLeft: 18, margin: 0 }}>{ops.next.map((x) => <li key={x} style={{ marginBottom: 6 }}>{x}</li>)}</ol>
         </div>
-        <div className="section-head" style={{ marginTop: 36 }}><div><h2 className="rule-title" id="contractors">General contractors</h2><p>Builders with recent senior living work in the drive band. Each site page names its pick and ATCO&apos;s construction role.</p></div></div>
+        <div className="section-head" style={{ marginTop: 36 }}><div><h2 className="rule-title" id="contractors">General contractors</h2><p>Builders with recent senior living work in the drive band. Each site page names its pick and GCG&apos;s construction role.</p></div></div>
         <div className="card"><div className="table-wrap"><table className="t">
           <thead><tr><th>Contractor</th><th>Comparable senior living projects</th></tr></thead>
           <tbody>{allGCs().map((g) => <tr key={g.key}><td style={{ minWidth: 170 }}><b>{g.name}</b><div className="xs muted">{g.role} · {g.hq}</div></td><td className="small">{g.projects.map((c, i) => <span key={c.p}>{i ? " · " : ""}<a href={c.url} target="_blank" rel="noreferrer">{c.p}</a> ({c.where})</span>)}</td></tr>)}</tbody>
         </table></div></div>
         <p className="xs muted" style={{ marginTop: 10 }}>{gcData.note}</p>
-        <p className="xs muted" style={{ marginTop: 12 }}>Facts are sourced; items marked inferred are ATCO&apos;s judgment and need a call to confirm. Full research: research/operator-partners.md.</p>
+        <p className="xs muted" style={{ marginTop: 12 }}>Facts are sourced; items marked inferred are GCG&apos;s judgment and need a call to confirm. Full research: research/operator-partners.md.</p>
       </div></section>
     </>
   );

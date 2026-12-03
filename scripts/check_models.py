@@ -21,8 +21,8 @@ for f in files:
             if isinstance(c.value, str) and (c.value.startswith("#") or c.value.startswith("Err:"))]
     if errs:
         fail += 1; print("ERR", f.name, errs[:5])
-    if f.name.startswith("ATCO-") and "-proforma" in f.name:
-        sid = f.name[5:-14]
+    if f.name.startswith("GCG-") and "-proforma" in f.name:
+        sid = f.name[len("GCG-"):-len("-proforma.xlsx")]
         t = cap[sid]; s = wb["One Page Summary"]; c = wb["Capital Deployment"]
         got = dict(yoc=s["G5"].value, total=s["J37"].value, irrU=c["J8"].value, irrL=c["J9"].value, em=c["J10"].value, check=next(c[f"J{r}"].value for r in range(90, 200) if str(c[f"B{r}"].value or "").startswith("Check: total draws")))
         exp_yoc = t["noi"] / t["total"]

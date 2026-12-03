@@ -17,7 +17,7 @@ export default function ContactBook({ contacts, site }: { contacts: Contact[]; s
     const q = (v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const rows = [["Site", "Group", "Name", "Role", "Phone", "Email", "Source"], ...contacts.map((c) => [site, c.group, c.name, c.role, c.phone, c.email, c.src])];
     const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }); // BOM so Excel reads UTF-8
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `ATCO-contacts-${site.replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40)}.csv`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `GCG-contacts-${site.replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40)}.csv`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   return (
@@ -38,7 +38,7 @@ export default function ContactBook({ contacts, site }: { contacts: Contact[]; s
             <div className="small muted">{c.role}</div>
             <div className="cl">
               {c.phone && <a href={`tel:${c.phone.replace(/[^0-9+]/g, "")}`}>{c.phone}</a>}
-              {c.email && <a href={`mailto:${c.email}?subject=${encodeURIComponent(`ATCO: senior living proposal, ${site}`)}`}>{c.email}</a>}
+              {c.email && <a href={`mailto:${c.email}?subject=${encodeURIComponent(`GCG: senior living proposal, ${site}`)}`}>{c.email}</a>}
               {c.src && <a href={c.src} target="_blank" rel="noopener noreferrer" className="xs">Source ↗</a>}
               <button className="linkish xs no-print" onClick={() => copy(c)}>{copied === c.name ? "Copied" : "Copy"}</button>
             </div>

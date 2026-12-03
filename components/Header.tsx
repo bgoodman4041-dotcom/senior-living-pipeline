@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { GcgLogo } from "@/components/BrandLockup";
+import { GCG } from "@/lib/brand";
 
 const NAV = [
   { href: "/", label: "Pipeline" },
@@ -36,8 +38,8 @@ export default function Header() {
   return (
     <header className="header" ref={hdr}>
       <div className="wrap">
-        <Link href="/" className="brand" aria-label="ATCO Senior Living home">
-          <img src="/brand/atco-logo.png" alt="ATCO" className="brand-logo" width="102" height="50" />
+        <Link href="/" className="brand" aria-label={`${GCG.name} Senior Living home`}>
+          <GcgLogo h={46} className="brand-logo" />
           <span className="brand-sub">Senior Living<br />Site Selection</span>
         </Link>
         <button ref={btn} type="button" className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>

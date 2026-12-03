@@ -124,7 +124,7 @@ export default function Home() {
           <div className="section-head">
             <div><div className="eyebrow">Capital deployment</div><h2>How the capital is used</h2>
               <p>Every dollar has a gate, a control and a return. Equity funds pursuit costs first and is committed in full only after approvals; senior loans fund behind it on certified draws. The Excel models show every month and every input.</p></div>
-            <a className="btn" href="/models/ATCO-senior-living-portfolio.xlsx" download>Portfolio model (.xlsx)</a>
+            <a className="btn" href="/models/GCG-senior-living-portfolio.xlsx" download>Portfolio model (.xlsx)</a>
           </div>
           <PortfolioDeployment shortlist={shortlist} a={assumptions} />
         </div>
@@ -154,7 +154,7 @@ export default function Home() {
                   <td className="num">{pb.like}%</td>
                   <td className="small hide-sm">{fit?.first ?? "—"}</td>
                   <td className="small hide-sm">{g.primary.name}</td>
-                  <td className="small">{shortlist.includes(s) ? <a href={`/memos/ATCO-${s.id}-IC-memo.pdf`} download>PDF</a> : "—"}</td>
+                  <td className="small">{shortlist.includes(s) ? <a href={`/memos/GCG-${s.id}-IC-memo.pdf`} download>PDF</a> : "—"}</td>
                 </tr>); })}</tbody>
           </table></div></div>
           <div className="grid g3">

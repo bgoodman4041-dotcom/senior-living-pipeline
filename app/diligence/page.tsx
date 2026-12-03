@@ -9,7 +9,7 @@ import { waterfall, WF } from "@/lib/waterfall";
 import { pct, usdM, mult, int } from "@/lib/format";
 import studies from "@/data/market-studies.json";
 
-export const metadata: Metadata = { title: "LP diligence", description: "The questions an institutional LP will ask, the public evidence behind each answer, and what still needs ATCO's action." };
+export const metadata: Metadata = { title: "LP diligence", description: "The questions an institutional LP will ask, the public evidence behind each answer, and what still needs GCG's action." };
 
 type Ctl = { owner: string; status: string; path: string; assessed?: string; src: [string, string][] };
 type Rdv = { status: string; text: string; src: [string, string][] };
@@ -29,24 +29,24 @@ export default function Diligence() {
     const best = r.opts.filter((o) => o.available && o.key !== "fee").sort((a, b) => b.down.profit - a.down.profit)[0];
     return { s, r, p, w, best };
   });
-  const score: [string, "Closed" | "Partly closed" | "Needs ATCO", string, string][] = [
+  const score: [string, "Closed" | "Partly closed" | "Needs GCG", string, string][] = [
     ["Are the rents real?", "Partly closed", "Public comp set for every shortlist market. Florham Park and Whippany are inside the Class A range; Montville matches the Morris set but its own market lists far lower (see its market study); Cortlandt and Trumbull were cut to the Class A median; Poughkeepsie was cut 14% and dropped to Pass.", "#rents"],
     ["Is the cost realistic?", "Partly closed", "Six public NJ/NY cost comps. Comps show about 969 SF a unit (Benchmark East Brunswick, the Cortlandt site plan); the model was raised from 828 to about 900 SF a unit on the AL/MC mix (AL 950, MC 800), adding about 7% to all-in cost. A Florham Park GC budget is ready to price.", "#costs"],
-    ["Do you control the land?", "Partly closed", "ATCO develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. Owner of record, deal status and an acquisition path for each site. No site is under contract, LOI or option yet.", "#control"],
+    ["Do you control the land?", "Partly closed", "Great Captain Group (GCG) develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. Owner of record, deal status and an acquisition path for each site. No site is under contract, LOI or option yet.", "#control"],
     ["Is the NJ PILOT real?", "Partly closed", "Florham Park is designated (Res. 20-94). Whippany's approval is for a non-senior plan. Nothing found for Montville.", "#redevelopment"],
     ["What if it goes wrong?", "Closed", "Every site carries each shock alone and combined, plus the structure that keeps it at breakeven and how much cushion is left.", "#cushion"],
-    ["What do LPs actually net?", "Partly closed", `Illustrative waterfall: ${pct(WF.pref, 0)} preferred return, then ${Math.round(WF.lpSplit * 100)}/${Math.round((1 - WF.lpSplit) * 100)}. ATCO to set final terms.`, "#waterfall"],
-    ["Who operates it?", "Needs ATCO", "Lead operator per site, with draft outreach letters and term-sheet outlines (internal). None signed.", "#operators"],
+    ["What do LPs actually net?", "Partly closed", `Illustrative waterfall: ${pct(WF.pref, 0)} preferred return, then ${Math.round(WF.lpSplit * 100)}/${Math.round((1 - WF.lpSplit) * 100)}. GCG to set final terms.`, "#waterfall"],
+    ["Who operates it?", "Needs GCG", "Lead operator per site, with draft outreach letters and term-sheet outlines (internal). None signed.", "#operators"],
     ["Is there a pipeline behind Florham Park?", "Partly closed", "Every other site re-run on the tougher assumptions: none clears with acceptable approval odds. Two new Morris and Somerset pads with approvals in hand (Woodmont Parsippany, Peapack) are partner targets.", "#pipeline"],
-    ["Is there a market study?", "Partly closed", "ATCO internal market studies for all five shortlist sites (PMA, 75+ demand, supply and pipeline, capture, rents, absorption), as PDFs below. They are internal, not third-party: a NIC MAP pull or a commissioned study confirms them before LOI.", "#market-studies"],
+    ["Is there a market study?", "Partly closed", "GCG internal market studies for all five shortlist sites (PMA, 75+ demand, supply and pipeline, capture, rents, absorption), as PDFs below. They are internal, not third-party: a NIC MAP pull or a commissioned study confirms them before LOI.", "#market-studies"],
   ];
-  const tone = { "Closed": "go", "Partly closed": "warn", "Needs ATCO": "bad" } as const;
+  const tone = { "Closed": "go", "Partly closed": "warn", "Needs GCG": "bad" } as const;
   return (
     <section className="section">
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">LP diligence</div><h1 className="page-h1">The questions an LP will ask, answered with evidence</h1>
-          <p>Each answer cites public sources pulled {ev.as_of}. Where the evidence disagreed with the model, the model changed. The items marked Needs ATCO need ATCO action rather than more research.</p>
+          <p>Each answer cites public sources pulled {ev.as_of}. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
         </div></div>
 
         <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t">
@@ -67,14 +67,14 @@ export default function Diligence() {
           <tbody>{(ev.costs.comps as (string | number | null)[][]).map((c) => (
             <tr key={String(c[0])}><td>{c[0]}</td><td className="small">{c[1]}</td><td className="small">{c[2]}</td><td className="num">{c[3] ? `$${int(Math.round(Number(c[3]) / 1000))}K` : "—"}</td><td className="num">{c[4] ?? "—"}</td><td className="xs"><a href={String(c[6])} target="_blank" rel="noopener">{c[5]}</a></td></tr>))}
             {shortlist.filter((s) => s.uw.prototype?.startsWith("C")).slice(0, 1).map((s) => (
-              <tr key="model" className="row-base"><td><b>ATCO model, 114-unit AL/MC pad</b></td><td className="small">78 AL / 36 MC</td><td className="small">All-in incl. land, reserves</td><td className="num"><b>${int(Math.round(s.uw.total_cost / s.uw.units / 1000))}K</b></td><td className="num"><b>{Math.round(s.uw.gsf / s.uw.units)}</b></td><td className="xs">This site</td></tr>))}
+              <tr key="model" className="row-base"><td><b>GCG model, 114-unit AL/MC pad</b></td><td className="small">78 AL / 36 MC</td><td className="small">All-in incl. land, reserves</td><td className="num"><b>${int(Math.round(s.uw.total_cost / s.uw.units / 1000))}K</b></td><td className="num"><b>{Math.round(s.uw.gsf / s.uw.units)}</b></td><td className="xs">This site</td></tr>))}
           </tbody>
         </table></div></div>
         <p className="small">{ev.costs.verdict} Hard-cost benchmarks: {ev.costs.psf.map((p) => `${p[0]} ${p[1]} (${p[2]})`).join("; ")} (<a href={ev.costs.psf_src} target="_blank" rel="noopener">Senior Housing News</a>).</p>
-        <p className="small" style={{ marginBottom: 24 }}><a className="btn" href="/models/ATCO-NJ-04-GC-budget.xlsx" download>Florham Park GC budget outline (.xlsx)</a> CSI-division budget from the model, with blank columns for a GC to price.</p>
+        <p className="small" style={{ marginBottom: 24 }}><a className="btn" href="/models/GCG-NJ-04-GC-budget.xlsx" download>Florham Park GC budget outline (.xlsx)</a> CSI-division budget from the model, with blank columns for a GC to price.</p>
 
         <h2 id="control" className="anchor as-h3">3 · Site control</h2>
-        <p className="small" style={{ marginTop: 0 }}>ATCO develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. The model carries land as a purchase price at closing, and max land is the most ATCO can pay and still clear the floor. No site is under contract, LOI or option yet.</p>
+        <p className="small" style={{ marginTop: 0 }}>GCG develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. The model carries land as a purchase price at closing, and max land is the most GCG can pay and still clear the floor. No site is under contract, LOI or option yet.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th>Owner of record</th><th>Status</th><th>Acquisition path</th></tr></thead>
           <tbody>{Object.entries(control).map(([id, c]) => { const s = sites.find((x) => x.id === id)!; return (
@@ -94,7 +94,7 @@ export default function Diligence() {
           <tbody>{cush.map(({ s, r, best, p }) => (
             <tr key={s.id}><td><a href={`/sites/${s.id}#structuring`} className="site-name">{s.municipality}</a></td>
               <td className="small">{r ? recLabel(r, onHold(s)) : "Entrance-fee campus"}</td>
-              <td className="num">{r ? usdM(r.rec.atcoProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">ATCO fee</div>}</td>
+              <td className="num">{r ? usdM(r.rec.atcoProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
               <td className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
               <td className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit > r.rec.down.profit ? `${best.label}: ${usdM(best.down.profit, 1)} downside profit. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis or a rate-shop-confirmed rent premium are the remaining levers."}</td></tr>))}</tbody>
         </table></div></div>
@@ -108,10 +108,10 @@ export default function Diligence() {
               {w ? <><td className="num">{pct(p.irrLevered, 1)}</td><td className="num"><b>{pct(w.lpIrr, 1)}</b></td><td className="num">{mult(w.lpMultiple)}</td><td className="num">{pct(w.gpIrr, 1)}</td><td className="num">{usdM(w.promote, 2)}</td></>
                 : <td colSpan={5} className="small muted">Entrance-fee campus: returns depend on sponsor structure (see dossier)</td>}</tr>))}</tbody>
         </table></div></div>
-        <p className="small" style={{ marginBottom: 24 }}>Illustrative terms: LP {pct(WF.lpShare, 0)} / GP {pct(1 - WF.lpShare, 0)} of equity, pari passu; {pct(WF.pref, 0)} compounding preferred return; then {Math.round(WF.lpSplit * 100)}% LP / {Math.round((1 - WF.lpSplit) * 100)}% GP. Base case, sale at stabilization. ATCO sets the final terms.</p>
+        <p className="small" style={{ marginBottom: 24 }}>Illustrative terms: LP {pct(WF.lpShare, 0)} / GP {pct(1 - WF.lpShare, 0)} of equity, pari passu; {pct(WF.pref, 0)} compounding preferred return; then {Math.round(WF.lpSplit * 100)}% LP / {Math.round((1 - WF.lpSplit) * 100)}% GP. Base case, sale at stabilization. GCG sets the final terms.</p>
 
         <h2 id="operators" className="anchor as-h3">7 · Operators</h2>
-        <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for Engel Burman, Benchmark / National Development, Sunrise and LCS are prepared for ATCO (internal, not published). None is signed.</p>
+        <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for Engel Burman, Benchmark / National Development, Sunrise and LCS are prepared for GCG (internal, not published). None is signed.</p>
 
         <h2 id="pipeline" className="anchor as-h3">8 · What sits behind the anchor deal</h2>
         <p className="small">{ev.rescreen._note}</p>
@@ -122,7 +122,7 @@ export default function Diligence() {
         </table></div></div>
         <p className="small">{ev.candidates._note}</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
-          <thead><tr><th>New candidate</th><th>Program and status</th><th>Fit</th><th>ATCO&apos;s way in</th></tr></thead>
+          <thead><tr><th>New candidate</th><th>Program and status</th><th>Fit</th><th>GCG&apos;s way in</th></tr></thead>
           <tbody>{(ev.candidates.rows as { name: string; place: string; program: string; status: string; fit: string; route: string; tone: string; src: [string, string][] }[]).map((c) => (
             <tr key={c.name}><td style={{ minWidth: 150 }}><b>{c.name}</b><div className="xs muted">{c.place}</div><span className={`ic-chip ic-${c.tone}`} style={{ marginTop: 4 }}>{c.tone === "go" ? "Pursue as partner" : "Comp only"}</span></td>
               <td className="small">{c.program}. {c.status}<div className="xs muted"><Src s={c.src} /></div></td><td className="small">{c.fit}</td><td className="small">{c.route}</td></tr>))}</tbody>
@@ -131,24 +131,24 @@ export default function Diligence() {
         <p className="small" style={{ marginTop: -12, marginBottom: 24 }}>{ev.candidates.screened_out} <span className="xs muted"><Src s={ev.candidates.screened_src as [string, string][]} /></span></p>
 
         <h2 id="market-studies" className="anchor as-h3">9 · Market studies</h2>
-        <p className="small">ATCO&apos;s own market study for each shortlist site, prepared {studies.as_of}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to ATCO, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
+        <p className="small">GCG&apos;s own market study for each shortlist site, prepared {studies.as_of}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to GCG, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th className="num">75+ qualified households</th><th className="num">AL/MC capture, 10% need</th><th className="num hide-sm">Penetration with project</th><th><span className="sr-only">Study</span></th></tr></thead>
           <tbody>{(studies.order as string[]).map((id) => { const m = (studies.studies as Record<string, { q75: number; base: { capture: number | null }; penetration: number }>)[id]; const s = sites.find((x) => x.id === id)!; return (
             <tr key={id}><td><a href={`/study/${id}`} className="site-name">{s.municipality}</a><div className="xs muted">{id}</div></td><td className="num">{int(m.q75)}</td><td className="num">{m.base.capture === null ? "none unmet" : pct(m.base.capture, 0)}</td><td className="num hide-sm">{pct(m.penetration, 1)}</td>
-              <td className="small"><a href={`/studies/ATCO-${id}-market-study.pdf`} download>PDF</a> · <a href={`/study/${id}`}>View</a></td></tr>); })}</tbody>
+              <td className="small"><a href={`/studies/GCG-${id}-market-study.pdf`} download>PDF</a> · <a href={`/study/${id}`}>View</a></td></tr>); })}</tbody>
         </table></div></div>
 
         <h2 id="gaps" className="anchor as-h3">10 · Still open, and who closes it</h2>
         <div className="card card-pad"><ul className="list-clean small">
-          <li><b>NIC MAP pull or third-party market study</b> to confirm ATCO&apos;s internal studies, starting with Florham Park: property-level occupancy, rents and pipeline. <i>ATCO: buy or commission.</i></li>
-          <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <i>ATCO: send the budget outline.</i></li>
-          <li><b>Site control:</b> LOI, then a fee-simple purchase contract or option, with Garden Homes (Florham Park) and Diversified (Montville). <i>ATCO.</i></li>
-          <li><b>PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. <i>ATCO or land-use counsel.</i></li>
-          <li><b>Operator LOIs:</b> letters are drafted. <i>ATCO: send.</i></li>
-          <li><b>Fund terms:</b> pref, promote, fees and GP commitment. <i>ATCO.</i></li>
-          <li><b>Partner calls:</b> Woodmont (Parsippany approval) and Peapack Senior Living (CN in hand) as JV, equity or GC targets. <i>ATCO.</i></li>
-          <li><b>Track record:</b> ATCO&apos;s senior-housing or comparable ground-up history for the LP deck. <i>ATCO.</i></li>
+          <li><b>NIC MAP pull or third-party market study</b> to confirm GCG&apos;s internal studies, starting with Florham Park: property-level occupancy, rents and pipeline. <i>GCG: buy or commission.</i></li>
+          <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <i>GCG: send the budget outline.</i></li>
+          <li><b>Site control:</b> LOI, then a fee-simple purchase contract or option, with Garden Homes (Florham Park) and Diversified (Montville). <i>GCG.</i></li>
+          <li><b>PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. <i>GCG or land-use counsel.</i></li>
+          <li><b>Operator LOIs:</b> letters are drafted. <i>GCG: send.</i></li>
+          <li><b>Fund terms:</b> pref, promote, fees and GP commitment. <i>GCG.</i></li>
+          <li><b>Partner calls:</b> Woodmont (Parsippany approval) and Peapack Senior Living (CN in hand) as JV, equity or GC targets. <i>GCG.</i></li>
+          <li><b>Track record:</b> GCG&apos;s senior-housing or comparable ground-up history for the LP deck. <i>GCG.</i></li>
         </ul></div>
       </div>
     </section>

@@ -1,6 +1,6 @@
-# ATCO Senior Living · Site Selection
+# Great Captain Group Senior Living · Site Selection
 
-Institutional site-selection website for ATCO's RiverSpring-model senior living pipeline: 44 underwritten sites across NY, NJ and CT, screened against a 6.5% yield-on-cost floor.
+Institutional site-selection website for GCG's RiverSpring-model senior living pipeline: 44 underwritten sites across NY, NJ and CT, screened against a 6.5% yield-on-cost floor.
 
 **Stack:** Next.js 15 (App Router, fully static), TypeScript, MapLibre GL. No API keys, no database, no environment variables.
 
@@ -23,3 +23,7 @@ npm run dev
 
 ## Deploy
 Import the repo at vercel.com/new (framework auto-detected as Next.js). Production deployments are public by default; leave Deployment Protection off for production so anyone with the link can view it.
+
+## Brand
+Great Captain Group is the sponsor and lead brand; ATCO Properties & Management is credited as the affiliate ("In affiliation with ATCO") in the top bar, footer, document feet and Excel footers. Names and logos live in `lib/brand.ts`.
+The Great Captain Group logo in `public/brand/gcg-logo*.svg` is a **placeholder** typographic wordmark (`scripts/gcg_wordmark.py`). To swap in the real one: replace both SVGs, update `GCG.ratio`, run `node scripts/build_brand_png.mjs` (Excel PNG + share image), then rebuild the models and PDFs (`scripts/build_models.py`, `build_gc_budget.py`, `check_models.py`, `build_memos.mjs`, `build_studies.mjs`, `build_brief.mjs`). Old `ATCO-*` download links redirect to the `GCG-*` files (`next.config.mjs`).
