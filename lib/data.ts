@@ -7,7 +7,7 @@ export type TaxKey = "full_tax" | "pilot" | "nonprofit_exempt";
 export const data: any = raw;
 export const sites: any[] = data.sites;
 export const meta = data.meta;
-/** Date of the latest weekly data refresh (data/refresh.json), shown in the top bar. */
+/** Date of the latest monthly data refresh (data/refresh.json), shown in the top bar. */
 export const dataUpdated: string = refresh.updated;
 export const funnel = data.funnel;
 export const assumptions = data.assumptions;

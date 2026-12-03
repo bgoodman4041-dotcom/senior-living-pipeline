@@ -155,7 +155,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                 <span style={{ width: `${(cp.equityCommit / cp.uses.total) * 100}%` }} title="Equity" />
                 <span style={{ width: `${(cp.loanCommit / cp.uses.total) * 100}%` }} title="Construction debt" />
               </div>
-              <div className="cap">{Math.round((cp.equityCommit / cp.uses.total) * 100)}% equity · {Math.round((cp.loanCommit / cp.uses.total) * 100)}% debt · <a href="#capital" className="no-print">how it is deployed ›</a></div>
+              <div className="cap">{Math.round((cp.equityCommit / cp.uses.total) * 100)}% equity · {Math.round((cp.loanCommit / cp.uses.total) * 100)}% debt<span className="no-print"> · <a href="#capital">how it is deployed ›</a></span></div>
             </div>
             <div><div className="label">Total capitalization</div><div className="big">{usdM(cp.uses.total, 1)}</div><div className="cap">{usdK(cp.uses.total / u.units)} per unit · land {usdM(u.land_cost, 1)}</div></div>
             <div><div className="label">Equity required</div><div className="big">{usdM(cp.equityCommit, 1)}</div><div className="cap">LP {usdM(cp.lp, 1)} · GP / GCG {usdM(cp.gp, 1)}</div></div>

@@ -1,5 +1,5 @@
 // Snapshot of nearby places for every site (public/places/<id>.json), so the site maps load instantly.
-// Run weekly (and on demand) by .github/workflows/refresh-places.yml, which commits the files. Vercel builds skip it:
+// Run monthly (and on demand) by .github/workflows/refresh-places.yml, which commits the files. Vercel builds skip it:
 // they deploy the committed snapshots, so a slow public Overpass server can't hold up a deploy, and a site without a
 // snapshot still gets its places live in the browser (Esri, then OpenStreetMap).
 // Best effort: OpenStreetMap (Overpass) first. When the public Overpass servers are down, a site keeps its committed

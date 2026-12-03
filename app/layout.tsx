@@ -59,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="hide-sm hide-md">Senior Living Platform · Data updated {longDate(dataUpdated)}</span>
           </div>
         </div>
+        <div className="print-brand" aria-hidden="true"><img src={GCG.line} alt="" width={192} height={14} /><span>{AFFILIATE}</span></div>
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="footer">
