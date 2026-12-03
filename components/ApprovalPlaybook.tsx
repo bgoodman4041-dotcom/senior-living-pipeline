@@ -29,7 +29,7 @@ function Timeline({ steps, total }: { steps: ReturnType<typeof playbook>["steps"
         <g key={s.t} className="tl-row">
           <title>{`${s.t} · months ${s.start.toFixed(1)}–${s.end.toFixed(1)} · ${s.who}\n${s.d}`}</title>
           <text x={8} y={top + i * row + 18} fontSize="12" fill="#2D2D2D">{i + 1}. {s.t.length > 40 ? s.t.slice(0, 39) + "…" : s.t}</text>
-          <rect x={x(s.start)} y={top + i * row + 6} width={Math.max(4, x(s.end) - x(s.start))} height={16} rx={3} fill={s.gate ? "#0f1d33" : s.parallel ? "#8A5A33" : "#1F4E8C"} opacity={0.9} />
+          <rect x={x(s.start)} y={top + i * row + 6} width={Math.max(4, x(s.end) - x(s.start))} height={16} rx={3} fill={s.gate ? "#0F1D33" : s.parallel ? "#8A5A33" : "#1F4E8C"} />
         </g>
       ))}
     </svg>

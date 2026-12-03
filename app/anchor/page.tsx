@@ -33,7 +33,7 @@ function PlanSvg({ m, acres }: { m: ReturnType<typeof buildMassing>; acres: numb
       {feats.map((f, i) => {
         const pts = f.geometry.coordinates[0].map(xy).map((p: number[]) => p.join(",")).join(" ");
         const k = f.properties.kind, c = f.properties.care;
-        return <polygon key={i} points={pts} fill={k === "building" ? col[c] || "#999" : k === "court" ? "#8A5A33" : "#c9ccd3"} fillOpacity={k === "parking" ? 0.6 : 0.85} stroke="#fff" strokeWidth={0.6} />;
+        return <polygon key={i} points={pts} fill={k === "building" ? col[c] || "#999" : k === "court" ? "#8A5A33" : "#c9ccd3"} fillOpacity={k === "parking" ? 0.6 : 1} stroke="#fff" strokeWidth={0.6} />;
       })}
     </svg>
   );
