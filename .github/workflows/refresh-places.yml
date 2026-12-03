@@ -2,7 +2,7 @@ name: Refresh live data
 
 # Pulls nearby amenities and environmental screening for every site from OpenStreetMap and the state and federal
 # GIS services, then commits the snapshots to the branch it ran on, so the site maps never wait on the public
-# Overpass servers. Each commit to main redeploys Vercel.
+# Overpass servers, and stamps data/refresh.json. Each commit to main redeploys Vercel.
 on:
   schedule:
     - cron: "30 6 * * 1"   # Mondays 06:30 UTC
@@ -34,11 +34,15 @@ jobs:
         run: node --experimental-strip-types --no-warnings scripts/prefetch-places.mjs
       - name: Environmental screening
         run: node scripts/screen-sites.mjs || true
+      - name: Stamp the refresh date
+        # data/refresh.json drives the "Data updated" date in the site's top bar
+        run: |
+          node -e 'const f="data/refresh.json",fs=require("fs"),j=JSON.parse(fs.readFileSync(f));j.updated=new Date().toISOString().slice(0,10);fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")'
       - name: Commit snapshots
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/places data/screening.json
-          git diff --cached --quiet && echo "no changes" || (git commit -m "Refresh nearby places and site screening" && git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH")
+          git add public/places data/screening.json data/refresh.json
+          git diff --cached --quiet && echo "no changes" || (git commit -m "Weekly data refresh: nearby places, site screening" && git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH")

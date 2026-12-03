@@ -9,7 +9,7 @@ import icFlags from "@/data/ic-flags.json";
 import { gcFor } from "@/lib/contractors";
 import { capitalPlan } from "@/lib/capital";
 import { playbook } from "@/lib/playbook";
-import { onHold, sites, shortlist, funnel, meta, HURDLE, TARGET, trackOf, satThumb, assumptions } from "@/lib/data";
+import { onHold, sites, shortlist, funnel, meta, dataUpdated, HURDLE, TARGET, trackOf, satThumb, assumptions } from "@/lib/data";
 import { pct, usdM, usdK, int, longDate } from "@/lib/format";
 
 export default function Home() {
@@ -51,12 +51,12 @@ export default function Home() {
             <div><div className="n">{funnel.sourced}</div><div className="t">Sourced</div><div className="d">NY ≤2 hr · NJ ≤2 hr · CT ≤2.5 hr</div></div>
             <div><div className="n">{funnel.underwritten}</div><div className="t">Underwritten</div><div className="d">Full pro forma, 3 tax structures</div></div>
             <div><div className="n">{funnel.survive}</div><div className="t">Survive</div><div className="d">Pass gates, viable structure</div></div>
-            <div><div className="n" style={{ color: "#c46f0a" }}>{funnel.shortlist}</div><div className="t">Shortlist</div><div className="d">Pursue / Pursue-structured</div></div>
+            <div><div className="n" style={{ color: "#8c6b3a" }}>{funnel.shortlist}</div><div className="t">Shortlist</div><div className="d">Pursue / Pursue-structured</div></div>
           </div>
           <div className="hero-meta meta-light">
             <span>Hurdle <b>{pct(HURDLE, 1)} YOC floor · {pct(TARGET, 1)} target</b></span>
             <span>Drive bands <b>NY {meta.drive_bands_min.NY} · NJ {meta.drive_bands_min.NJ} · CT {meta.drive_bands_min.CT} min</b></span>
-            <span>Data as of <b>{longDate(meta.as_of)}</b></span>
+            <span>Underwriting as of <b>{longDate(meta.as_of)}</b> · data updated <b>{longDate(dataUpdated)}</b></span>
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Home() {
                 <tr key={s.id}>
                   <td className="num">{s.rank}</td>
                   <td style={{ minWidth: 200 }}><a href={`/sites/${s.id}`} className="site-name">{s.name}</a><div className="xs muted">{s.municipality}, {s.state}</div></td>
-                  <td>{ef ? <span className="tag">Entrance fee · {Math.round(s.uw.entrance_fee.coverage * 100)}% coverage</span> : struct}{onHold(s) && <div className="xs" style={{ color: "#8a1a2a", fontWeight: 600 }}>On hold: absorption</div>}</td>
+                  <td>{ef ? <span className="tag">Entrance fee · {Math.round(s.uw.entrance_fee.coverage * 100)}% coverage</span> : struct}{onHold(s) && <div className="xs" style={{ color: "#7a2626", fontWeight: 600 }}>On hold: absorption</div>}</td>
                   <td className="num">{s.uw.units}</td><td className="num">{usdM(s.uw.total_cost)}</td><td className="num">${Math.round(s.uw.total_cost / s.uw.units / 1000)}k</td>
                   <td className="num">{ef ? <span className="muted">n/m</span> : usdM(noi, 2)}</td>
                   <td className="num" style={{ fontWeight: 700, color: !ef && y >= HURDLE ? "var(--pursue)" : "var(--ink-2)" }}>{ef ? <span className="muted">n/m</span> : pct(y)}</td>
@@ -179,7 +179,7 @@ export default function Home() {
                   </div>
                   {(() => { const pb = playbook(s, assumptions); const first = pb.contacts.find((c) => c.group === "Municipal staff"); return (
                     <div className="approve-strip">
-                      <div><span className="xs muted">Town approval</span><b style={{ color: pb.like >= 65 ? "#33772a" : pb.like < 50 ? "#a85a06" : "#2a6ea3" }}>{pb.like}% · {pb.likeBand}</b></div>
+                      <div><span className="xs muted">Town approval</span><b style={{ color: pb.like >= 65 ? "#2f6b4f" : pb.like < 50 ? "#7a5a2b" : "#2f5a8a" }}>{pb.like}% · {pb.likeBand}</b></div>
                       <div className="xs muted">{pb.d.pathLabel} · ~{Math.round(pb.totalMonths)} mo · pursuit {usdK(pb.d.budgetTotal)}</div>
                       {first && <div className="xs muted">First call: <b style={{ color: "var(--ink-2)" }}>{first.name}</b>{first.phone ? ` · ${first.phone}` : ""}</div>}
                     </div>); })()}

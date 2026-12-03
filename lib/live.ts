@@ -95,12 +95,12 @@ export async function fetchParcels(src: ParcelSource, lon: number, lat: number, 
 export type Cat = "hospital" | "medical" | "grocery" | "retail" | "transit" | "senior" | "civic";
 export const CATS: { key: Cat; label: string; color: string; radiusMi: number }[] = [
   { key: "hospital", label: "Hospitals", color: "#D0433A", radiusMi: 10 },
-  { key: "transit", label: "Rail & transit", color: "#2F64C8", radiusMi: 10 },
+  { key: "transit", label: "Rail & transit", color: "#3D628F", radiusMi: 10 },
   { key: "grocery", label: "Grocery", color: "#2E8B57", radiusMi: 3 },
-  { key: "medical", label: "Clinics, doctors & pharmacy", color: "#E08A1E", radiusMi: 3 },
-  { key: "senior", label: "Senior living & nursing (competitors)", color: "#7A4FC0", radiusMi: 5 },
+  { key: "medical", label: "Clinics, doctors & pharmacy", color: "#A3804A", radiusMi: 3 },
+  { key: "senior", label: "Senior living & nursing (competitors)", color: "#4A6B93", radiusMi: 5 },
   { key: "retail", label: "Retail, dining & banks", color: "#0E9AA7", radiusMi: 1 },
-  { key: "civic", label: "Parks, worship & civic", color: "#B5387F", radiusMi: 1.5 },
+  { key: "civic", label: "Parks, worship & civic", color: "#8C6B3A", radiusMi: 1.5 },
 ];
 export const CAT_COLOR = Object.fromEntries(CATS.map((c) => [c.key, c.color])) as Record<Cat, string>;
 

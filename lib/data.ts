@@ -1,11 +1,14 @@
 import icFlags from "@/data/ic-flags.json";
 import raw from "@/data/site-data.json";
+import refresh from "@/data/refresh.json";
 
 export type Verdict = "Pursue" | "Pursue-structured" | "Watch" | "Pass";
 export type TaxKey = "full_tax" | "pilot" | "nonprofit_exempt";
 export const data: any = raw;
 export const sites: any[] = data.sites;
 export const meta = data.meta;
+/** Date of the latest weekly data refresh (data/refresh.json), shown in the top bar. */
+export const dataUpdated: string = refresh.updated;
 export const funnel = data.funnel;
 export const assumptions = data.assumptions;
 export const markets: any[] = data.markets;
@@ -16,9 +19,9 @@ export const TARGET = 0.075; // business-plan target for owned rentals (recommen
 
 export const VERDICTS: Verdict[] = ["Pursue", "Pursue-structured", "Watch", "Pass"];
 export const VERDICT_COLOR: Record<Verdict, string> = {
-  Pursue: "#33772a",
-  "Pursue-structured": "#3079B3",
-  Watch: "#F7901E",
+  Pursue: "#2f6b4f",
+  "Pursue-structured": "#2F5A8A",
+  Watch: "#B08D57",
   Pass: "#A3A3A3",
 };
 export const TAX_LABEL: Record<TaxKey, string> = { full_tax: "Fully taxed", pilot: "PILOT", nonprofit_exempt: "Nonprofit" };

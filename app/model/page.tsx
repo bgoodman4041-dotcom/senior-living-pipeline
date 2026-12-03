@@ -49,7 +49,7 @@ export default function Model() {
         <div className="grid g2">
           {RS.map(([t, d, src], i) => (
             <div key={t} className="card card-pad" style={{ display: "flex", gap: 14 }}>
-              <span style={{ fontFamily: "var(--sans)", fontSize: 28, color: "var(--atco-purple)", fontWeight: 300, lineHeight: 1 }}>{i + 1}</span>
+              <span style={{ fontFamily: "var(--sans)", fontSize: 28, color: "var(--brand-navy)", fontWeight: 300, lineHeight: 1 }}>{i + 1}</span>
               <div><h3 style={{ fontSize: 15, letterSpacing: ".05em", marginBottom: 6 }}>{t}</h3><p className="small" style={{ margin: 0, color: "var(--ink-2)" }}>{d}</p>
                 <div className="xs muted" style={{ marginTop: 6 }}>{src.map(([l, u], k) => <span key={u}>{k ? "; " : ""}<a href={u} target="_blank" rel="noopener">{l}</a></span>)}</div></div>
             </div>

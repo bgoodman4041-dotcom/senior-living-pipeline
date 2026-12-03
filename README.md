@@ -25,5 +25,10 @@ npm run dev
 Import the repo at vercel.com/new (framework auto-detected as Next.js). Production deployments are public by default; leave Deployment Protection off for production so anyone with the link can view it.
 
 ## Brand
-Great Captain Group is the sponsor and lead brand; ATCO Properties & Management is credited as the affiliate ("In affiliation with ATCO") in the top bar, footer, document feet and Excel footers. Names and logos live in `lib/brand.ts`.
+Great Captain Group is the sponsor and lead brand; ATCO is credited as the affiliate ("In affiliation with ATCO Properties") in the top bar, footer, document feet and Excel footers. Names and logos live in `lib/brand.ts`.
 The Great Captain Group logo in `public/brand/gcg-logo*.svg` is a **placeholder** typographic wordmark (`scripts/gcg_wordmark.py`). To swap in the real one: replace both SVGs, update `GCG.ratio`, run `node scripts/build_brand_png.mjs` (Excel PNG + share image), then rebuild the models and PDFs (`scripts/build_models.py`, `build_gc_budget.py`, `check_models.py`, `build_memos.mjs`, `build_studies.mjs`, `build_brief.mjs`). Old `ATCO-*` download links redirect to the `GCG-*` files (`next.config.mjs`).
+
+## Weekly data refresh
+- The "Refresh live data" GitHub Action (Mondays 06:30 UTC) refreshes nearby places and environmental screening and stamps `data/refresh.json`, which drives "Data updated" in the top bar.
+- A weekly scheduled Claude task (Mondays, early afternoon ET) adds sourced market news to `data/news.json`, checks for new competing supply near the shortlist, stamps `data/refresh.json` and pushes to main when tests pass. Anything that would change underwriting inputs goes to a PR instead.
+- Underwriting inputs keep their own date (`meta.as_of` in `data/site-data.json`).

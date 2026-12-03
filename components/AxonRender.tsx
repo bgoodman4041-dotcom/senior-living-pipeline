@@ -30,7 +30,7 @@ export default function AxonRender({ lat, lon, lines, gsfPerUnit, acres, parking
   const pad = 16;
   const G: P3[] = [[minX - pad, minY - pad, 0], [maxX + pad, minY - pad, 0], [maxX + pad, maxY + pad, 0], [minX - pad, maxY + pad, 0]];
   let n = 0;
-  const ground: ReactElement[] = [<polygon key="g" points={pts(G)} fill="#8fb276" />];
+  const ground: ReactElement[] = [<polygon key="g" points={pts(G)} fill="#8fa898" />];
   // ground features: parking (with stripes) and courtyards
   for (const f of feats) {
     const ring = (f.geometry.coordinates[0] as number[][]).map(toM);
@@ -42,7 +42,7 @@ export default function AxonRender({ lat, lon, lines, gsfPerUnit, acres, parking
         for (const [ya, yb] of [[y0 + 1, y0 + 5.5], [y1 - 5.5, y1 - 1]]) if (yb - ya > 0 && y1 - y0 > 12) ground.push(<polyline key={`st${n++}`} points={pts([[x, ya, 0.1], [x, yb, 0.1]])} stroke="#e9e9e4" strokeWidth={0.25} fill="none" />);
       }
     } else if (f.properties.kind === "court") {
-      ground.push(<polygon key={`ct${n++}`} points={pts(ring.map(([x, y]) => [x, y, 0.05] as P3))} fill="#a9c58f" />);
+      ground.push(<polygon key={`ct${n++}`} points={pts(ring.map(([x, y]) => [x, y, 0.05] as P3))} fill="#a7bbae" />);
       const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
       ground.push(<polygon key={`pa${n++}`} points={pts([[cx - 6, cy - 6, 0.1], [cx + 6, cy - 6, 0.1], [cx + 6, cy + 6, 0.1], [cx - 6, cy + 6, 0.1]])} fill="#e3d9c6" />);
@@ -63,7 +63,7 @@ export default function AxonRender({ lat, lon, lines, gsfPerUnit, acres, parking
   function tree(x: number, y: number, r: number, seed: number): Face {
     const h = r * 2.2;
     const [sx, sy] = proj([x, y, h]), [bx, by] = proj([x, y, 0]);
-    const col = ["#4f7a3f", "#5d8a47", "#46703a"][seed % 3];
+    const col = ["#3b6a52", "#4a7a60", "#2f6b4f"][seed % 3];
     return { key: x + y, el: <g key={`t${seed}-${x.toFixed(1)}`}><ellipse cx={bx + r * 0.5} cy={by + 0.6} rx={r * 0.9} ry={r * 0.45} fill="rgba(0,0,0,.16)" /><line x1={bx} y1={by} x2={sx} y2={sy + r * 0.4} stroke="#6b5440" strokeWidth={0.6} /><circle cx={sx} cy={sy} r={r} fill={col} /><circle cx={sx - r * 0.3} cy={sy - r * 0.3} r={r * 0.45} fill="rgba(255,255,255,.12)" /></g> };
   }
   // buildings: walls facing the viewer, windows by floor, roof with parapet
@@ -112,7 +112,7 @@ export default function AxonRender({ lat, lon, lines, gsfPerUnit, acres, parking
   const by0 = Math.min(...corners.map((c) => c[1])) - 8, by1 = Math.max(...corners.map((c) => c[1])) + 4;
   return (
     <svg viewBox={`${bx0.toFixed(0)} ${by0.toFixed(0)} ${(bx1 - bx0).toFixed(0)} ${(by1 - by0).toFixed(0)}`} role="img" aria-label={`Concept rendering of ${title}`} preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "100%", display: "block" }}>
-      <defs><linearGradient id="axsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dfe9f2" /><stop offset="1" stopColor="#f4f1ea" /></linearGradient></defs>
+      <defs><linearGradient id="axsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e3e8ef" /><stop offset="1" stopColor="#f4f1ea" /></linearGradient></defs>
       <rect x={bx0} y={by0} width={bx1 - bx0} height={by1 - by0} fill="url(#axsky)" />
       {ground}
       {rest.map((f) => f.el)}

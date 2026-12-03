@@ -29,7 +29,7 @@ export default function Operators() {
             <div key={p.name} className="card card-pad op-card">
               <div className="op-rank">{p.rank}</div>
               <h3 style={{ marginTop: 0 }}>{p.name}</h3>
-              <div className="small" style={{ color: "var(--atco-purple)", fontWeight: 600, marginBottom: 10 }}>{p.role}</div>
+              <div className="small" style={{ color: "var(--brand-navy)", fontWeight: 600, marginBottom: 10 }}>{p.role}</div>
               <table className="kv small"><tbody>
                 <tr><td>Footprint</td><td>{p.footprint}</td></tr>
                 <tr><td>Product</td><td>{p.product}</td></tr>
