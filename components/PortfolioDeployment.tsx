@@ -1,4 +1,5 @@
 import { capitalPlan } from "@/lib/capital";
+import { CHART, niceTicks, tickM } from "@/lib/chart";
 import { scenarios } from "@/lib/scenarios";
 import { structuring } from "@/lib/structuring";
 import { markets, onHold } from "@/lib/data";
@@ -53,11 +54,12 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
   const owned = st.filter((y) => y.x.rec.key !== "fee");
   const sEq = owned.reduce((acc, y) => acc + y.x.rec.down.equity, 0);
   const sIrr = owned.reduce((acc, y) => acc + y.x.rec.down.equity * y.x.rec.down.irrL, 0) / (sEq || 1);
-  const sProfit = st.reduce((acc, y) => acc + y.x.rec.atcoProfitDown, 0);
+  const sProfit = st.reduce((acc, y) => acc + y.x.rec.sponsorProfitDown, 0);
   const sBreak = st.filter((y) => y.x.rec.ok).length;
 
   const W = 760, H = 220, pl = 58, pr = 12, pt = 12, pb = 30;
-  const max = cumE[months - 1] + cumL[months - 1];
+  const yTicks = niceTicks(cumE[months - 1] + cumL[months - 1]);
+  const max = yTicks[yTicks.length - 1], yStep = yTicks[1] ?? max;
   const x = (m: number) => pl + (m / (months - 1)) * (W - pl - pr);
   const y = (v: number) => pt + (1 - v / max) * (H - pt - pb);
   const line = (arr: number[], add?: number[]) => arr.map((v, m) => `${m ? "L" : "M"}${x(m).toFixed(1)},${y(v + (add ? add[m] : 0)).toFixed(1)}`).join(" ");
@@ -77,16 +79,16 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
         <div className="card card-pad">
           <div className="label" style={{ marginBottom: 8 }}>Cumulative portfolio capital drawn · one closing per quarter in rank order</div>
           <svg viewBox={`0 0 ${W} ${H}`} className="svg-chart" role="img" aria-label="Cumulative portfolio equity and loan draws by month" style={{ width: "100%", height: "auto" }}>
-            {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-              <g key={f}><line x1={pl} x2={W - pr} y1={y(f * max)} y2={y(f * max)} stroke="#e6e6e6" /><text x={pl - 6} y={y(f * max) + 4} textAnchor="end" fontSize="10.5" fill="#6f7779">{usdM(f * max, 0)}</text></g>
+            {yTicks.map((t) => (
+              <g key={t}><line x1={pl} x2={W - pr} y1={y(t)} y2={y(t)} stroke={CHART.grid} /><text x={pl - 6} y={y(t) + 4} textAnchor="end" fontSize="10.5" fill={CHART.axis}>{tickM(t, yStep)}</text></g>
             ))}
-            {years.map((m) => <text key={m} x={x(m)} y={H - 10} textAnchor="middle" fontSize="10.5" fill="#6f7779">Yr {m / 12}</text>)}
-            <path d={loanArea} fill="#0f1d33" opacity="0.85" />
-            <path d={eqArea} fill="#B08D3F" opacity="0.9" />
+            {years.map((m) => <text key={m} x={x(m)} y={H - 10} textAnchor="middle" fontSize="10.5" fill={CHART.axis}>Yr {m / 12}</text>)}
+            <path d={loanArea} fill={CHART.debt} />
+            <path d={eqArea} fill={CHART.equity} stroke={CHART.seam} strokeWidth="1" strokeLinejoin="round" />
           </svg>
           <div className="xs muted" style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 6 }}>
-            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#B08D3F", marginRight: 6 }} />Equity</span>
-            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#0f1d33", marginRight: 6 }} />Senior construction loans</span>
+            <span><span style={{ display: "inline-block", width: 10, height: 10, background: CHART.equity, marginRight: 6 }} />Equity</span>
+            <span><span style={{ display: "inline-block", width: 10, height: 10, background: CHART.debt, marginRight: 6 }} />Senior construction loans</span>
           </div>
         </div>
         <div className="card card-pad">
@@ -141,11 +143,11 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
             <thead><tr><th>Site</th><th>Recommended structure</th><th className="num">Downside profit, as underwritten</th><th className="num">Downside profit, structured</th><th className="hide-sm">Condition</th></tr></thead>
             <tbody>{stAll.map(({ r, x, d, hold }) => hold ? (
               <tr key={r.s.id} style={{ background: "#F3F1EC" }}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td><b>On hold</b> (absorption)<div className="xs muted">Contingency: {x.rec.label}</div></td>
-                <td className="num">{d ? usdM(d.profit, 1) : "—"}</td><td className="num">{usdM(x.rec.atcoProfitDown, 1)}<div className="xs muted">if revived</div></td>
+                <td className="num">{d ? usdM(d.profit, 1) : "—"}</td><td className="num">{usdM(x.rec.sponsorProfitDown, 1)}<div className="xs muted">if revived</div></td>
                 <td className="small hide-sm">Excluded from both totals until a NIC MAP pull shows the demand</td></tr>) : (
               <tr key={r.s.id}><td><a href={`/sites/${r.s.id}#structuring`} className="site-name">{r.s.municipality}</a></td><td>{x.rec.label}</td>
                 <td className="num" style={{ color: (d?.profit ?? 0) < 0 ? "#7e2023" : undefined }}>{d ? usdM(d.profit, 1) : "—"}</td>
-                <td className="num" style={{ fontWeight: 700, color: x.rec.atcoProfitDown < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(x.rec.atcoProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
+                <td className="num" style={{ fontWeight: 700, color: x.rec.sponsorProfitDown < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(x.rec.sponsorProfitDown, 1)}{x.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
                 <td className="small hide-sm">{x.rec.key === "fee" ? "Nonprofit sponsor willing to own it" : x.rec.key.includes("pilot") ? (x.rec.availability || "PILOT") : r.p.struct === "PILOT" ? "Signed PILOT term sheet" : "GMP signed at financial close"}</td></tr>))}</tbody>
           </table></div>
         </div>

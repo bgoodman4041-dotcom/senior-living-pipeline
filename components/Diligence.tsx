@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 const STATES = ["Not started", "In progress", "Done", "Issue"];
 export default function Diligence({ id, items }: { id: string; items: { key: string; item: string; status: string }[] }) {
-  const key = `atco-dd-v1:${id}`;
+  const key = `gcg-dd-v1:${id}`;
+  const legacy = `atco-dd-v1:${id}`; // pre-Dec 2026 key: carry saved checklists over once
   const [st, setSt] = useState<Record<string, string>>({});
-  useEffect(() => { try { setSt(JSON.parse(localStorage.getItem(key) || "{}")); } catch { /* storage blocked */ } }, [key]);
+  useEffect(() => { try { setSt(JSON.parse(localStorage.getItem(key) || localStorage.getItem(legacy) || "{}")); } catch { /* storage blocked */ } }, [key, legacy]);
   const cycle = (k: string, cur: string) => {
     const next = STATES[(STATES.indexOf(cur) + 1) % STATES.length];
     const ns = { ...st, [k]: next };

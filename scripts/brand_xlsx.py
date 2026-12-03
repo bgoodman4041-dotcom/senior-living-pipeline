@@ -1,7 +1,6 @@
 """Great Captain Group brand pass for every downloadable workbook.
 
-Great Captain Group is the lead brand; ATCO Properties is credited as the affiliate in the
-page footer. Row 1 carries GCG's one-line wordmark (public/brand/gcg-logo.png, rendered from GCG's own
+Great Captain Group is the sole brand; its name is in the page footer. Row 1 carries GCG's one-line wordmark (public/brand/gcg-logo.png, rendered from GCG's own
 SVG by scripts/build_brand_png.mjs) over a navy rule with a brass end. Playfair Display and Inter are not
 installed with Office, so workbooks use Arial (the font every Excel install has). Modeling conventions stay: blue inputs, black formulas, yellow key output.
 """
@@ -19,10 +18,9 @@ LOGO = Path(__file__).resolve().parent.parent / "public" / "brand" / "gcg-logo.p
 LOGO_H = 17  # px
 STRIPE_COLS = 18  # the rule spans at most this many columns from B
 BRAND = "Great Captain Group"
-AFFILIATE = "In affiliation with ATCO Properties"
 
 
-def brand(wb, footer: str = f"{BRAND} · {AFFILIATE} · Confidential · Screening model, not an appraisal or offer"):
+def brand(wb, footer: str = f"{BRAND} · Confidential · Screening model, not an appraisal or offer"):
     """Row 1 of every sheet: the Great Captain Group wordmark over a navy rule with a brass end. Rows 2+ are untouched."""
     wb.properties.creator = BRAND
     wb.properties.lastModifiedBy = BRAND

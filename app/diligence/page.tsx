@@ -94,7 +94,7 @@ export default function Diligence() {
           <tbody>{cush.map(({ s, r, best, p }) => (
             <tr key={s.id}><td><a href={`/sites/${s.id}#structuring`} className="site-name">{s.municipality}</a></td>
               <td className="small">{r ? recLabel(r, onHold(s)) : "Entrance-fee campus"}</td>
-              <td className="num">{r ? usdM(r.rec.atcoProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
+              <td className="num">{r ? usdM(r.rec.sponsorProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
               <td className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
               <td className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit > r.rec.down.profit ? `${best.label}: ${usdM(best.down.profit, 1)} downside profit. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis or a rate-shop-confirmed rent premium are the remaining levers."}</td></tr>))}</tbody>
         </table></div></div>

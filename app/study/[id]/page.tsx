@@ -4,8 +4,8 @@ import ms from "@/data/market-studies.json";
 import { siteById } from "@/lib/data";
 import { rentEvidence } from "@/components/RentComps";
 import { pct, int, longDate } from "@/lib/format";
-import { GcgLogo, AtcoAffiliate } from "@/components/BrandLockup";
-import { GCG, AFFILIATE, NOT_AFFILIATED } from "@/lib/brand";
+import { GcgLogo } from "@/components/BrandLockup";
+import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 
 type Run = { demand: number; unmet: number; capture: number | null };
 type Study = (typeof ms.studies)["NJ-04"] & { il: any; local_comps: any; local_comps_src: any; tract: any; occupancy_doh: number | null; with_contingent: Run | null; supply_src_url: string | null };
@@ -202,7 +202,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
 
         <h2>Method, sources and limits</h2>
         <p className="memo-note xs" style={{ marginTop: 0 }}>Demand follows the standard AL/MC method: income-qualified 75+ households × share needing help with daily living ÷ share of move-ins from the PMA, less existing and pipeline competitive units (see /method). National context: NIC MAP reports senior housing occupancy above 90% in 3Q26 and the fewest units under construction since 2012; CBRE&apos;s H1 2026 survey puts Class A AL cap rates at 6.5% and says new development needs rents 15–20% above market. <b>NIC MAP PMA data (property-level occupancy, rents and pipeline) is not available to GCG</b>; occupancy above comes from New York State DOH filings where they exist. CoStar was not used. Census API access was not available, so 75+ counts outside Florham Park are estimates calibrated to Florham Park&apos;s tract data. Every [est.] figure should be replaced by a NIC MAP pull or a third-party study before LOI. {NOT_AFFILIATED.replace(/\.$/, "")}; RiverSpring is referenced only as the inspiration for the program.</p>
-        <footer className="memo-foot"><span>{GCG.name} · Internal market study for screening, not a third-party study, appraisal, offer or investment advice. Site dossier: senior-living-pipeline-1cia.vercel.app/sites/{id} · IC memo: /memos/GCG-{id}-IC-memo.pdf</span><AtcoAffiliate h={18} className="foot-affiliate" /></footer>
+        <footer className="memo-foot"><span>{GCG.name} · Internal market study for screening, not a third-party study, appraisal, offer or investment advice. Site dossier: senior-living-pipeline-1cia.vercel.app/sites/{id} · IC memo: /memos/GCG-{id}-IC-memo.pdf</span></footer>
       </article>
     </div>
   );

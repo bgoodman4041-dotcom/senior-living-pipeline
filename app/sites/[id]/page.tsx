@@ -473,7 +473,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
             <div className="card card-pad">
               <div className="label">GCG&apos;s role in construction</div>
               <div className={`gc-mode gc-${gcr.mode}`}>{gcr.mode === "self" ? "GCG self-performs" : gcr.mode === "jv" ? "GCG builds alongside a partner" : "Third-party GC, GCG as owner's rep"}</div>
-              <p className="small">{gcr.atco}</p>
+              <p className="small">{gcr.role}</p>
               <table className="kv small"><tbody>
                 <tr><td>Construction contract (hard, site work, contingency)</td><td className="tnum"><b>{usdM(u.hard + u.site_work + u.contingency, 1)}</b></td></tr>
                 <tr><td>Per unit</td><td className="tnum"><b>{usdK((u.hard + u.site_work + u.contingency) / u.units)}</b></td></tr>

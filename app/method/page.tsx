@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { assumptions as a, meta, HURDLE, TARGET } from "@/lib/data";
 import { pct } from "@/lib/format";
 import { readDoc, section, numbered, Inline, parseTable } from "@/lib/md";
-import { CAP } from "@/lib/capital";
-import { GCG, AFFILIATE } from "@/lib/brand";
+import { CAP, permRate } from "@/lib/capital";
+import { GCG } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Methodology", description: "Gates, approval rubric, rent-support and need scoring, max-land and breakeven formulas, verdict rules and data gaps." };
 
@@ -18,7 +18,7 @@ export default function Method() {
     ["Growth to sale", `${pct(CAP.trend, 0)} a year on rent and expense`, "[I] in line with recent AL rate increases"],
     ["Sale costs", pct(CAP.saleCostPct, 0), "[I]"],
     ["Equity split", `LP ${pct(CAP.lpShare, 0)} / GP ${pct(1 - CAP.lpShare, 0)}`, "[I] typical programmatic JV"],
-    ["Permanent take-out", `${pct(CAP.permDebtYield, 0)} debt yield, ${pct(CAP.permMaxLtv, 0)} LTV, ${pct(CAP.permRate, 1)}, ${CAP.permAmortYears}-yr amortization`, "[I] HUD 232 style"],
+    ["Permanent take-out", `HUD 232/223(f): ${pct(CAP.permNoteRate, 2)} note rate + ${pct(CAP.permMip, 2)} annual MIP = ${pct(permRate(), 2)} all-in, ${CAP.permAmortYears}-yr amortization; loan is the lesser of ${CAP.permMinDscr.toFixed(2)}x DSCR and ${pct(CAP.permMaxLtv, 0)} LTV; ${pct(CAP.permUpfrontMip, 0)} upfront MIP out of proceeds`, "Conservative case, Dec 2026: HUD 232 market rates 5.99–6.59% plus up to 65 bps MIP (clscre.com, Dec 2026); 1.45x minimum DSCR for assisted living and 80% max LTV (HUD 232/223(f) program terms, Regions Bank)"],
     ["Entrance-fee IL monthly fee", `${pct(CAP.efMonthlyPct, 0)} of the rental IL rate`, "[I] life-plan contracts"],
   ];
   const gaps = numbered(section(readDoc("research/market-demand.md"), "9. Next steps"));
@@ -105,7 +105,7 @@ export default function Method() {
         <section className="section anchor" id="disclaimer">
           <div className="card card-pad prose" style={{ borderLeft: "4px solid var(--brand-navy)" }}>
             <h3>Important notice</h3>
-            <p className="small">This site and the linked Excel models are a screening tool prepared by {GCG.name}, {AFFILIATE.charAt(0).toLowerCase() + AFFILIATE.slice(1)}, for internal discussion with prospective partners. They are not an offer to sell or a solicitation of an offer to buy any security or interest, and they are not investment, tax, legal or accounting advice. Figures are model outputs built on stated assumptions, many of them calibrated estimates marked [I]; they are not appraisals, market studies, bids or guarantees of future results. Rents, costs, taxes, absorption, entitlement odds and returns will differ from what is shown, possibly materially. Site information comes from public records, news reports and third-party data believed reliable but not independently verified; neither Great Captain Group nor ATCO has an agreement with any landowner, operator or contractor named unless stated. Verify every figure before relying on it.</p>
+            <p className="small">This site and the linked Excel models are a screening tool prepared by {GCG.name} for internal discussion with prospective partners. They are not an offer to sell or a solicitation of an offer to buy any security or interest, and they are not investment, tax, legal or accounting advice. Figures are model outputs built on stated assumptions, many of them calibrated estimates marked [I]; they are not appraisals, market studies, bids or guarantees of future results. Rents, costs, taxes, absorption, entitlement odds and returns will differ from what is shown, possibly materially. Site information comes from public records, news reports and third-party data believed reliable but not independently verified; {GCG.name} has no agreement with any landowner, operator or contractor named unless stated. Verify every figure before relying on it.</p>
           </div>
         </section>
       </div>

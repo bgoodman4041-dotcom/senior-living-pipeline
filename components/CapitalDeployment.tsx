@@ -1,12 +1,14 @@
-import { capitalPlan, quarterly, CAP } from "@/lib/capital";
+import { capitalPlan, quarterly, CAP, permRate } from "@/lib/capital";
 import { pct, usdM, usdK, mult } from "@/lib/format";
+import { CHART, niceTicks, tickM } from "@/lib/chart";
 
-const C = { equity: "#B08D3F", loan: "#0f1d33", pre: "#f1efe9", build: "#f1efe9", lease: "#eaf0f8" };
+const C = { equity: CHART.equity, loan: CHART.debt, pre: "#f1efe9", build: "#f1efe9", lease: "#eaf0f8" };
 
 function DrawChart({ plan }: { plan: ReturnType<typeof capitalPlan> }) {
   const q = quarterly(plan.months);
   const W = 760, H = 230, pl = 56, pr = 12, pt = 14, pb = 34;
-  const max = plan.uses.total;
+  const ticks = niceTicks(plan.uses.total, 5);
+  const max = ticks[ticks.length - 1], step = ticks[1] ?? max;
   const x = (i: number) => pl + (i / Math.max(1, q.length - 1)) * (W - pl - pr);
   const y = (v: number) => pt + (1 - v / max) * (H - pt - pb);
   const eqPath = q.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d.cumEquity).toFixed(1)}`).join(" ");
@@ -19,7 +21,6 @@ function DrawChart({ plan }: { plan: ReturnType<typeof capitalPlan> }) {
     { from: plan.P, to: plan.P + plan.B, fill: C.build, label: "Construction" },
     { from: plan.P + plan.B, to: plan.N, fill: C.lease, label: "Lease-up" },
   ];
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="svg-chart" role="img" aria-label="Cumulative capital drawn by quarter, equity then senior loan" style={{ width: "100%", height: "auto" }}>
       {bands.map((b) => (
@@ -30,12 +31,12 @@ function DrawChart({ plan }: { plan: ReturnType<typeof capitalPlan> }) {
       ))}
       {ticks.map((t) => (
         <g key={t}>
-          <line x1={pl} x2={W - pr} y1={y(t)} y2={y(t)} stroke="#e6e6e6" />
-          <text x={pl - 6} y={y(t) + 4} textAnchor="end" fontSize="10.5" fill="#6f7779">{usdM(t, 0)}</text>
+          <line x1={pl} x2={W - pr} y1={y(t)} y2={y(t)} stroke={CHART.grid} />
+          <text x={pl - 6} y={y(t) + 4} textAnchor="end" fontSize="10.5" fill={CHART.axis}>{tickM(t, step)}</text>
         </g>
       ))}
-      <path d={loanArea} fill={C.loan} opacity="0.85" />
-      <path d={`${eqPath} ${base}`} fill={C.equity} opacity="0.9" />
+      <path d={loanArea} fill={C.loan} />
+      <path d={`${eqPath} ${base}`} fill={C.equity} stroke={CHART.seam} strokeWidth="1" strokeLinejoin="round" />
       <line x1={qx(plan.P)} x2={qx(plan.P)} y1={pt} y2={H - pb} stroke="#2D2D2D" strokeDasharray="3 3" />
       <text x={qx(plan.P) + 4} y={pt + 12} fontSize="10.5" fill="#2D2D2D">Financial close</text>
     </svg>
@@ -159,7 +160,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           <ul className="list-clean small">
             <li><b>Land cushion</b> {usdM(p.landCushion, 1)}: max land at {pct(a.hurdle_yoc, 1)} is {usdM(p.maxLand, 1)} against a {usdM(u.land_cost, 1)} basis.</li>
             <li><b>Stress:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
-            <li><b>Take-out:</b> HUD 232-style perm at a {pct(CAP.permDebtYield, 0)} debt yield, {mult(p.perm.dscr)} DSCR, returns {usdM(Math.max(0, p.perm.cashOut), 1)} of equity at refinance.</li>
+            <li><b>Take-out:</b> HUD 232/223(f) perm of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV); {p.perm.cashOut >= 0 ? <>returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, so the hold case needs that much more equity at refinance.</>}</li>
             <li><b>Investors get</b> a quarterly report (budget vs actual, draw log, schedule, occupancy, rate, labor %) and annual audited financials.</li>
           </ul>
         </div>

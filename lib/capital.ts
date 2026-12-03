@@ -12,7 +12,10 @@ export const CAP = {
   saleCostPct: 0.02,
   trend: 0.03,                     // annual rent and expense growth from underwriting date to sale (NOI grows at the same rate)
   lpShare: 0.9,                    // LP / GP equity split
-  permDebtYield: 0.1, permMaxLtv: 0.75, permRate: 0.06, permAmortYears: 35, // HUD 232 style take-out
+  // HUD 232/223(f) take-out, conservative case (Dec 2026): note rate 5.95% (market 5.99-6.59%) plus 0.65% annual MIP
+  // = 6.60% all-in; loan is the lesser of 1.45x DSCR (HUD's AL minimum) and 75% LTV (HUD allows 80%);
+  // 1% upfront MIP comes out of refinance proceeds.
+  permNoteRate: 0.0595, permMip: 0.0065, permMinDscr: 1.45, permMaxLtv: 0.75, permAmortYears: 35, permUpfrontMip: 0.01,
   retainagePct: 0.1,
   coRepThreshold: 250000,          // change orders above this need investment-committee sign-off
   efMonthlyPct: 0.7,               // entrance-fee contracts: IL monthly service fee as a share of the rental IL rate
@@ -107,10 +110,10 @@ export function capitalPlan(s: any, a: any, structOverride?: Struct) {
   const irrU = annualize(irr(unlev)), irrL = annualize(irr(lev));
   const equityMultiple = (netSale - cL) / equityCommit;
   // hold: HUD 232-style take-out
-  const permLoan = Math.min(noiTrended / CAP.permDebtYield, value * CAP.permMaxLtv);
-  const mr = CAP.permRate / 12, np = CAP.permAmortYears * 12;
-  const permDs = (permLoan * mr / (1 - Math.pow(1 + mr, -np))) * 12;
-  const cashOut = permLoan - cL;
+  const permConst = permConstant();
+  const permLoan = Math.min(noiTrended / (CAP.permMinDscr * permConst), value * CAP.permMaxLtv);
+  const permDs = permLoan * permConst;
+  const cashOut = permLoan * (1 - CAP.permUpfrontMip) - cL;
   const equityLeft = equityCommit - cashOut;
   // entrance-fee case (life-plan campuses): first-generation IL fees arrive as units fill during lease-up and
   // retire the construction loan first; IL monthly service fees run at efMonthlyPct of the rental rate.
@@ -142,11 +145,19 @@ export function capitalPlan(s: any, a: any, structOverride?: Struct) {
     gates, atRiskPreEntitlement, value, netSale, profit: netSale - total, profitOnCost: (netSale - total) / total,
     yoc: noi / total, irrUnlevered: irrU, irrLevered: irrL, equityMultiple,
     noiPerEquityDollar: noiTrended / equityCommit, valuePerDollar: value / total,
-    perm: { loan: permLoan, ds: permDs, dscr: noiTrended / permDs, cashOut, equityLeft, cashYield: equityLeft > 0 ? (noiTrended - permDs) / equityLeft : null },
+    perm: { loan: permLoan, ds: permDs, ltv: permLoan / value, binding: (permLoan < value * CAP.permMaxLtv - 1 ? "DSCR" : "LTV") as "DSCR" | "LTV", upfrontMip: permLoan * CAP.permUpfrontMip, dscr: noiTrended / permDs, cashOut, equityLeft, cashYield: equityLeft > 0 ? (noiTrended - permDs) / equityLeft : null },
     noiTrended, yocTrended: noiTrended / total,
     peakEquityMonth: months.find((x) => x.cumEquity >= equityCommit - 1)?.m ?? N,
     maxLand: u.max_land, landCushion: u.land_cushion,
   };
+}
+
+/** All-in HUD rate (note rate + annual MIP). */
+export const permRate = () => CAP.permNoteRate + CAP.permMip;
+/** Annual debt service per $1 of perm loan at the all-in rate, fully amortizing monthly. */
+export function permConstant(): number {
+  const mr = permRate() / 12, np = CAP.permAmortYears * 12;
+  return (mr / (1 - Math.pow(1 + mr, -np))) * 12;
 }
 
 export function irr(cf: number[]): number {

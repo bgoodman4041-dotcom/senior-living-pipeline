@@ -1,4 +1,4 @@
-// Brand: Great Captain Group is the sponsor and lead brand; ATCO Properties appears as an affiliate ("In affiliation with ATCO Properties", Ben 2026-12-03).
+// Brand: Great Captain Group is the sole sponsor and brand (Ben, 2026-12-03); no other company is credited.
 // Every brand name and logo on the site and in the downloads reads from here.
 //
 // Logo and palette are Great Captain Group's own, copied from its company website (repo
@@ -28,14 +28,5 @@ export const GCG = {
   ocean: "#1F4E8C",
 } as const;
 
-export const ATCO = {
-  name: "ATCO Properties",
-  short: "ATCO",
-  logo: "/brand/atco-logo.png",
-  ratio: 655 / 322,
-} as const;
-
-/** How ATCO is credited wherever it appears. */
-export const AFFILIATE = `In affiliation with ${ATCO.name}`;
 /** Required wherever RiverSpring is named. */
 export const NOT_AFFILIATED = `${GCG.name} is not affiliated with RiverSpring Living.`;

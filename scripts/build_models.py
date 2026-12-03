@@ -1,7 +1,7 @@
 """
 Build the downloadable Excel pro formas: one workbook per site plus a portfolio workbook.
 
-Layout follows the 106 Court pro forma format (from ATCO): a One Page Summary with sources and
+Layout follows the 106 Court pro forma format: a One Page Summary with sources and
 uses, income, opex, NOIStruct, yield on cost, value, profit and IRRs; supporting tabs for the
 program, a monthly capital deployment schedule and a 10-year hold. Inputs are blue,
 everything else is a live formula. Logic mirrors lib/underwrite.ts and lib/capital.ts;
@@ -32,8 +32,8 @@ A = D["assumptions"]
 
 # Capital deployment parameters: keep in step with lib/capital.ts (CAP)
 CAP = dict(predev=9, build={"A": 30, "B": 24, "C": 20}, leaseup={"A": 24, "B": 20, "C": 18}, deposit=0.05,
-           predev_soft=0.35, ffe_months=3, sale_cost=0.02, lp_share=0.9, perm_dy=0.10, perm_ltv=0.75,
-           perm_rate=0.06, perm_amort=35, trend=0.03, retainage=0.10, co_threshold=250000)
+           predev_soft=0.35, ffe_months=3, sale_cost=0.02, lp_share=0.9, perm_ltv=0.75, perm_min_dscr=1.45,
+           perm_note=0.0595, perm_mip=0.0065, perm_upfront_mip=0.01, perm_amort=35, trend=0.03, retainage=0.10, co_threshold=250000)
 MAXM = 96  # months 0..96 cover the longest schedule (9 + 30 + 48-month lease-up)
 
 # ---------- styles (106 Court layout in Great Captain Group dress: Arial, navy headers, blue inputs, yellow key output) ----------
@@ -317,12 +317,14 @@ def build_site(s):
 
     # Perm loan (HUD 232 style take-out), as in 106 Court
     S.header("B61", "D61", "Perm Loan Assumptions (hold case)")
-    perm = [("Debt yield", CAP["perm_dy"], PCT1, "PermDY", True), ("Max LTV", CAP["perm_ltv"], PCT1, "PermLTV", True),
-            ("Rate", CAP["perm_rate"], PCT, "PermRate", True), ("Amortization (years)", CAP["perm_amort"], NUM, "PermAmort", True),
-            ("Loan amount", "=MIN(NOITrended/PermDY,NOITrended/ExitCap*PermLTV)", USD, "PermLoan", False),
-            ("Debt service (annual)", "=-PMT(PermRate/12,PermAmort*12,PermLoan)*12", USD, "PermDS", False),
+    perm = [("Min DSCR (HUD 232, assisted living)", CAP["perm_min_dscr"], X, "PermMinDSCR", True), ("Max LTV (HUD allows 80%)", CAP["perm_ltv"], PCT1, "PermLTV", True),
+            ("Note rate", CAP["perm_note"], PCT, "PermNote", True), ("Annual MIP", CAP["perm_mip"], PCT, "PermMIP", True),
+            ("All-in rate (note + MIP)", "=PermNote+PermMIP", PCT, "PermRate", False), ("Amortization (years)", CAP["perm_amort"], NUM, "PermAmort", True),
+            ("Loan amount (lesser of DSCR and LTV)", "=MIN(NOITrended/PermMinDSCR/(-PMT(PermRate/12,PermAmort*12,1)*12),NOITrended/ExitCap*PermLTV)", USD, "PermLoan", False),
+            ("Debt service (annual, incl. MIP)", "=-PMT(PermRate/12,PermAmort*12,PermLoan)*12", USD, "PermDS", False),
             ("DSCR", "=NOITrended/PermDS", X, None, False),
-            ("Refi proceeds (cash out)", "=PermLoan-LoanAtSale", USD, "CashOut", False),
+            ("Upfront MIP (paid from proceeds)", CAP["perm_upfront_mip"], PCT1, "PermUpMIP", True),
+            ("Refi proceeds (cash out)", "=PermLoan*(1-PermUpMIP)-LoanAtSale", USD, "CashOut", False),
             ("Remaining equity", "=EquityCommit-CashOut", USD, "EquityLeft", False),
             ("Cash yield on remaining equity", "=IF(EquityLeft>0,(NOITrended-PermDS)/EquityLeft,\"n/m\")", PCT1, None, False)]
     for i, (lab, v, fmt, nm, is_in) in enumerate(perm):

@@ -4,7 +4,7 @@ const d = JSON.parse(readFileSync(new URL("../data/site-data.json", import.meta.
 const out: Record<string, any> = {};
 for (const s of d.sites) {
   const c = capitalPlan(s, d.assumptions);
-  out[s.id] = { struct: c.struct, noi: c.noi, total: c.uses.total, yoc: c.yoc, irrU: c.irrUnlevered, irrL: c.irrLevered, em: c.equityMultiple, poc: c.profitOnCost, loan: c.loanCommit, equity: c.equityCommit, atRisk: c.atRiskPreEntitlement, N: c.N, cumLoan: c.months.at(-1)!.cumLoan, permDscr: c.perm.dscr, cashYield: c.perm.cashYield };
+  out[s.id] = { struct: c.struct, noi: c.noi, total: c.uses.total, yoc: c.yoc, irrU: c.irrUnlevered, irrL: c.irrLevered, em: c.equityMultiple, poc: c.profitOnCost, loan: c.loanCommit, equity: c.equityCommit, atRisk: c.atRiskPreEntitlement, N: c.N, cumLoan: c.months.at(-1)!.cumLoan, permDscr: c.perm.dscr, permLoan: c.perm.loan, cashOut: c.perm.cashOut, cashYield: c.perm.cashYield };
 }
 const target = process.argv[2];
 if (target) writeFileSync(target, JSON.stringify(out, null, 1));
