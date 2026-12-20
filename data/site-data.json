@@ -1449,7 +1449,7 @@
    "est_land_value": "",
    "land_note": "Developer-controlled (VS Construction); AL pad ~6 of 28 ac",
    "deal_route": "Buy AL pad or JV with VS Construction",
-   "entitlement_status": "In Planning Board review; hearing adjourned to 6/2026 (stormwater, fire access); NYSDOT work required",
+   "entitlement_status": "In Planning Board review; hearing adjourned to 6/2026 (stormwater, fire access); NYSDOT work required (as of Jun 2026; Planning Board minutes since then not yet checked)",
    "approval_case": "Town created MOD unanimously (2023) to encourage AL/IL/SNF across from NYP Hudson Valley Hospital; grew out of Envision Cortlandt plan",
    "opposition_risk": "Low-Medium (technical, not use)",
    "next_step": "Get PB outcome; approach VS Construction",
@@ -1657,10 +1657,10 @@
    "est_land_value": "15800000",
    "land_note": "Est. ~$75k per entitled IL/AL unit (Paramus $57k/unit 55+ apt comp; Oceanside AL $89k/unit)",
    "deal_route": "Buy entitlement or JV with owner (George Comfort & Sons)",
-   "entitlement_status": "Rezoned + site plan approved: 126 IL / 85 AL / 20 townhomes; village page 'Awaiting Construction'",
+   "entitlement_status": "Rezoned + site plan approved: 126 IL / 85 AL / 20 townhomes; village page 'Awaiting Construction'; Sunrise Senior Living became contract vendee to buy the project, with approvals extended to Sept. 15, 2025 (Westfair, Jan 2, 2025) [Verified]; whether they were extended again or Sunrise closed is unverified as of Dec 2026",
    "approval_case": "Already entitled after ~5-yr process; village is now reviewing Erickson's 834-unit senior PUD, so senior use is accepted",
    "opposition_risk": "Low",
-   "next_step": "Call owner: construction timing, JV/sale appetite, approval expiry",
+   "next_step": "Confirm with the Village of Rye Brook whether approvals were extended past Sept. 15, 2025 and whether Sunrise closed; then call owner on JV/sale appetite",
    "uw": {
     "prototype": "B*",
     "prototype_name": "Site program (Rental IL/AL/MC community scale)",
@@ -1751,6 +1751,7 @@
    "research": {
     "sources": [
      "https://ryebrookny.gov/900-king-street",
+     "https://westfaironline.com/?p=188939",
      "https://westfaironline.com/145622/groundbreaking-expected-for-rye-brook-senior-project",
      "https://westfaironline.com/94495/senior-housing-planned-for-rye-brook-office-building-campus/"
     ],
