@@ -99,7 +99,7 @@ export default function OverviewMap({ sites, legend, yocLabel }: { sites: MapSit
   return (
     <div className="map-shell">
       <div ref={el} className="map" />
-      <MapState state={failed ? "failed" : ready ? "ready" : "loading"} still={staticMapUrl(41.05, -73.9, 3.4, 1000, 560, "World_Street_Map")} alt="Street map of the New York, New Jersey and Connecticut search area" />
+      <MapState state={failed ? "failed" : ready ? "ready" : "loading"} still={staticMapUrl(41.05, -73.9, 3.4, 1000, 560, "World_Street_Map")} alt="Street map of the New York, New Jersey, and Connecticut search area" />
       <div className="map-overlay map-tools">
         <div className="seg" role="group" aria-label="Basemap">
           <button aria-pressed={mode === "streets"} onClick={() => setMode("streets")}>Map</button>

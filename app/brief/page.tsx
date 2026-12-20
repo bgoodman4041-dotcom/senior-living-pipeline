@@ -35,7 +35,7 @@ export default function Brief() {
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Senior living · Partnership brief</div><div className="xs">{longDate(meta.as_of)} · Confidential</div></div>
         </header>
         <h1>Care close to home, where families already live</h1>
-        <p className="memo-sub" style={{ fontSize: 13 }}>Great Captain Group is building a pipeline of assisted living and memory care communities in the suburbs of New York, New Jersey and Connecticut, drawing on what RiverSpring Living has shown in Riverdale: care in one place, land held for the long term, mission ownership where it matters, and a hospital partner close by.</p>
+        <p className="memo-sub" style={{ fontSize: 13 }}>Great Captain Group is building a pipeline of assisted living and memory care communities in the suburbs of New York, New Jersey, and Connecticut, drawing on what RiverSpring Living has shown in Riverdale: care in one place, land held for the long term, mission ownership where it matters, and a hospital partner close by.</p>
 
         <div className="brief-top">
           <div className="brief-render"><AxonRender lat={Number(fp.lat)} lon={Number(fp.lon)} acres={Number(fp.acres)} title="the Florham Park building" parking={Math.round(fp.uw.units * 0.25 + Math.round(fp.uw.units * 0.35) * 0.5)}

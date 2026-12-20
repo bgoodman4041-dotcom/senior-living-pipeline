@@ -25,7 +25,7 @@ const playfair = localFont({
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 const SITE_URL = "https://senior-living-pipeline-1cia.vercel.app";
-const DESCRIPTION = `${GCG.name} senior living site pipeline, inspired by the RiverSpring model (${NOT_AFFILIATED.replace(/\.$/, "")}): ${sites.length} underwritten sites across NY, NJ and CT, screened against a 6.5% yield-on-cost floor.`;
+const DESCRIPTION = `${GCG.name} senior living site pipeline, inspired by the RiverSpring model (${NOT_AFFILIATED.replace(/\.$/, "")}): ${sites.length} underwritten sites across NY, NJ, and CT, screened against a 6.5% yield-on-cost floor.`;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `Senior Living Site Selection | ${GCG.name}`, template: `%s | ${GCG.name}` },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   // no og:title or og:description here, so link previews use each page's own title and description
   openGraph: {
     siteName: `${GCG.name} Senior Living`, type: "website", locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${GCG.name}: senior living site selection in New York, New Jersey and Connecticut` }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${GCG.name}: senior living site selection in New York, New Jersey, and Connecticut` }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   formatDetection: { telephone: false, address: false, email: false },
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <GcgLogo h={56} dark stacked className="footer-logo" />
               <div style={{ marginTop: 8, maxWidth: 520 }}>
-                Senior living site selection in New York, New Jersey and Connecticut, inspired by the RiverSpring model. {NOT_AFFILIATED}{" "}
+                Senior living site selection in New York, New Jersey, and Connecticut, inspired by the RiverSpring model. {NOT_AFFILIATED}{" "}
                 Underwriting figures are model outputs for screening, not appraisals or offers. Indices marked
                 <span className="badge-i">I</span> are calibrated estimates to be replaced with NIC MAP and assessor data before LOI. Not an offer or investment advice; see the <a href="/method#disclaimer" style={{ color: "inherit", textDecoration: "underline" }}>important notice</a>.
               </div>
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/operators">Operators</a><a href="/news">News</a><a href="/anchor">Anchor deal</a><a href="/diligence">LP diligence</a><a href="/data-room">Data room</a><a href="/model">The Model</a><a href="/method">Methodology</a><a href="/method#assumptions">Assumptions</a>
             </nav>
             <div className="xs" style={{ width: "100%", borderTop: "1px solid rgba(255,255,255,.14)", paddingTop: 14 }}>
-              © {new Date().getFullYear()} {GCG.name}. Confidential deal flow. Basemaps and imagery © Esri, HERE, Garmin, Maxar, Earthstar Geographics and the GIS user community; © OpenStreetMap contributors. Parcels: NJGIN, NYS ITS GIS, CT OPM.
+              © {new Date().getFullYear()} {GCG.name}. Confidential deal flow. Basemaps and imagery © Esri, HERE, Garmin, Maxar, Earthstar Geographics, and the GIS user community; © OpenStreetMap contributors. Parcels: NJGIN, NYS ITS GIS, CT OPM.
             </div>
           </div>
         </footer>
