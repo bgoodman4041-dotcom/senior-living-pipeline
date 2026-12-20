@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   formatDetection: { telephone: false, address: false, email: false },
+  robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { themeColor: "#05070B", width: "device-width", initialScale: 1 };
 
