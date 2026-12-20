@@ -125,7 +125,7 @@ def main():
         s["regulatory"] = REGULATORY[s["state"]]
         s.pop("market", None)  # county row lives in markets[]; join on state+county
     funnel = {
-        "sourced": 47, "underwritten": len(sites),
+        "sourced": len(src), "underwritten": len(sites),  # one row per site in research/sites-*.csv
         "survive": sum(1 for s in sites if s["verdict"] != "Pass"),
         "shortlist": sum(1 for s in sites if s["verdict"].startswith("Pursue")),
     }
