@@ -106,7 +106,7 @@
   },
   "near_miss_bps": 50,
   "entrance_fee": {
-    "_note": "Life-plan / entrance-fee test for IL-led campuses (RiverSpring River's Edge: fees covered ~86% of financing)",
+    "_note": "Life-plan / entrance-fee test for IL-led campuses (RiverSpring River's Edge: about 86% of units presold or reserved [V])",
     "min_il_units": 80,
     "fee_to_home_value": 0.9,
     "presale_occupancy": 0.93,

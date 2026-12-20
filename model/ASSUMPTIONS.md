@@ -21,11 +21,11 @@
 | Lease-up | Per site: AL/MC 3.0 and IL 4.5 net move-ins a month (±0.5 by county unmet-demand ratio), minimum 12 months; products lease concurrently. Operating deficit reserve = 50% of stabilized NOI over the lease-up (was a flat 9 months of NOI until 2026-11-03) | Industry norm AL/MC 2–4, IL 3–6 a month (NIC MAP; research/market-demand.md s5) [I] |
 | Contingency | 5% of hard + site | [I] |
 | Reserves | $500/unit/yr | [I] |
-| Debt check | 60% LTC, 6.75%, 30-yr amort | [I] |
+| Debt check | 60% LTC, 6.75%, 30-yr amort | [I] placeholder: rate not sourced; compare with current SOFR + spread before IC |
 | Land basis | ask → trade-based estimate → county comp/unit ($15k–85k) | Paramus $57k/approved 55+ unit, Sunrise Oceanside ~$89k/AL unit [V] |
 | NJ Medicaid AL set-aside | 10% of AL at $3,500/mo | CN condition [V]; rate [I] |
 | Tax structures | PILOT = 50% of full tax; nonprofit = 10% | [I] |
-| Entrance-fee test | fee = 90% of submarket home value; 93% presale; viable at ≥70% IL-cost coverage | River's Edge fees cover ~86% of financing [V] |
+| Entrance-fee test | fee = 90% of submarket home value; 93% presale; viable at ≥70% IL-cost coverage | River's Edge: about 86% of units presold or reserved at bond close (HJ Sims, Jul 2026) [V]; the 93% presale and ≥70% coverage threshold are placeholders, not sourced [I] |
 | Downside case | Rents −10%, hard cost +10%, exit cap +50 bps, lease-up +6 months; each alone and combined | [I] IC convention; shown on every rental dossier and IC memo |
 | Downside structuring | GMP leaves owner 30% of a hard-cost overrun; ground rent 6% of land value; master lease at 85% of base NOI sold 50 bps wider; nonprofit fee = 4.5% of cost | [I] Recommended structure = cheapest that keeps combined-downside profit ≥ 0; NJ PILOT needs a redevelopment-area designation (N.J.S.A. 40A:20) |
 | Score weights | approval 30, rent support 25, yield 25, need 20 | Ben's two tests (approval, rent/need) weighted with the hurdle |
