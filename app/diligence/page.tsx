@@ -141,14 +141,14 @@ export default function Diligence() {
 
         <h2 id="gaps" className="anchor as-h3">10 · Still open, and who closes it</h2>
         <div className="card card-pad"><ul className="list-clean small">
-          <li><b>NIC MAP pull or third-party market study</b> to confirm GCG&apos;s internal studies, starting with Florham Park: property-level occupancy, rents and pipeline. <i>GCG: buy or commission.</i></li>
-          <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <i>GCG: send the budget outline.</i></li>
-          <li><b>Site control:</b> LOI, then a fee-simple purchase contract or option, with Garden Homes (Florham Park) and Diversified (Montville). <i>GCG.</i></li>
-          <li><b>PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. <i>GCG or land-use counsel.</i></li>
-          <li><b>Operator LOIs:</b> letters are drafted. <i>GCG: send.</i></li>
-          <li><b>Fund terms:</b> pref, promote, fees and GP commitment. <i>GCG.</i></li>
-          <li><b>Partner calls:</b> Woodmont (Parsippany approval) and Peapack Senior Living (CN in hand) as JV, equity or GC targets. <i>GCG.</i></li>
-          <li><b>Track record:</b> GCG&apos;s senior-housing or comparable ground-up history for the LP deck. <i>GCG.</i></li>
+          <li><b>NIC MAP pull or third-party market study</b> to confirm GCG&apos;s internal studies, starting with Florham Park: property-level occupancy, rents and pipeline. <span className="muted">GCG: buy or commission.</span></li>
+          <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <span className="muted">GCG: send the budget outline.</span></li>
+          <li><b>Site control:</b> LOI, then a fee-simple purchase contract or option, with Garden Homes (Florham Park) and Diversified (Montville). <span className="muted">GCG.</span></li>
+          <li><b>PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. <span className="muted">GCG or land-use counsel.</span></li>
+          <li><b>Operator LOIs:</b> letters are drafted. <span className="muted">GCG: send.</span></li>
+          <li><b>Fund terms:</b> pref, promote, fees and GP commitment. <span className="muted">GCG.</span></li>
+          <li><b>Partner calls:</b> Woodmont (Parsippany approval) and Peapack Senior Living (CN in hand) as JV, equity or GC targets. <span className="muted">GCG.</span></li>
+          <li><b>Track record:</b> GCG&apos;s senior-housing or comparable ground-up history for the LP deck. <span className="muted">GCG.</span></li>
         </ul></div>
       </div>
     </section>

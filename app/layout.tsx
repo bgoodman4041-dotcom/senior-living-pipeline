@@ -18,7 +18,6 @@ import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 const playfair = localFont({
   src: [
     { path: "./fonts/playfair-display-latin-wght-normal.woff2", style: "normal", weight: "400 900" },
-    { path: "./fonts/playfair-display-latin-wght-italic.woff2", style: "italic", weight: "400 900" },
   ],
   variable: "--font-playfair",
   display: "swap",
