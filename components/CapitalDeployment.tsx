@@ -123,7 +123,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
 
       <div className="card card-pad">
         <div className="label" style={{ marginBottom: 4 }}>Exit cap sensitivity{ef ? " · rental basis" : ""}</div>
-        <p className="xs muted" style={{ marginTop: 0 }}>Base case {pct(a.exit_cap)} matches CBRE&apos;s H1 2026 Class A assisted living cap; Northeast AL/MC has traded 6.75–7.25%. Yield on cost and max land do not depend on the exit cap; value, profit and IRR do.</p>
+        <p className="xs muted" style={{ marginTop: 0 }}>Base case {pct(a.exit_cap)} matches CBRE&apos;s H2 2026 Class A assisted living cap; Northeast AL/MC has traded 6.75–7.25%. Yield on cost and max land do not depend on the exit cap; value, profit and IRR do.</p>
         <div className="table-wrap"><table className="t">
           <thead><tr><th>Exit cap</th><th className="num">Value at stabilization</th><th className="num">Profit on cost</th><th className="num">Unlevered IRR</th><th className="num">Levered IRR</th><th className="num">Equity multiple</th></tr></thead>
           <tbody>{[0.0625, 0.065, 0.0675, 0.07].map((c) => { const q = capitalPlan(site, { ...a, exit_cap: c }); const base = Math.abs(c - a.exit_cap) < 1e-9; return (

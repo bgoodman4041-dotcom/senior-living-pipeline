@@ -105,7 +105,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
   const programRisks = [
     "Calibrated rent, tax and land indices [I]: confirm with NIC MAP, rate shops and an assessor letter.",
     `Lease-up pace: ${u.leaseup_months} months to stabilization at industry-norm move-ins (AL/MC 2.5–3.5, IL 4–5 a month); the operating deficit is funded in the budget. A slower fill erodes equity returns and adds reserve.`,
-    `Exit-cap spread: Class A AL trades near ${pct(a.exit_cap)} (CBRE H1 2026) and our Northeast research range is 6.75–7.25% [I]; the development spread depends on clearing the ${pct(TARGET, 1)} target.`,
+    `Exit-cap spread: Class A AL trades near ${pct(a.exit_cap)} (CBRE H2 2026) and our Northeast research range is 6.75–7.25% [I]; the development spread depends on clearing the ${pct(TARGET, 1)} target.`,
     "Labor and agency cost in AL/MC operations; margin assumptions are operator-dependent.",
   ];
 
