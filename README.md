@@ -1,8 +1,8 @@
 # Great Captain Group Senior Living · Site Selection
 
-Institutional site-selection website for GCG's RiverSpring-model senior living pipeline: 44 underwritten sites across NY, NJ and CT, screened against a 6.5% yield-on-cost floor.
+Institutional site-selection website for GCG's RiverSpring-model senior living pipeline: 44 underwritten sites across NY, NJ, and CT, screened against a 6.5% yield-on-cost floor.
 
-**Stack:** Next.js 15 (App Router, fully static), TypeScript, MapLibre GL. No API keys, no database, no environment variables.
+**Stack:** Next.js 15 (App Router), TypeScript, MapLibre GL. Every page is prerendered except one server route, `/api/places/[id]` (dynamic, up to 60 s), which fetches nearby places for a site. No database. One optional environment variable: `MAPBOX_TOKEN` (used by that route when set; the site works without it).
 
 ## Pages
 - `/` Pipeline: funnel, KPIs, shortlist, interactive map (verdict / YOC coloring, drive rings, satellite), filters, tax-structure toggle, ranked table, YOC dot plot
@@ -22,7 +22,7 @@ npm run dev
 ```
 
 ## Deploy
-Import the repo at vercel.com/new (framework auto-detected as Next.js). Production deployments are public by default; leave Deployment Protection off for production so anyone with the link can view it.
+Import the repo at vercel.com/new (framework auto-detected as Next.js). This is a confidential internal deal tool: in the Vercel project, set Settings > Deployment Protection > Vercel Authentication to "All Deployments" so only signed-in team members can open the pages and the XLSX and PDF downloads. Every response also carries `X-Robots-Tag: noindex` (`next.config.mjs`) so nothing is indexed by search engines.
 
 ## Brand
 Great Captain Group is the sole sponsor and brand; no other company is credited on the site or in the downloads. Names and logos live in `lib/brand.ts`.
