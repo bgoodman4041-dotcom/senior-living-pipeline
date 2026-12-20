@@ -85,7 +85,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
         </ul>
         <div className="memo-cols">
           <div>
-            <h2>Sources and uses</h2>
+            <h2>Sources and Uses</h2>
             <table className="memo-t"><tbody>
               {uses.map(([k, v]) => <tr key={k}><td>{k}</td><td className="num">{usdM(v, 2)}</td></tr>)}
               <tr className="tot"><td>Total uses</td><td className="num">{usdM(cp.uses.total, 2)}</td></tr>
@@ -110,22 +110,22 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
           </div>
         </div>
         {sc && <>
-          <div className="memo-keep"><h2>Downside cases</h2>
+          <div className="memo-keep"><h2>Downside Cases</h2>
           <table className="memo-t full"><thead><tr><th>Case</th><th className="num">YOC</th><th className="num">Unlev. IRR</th><th className="num">Lev. IRR</th><th className="num">Multiple</th><th className="num">Profit</th></tr></thead>
             <tbody>{sc.map((r) => <tr key={r.key} className={r.key === "all" ? "tot" : undefined}><td>{r.label}</td><td className="num">{pct(r.yoc)}</td><td className="num">{pct(r.irrU, 1)}</td><td className="num">{pct(r.irrL, 1)}</td><td className="num">{mult(r.em)}</td><td className="num">{usdM(r.profit, 1)}</td></tr>)}</tbody>
           </table>
           {all && <p className="memo-note">All four shocks at once (rents −10%, hard costs +10%, exit cap +50 bps, lease-up +6 months) take yield on cost to {pct(all.yoc)} and the levered IRR to {pct(all.irrL, 1)}{all.profit < 0 ? `, a ${usdM(-all.profit, 1)} loss on a sale at stabilization` : `, still ${usdM(all.profit, 1)} of profit at stabilization`}.</p>}
         </div></>}
         {st && <div className="memo-keep">
-          <h2>Structuring the downside</h2>
+          <h2>Structuring the Downside</h2>
           <div className={`memo-rec ic-${onHold(s) || st.nothing ? "bad" : st.rec.key === "fee" ? "warn" : "go"}`} style={{ marginBottom: 6 }}><b>{recLabel(st, onHold(s))}.</b> {structVerdict(st, s, onHold(s))}</div>
           <table className="memo-t full"><thead><tr><th>Structure</th><th className="num">Base YOC</th><th className="num">Base profit</th><th className="num">Downside YOC</th><th className="num">Downside profit</th><th>Breakeven?</th></tr></thead>
             <tbody>{st.opts.map((o) => <tr key={o.key} className={o.key === st.rec.key ? "tot" : undefined}><td>{o.label}</td><td className="num">{pct(o.base.yoc)}</td><td className="num">{usdM(o.base.profit, 1)}</td><td className="num">{pct(o.down.yoc)}</td><td className="num">{usdM(o.down.profit, 1)}</td><td>{o.ok ? "Yes" : "No"}</td></tr>)}</tbody>
           </table>
         </div>}
-        <h2>Key risks and how we close them</h2>
+        <h2>Key Risks and How We Close Them</h2>
         <table className="memo-t full"><tbody>{risks.map(([k, v]) => <tr key={k}><td style={{ width: 96, fontWeight: 700 }}>{k}</td><td>{v}</td></tr>)}</tbody></table>
-        <h2>Next steps</h2>
+        <h2>Next Steps</h2>
         <ol>
           <li>{clean(s.next_step)}.</li>
           {pb.gates.slice(0, 2).map((gt) => <li key={gt.name}>{gt.name} by month {gt.month}, {usdM(gt.atRisk, 2)} at risk. {clean(gt.test)}.</li>)}

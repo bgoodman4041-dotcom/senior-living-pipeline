@@ -33,7 +33,7 @@ export default function HomeStory() {
         <div className="wrap hero-grid">
           <div>
             <div className="eyebrow"><span>{GCG.name} · Senior Living<span className="hide-sm"> · New York region</span></span></div>
-            <h1>Care close to home, where families already live.</h1>
+            <h1>Care Close to Home, Where Families Already Live.</h1>
             <p className="lede">For more than a century, RiverSpring Living has shown what a full continuum of care on one campus does for older New Yorkers. Great Captain Group is bringing that idea to the suburbs of New York, New Jersey, and Connecticut. Every site is tested on three things before an LOI: the town will approve it, residents need it and can afford it, and it pays for itself.</p>
             <div className="hero-ctas">
               <a className="btn btn-xl" href="/anchor">The Florham Park plan</a>
@@ -51,7 +51,7 @@ export default function HomeStory() {
             </div>
             <div className="feature-body">
               <div className="xs feature-place">Florham Park · Morris County, NJ · {fp.drive_min_midtown} min to Midtown</div>
-              <h2 className="feature-title">{fp.uw.units} apartments: {fpLines}</h2>
+              <h2 className="feature-title">{fp.uw.units} Apartments: {fpLines}</h2>
               <div className="feature-stats">
                 <div><span>Total capital</span><b>{usdM(cpFP.uses.total, 1)}</b></div>
                 <div><span>Yield on cost, fully taxed</span><b>{pct(fp.uw.yoc)}</b></div>
@@ -79,7 +79,7 @@ export default function HomeStory() {
         <div className="wrap">
           <div className="section-head"><div>
             <div className="eyebrow">What we learned from RiverSpring</div>
-            <h2>Four ideas from Riverdale, and how each one travels</h2>
+            <h2>Four Ideas from Riverdale, and How Each One Travels</h2>
             <p>RiverSpring's 32-acre campus on the Hudson brings housing, assisted living, memory care, rehabilitation and nursing care together. Some of that can be carried to a suburban site by a developer, and some belongs with a mission-driven partner.</p>
           </div><a className="btn" href="/model">The model in full →</a></div>
           <div className="grid g4">
@@ -103,13 +103,13 @@ export default function HomeStory() {
         <div className="wrap">
           <div className="section-head"><div>
             <div className="eyebrow">Where a partner fits</div>
-            <h2>Three roles for a mission-driven operator</h2>
+            <h2>Three Roles for a Mission-Driven Operator</h2>
             <p>Great Captain Group brings land, approvals, construction at a guaranteed maximum price, and capital. A partner brings care, licensing and the trust of families. These are the places where the numbers say a partner changes the outcome.</p>
           </div></div>
           <div className="grid g3">
             <div className="card role">
               <div className="role-n">1</div>
-              <h3>Operator and co-owner of AL / memory care</h3>
+              <h3>Operator and Co-Owner of AL / Memory Care</h3>
               <p className="small">Florham Park and Montville: two {fp.uw.units}-apartment buildings in Morris County, each inside an approved age-restricted community (305 and 266 homes).</p>
               <table className="kv small"><tbody>
                 <tr><td>Florham Park · capital</td><td className="num">{usdM(cpFP.uses.total, 1)}</td></tr>
@@ -122,7 +122,7 @@ export default function HomeStory() {
             </div>
             <div className="card role role-hi">
               <div className="role-n">2</div>
-              <h3>Nonprofit sponsor of a life plan community</h3>
+              <h3>Nonprofit Sponsor of a Life Plan Community</h3>
               <p className="small">Two approved campuses miss as rentals and work as entrance-fee life plan communities. Tax-exempt ownership, the River&apos;s Edge structure, is what makes Rye Brook work and roughly triples Trumbull&apos;s result.</p>
               <table className="kv small"><tbody>
                 <tr><td>Rye Brook, NY · {rb.uw.units} apartments</td><td className="num">{Math.round(rb.uw.entrance_fee.coverage * 100)}% fee coverage</td></tr>
@@ -137,7 +137,7 @@ export default function HomeStory() {
             </div>
             <div className="card role">
               <div className="role-n">3</div>
-              <h3>Clinical and memory care partner</h3>
+              <h3>Clinical and Memory Care Partner</h3>
               <p className="small">For communities a commercial operator runs, a nonprofit with deep clinical programs can provide memory care design and programming, rehabilitation and referral pathways, and elder-justice and family support.</p>
               <ul className="small list-clean role-list">
                 <li>{int(byCare.MC || 0)} memory care apartments on the active shortlist</li>

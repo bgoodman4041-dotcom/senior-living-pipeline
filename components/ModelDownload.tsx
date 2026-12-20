@@ -32,7 +32,7 @@ export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
         <div className="xl-icon" aria-hidden="true"><span>X</span></div>
         <div style={{ minWidth: 0 }}>
           <div className="label" style={{ color: "rgba(255,255,255,.75)" }}>Live Excel model · {TABS.length} tabs · {kb ? `${kb} KB` : "xlsx"}</div>
-          <h3 style={{ margin: "4px 0 6px", color: "#fff" }}>{site.name}: the full pro forma</h3>
+          <h3 style={{ margin: "4px 0 6px", color: "#fff" }}>{site.name}: The Full Pro Forma</h3>
           <p className="small" style={{ margin: 0, color: "rgba(255,255,255,.85)" }}>Every number on this page, with working formulas. Blue cells are inputs: change the rents, costs, land or cap rate and the whole model recalculates. Open the Read Me tab first.</p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
             <a className="btn btn-xl" href={`/models/${file}`} download>Download the Excel model</a>
@@ -42,11 +42,11 @@ export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
       </div>
       <div className="grid g2" style={{ marginTop: 18 }}>
         <div className="card card-pad">
-          <h3 style={{ marginTop: 0 }}>What is inside</h3>
+          <h3 style={{ marginTop: 0 }}>What Is Inside</h3>
           <ol className="model-tabs">{TABS.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>
         </div>
         <div className="card card-pad">
-          <h3 style={{ marginTop: 0 }}>The answers it gives</h3>
+          <h3 style={{ marginTop: 0 }}>The Answers It Gives</h3>
           <table className="kv small"><tbody>{keys.map(([k, v]) => <tr key={k}><td>{k}</td><td className="tnum"><b>{v}</b></td></tr>)}</tbody></table>
           <div className="label" style={{ margin: "16px 0 8px" }}>How the numbers flow</div>
           <div className="flow">{FLOW.map((f, i) => <span key={f}><i>{i + 1}</i>{f}</span>)}</div>

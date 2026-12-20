@@ -108,7 +108,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Internal market study · Confidential</div><div className="xs">{longDate(ms.as_of)} · Site {id}</div></div>
         </header>
         <div className="study-flag">Prepared by Great Captain Group for its own underwriting. This is not a third-party market study or an appraisal, and it is not a substitute for a NIC MAP pull or a study commissioned from CBRE, JLL or a similar firm.</div>
-        <h1>Market study: {s.municipality}</h1>
+        <h1>Market Study: {s.municipality}</h1>
         <div className="memo-sub">{s.name} · {s.county} County, {s.state} · {u.units} units ({mix}) · {s.acres} acres</div>
         <div className={`memo-rec ic-${r.tone}`}><b>Finding: {r.status}.</b> {r.lead}</div>
         <div className="memo-kpis">
@@ -120,7 +120,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
           <div><span>Model AL rent vs Class A median</span><b>${int(rentModel)} vs {classAMed ? `$${int(classAMed)}` : "—"}</b></div>
         </div>
 
-        <h2>1 · Primary market area</h2>
+        <h2>1 · Primary Market Area</h2>
         <p className="memo-note" style={{ marginTop: 0 }}><b>{m.pma_label}.</b> {m.pma_why}</p>
         <table className="memo-t full"><thead><tr><th>Town</th><th className="num">Population counted</th><th className="num">75+ (est.)</th><th className="num">65+ household median income</th></tr></thead>
           <tbody>{m.towns.map((t: any) => <tr key={t.name}><td>{t.name}{t.frac < 1 ? <span className="xs muted"> ({Math.round(t.frac * 100)}%)</span> : null}</td><td className="num">{int(t.pop)}</td><td className="num">{int(t.pop75)}</td><td className="num">{t.med65 ? `$${int(t.med65)}` : "—"}{t.zips.length ? <span className="xs muted"> {t.zips.join(", ")}</span> : null}</td></tr>)}
@@ -128,7 +128,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
           </tbody></table>
         <p className="memo-note xs">Population: 2020 Census, rounded. 75+ by town is the county&apos;s 75+ share applied to town population, which understates affluent suburbs. 65+ medians: ACS 2024 5-year by ZIP, weighted by estimated 75+ population.</p>
 
-        <h2>2 · Age 75+ demographics and income qualification</h2>
+        <h2>2 · Age 75+ Demographics and Income Qualification</h2>
         <table className="memo-t full"><tbody>
           <tr><td>Age 75+ in the PMA{m.tract ? " (tract-level ACS, 7-mile ring)" : ` (town method × ${A.cal.toFixed(2)} calibration)`}</td><td className="num"><b>{int(m.pop75)}</b></td></tr>
           {!m.tract && <tr><td className="muted">Conservative case: town method, uncalibrated</td><td className="num muted">{int(m.pma_pop75_town)}</td></tr>}
@@ -140,7 +140,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         <p className="memo-note xs">{m.tract ? `Primary figures are tract-level ACS 2024 (B01001, B19037) within 7 miles. The town method gives ${int(m.pma_pop75_town)} people 75+ and a ${pct(m.share75k_town, 0)} qualified share for the same area; this ratio (${A.cal.toFixed(2)}x) calibrates the other four studies.` : `Census tract tables could not be pulled for this study, so 75+ counts are scaled from the town method by the ratio observed at Florham Park (${A.cal.toFixed(2)}x), where both are available. Income shares come from ZIP-level 65+ medians, converted with an income spread calibrated to Florham Park's tract data (it reproduces 61.9% at $75,000 within half a point).`} A $75,000 floor with home equity supports roughly $9,000–10,000 a month of AL for 4–5 years in markets with $550,000+ home values.</p>
 
         <div className="memo-keep">
-        <h2>3 · Existing competitive supply</h2>
+        <h2>3 · Existing Competitive Supply</h2>
         <table className="memo-t full"><thead><tr><th>Community</th><th>Town</th><th>Type</th><th className="num">Units / beds</th>{doh && <th className="num">Census</th>}<th className="num">Opened</th></tr></thead>
           <tbody>{m.supply.map((x: any) => <tr key={x.name}><td>{x.name}</td><td>{x.town}</td><td>{x.type}</td><td className="num">{int(x.units)}{x.basis === "I" ? <span className="xs muted"> est.</span> : null}</td>{doh && <td className="num">{x.census ? `${x.census} (${pct(x.census / x.beds, 0)})` : "—"}</td>}<td className="num">{x.opened ?? "—"}</td></tr>)}
             <tr className="tot"><td colSpan={3}>Existing competitive AL/MC</td><td className="num">{int(m.existing)}</td>{doh && <td className="num">{m.occupancy_doh ? pct(m.occupancy_doh, 0) : ""}</td>}<td></td></tr>
@@ -154,7 +154,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         {id === "NJ-04" || id === "NJ-10" ? <p className="memo-note xs">Woodmont Parsippany&apos;s 80 AL/MC units are approved but unbuilt, so they are treated as contingent supply. Peapack Senior Living (CN July 2026) and Benchmark Cedar Grove are tracked for both Morris County studies.</p> : null}
 
         <div className="memo-keep">
-        <h2>5 · Demand, penetration and capture</h2>
+        <h2>5 · Demand, Penetration, and Capture</h2>
         <table className="memo-t full"><thead><tr><th><span className="sr-only">Measure</span></th><th className="num">Base</th>{lo && <th className="num">Conservative</th>}</tr></thead><tbody>
           <tr><td>AL/MC demand at a {pct(A.need, 0)} need rate ÷ {pct(A.pma_share, 0)} PMA share</td><td className="num">{int(m.base.demand)}</td>{lo && <td className="num">{int(m.low.demand)}</td>}</tr>
           <tr><td>Less existing and counted pipeline</td><td className="num">−{int(m.existing + m.pipeline_counted)}</td>{lo && <td className="num">−{int(m.existing + m.pipeline_counted)}</td>}</tr>
@@ -172,7 +172,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         </div>
 
         {m.il && <div className="memo-keep">
-          <h2>6 · Independent living demand (life-plan campus)</h2>
+          <h2>6 · Independent Living Demand (Life-Plan Campus)</h2>
           <table className="memo-t full"><tbody>
             <tr><td>IL-qualified 75+ households (≥ $100,000 income, before home equity)</td><td className="num">{int(m.il.q100)}</td></tr>
             <tr><td>IL demand at {pct(A.il_propensity, 0)} ({pct(A.il_propensity_hi, 1)}) propensity ÷ {pct(A.il_pma_share, 0)} PMA share</td><td className="num">{int(m.il.base.demand)} ({int(m.il.hi.demand)})</td></tr>
@@ -184,7 +184,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         </div>}
 
         <div className="memo-keep">
-        <h2>{m.il ? "7" : "6"} · Rent comparables</h2>
+        <h2>{m.il ? "7" : "6"} · Rent Comparables</h2>
         <table className="memo-t full"><thead><tr><th>Community</th><th>Town</th><th className="num">Listed AL from</th><th>Note</th></tr></thead>
           <tbody><tr className="tot"><td>This site (model, private-pay AL)</td><td>—</td><td className="num">${int(rentModel)}</td><td className="xs">{classAMed ? `${pct(rentModel / classAMed - 1, 0)} vs Class A median` : ""}</td></tr>
             {comps.map((c) => <tr key={c[0]}><td>{c[0]}</td><td>{c[1]}</td><td className="num">{c[2] ? `$${int(c[2])}` : "n/p"}</td><td className="xs">{c[3]}</td></tr>)}</tbody></table>
@@ -195,12 +195,12 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         <p className="memo-note" style={{ marginTop: 0 }}>{r.absorb} Implied pace for the AL/MC wing: about {pace.toFixed(1)} net move-ins a month to {pct(0.91, 0)} occupancy in {u.leaseup_months} months.</p>
 
         <div className="memo-keep">
-        <h2>{m.il ? "9" : "8"} · Findings and next steps</h2>
+        <h2>{m.il ? "9" : "8"} · Findings and Next Steps</h2>
         <ul>{r.findings.map((f) => <li key={f.slice(0, 40)}>{f}</li>)}</ul>
         <ol style={{ marginTop: 6 }}>{r.next.map((n) => <li key={n}>{n}</li>)}</ol>
         </div>
 
-        <h2>Method, sources and limits</h2>
+        <h2>Method, Sources, and Limits</h2>
         <p className="memo-note xs" style={{ marginTop: 0 }}>Demand follows the standard AL/MC method: income-qualified 75+ households × share needing help with daily living ÷ share of move-ins from the PMA, less existing and pipeline competitive units (see /method). National context: NIC MAP reports senior housing occupancy above 90% in 3Q26 and the fewest units under construction since 2012; CBRE&apos;s H1 2026 survey puts Class A AL cap rates at 6.5% and says new development needs rents 15–20% above market. <b>NIC MAP PMA data (property-level occupancy, rents and pipeline) is not available to GCG</b>; occupancy above comes from New York State DOH filings where they exist. CoStar was not used. Census API access was not available, so 75+ counts outside Florham Park are estimates calibrated to Florham Park&apos;s tract data. Every [est.] figure should be replaced by a NIC MAP pull or a third-party study before LOI. {NOT_AFFILIATED.replace(/\.$/, "")}; RiverSpring is referenced only as the inspiration for the program.</p>
         <footer className="memo-foot"><span>{GCG.name} · Internal market study for screening, not a third-party study, appraisal, offer or investment advice. Site dossier: senior-living-pipeline-1cia.vercel.app/sites/{id} · IC memo: /memos/GCG-{id}-IC-memo.pdf</span></footer>
       </article>

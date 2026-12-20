@@ -19,7 +19,7 @@ export default function DataRoom() {
     <section className="section">
       <div className="wrap">
         <div className="section-head"><div>
-          <div className="eyebrow">Data room</div><h1 className="page-h1">Document index</h1>
+          <div className="eyebrow">Data room</div><h1 className="page-h1">Document Index</h1>
           <p>Everything an investment committee or co-GP needs to re-underwrite the program, in one place. Models and memos regenerate from the same data as this site, so the numbers tie. Data as of {longDate(meta.as_of)}.</p>
         </div></div>
 

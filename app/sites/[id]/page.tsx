@@ -263,7 +263,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               ) : <span className="muted">Not yet verified</span>}
             </div>
             <div className="card card-pad">
-              <h3>Modeled rates by care level</h3>
+              <h3>Modeled Rates by Care Level</h3>
               <table className="t"><thead><tr><th>Care</th><th className="num">Units</th><th className="num">$/mo</th><th className="num">Revenue</th></tr></thead>
                 <tbody>{mix.map((l) => <tr key={l.care}><td>{l.care}</td><td className="num">{l.units}</td><td className="num">{usd(l.monthly_rate)}</td><td className="num">{usdM(l.revenue, 2)}</td></tr>)}</tbody></table>
               <div style={{ marginTop: 14 }}>
@@ -487,9 +487,9 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         <section className="section">
           <SectionHead id="risks" n={N()} title="Risks" />
           <div className="grid g2">
-            <div className="card card-pad"><h3>Site-specific</h3>
+            <div className="card card-pad"><h3>Site-Specific</h3>
               <ul className="list-clean small">{risks.map((x) => <li key={x.t}><b>{x.t}.</b> {x.d}</li>)}</ul></div>
-            <div className="card card-pad"><h3>Program-level</h3>
+            <div className="card card-pad"><h3>Program-Level</h3>
               <ul className="list-clean small">{programRisks.map((x) => <li key={x}>{x}</li>)}</ul></div>
           </div>
         </section>

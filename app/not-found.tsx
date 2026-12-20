@@ -8,7 +8,7 @@ export default function NotFound() {
     <section className="section">
       <div className="wrap nf">
         <div className="eyebrow">404 · Page not found</div>
-        <h1>This page isn't here</h1>
+        <h1>This Page Isn't Here</h1>
         <p className="muted" style={{ maxWidth: 640 }}>
           The link may be out of date, or the site may have been renamed or retired from the pipeline. Everything current is reachable from the pipeline overview.
         </p>

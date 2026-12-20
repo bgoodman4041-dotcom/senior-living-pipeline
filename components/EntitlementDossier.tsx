@@ -35,11 +35,11 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
 
       <div className="grid g2" style={{ alignItems: "start" }}>
         <div className="card card-pad">
-          <h3>Zoning and the record</h3>
+          <h3>Zoning and the Record</h3>
           {evidence}
         </div>
         <div className="card card-pad">
-          <h3>Approving bodies and sequence</h3>
+          <h3>Approving Bodies and Sequence</h3>
           <ol className="board-list">
             {d.boards.map((b) => <li key={b.body}><b>{b.body}</b>{b.vote && <span className="pill">{b.vote}</span>}<div className="small muted">{b.role}</div></li>)}
           </ol>
@@ -48,11 +48,11 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
 
       <div className="grid g3" style={{ alignItems: "start" }}>
         <div className="card card-pad">
-          <h3>Environmental screening</h3>
+          <h3>Environmental Screening</h3>
           <Items items={d.environmental} />
         </div>
         <div className="card card-pad">
-          <h3>Program against zoning</h3>
+          <h3>Program Against Zoning</h3>
           <Items items={d.program} />
           <div className="xs muted" style={{ marginTop: 8 }}>From the 3D concept massing. Height, coverage, setbacks and parking must be checked against the district&apos;s bulk table in the zoning opinion.</div>
           <h3 style={{ marginTop: 18 }}>Traffic</h3>
@@ -61,14 +61,14 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
         <div className="card card-pad">
           <h3>Utilities</h3>
           <Items items={d.utilities} />
-          <h3 style={{ marginTop: 18 }}>Review regime and licensing</h3>
+          <h3 style={{ marginTop: 18 }}>Review Regime and Licensing</h3>
           <Items items={[...d.review, ...d.licensing]} />
         </div>
       </div>
 
       <div className="grid g2" style={{ alignItems: "start" }}>
         <div className="card card-pad">
-          <h3>Risk score build-up</h3>
+          <h3>Risk Score Build-Up</h3>
           <table className="kv"><tbody>
             {d.risk.flags.map((f) => <tr key={f.t}><td>{f.t}</td><td className="num">+{f.pts}</td></tr>)}
             <tr className="total"><td>Entitlement risk ({d.risk.band})</td><td className="num" style={{ color: bandC }}>{d.risk.score}</td></tr>
@@ -76,7 +76,7 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
           <div className="xs muted" style={{ marginTop: 8 }}>Bands: under 35 low, 35–54 moderate, 55–69 elevated, 70+ high. The path sets the base; opposition, environmental, utility and litigation findings add to it.</div>
         </div>
         <div className="card card-pad">
-          <h3>Entitlement budget and schedule</h3>
+          <h3>Entitlement Budget and Schedule</h3>
           <table className="kv"><tbody>
             {d.budget.map((b) => <tr key={b.k}><td>{b.k}</td><td className="num">{usdK(b.v)}</td></tr>)}
             <tr className="total"><td>Total pursuit budget</td><td className="num">{usdM(d.budgetTotal, 2)}</td></tr>

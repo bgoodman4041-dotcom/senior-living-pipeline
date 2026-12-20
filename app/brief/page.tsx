@@ -34,7 +34,7 @@ export default function Brief() {
           <GcgLogo h={46} stacked />
           <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Senior living · Partnership brief</div><div className="xs">{longDate(meta.as_of)} · Confidential</div></div>
         </header>
-        <h1>Care close to home, where families already live</h1>
+        <h1>Care Close to Home, Where Families Already Live</h1>
         <p className="memo-sub" style={{ fontSize: 13 }}>Great Captain Group is building a pipeline of assisted living and memory care communities in the suburbs of New York, New Jersey, and Connecticut, drawing on what RiverSpring Living has shown in Riverdale: care in one place, land held for the long term, mission ownership where it matters, and a hospital partner close by.</p>
 
         <div className="brief-top">
@@ -42,7 +42,7 @@ export default function Brief() {
             lines={(fp.uw.lines as { care: string; units: number }[]).map((l) => ({ care: l.care, units: l.units }))}
             gsfPerUnit={Object.fromEntries(Object.entries<any>(a.care_levels).map(([k, v]) => [k, v.gsf_per_unit]))} /><span>Concept massing from the unit mix, not a design</span></div>
           <div>
-            <h2 style={{ marginTop: 0 }}>Lead opportunity · Florham Park, NJ</h2>
+            <h2 style={{ marginTop: 0 }}>Lead Opportunity · Florham Park, NJ</h2>
             <p className="memo-note" style={{ marginTop: 0 }}>{fp.uw.units} apartments ({(fp.uw.lines as any[]).map((l) => `${l.units} ${l.care}`).join(", ")}) on a {fp.acres}-acre pad inside Garden Homes&apos; 305-home age-restricted community at the former ASCO headquarters, {fp.drive_min_midtown} minutes from Midtown.</p>
             <div className="memo-kpis" style={{ marginTop: 8 }}>
               <div><span>Total capital</span><b>{usdM(cp.uses.total, 1)}</b></div>
@@ -56,7 +56,7 @@ export default function Brief() {
           </div>
         </div>
 
-        <h2>Where a partner fits</h2>
+        <h2>Where a Partner Fits</h2>
         <table className="memo-t">
           <thead><tr><th>Role</th><th>Sites</th><th>What the numbers say</th></tr></thead>
           <tbody>
@@ -68,7 +68,7 @@ export default function Brief() {
 
         <div className="memo-cols">
           <div>
-            <h2>The pipeline</h2>
+            <h2>The Pipeline</h2>
             <p className="memo-note" style={{ marginTop: 0 }}>{funnel.sourced} sites sourced, {funnel.underwritten} underwritten with full pro formas, {funnel.shortlist} shortlisted. Active today: {int(homes)} apartments.</p>
             <table className="memo-t" style={{ marginTop: 4 }}>
               <tbody>{rows.map(({ s, c, ef, label }) => (
@@ -76,14 +76,14 @@ export default function Brief() {
             </table>
           </div>
           <div>
-            <h2>What Great Captain Group brings</h2>
+            <h2>What Great Captain Group Brings</h2>
             <ul>
               <li>Land and approvals: GCG buys and owns the land fee simple, on pads inside approved master plans, with a playbook for each town</li>
               <li>Construction at a guaranteed maximum price, with open books</li>
               <li>Capital: equity and construction debt, released in gates</li>
               <li>Underwriting a partner can check: every input sourced, Excel models for each site</li>
             </ul>
-            <h2>Next step</h2>
+            <h2>Next Step</h2>
             <p className="memo-note" style={{ marginTop: 0 }}>A working session on Florham Park and the two life plan campuses: which role fits, and what a partner would need to see.</p>
             <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span className="ph">[phone] · [email]</span></p>
           </div>

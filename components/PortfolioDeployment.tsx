@@ -92,7 +92,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
           </div>
         </div>
         <div className="card card-pad">
-          <h3>How capital is allocated</h3>
+          <h3>How Capital Is Allocated</h3>
           <ul className="list-clean small">
             <li><b>Pursuit capital only until approvals.</b> Each site gets its land deposit and design money; no further equity until the site plan or special permit is in hand.</li>
             <li><b>Pursue sites first.</b> PILOT sites close only with a signed PILOT term sheet; entrance-fee campuses only with a nonprofit sponsor and 70% presales.</li>
@@ -130,7 +130,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
         </table></div></div>
         <div className="card">
           <div className="card-pad" style={{ paddingBottom: 6 }}>
-            <h3>Portfolio downside, and how we structure around it</h3>
+            <h3>Portfolio Downside, and How We Structure Around It</h3>
             <p className="small" style={{ marginBottom: 0 }}>Every active rental site with rents −10%, hard costs +10%, exit cap +50 bps and lease-up +6 months, all at once.{held.length ? ` Excludes ${held.map((r) => r.s.municipality).join(", ")} (on hold).` : ""}</p>
           </div>
           <div className="grid g2" style={{ padding: "8px 24px 4px", gap: 18 }}>

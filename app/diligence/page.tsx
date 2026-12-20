@@ -45,7 +45,7 @@ export default function Diligence() {
     <section className="section">
       <div className="wrap">
         <div className="section-head"><div>
-          <div className="eyebrow">LP diligence</div><h1 className="page-h1">The questions an LP will ask, answered with evidence</h1>
+          <div className="eyebrow">LP diligence</div><h1 className="page-h1">The Questions an LP Will Ask, Answered with Evidence</h1>
           <p>Each answer cites public sources pulled {ev.as_of}. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
         </div></div>
 
@@ -61,7 +61,7 @@ export default function Diligence() {
             <div key={k}><div className="small" style={{ marginBottom: 6 }}><b>{sites.find((x) => x.id === k)?.municipality}</b> ({k}){k === "NJ-04" ? ", also the comp set for Whippany and Montville" : ""}</div><RentComps id={k} /></div>))}
         </div>
 
-        <h2 id="costs" className="anchor as-h3">2 · Construction cost</h2>
+        <h2 id="costs" className="anchor as-h3">2 · Construction Cost</h2>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Project</th><th>Program</th><th>Public figure</th><th className="num">$ / unit</th><th className="num">SF / unit</th><th>Source</th></tr></thead>
           <tbody>{(ev.costs.comps as (string | number | null)[][]).map((c) => (
@@ -73,7 +73,7 @@ export default function Diligence() {
         <p className="small">{ev.costs.verdict} Hard-cost benchmarks: {ev.costs.psf.map((p) => `${p[0]} ${p[1]} (${p[2]})`).join("; ")} (<a href={ev.costs.psf_src} target="_blank" rel="noopener">Senior Housing News</a>).</p>
         <p className="small" style={{ marginBottom: 24 }}><a className="btn" href="/models/GCG-NJ-04-GC-budget.xlsx" download>Florham Park GC budget outline (.xlsx)</a> CSI-division budget from the model, with blank columns for a GC to price.</p>
 
-        <h2 id="control" className="anchor as-h3">3 · Site control</h2>
+        <h2 id="control" className="anchor as-h3">3 · Site Control</h2>
         <p className="small" style={{ marginTop: 0 }}>GCG develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. The model carries land as a purchase price at closing, and max land is the most GCG can pay and still clear the floor. No site is under contract, LOI or option yet.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th>Owner of record</th><th>Status</th><th>Acquisition path</th></tr></thead>
@@ -81,14 +81,14 @@ export default function Diligence() {
             <tr key={id}><td style={{ minWidth: 130 }}><a href={`/sites/${id}`} className="site-name">{s.municipality}</a><div className="xs muted">{id}{flags[id] ? ` · ${flags[id].label}` : ""}</div></td><td className="small">{c.owner}</td><td className="small">{c.status}<div className="xs muted"><Src s={c.src} /></div></td><td className="small">{c.path}</td></tr>); })}</tbody>
         </table></div></div>
 
-        <h2 id="redevelopment" className="anchor as-h3">4 · NJ redevelopment and PILOT status</h2>
+        <h2 id="redevelopment" className="anchor as-h3">4 · NJ Redevelopment and PILOT Status</h2>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th>Status</th><th>Evidence</th></tr></thead>
           <tbody>{Object.entries(rdv).map(([id, r]) => (
             <tr key={id}><td><a href={`/sites/${id}`} className="site-name">{sites.find((x) => x.id === id)?.municipality}</a></td><td><span className={`ic-chip ic-${r.status === "Designated" ? "go" : r.status === "Not found" ? "bad" : "warn"}`}>{r.status}</span></td><td className="small">{r.text}<div className="xs muted"><Src s={r.src} /></div></td></tr>))}</tbody>
         </table></div></div>
 
-        <h2 id="cushion" className="anchor as-h3">5 · Downside cushion</h2>
+        <h2 id="cushion" className="anchor as-h3">5 · Downside Cushion</h2>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th>Structure</th><th className="num">Downside profit</th><th className="num">Cushion, % of cost</th><th>What would raise it</th></tr></thead>
           <tbody>{cush.map(({ s, r, best, p }) => (
@@ -100,7 +100,7 @@ export default function Diligence() {
         </table></div></div>
         <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. Its redevelopment designation makes a PILOT available, which is the cheapest way to widen it.</p>
 
-        <h2 id="waterfall" className="anchor as-h3">6 · What LPs net</h2>
+        <h2 id="waterfall" className="anchor as-h3">6 · What LPs Net</h2>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th className="num">Project levered IRR</th><th className="num">LP net IRR</th><th className="num">LP multiple</th><th className="num">GP IRR</th><th className="num">GP promote</th></tr></thead>
           <tbody>{cush.map(({ s, p, w }) => (
@@ -113,7 +113,7 @@ export default function Diligence() {
         <h2 id="operators" className="anchor as-h3">7 · Operators</h2>
         <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for Engel Burman, Benchmark / National Development, Sunrise and LCS are prepared for GCG (internal, not published). None is signed.</p>
 
-        <h2 id="pipeline" className="anchor as-h3">8 · What sits behind the anchor deal</h2>
+        <h2 id="pipeline" className="anchor as-h3">8 · What Sits Behind the Anchor Deal</h2>
         <p className="small">{ev.rescreen._note}</p>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Watch site</th><th className="num">YOC fully taxed</th><th className="num hide-sm">With PILOT</th><th className="num hide-sm">Approval</th><th>Why it stays on Watch</th></tr></thead>
@@ -130,7 +130,7 @@ export default function Diligence() {
 
         <p className="small" style={{ marginTop: -12, marginBottom: 24 }}>{ev.candidates.screened_out} <span className="xs muted"><Src s={ev.candidates.screened_src as [string, string][]} /></span></p>
 
-        <h2 id="market-studies" className="anchor as-h3">9 · Market studies</h2>
+        <h2 id="market-studies" className="anchor as-h3">9 · Market Studies</h2>
         <p className="small">GCG&apos;s own market study for each shortlist site, prepared {studies.as_of}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to GCG, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th className="num">75+ qualified households</th><th className="num">AL/MC capture, 10% need</th><th className="num hide-sm">Penetration with project</th><th><span className="sr-only">Study</span></th></tr></thead>
@@ -139,7 +139,7 @@ export default function Diligence() {
               <td className="small"><a href={`/studies/GCG-${id}-market-study.pdf`} download>PDF</a> · <a href={`/study/${id}`}>View</a></td></tr>); })}</tbody>
         </table></div></div>
 
-        <h2 id="gaps" className="anchor as-h3">10 · Still open, and who closes it</h2>
+        <h2 id="gaps" className="anchor as-h3">10 · Still Open, and Who Closes It</h2>
         <div className="card card-pad"><ul className="list-clean small">
           <li><b>NIC MAP pull or third-party market study</b> to confirm GCG&apos;s internal studies, starting with Florham Park: property-level occupancy, rents and pipeline. <span className="muted">GCG: buy or commission.</span></li>
           <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <span className="muted">GCG: send the budget outline.</span></li>

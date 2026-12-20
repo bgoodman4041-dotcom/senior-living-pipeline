@@ -19,12 +19,12 @@ export default function Markets() {
     <>
       <section className="hero"><div className="wrap">
         <div className="eyebrow">Markets</div>
-        <h1>Where the rents and the need already exist</h1>
+        <h1>Where the Rents and the Need Already Exist</h1>
         <p className="lede">The county table drives every pro forma: demographics are verified Census figures; rent, cost, tax, land and unmet-demand indices are calibrated estimates to be replaced with NIC MAP and assessor data before LOI.</p>
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">Demand backdrop</h2><p>Occupancy at a cycle high, the construction pipeline near a 14-year low.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">Demand Backdrop</h2><p>Occupancy at a cycle high, the construction pipeline near a 14-year low.</p></div></div>
         <div className="card"><div className="table-wrap"><table className="t">
           <thead><tr><th>Metric</th><th>Value</th><th>Period</th><th className="hide-sm">Source</th></tr></thead>
           <tbody>{macro.map((r) => <tr key={r[0]}><td><Inline text={r[0]} /></td><td style={{ minWidth: 160 }}><Inline text={r[1]} /></td><td>{r[2]}</td><td className="xs hide-sm" style={{ wordBreak: "break-all" }}><Inline text={r[3] || ""} /></td></tr>)}</tbody>
@@ -32,7 +32,7 @@ export default function Markets() {
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">County screen</h2><p>{markets.length} counties in the drive band. Bars scale to the largest county in the set.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">County Screen</h2><p>{markets.length} counties in the drive band. Bars scale to the largest county in the set.</p></div></div>
         <div className="card"><div className="table-wrap"><table className="t">
           <thead><tr>
             <th>County</th><th className="num">Pipeline</th><th style={{ minWidth: 150 }}>Pop. 75+</th><th style={{ minWidth: 150 }}>HH income 65+</th><th className="num">Home value</th>
@@ -54,7 +54,7 @@ export default function Markets() {
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">Top 12 submarkets</h2><p>Ranked on rent support (65+ income and home equity), a demonstrated $8,500–12,500 rent ceiling, 75+ depth, supply gap, and drive time and entitlement path.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">Top 12 Submarkets</h2><p>Ranked on rent support (65+ income and home equity), a demonstrated $8,500–12,500 rent ceiling, 75+ depth, supply gap, and drive time and entitlement path.</p></div></div>
         <div className="grid g3">
           {top.map((r) => (
             <div key={r[0]} className="card card-pad">
@@ -68,7 +68,7 @@ export default function Markets() {
         </div>
         {watch.length > 0 && (
           <div className="card card-pad" style={{ marginTop: 18 }}>
-            <h3>Watch list</h3>
+            <h3>Watch List</h3>
             <ul className="list-clean small">{watch.map((w) => <li key={w}><Inline text={w} /></li>)}</ul>
           </div>
         )}

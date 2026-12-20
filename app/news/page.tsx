@@ -11,13 +11,13 @@ export default function News() {
     <>
       <section className="hero"><div className="wrap">
         <div className="eyebrow">Market news</div>
-        <h1>The push into senior housing, as it is being reported</h1>
+        <h1>The Push into Senior Housing, as It Is Being Reported</h1>
         <p className="lede">Occupancy is at a cycle high, new supply has stalled, and capital is coming back. Every item below is dated, credited to its source and linked to the original, with a line on what it means for a Great Captain Group site.</p>
         <div className="hero-meta">Updated {longDate(news.updated)} · {news.items.length} articles · {sources.length} sources</div>
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">Market pulse</h2><p>The numbers that frame the cycle, each with its source and period.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">Market Pulse</h2><p>The numbers that frame the cycle, each with its source and period.</p></div></div>
         <div className="pulse-grid">
           {news.pulse.map((p) => (
             <div key={p.k} className="card kpi">

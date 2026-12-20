@@ -63,7 +63,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
     <div className="grid" style={{ gap: 18, gridTemplateColumns: "minmax(0, 1fr)" }}>
       {ef && p.efCase && (
         <div className="card card-pad">
-          <h3>Entrance-fee returns: the case this site is judged on</h3>
+          <h3>Entrance-Fee Returns: The Case This Site Is Judged On</h3>
           <p className="small" style={{ marginTop: 0 }}>First-generation IL fees ({usdM(p.efCase.taxable.feePool)} at {pct(a.entrance_fee.presale_occupancy, 0)} presale) arrive as units fill during lease-up and retire the construction loan first. IL monthly service fees are modeled at {pct(CAP.efMonthlyPct, 0)} of the rental rate. The rental returns further down are shown for reference only.</p>
           <div className="table-wrap"><table className="t"><thead><tr><th><span className="sr-only">Line item</span></th><th className="num">For-profit<br />owner</th><th className="num">Nonprofit<br />sponsor</th></tr></thead><tbody>
             {([
@@ -140,13 +140,13 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
 
       <div className="grid g3">
         <div className="card card-pad">
-          <h3>Returns per dollar</h3>
+          <h3>Returns per Dollar</h3>
           <table className="kv"><tbody>
             {ret.map(([k, v, n]) => <tr key={k}><td>{k}<div className="xs muted">{n}</div></td><td className="num" style={{ fontSize: 16 }}>{v}</td></tr>)}
           </tbody></table>
         </div>
         <div className="card card-pad">
-          <h3>Cost controls</h3>
+          <h3>Cost Controls</h3>
           <ul className="list-clean small">
             <li><b>GMP contract</b> with the general contractor; the {pct(a.contingency_pct, 0)} hard-cost contingency ({usdM(p.uses.contingency, 2)}) is held by the owner, not the GC.</li>
             <li><b>Carry and ramp-up are pre-funded:</b> {usdM(p.uses.interest, 2)} interest reserve and {usdM(p.uses.leaseup, 2)} operating deficit reserve, so no capital calls.</li>
@@ -156,7 +156,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           </ul>
         </div>
         <div className="card card-pad">
-          <h3>Downside protection and reporting</h3>
+          <h3>Downside Protection and Reporting</h3>
           <ul className="list-clean small">
             <li><b>Land cushion</b> {usdM(p.landCushion, 1)}: max land at {pct(a.hurdle_yoc, 1)} is {usdM(p.maxLand, 1)} against a {usdM(u.land_cost, 1)} basis.</li>
             <li><b>Stress:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>

@@ -44,7 +44,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head"><div>
             <div className="eyebrow">How the pipeline was built</div>
-            <h2>{funnel.sourced} sites sourced, {funnel.shortlist} worth pursuing</h2>
+            <h2>{funnel.sourced} Sites Sourced, {funnel.shortlist} Worth Pursuing</h2>
             <p>Every site within two hours of Midtown in New York and New Jersey, and two and a half hours in Connecticut, was underwritten with a full pro forma under three tax structures. Most did not survive: the reasons are shown for each one.</p>
           </div></div>
           <div className="funnel funnel-light">
@@ -81,7 +81,7 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">Capital summary</div><h2>The shortlist as a portfolio</h2>
+            <div><div className="eyebrow">Capital summary</div><h2>The Shortlist as a Portfolio</h2>
               <p>Stabilized, fully taxed unless the verdict depends on a PILOT, in which case NOI, value and DSCR reflect it. Debt at {pct(assumptions.debt.ltc, 0)} LTC; value at a {pct(assumptions.exit_cap)} exit cap. Entrance-fee campuses are judged on fee coverage and presales, not on rental metrics (n/m), and sit outside the portfolio total, as does Whippany while it is on hold.</p></div>
           </div>
           <div className="card"><div className="table-wrap"><table className="t">
@@ -122,7 +122,7 @@ export default function Home() {
       <section className="section anchor" id="capital" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">Capital deployment</div><h2>How the capital is used</h2>
+            <div><div className="eyebrow">Capital deployment</div><h2>How the Capital Is Used</h2>
               <p>Every dollar has a gate, a control and a return. Equity funds pursuit costs first and is committed in full only after approvals; senior loans fund behind it on certified draws. The Excel models show every month and every input.</p></div>
             <a className="btn" href="/models/GCG-senior-living-portfolio.xlsx" download>Portfolio model (.xlsx)</a>
           </div>
@@ -133,7 +133,7 @@ export default function Home() {
       <section className="section anchor" id="shortlist">
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">The Shortlist</div><h2>{["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][shortlist.length] ?? shortlist.length} sites that clear the model</h2>
+            <div><div className="eyebrow">The Shortlist</div><h2>{["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][shortlist.length] ?? shortlist.length} Sites That Clear the Model</h2>
               <p>Ranked by verdict and composite score. Imagery centers on the underwriting pin; open a dossier for parcel lines, what is nearby, the full pro forma and the live what-if.</p></div>
           </div>
           <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t ic-table">
@@ -189,7 +189,7 @@ export default function Home() {
             <div className="card card-pad next90">
               <div>
                 <div className="eyebrow">Next 90 days</div>
-                <h3>From shortlist to LOI</h3>
+                <h3>From Shortlist to LOI</h3>
                 <a href="/method" className="btn">How we underwrite →</a>
               </div>
               <ul>
@@ -206,7 +206,7 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">Why now</div><h2>The market is short on new supply</h2>
+            <div><div className="eyebrow">Why now</div><h2>The Market Is Short on New Supply</h2>
               <p>{news.pulse.slice(0, 3).map((p) => `${p.k}: ${p.v}`).join(" · ")}. Latest coverage from the data houses, brokers and the business press.</p></div>
             <a href="/news" className="btn">All market news →</a>
           </div>
@@ -225,7 +225,7 @@ export default function Home() {
       <section className="section anchor" id="pipeline">
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">Full pipeline</div><h2>All {sites.length} underwritten sites</h2>
+            <div><div className="eyebrow">Full pipeline</div><h2>All {sites.length} Underwritten Sites</h2>
               <p>Filter by geography, verdict, track and thresholds. The tax toggle reprices every site under fully taxed, PILOT ({pct(assumptions.tax_structures.pilot, 0)} of taxes) or nonprofit-exempt ({pct(assumptions.tax_structures.nonprofit_exempt, 0)}) treatment.</p></div>
           </div>
           <PipelineExplorer rows={rows} hurdle={HURDLE} target={TARGET} />

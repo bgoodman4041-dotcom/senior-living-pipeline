@@ -151,7 +151,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
       <OverviewMap sites={mapSites} legend={legend} yocLabel={`YOC (${TAX_LABEL[tax]})`} />
 
       <div className="section-head" style={{ marginTop: 34 }}>
-        <div><h2 className="rule-title">Ranked pipeline</h2>
+        <div><h2 className="rule-title">Ranked Pipeline</h2>
           <p>Every underwritten site, ranked by verdict then composite score. YOC, max land and cushion follow the tax-structure toggle. Click a row for the full dossier.</p></div>
         <button className="btn" onClick={exportCsv}>Export {filtered.length} sites to CSV</button>
       </div>
@@ -213,7 +213,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
       </div>
 
       <div className="section-head" style={{ marginTop: 40 }}>
-        <div><h2 className="rule-title">Yield on cost by tax structure</h2>
+        <div><h2 className="rule-title">Yield on Cost by Tax Structure</h2>
           <p>Each row is a site that survived the gates or is entitled but short. The swing from fully taxed to nonprofit-exempt shows, site by site, what nonprofit ownership is worth.</p></div>
       </div>
       <div className="card card-pad">

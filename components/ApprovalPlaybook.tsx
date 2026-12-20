@@ -56,7 +56,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
           <div className="xs muted">Likelihood blends the town approval score (65%) with the inverse of the entitlement risk score (35%).</div>
         </div>
         <div className="card card-pad">
-          <h3>The case to make</h3>
+          <h3>The Case to Make</h3>
           <div className="framing">
             {p.framing.map((f) => <div key={f.k}><div className="label">{f.k}</div><div className="fv">{f.v}</div><div className="xs muted">{f.d}</div></div>)}
           </div>
@@ -64,7 +64,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
       </div>
 
       <div className="card card-pad">
-        <h3>Path to approval</h3>
+        <h3>Path to Approval</h3>
         {p.pathNote && <p className="small" style={{ marginTop: 0 }}>{p.pathNote}</p>}
         <Timeline steps={p.steps} total={Math.ceil(p.totalMonths)} />
         <div className="xs muted tl-legend" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 4 }}>
@@ -80,7 +80,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
 
       <div className="grid g2" style={{ alignItems: "start" }}>
         <div className="card card-pad">
-          <h3>Go / no-go gates and capital at risk</h3>
+          <h3>Go / No-Go Gates and Capital at Risk</h3>
           <table className="t gates"><thead><tr><th>Gate</th><th className="num">By</th><th className="num">Spent if we walk</th></tr></thead>
             <tbody>{p.gates.map((g) => (
               <tr key={g.name}><td><b>{g.name}</b><div className="xs muted"><span style={{ color: "#1f4e8c" }}>Go:</span> {g.test}</div><div className="xs muted"><span style={{ color: "#A3282C" }}>Stop:</span> {g.kill}</div></td><td className="num">M{Math.round(g.month)}</td><td className="num">{usdK(g.atRisk)}</td></tr>
@@ -89,20 +89,20 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
           <div className="xs muted" style={{ marginTop: 8 }}>Cumulative share of the {usdK(p.d.budgetTotal)} pursuit budget spent by each gate. Land is not at risk until Gate 5.</div>
         </div>
         <div className="card card-pad">
-          <h3>Contract terms to protect the pursuit</h3>
+          <h3>Contract Terms to Protect the Pursuit</h3>
           <table className="kv"><tbody>{p.loi.map((x) => <tr key={x.k}><td style={{ width: "34%" }}>{x.k}</td><td>{x.v}</td></tr>)}</tbody></table>
         </div>
       </div>
 
       <div className="card card-pad">
-        <h3>Who to talk to{p.curated ? "" : " (roles to staff)"}</h3>
+        <h3>Who to Talk To{p.curated ? "" : " (Roles to Staff)"}</h3>
         {!p.curated && <div className="small muted" style={{ marginBottom: 10 }}>Named contacts are researched for the shortlist. For this site, the roles below map to the town&apos;s offices; pull names from the municipal directory before outreach.</div>}
         <ContactBook contacts={p.contacts} site={site.name} />
         {p.curated && <div className="xs muted" style={{ marginTop: 10 }}>From official municipal, county and state pages and the public record as of {PLAYBOOK_DATE}. Boards reorganize each January; confirm before outreach.</div>}
       </div>
 
       <div className="card card-pad">
-        <h3>Means and methods</h3>
+        <h3>Means and Methods</h3>
         <ol className="step-list">{p.methods.map((m) => <li key={m}>{m}</li>)}</ol>
         <div className="grid g3" style={{ marginTop: 14 }}>
           <div className="mm"><b>Pre-application</b><div className="small muted">Staff first, then a non-binding concept review. Ask staff what the board needs to say yes, and build the submission around that list.</div></div>
