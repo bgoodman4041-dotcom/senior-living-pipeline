@@ -556,27 +556,27 @@
    "town": "Scarsdale NY",
    "type": "Rental AL",
    "units": null,
-   "pricing": "$11,525 base AL (listed Oct 2026; page since retired)",
+   "pricing": "from $11,100 studio, $12,900 one-bedroom; care extra (operator, Dec 24, 2026)",
    "status": "Operating",
-   "url": ""
+   "url": "https://www.sunriseseniorliving.com/communities/ny/sunrise-of-scarsdale"
   },
   {
    "name": "Sturges Ridge",
    "town": "Fairfield CT",
    "type": "Rental AL",
    "units": null,
-   "pricing": "$12,550 base AL (listed Oct 2026; page since retired)",
+   "pricing": "from $11,560 one-bedroom (operator, Dec 24, 2026)",
    "status": "Operating",
-   "url": ""
+   "url": "https://www.benchmarkseniorliving.com/senior-living/ct/fairfield/sturges-ridge-of-fairfield/"
   },
   {
    "name": "The Delaney at The Green",
    "town": "Florham Park NJ",
    "type": "Rental AL",
    "units": null,
-   "pricing": "$10,800 base AL (listed Oct 2026; page since retired)",
+   "pricing": "operator does not publish its price (Dec 24, 2026)",
    "status": "Operating",
-   "url": ""
+   "url": "https://delaneyatthegreen.com/residences/"
   },
   {
    "name": "Paramus 731 Pascack Rd (land trade)",
