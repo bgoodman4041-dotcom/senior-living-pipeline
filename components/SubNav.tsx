@@ -56,14 +56,15 @@ export default function SubNav({ items }: { items: [string, string][] }) {
     };
     const drop = () => { goal = null; };
     const settle = () => { if (goal && performance.now() < until) document.getElementById(goal)?.scrollIntoView(); };
+    // capture: the maps keep a wheel turn that is meant for the page to themselves, and it must still count here
     const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
-    inputs.forEach((t) => window.addEventListener(t, drop, { passive: true }));
+    inputs.forEach((t) => window.addEventListener(t, drop, { passive: true, capture: true }));
     const pop = (e: PopStateEvent) => { if (e.state) drop(); }; // Back or Forward, not a jump to a section
     window.addEventListener("popstate", pop);
     document.addEventListener("click", click);
     document.addEventListener("scrollend", settle);
     return () => {
-      inputs.forEach((t) => window.removeEventListener(t, drop));
+      inputs.forEach((t) => window.removeEventListener(t, drop, true));
       window.removeEventListener("popstate", pop);
       document.removeEventListener("click", click);
       document.removeEventListener("scrollend", settle);
