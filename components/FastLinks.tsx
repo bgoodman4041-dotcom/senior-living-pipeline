@@ -1,6 +1,6 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 // Files and endpoints that must load as real requests (downloads, PDFs, data), never as in-app page changes.
 const FILE = /\.(pdf|xlsx|xls|csv|json|png|jpe?g|svg|webp|gif|zip|txt|xml|ico)$/i;
@@ -18,7 +18,11 @@ function routeFor(a: HTMLAnchorElement): string | null {
 /** Plain <a> links between pages of this site navigate in place (no full reload) and are prefetched on hover or focus,
  *  so moving around the site is instant. Downloads, new-tab links and modified clicks behave as normal links. */
 export default function FastLinks() {
-  const router = useRouter();
+  const router = useRouter(), pathname = usePathname();
+  // the router state of the page on screen, noted when it opens and at each click
+  const page = useRef<{ path: string; state: unknown } | null>(null);
+  const remember = () => { if (window.history.state) page.current = { path: window.location.pathname, state: window.history.state }; };
+  useEffect(remember, [pathname]);
   useEffect(() => {
     const done = new Set<string>();
     const anchorOf = (e: Event) => (e.target instanceof Element ? e.target.closest("a") : null);
@@ -54,9 +58,7 @@ export default function FastLinks() {
     window.addEventListener("popstate", back);
     // A native jump to #section leaves a history entry the router does not recognize, so Back to it from another page
     // changed the address but kept showing the other page. Give that entry the router state of the page it belongs to.
-    let page: { path: string; state: unknown } | null = null;
-    const remember = () => { if (window.history.state) page = { path: window.location.pathname, state: window.history.state }; };
-    const hash = () => { if (!window.history.state && page?.path === window.location.pathname) window.history.replaceState(page.state, "", window.location.href); };
+    const hash = () => { if (!window.history.state && page.current?.path === window.location.pathname) window.history.replaceState(page.current.state, "", window.location.href); };
     document.addEventListener("click", remember, true);
     window.addEventListener("hashchange", hash);
     document.addEventListener("mouseover", warm, { passive: true });
