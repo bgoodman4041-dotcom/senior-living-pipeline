@@ -5,7 +5,7 @@ import { useNear } from "@/lib/useNear";
 import { baseStyle, setBasemap } from "@/lib/mapstyle";
 import { buildMassing, CARE_STYLE, FACADE, type Line } from "@/lib/massing";
 import { bboxOf } from "@/lib/geo";
-import { quietMapErrors, staticMapUrl } from "@/lib/mapkit";
+import { keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
 import MapState from "@/components/MapState";
 
 interface Props { lat: number; lon: number; acres: number; lines: Line[]; gsfPerUnit: Record<string, number>; parking: number; units: number; name: string }
@@ -43,9 +43,11 @@ export default function Massing3D(p: Props) {
         mm = new ml.Map({ container: el.current, style: baseStyle(), center: [p.lon, p.lat], zoom: 16.5, pitch: 58, bearing: -28, maxPitch: 75, attributionControl: { compact: true }, locale: { "Map.Title": `3D concept massing for ${p.name}` } });
       } catch { if (!dead) setFailed(true); return; }
       quietMapErrors(mm);
+      keepPageScroll(mm);
       mm.addControl(new ml.NavigationControl({ visualizePitch: true }), "bottom-right");
       mm.addControl(new ml.FullscreenControl(), "bottom-right");
-      mm.on("load", () => {
+      // style.load, not load: load waits for every map tile, so one that fails or hangs could leave "Loading map" up for good
+      mm.once("style.load", () => {
         setBasemap(mm, "satellite");
         mm.addSource("mass", { type: "geojson", data: m.parts });
         mm.addLayer({ id: "mass-flat", type: "fill", source: "mass", filter: ["!=", ["get", "kind"], "building"], paint: { "fill-color": ["get", "color"], "fill-opacity": 0.75 } });
@@ -93,7 +95,8 @@ export default function Massing3D(p: Props) {
     if (!rotating) { if (spin.current) cancelAnimationFrame(spin.current); spin.current = null; return; }
     let last = performance.now();
     const tick = (t: number) => {
-      mm.setBearing(mm.getBearing() + ((t - last) / 1000) * 9);
+      // capped so the model does not lurch round after the tab was hidden
+      mm.setBearing(mm.getBearing() + (Math.min(t - last, 100) / 1000) * 9);
       last = t; spin.current = requestAnimationFrame(tick);
     };
     spin.current = requestAnimationFrame(tick);
@@ -106,9 +109,10 @@ export default function Massing3D(p: Props) {
     mm.easeTo({ ...o, essential: true });
   });
   const hold = (ms: number, run: number) => new Promise<boolean>((r) => setTimeout(() => r(touring.current === run), ms));
+  const endTour = () => { touring.current = 0; setCap(null); };
   const eyeLevel = () => {
     const mm = map.current; if (!mm) return;
-    touring.current = 0; setCap(null); setRotating(false); setIs3d(true);
+    endTour(); setRotating(false); setIs3d(true);
     mm.easeTo({ center: m.anchors.arrival, zoom: 19.2, pitch: 75, bearing: 4, duration: 1800 });
   };
   const tour = async () => {
@@ -151,9 +155,9 @@ export default function Massing3D(p: Props) {
             <button aria-pressed={look === "program"} onClick={() => setLook("program")}>By care level</button>
           </div>
           <div className="seg" role="group" aria-label="View">
-            <button aria-pressed={is3d} onClick={() => { setIs3d(true); map.current && frame(map.current, true, true); }}>3D</button>
-            <button aria-pressed={!is3d} onClick={() => { setIs3d(false); setRotating(false); map.current && frame(map.current, true, false); }}>Plan</button>
-            <button aria-pressed={rotating} onClick={() => { touring.current = 0; setCap(null); if (!is3d) { setIs3d(true); map.current && frame(map.current, true, true); } setRotating(!rotating); }}>Orbit</button>
+            <button aria-pressed={is3d} onClick={() => { endTour(); setIs3d(true); map.current && frame(map.current, true, true); }}>3D</button>
+            <button aria-pressed={!is3d} onClick={() => { endTour(); setIs3d(false); setRotating(false); map.current && frame(map.current, true, false); }}>Plan</button>
+            <button aria-pressed={rotating} onClick={() => { endTour(); if (!is3d) { setIs3d(true); map.current && frame(map.current, true, true); } setRotating(!rotating); }}>Orbit</button>
             <button onClick={eyeLevel} className="hide-sm">Eye level</button>
           </div>
           <button className={`tour-btn${cap ? " on" : ""}`} onClick={tour} disabled={!ready}>{cap ? "Stop tour" : "▶ Guided tour"}</button>
@@ -192,9 +196,9 @@ export default function Massing3D(p: Props) {
         </div>
         <div className="card card-pad">
           <div className="label" style={{ marginBottom: 6 }}>Wings</div>
-          <table className="t"><thead><tr><th>Care</th><th className="num">Stories</th><th className="num">GSF</th><th className="num">Wing length</th></tr></thead>
+          <div className="table-wrap"><table className="t"><thead><tr><th>Care</th><th className="num">Stories</th><th className="num">GSF</th><th className="num">Wing length</th></tr></thead>
             <tbody>{s.wings.map((w) => <tr key={w.care}><td><span style={{ display: "inline-block", width: 10, height: 10, background: CARE_STYLE[w.care]?.color, marginRight: 8, borderRadius: 2 }} />{w.care}</td><td className="num">{w.stories}</td><td className="num">{k(w.sf)}</td><td className="num">{k(w.lengthFt)} ft</td></tr>)}</tbody>
-          </table>
+          </table></div>
           <p className="xs muted" style={{ marginTop: 10, marginBottom: 0 }}>
             Generated from the underwritten unit mix: double-loaded 65-ft wings around {s.blocks > 1 ? `${s.blocks} courtyards` : "a courtyard"}, IL at 4 stories, AL at 3, MC at 2, surface parking at ~320 SF per space. The rendered view adds a stone base, floor-by-floor glazing, hipped slate roofs on the residential wings (about 15 ft from eave to ridge), balconies on independent living, a flat memory-care roof with rooftop units, a porte-cochère, striped parking and landscaped courtyards as a conceptual character study. Use the guided tour for a walk-through. It shows scale, height and coverage against the site. It is not a site plan; setbacks, grading and access come with the civil and zoning work.
           </p>

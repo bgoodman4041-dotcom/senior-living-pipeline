@@ -10,6 +10,24 @@ export function quietMapErrors(map: { on: (type: "error", fn: (e: any) => void) 
   });
 }
 
+/** A map that scrolls under a resting mouse must not catch the wheel, stop the page and zoom. The wheel zooms the map
+ *  only once the visitor has moved or pressed the pointer on it since the page last scrolled. */
+export function keepPageScroll(map: { getContainer: () => HTMLElement; on: (type: "remove", fn: () => void) => unknown }) {
+  const box = map.getContainer();
+  const off = new AbortController();
+  const opt = { signal: off.signal, passive: true, capture: true };
+  let armed = true, scrolledAt = 0, x: number | null = null, y = 0;
+  window.addEventListener("scroll", (e) => { if (e.target === document) { armed = false; scrolledAt = performance.now(); } }, opt);
+  window.addEventListener("pointermove", (e) => {
+    const moved = x !== null && (e.screenX !== x || e.screenY !== y); // browsers also send moves when only the page moved
+    x = e.screenX; y = e.screenY;
+    if (moved && performance.now() - scrolledAt > 300 && box.contains(e.target as Node)) armed = true;
+  }, opt);
+  box.addEventListener("pointerdown", () => { armed = true; }, opt);
+  box.addEventListener("wheel", (e) => { if (!armed) e.stopPropagation(); }, opt);
+  map.on("remove", () => off.abort());
+}
+
 /** Static Esri image of an area, shown when the browser can't draw the interactive map (WebGL off or blocked). */
 export function staticMapUrl(lat: number, lon: number, spanLon: number, w: number, h: number, layer: "World_Imagery" | "World_Street_Map" = "World_Imagery") {
   const dLon = spanLon / 2;

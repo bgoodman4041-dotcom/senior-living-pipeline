@@ -4,7 +4,7 @@ import type { Map as MLMap } from "maplibre-gl";
 import { useNear } from "@/lib/useNear";
 import { baseStyle, setBasemap, usingMapbox } from "@/lib/mapstyle";
 import { circle, pointInGeom, geomAcres, geomCentroid, haversineMi, bboxOf } from "@/lib/geo";
-import { quietMapErrors, staticMapUrl } from "@/lib/mapkit";
+import { keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
 import MapState from "@/components/MapState";
 import { CATS, CAT_COLOR, fetchImageryDate, fetchOverlay, fetchPois, fetchParcels, parcelSourceFor, readField, type Cat, type Poi } from "@/lib/live";
 
@@ -18,6 +18,7 @@ export default function SiteMap(p: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
   const lib = useRef<any>(null);
+  const popup = useRef<any>(null);
   const parcelsRef = useRef<any[]>([]);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -47,10 +48,12 @@ export default function SiteMap(p: Props) {
       } catch { if (!dead) setFailed(true); return; }
       lib.current = ml;
       quietMapErrors(m);
+      keepPageScroll(m);
       m.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-right");
       m.addControl(new ml.FullscreenControl(), "bottom-right");
       m.addControl(new ml.ScaleControl({ unit: "imperial" }), "bottom-left");
-      m.on("load", () => {
+      // style.load, not load: load waits for every map tile, so one that fails or hangs could leave "Loading map" up for good
+      m.once("style.load", () => {
         setBasemap(m, "satellite");
         m.addSource("rings", { type: "geojson", data: { type: "FeatureCollection", features: [1, 3, 5].map((r) => circle(center, r)) } });
         m.addLayer({ id: "rings", type: "line", source: "rings", paint: { "line-color": "#ffffff", "line-width": 1.4, "line-dasharray": [2, 2], "line-opacity": 0.9 } });
@@ -88,7 +91,8 @@ export default function SiteMap(p: Props) {
         m.on("click", "pois", (e: any) => {
           const f = e.features?.[0]; if (!f) return;
           const pr = f.properties;
-          new ml.Popup({ offset: 10, closeButton: false }).setLngLat(f.geometry.coordinates)
+          popup.current?.remove(); // one at a time
+          popup.current = new ml.Popup({ offset: 10, closeButton: false }).setLngLat(f.geometry.coordinates)
             .setHTML(`<div class="label" style="color:${CAT_COLOR[pr.cat as Cat]}">${esc(pr.kind)}</div><h4>${esc(pr.name)}</h4><div class="small muted">${fmtMi(+pr.mi)} from site (straight line)</div>`).addTo(m);
         });
         m.on("click", "parcels-fill", (e: any) => {
@@ -103,7 +107,8 @@ export default function SiteMap(p: Props) {
           const lines = hit.filter((f: any) => f.layer.id !== "pois").slice(0, 2).map((f: any) => f.layer.id === "flood-fill"
             ? `<div class="label" style="color:#1f4e8c">FEMA flood zone</div><h4>Zone ${esc(f.properties.FLD_ZONE)}${f.properties.SFHA_TF === "T" ? " · 1% annual chance (SFHA)" : f.properties.ZONE_SUBTY ? " · " + esc(String(f.properties.ZONE_SUBTY).toLowerCase()) : ""}</h4>`
             : `<div class="label" style="color:#0d7d69">NWI wetland</div><h4>${esc(f.properties.WETLAND_TYPE)}</h4><div class="xs muted">${esc(f.properties.ATTRIBUTE || "")}</div>`).join("");
-          new ml.Popup({ offset: 6, closeButton: false }).setLngLat(e.lngLat).setHTML(lines + '<div class="xs muted">Screening only; confirm by survey and delineation.</div>').addTo(m);
+          popup.current?.remove(); // one at a time
+          popup.current = new ml.Popup({ offset: 6, closeButton: false }).setLngLat(e.lngLat).setHTML(lines + '<div class="xs muted">Screening only; confirm by survey and delineation.</div>').addTo(m);
         });
         ["pois", "parcels-fill"].forEach((l) => {
           m.on("mouseenter", l, () => (m.getCanvas().style.cursor = "pointer"));
@@ -193,7 +198,8 @@ export default function SiteMap(p: Props) {
   const flyTo = (x: Poi) => {
     const m = map.current, ml = lib.current; if (!m || !ml) return;
     m.flyTo({ center: [x.lon, x.lat], zoom: Math.max(m.getZoom(), 14.5), duration: 800 });
-    new ml.Popup({ offset: 10, closeButton: false }).setLngLat([x.lon, x.lat])
+    popup.current?.remove(); // one at a time
+    popup.current = new ml.Popup({ offset: 10, closeButton: false }).setLngLat([x.lon, x.lat])
       .setHTML(`<div class="label" style="color:${CAT_COLOR[x.cat]}">${esc(x.kind)}</div><h4>${esc(x.name)}</h4><div class="small muted">${fmtMi(x.mi)} from site</div>`).addTo(m);
   };
 

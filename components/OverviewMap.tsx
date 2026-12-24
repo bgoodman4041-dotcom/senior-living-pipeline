@@ -4,7 +4,7 @@ import type { Map as MLMap, Marker } from "maplibre-gl";
 import { useNear } from "@/lib/useNear";
 import { baseStyle, setBasemap } from "@/lib/mapstyle";
 import { circle } from "@/lib/geo";
-import { quietMapErrors, staticMapUrl } from "@/lib/mapkit";
+import { keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
 import MapState from "@/components/MapState";
 
 export interface MapSite {
@@ -44,13 +44,19 @@ export default function OverviewMap({ sites, legend, yocLabel }: { sites: MapSit
       } catch { if (!dead) setFailed(true); return; }
       lib.current = ml;
       quietMapErrors(m);
+      keepPageScroll(m);
+      m.getContainer().addEventListener("keydown", (e) => {
+        const mk = e.key === "Escape" && markers.current.find((k) => k.getPopup()?.isOpen());
+        if (mk) { mk.togglePopup(); mk.getElement().focus({ preventScroll: true }); }
+      });
       m.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-right");
       m.addControl(new ml.FullscreenControl(), "bottom-right");
       if (el.current.clientWidth < 560 && sites.length) {
         const xs = sites.map((s) => s.lon), ys = sites.map((s) => s.lat);
         m.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: 60, bottom: 24, left: 14, right: 14 }, duration: 0 });
       }
-      m.on("load", () => {
+      // style.load, not load: load waits for every map tile, so one that fails or hangs could leave "Loading map" up for good
+      m.once("style.load", () => {
         m.addSource("rings", { type: "geojson", data: { type: "FeatureCollection", features: RINGS.map((r) => circle(MIDTOWN, r.mi)) } });
         m.addLayer({ id: "rings-line", type: "line", source: "rings", paint: { "line-color": "#0f1d33", "line-width": 1.2, "line-dasharray": [3, 3], "line-opacity": 0.55 } });
         RINGS.forEach((r) => {
