@@ -7,6 +7,7 @@ import localFont from "next/font/local";
 import Header from "@/components/Header";
 import BackToTop from "@/components/BackToTop";
 import FastLinks from "@/components/FastLinks";
+import QuietLinks from "@/components/QuietLinks";
 import ScrollRegions from "@/components/ScrollRegions";
 import { dataUpdated, sites } from "@/lib/data";
 import { longDate } from "@/lib/format";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <BackToTop />
         <FastLinks />
+        <QuietLinks />
         <ScrollRegions />
       </body>
     </html>
