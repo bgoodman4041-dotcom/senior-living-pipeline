@@ -747,3 +747,6 @@ main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibre
   .dot, .sw, .site-pin, .map-legend .row > span { forced-color-adjust: none; }
   .brand-logo, .footer-logo { forced-color-adjust: none; background: #05070B; }
 }
+/* the dark button keeps its white words (a later .btn colour had hidden them), and page introductions print dark */
+.btn.btn-primary { color: #fff; }
+@media print { .hero .lede, .hero-credit, .hero-link { color: var(--ink) !important; } }
