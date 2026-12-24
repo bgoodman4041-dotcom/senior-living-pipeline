@@ -752,4 +752,5 @@ main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibre
 @media print { .hero .lede, .hero-credit, .hero-link { color: var(--ink) !important; } }
 
 /* contrast themes: a menu link keeps the link colour while its address is held aside */
+a[data-quiet] { cursor: pointer; }
 @media (forced-colors: active) { a[data-quiet] { color: LinkText !important; } }

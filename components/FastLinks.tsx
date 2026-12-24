@@ -7,10 +7,10 @@ const FILE = /\.(pdf|xlsx|xls|csv|json|png|jpe?g|svg|webp|gif|zip|txt|xml|ico)$/
 
 function routeFor(a: HTMLAnchorElement): string | null {
   if ((a.target && a.target !== "_self") || a.hasAttribute("download") || a.dataset.hard !== undefined) return null;
-  const raw = a.getAttribute("href");
+  const raw = a.getAttribute("href") ?? a.dataset.quiet; // QuietLinks holds it aside under a resting mouse
   if (!raw || raw.startsWith("#") || /^(mailto|tel|sms|javascript):/i.test(raw)) return null;
   let u: URL;
-  try { u = new URL(a.href, window.location.href); } catch { return null; }
+  try { u = new URL(raw, window.location.href); } catch { return null; }
   if (u.origin !== window.location.origin || FILE.test(u.pathname) || u.pathname.startsWith("/api/")) return null;
   return u.pathname + u.search + u.hash;
 }
