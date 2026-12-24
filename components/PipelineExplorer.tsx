@@ -24,6 +24,9 @@ export interface Row {
   next_step: string; short: boolean; capital: number; equity: number; debt: number; entRisk: number; entBand: string; entPath: string; like: number; likeBand: string;
 }
 
+/** Scrolling the page with the pointer over a focused number box must not change its value. */
+const noSpin = (e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur();
+
 type SortKey = "rank" | "name" | "state" | "units" | "capital" | "entRisk" | "like" | "yoc" | "max_land" | "land_cost" | "cushion" | "dscr" | "approval" | "rent" | "need";
 
 export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]; hurdle: number; target: number }) {
@@ -32,9 +35,10 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
   const [county, setCounty] = useState("All");
   const [verdicts, setVerdicts] = useState<string[]>(VERDICTS);
   const [track, setTrack] = useState("All");
-  const [minApproval, setMinApproval] = useState(0);
-  const [minYoc, setMinYoc] = useState(0);
-  const [maxDrive, setMaxDrive] = useState(150);
+  // number boxes hold what is typed, so a box can be emptied and retyped; the filters read it as a number
+  const [minApproval, setMinApproval] = useState("0");
+  const [minYoc, setMinYoc] = useState("0");
+  const [maxDrive, setMaxDrive] = useState("150");
   const [tax, setTax] = useState<TaxKey>("full_tax");
   const [colorBy, setColorBy] = useState<"verdict" | "yoc">("verdict");
   const [sort, setSort] = useState<{ k: SortKey; dir: 1 | -1 }>({ k: "rank", dir: 1 });
@@ -47,9 +51,9 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
     (county === "All" || r.county === county) &&
     verdicts.includes(r.verdict) &&
     (track === "All" || r.track === track) &&
-    r.approval >= minApproval &&
-    r.yoc[tax] >= minYoc / 100 &&
-    r.drive <= maxDrive &&
+    r.approval >= +minApproval &&
+    r.yoc[tax] >= +minYoc / 100 &&
+    r.drive <= (+maxDrive || 150) &&
     (!q || `${r.name} ${r.municipality} ${r.county}`.toLowerCase().includes(q.toLowerCase()))
   ), [rows, state, county, verdicts, track, minApproval, minYoc, maxDrive, tax, q]);
 
@@ -69,11 +73,11 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
     });
   }, [filtered, sort, tax]);
 
-  const colorOf = (r: Row) => colorBy === "verdict" ? VERDICT_COLOR[r.verdict] : YOC_BANDS.find((b) => r.yoc[tax] >= b.min)!.color;
-  const mapSites: MapSite[] = filtered.map((r) => ({
+  // memoized so sorting the table does not rebuild the pins and close an open one
+  const mapSites: MapSite[] = useMemo(() => filtered.map((r) => ({
     id: r.id, name: r.name, municipality: r.municipality, state: r.state, lat: r.lat, lon: r.lon,
-    color: colorOf(r), verdict: r.verdict, yoc: r.yoc[tax], rank: r.rank, units: r.units, short: r.short,
-  }));
+    color: colorBy === "verdict" ? VERDICT_COLOR[r.verdict] : YOC_BANDS.find((b) => r.yoc[tax] >= b.min)!.color, verdict: r.verdict, yoc: r.yoc[tax], rank: r.rank, units: r.units, short: r.short,
+  })), [filtered, colorBy, tax]);
   const legend = colorBy === "verdict"
     ? VERDICTS.map((v) => ({ label: `${v} (${filtered.filter((r) => r.verdict === v).length})`, color: VERDICT_COLOR[v] }))
     : YOC_BANDS.map((b, i) => ({ label: `${b.label} (${filtered.filter((r) => r.yoc[tax] >= b.min && (i === 0 || r.yoc[tax] < YOC_BANDS[i - 1].min)).length})`, color: b.color }));
@@ -82,7 +86,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
   const th = (k: SortKey, label: string, num = false, title?: string) => (
     <th className={`sortable${num ? " num" : ""}`} title={title} aria-sort={sort.k === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="th-sort" onClick={() => setSort((s) => ({ k, dir: s.k === k ? (s.dir === 1 ? -1 : 1) : (num ? -1 : 1) }))}>
-        {label}{sort.k === k ? (sort.dir === 1 ? " ▲" : " ▼") : ""}
+        {label}{sort.k === k && <span className="arr">{sort.dir === 1 ? "▲" : "▼"}</span>}
       </button>
     </th>
   );
@@ -98,7 +102,13 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
     a.href = url; a.download = `gcg-senior-living-pipeline-${tax}.csv`; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  const reset = () => { setState("All"); setCounty("All"); setVerdicts(VERDICTS); setTrack("All"); setMinApproval(0); setMinYoc(0); setMaxDrive(150); setQ(""); };
+  // dragging to select text in a row is not a click on it, and Ctrl, Cmd or Shift click opens a new tab as on any link
+  const openRow = (e: React.MouseEvent, id: string) => {
+    if (window.getSelection()?.toString()) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) window.open(`/sites/${id}`, "_blank", "noopener");
+    else router.push(`/sites/${id}`);
+  };
+  const reset = () => { setState("All"); setCounty("All"); setVerdicts(VERDICTS); setTrack("All"); setMinApproval("0"); setMinYoc("0"); setMaxDrive("150"); setQ(""); };
 
   return (
     <>
@@ -116,9 +126,9 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
           <select value={track} onChange={(e) => setTrack(e.target.value)}>
             {["All", "Rental AL/MC", "Continuum"].map((s) => <option key={s}>{s}</option>)}
           </select></label>
-        <label className="f"><span>Min approval</span><input type="number" min={0} max={100} step={5} value={minApproval} onChange={(e) => setMinApproval(+e.target.value || 0)} style={{ width: 80 }} /></label>
-        <label className="f"><span>Min YOC %</span><input type="number" min={0} max={12} step={0.25} value={minYoc} onChange={(e) => setMinYoc(+e.target.value || 0)} style={{ width: 80 }} /></label>
-        <label className="f"><span>Max drive (min)</span><input type="number" min={15} max={150} step={15} value={maxDrive} onChange={(e) => setMaxDrive(+e.target.value || 150)} style={{ width: 90 }} /></label>
+        <label className="f"><span>Min approval</span><input type="number" min={0} max={100} step={5} value={minApproval} onChange={(e) => setMinApproval(e.target.value)} onBlur={() => setMinApproval((v) => v || "0")} onWheel={noSpin} style={{ width: 80 }} /></label>
+        <label className="f"><span>Min YOC %</span><input type="number" min={0} max={12} step={0.25} value={minYoc} onChange={(e) => setMinYoc(e.target.value)} onBlur={() => setMinYoc((v) => v || "0")} onWheel={noSpin} style={{ width: 80 }} /></label>
+        <label className="f"><span>Max drive (min)</span><input type="number" min={15} max={150} step={15} value={maxDrive} onChange={(e) => setMaxDrive(e.target.value)} onBlur={() => setMaxDrive((v) => v || "150")} onWheel={noSpin} style={{ width: 90 }} /></label>
         <div className="f"><span>Tax structure</span>
           <div className="seg" role="group" aria-label="Tax structure">
             {(Object.keys(TAX_LABEL) as TaxKey[]).map((k) => <button key={k} aria-pressed={tax === k} onClick={() => setTax(k)}>{TAX_LABEL[k]}</button>)}
@@ -172,7 +182,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
               {sorted.map((r) => {
                 const cushion = r.max_land[tax] - r.land_cost;
                 return (
-                  <tr key={r.id} className={`row-link${r.short ? " short" : ""}`} onClick={() => router.push(`/sites/${r.id}`)}>
+                  <tr key={r.id} className={`row-link${r.short ? " short" : ""}`} onClick={(e) => openRow(e, r.id)}>
                     <td className="num">{r.rank}</td>
                     <td style={{ minWidth: 230 }}><a href={`/sites/${r.id}`} className="site-name" onClick={(e) => e.stopPropagation()}>{r.name}</a><div className="xs muted">{r.municipality} · {r.county} · {r.acres} ac · {r.drive} min</div></td>
                     <td>{r.state}</td>

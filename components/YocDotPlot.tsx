@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Row } from "./PipelineExplorer";
 
 const X0 = 0.03, X1 = 0.11;
@@ -8,6 +8,13 @@ const VERDICT_COLOR: Record<string, string> = { Pursue: "#1f4e8c", "Pursue-struc
 
 export default function YocDotPlot({ rows, hurdle, target, highlight }: { rows: Row[]; hurdle: number; target: number; highlight: string }) {
   const [tip, setTip] = useState<{ x: number; y: number; r: Row } | null>(null);
+  // the tooltip is fixed to the window: after a tap nothing else would take it away when the page scrolls
+  useEffect(() => {
+    if (!tip) return;
+    const hide = () => setTip(null);
+    window.addEventListener("scroll", hide, { passive: true });
+    return () => window.removeEventListener("scroll", hide);
+  }, [tip]);
   const sorted = [...rows].sort((a, b) => b.yoc.full_tax - a.yoc.full_tax);
   const ticks = [0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11];
   return (
@@ -48,7 +55,7 @@ export default function YocDotPlot({ rows, hurdle, target, highlight }: { rows: 
         })}
       </div>
       {tip && (
-        <div className="tip" style={{ left: Math.min(tip.x + 14, (typeof window !== "undefined" ? window.innerWidth : 1200) - 290), top: tip.y + 14 }}>
+        <div className="tip" style={{ left: Math.min(tip.x + 14, (typeof window !== "undefined" ? window.innerWidth : 1200) - 290), ...(tip.y > window.innerHeight - 110 ? { bottom: window.innerHeight - tip.y + 14 } : { top: tip.y + 14 }) }}>
           <b>{tip.r.name}</b><br />{tip.r.municipality}, {tip.r.state} · {tip.r.verdict}<br />
           Fully taxed {(tip.r.yoc.full_tax * 100).toFixed(2)}% · PILOT {(tip.r.yoc.pilot * 100).toFixed(2)}% · Nonprofit {(tip.r.yoc.nonprofit_exempt * 100).toFixed(2)}%
         </div>
