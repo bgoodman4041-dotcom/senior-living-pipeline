@@ -138,7 +138,7 @@ export default function Anchor() {
               <tr><td>Footprint · coverage</td><td className="num">{int(Math.round(ms.footprintSf))} SF · {pct(ms.coveragePct, 0)}</td></tr>
               <tr><td>FAR</td><td className="num">{ms.far.toFixed(2)}</td></tr>
               <tr><td>Height</td><td className="num">{ms.maxStories} stories, about {Math.round(ms.heightFt)} ft</td></tr>
-              <tr><td>Parking</td><td className="num">{ms.parking} spaces (0.25 a unit + 0.5 a staff member)</td></tr>
+              <tr><td>Parking</td><td className="num" style={{ whiteSpace: "normal" }}>{ms.parking} spaces (0.25 a unit + 0.5 a staff member)</td></tr>
               <tr><td>Open space</td><td className="num">{pct(ms.openSpacePct, 0)} of the pad</td></tr>
               <tr><td>Utilities</td><td className="num">Public water and sewer</td></tr>
             </tbody></table></div>

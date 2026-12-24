@@ -102,7 +102,7 @@ export default function Model() {
         <div className="section-head"><div><h2 className="rule-title">Benchmark Communities</h2></div></div>
         <div className="card"><div className="table-wrap"><table className="t">
           <thead><tr><th>Community</th><th>Location</th><th>Type</th><th className="num">Units</th><th>Pricing</th><th>Status</th></tr></thead>
-          <tbody>{comps.map((c) => <tr key={c.name}><td><a href={c.url} target="_blank" rel="noreferrer" className="site-name">{c.name}</a></td><td>{c.town}</td><td>{c.type}</td><td className="num">{c.units}</td><td className="small">{c.pricing}</td><td className="small">{c.status}</td></tr>)}</tbody>
+          <tbody>{comps.map((c) => <tr key={c.name}><td>{c.url ? <a href={c.url} target="_blank" rel="noreferrer" className="site-name">{c.name}</a> : <span className="site-name">{c.name}</span>}</td><td>{c.town}</td><td>{c.type}</td><td className="num">{c.units}</td><td className="small">{c.pricing}</td><td className="small">{c.status}</td></tr>)}</tbody>
         </table></div></div>
       </div></section>
 

@@ -73,7 +73,7 @@ export default function SubNav({ items }: { items: [string, string][] }) {
 
   useEffect(() => {
     const b = bar.current;
-    const a = active ? b?.querySelector<HTMLAnchorElement>(`a[href="#${CSS.escape(active)}"]`) : null;
+    const a = active ? b?.querySelector<HTMLAnchorElement>("a.on") /* not by address: QuietLinks holds it aside under a resting mouse */ : null;
     if (!b || !a) return;
     const left = a.offsetLeft, right = left + a.offsetWidth; // .subnav .wrap is position: relative, so this is scroll-independent
     if (left < b.scrollLeft + 24 || right > b.scrollLeft + b.clientWidth - 24) b.scrollTo({ left: Math.max(0, left - b.clientWidth / 3), behavior: "smooth" });

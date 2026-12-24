@@ -281,7 +281,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <h4 style={{ marginTop: 14 }}>Benchmark communities</h4>
               <ul className="list-clean small">
                 {(stateComps.length ? stateComps : comps.slice(0, 3)).slice(0, 4).map((c) => (
-                  <li key={c.name}><a href={c.url} target="_blank" rel="noreferrer">{c.name}</a><div className="xs muted">{c.town} · {c.type} · {c.units} units · {c.pricing}</div></li>
+                  <li key={c.name}>{c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : <span>{c.name}</span>}<div className="xs muted">{c.town} · {c.type} · {c.units} units · {c.pricing}</div></li>
                 ))}
               </ul>
             </div>

@@ -22,7 +22,7 @@
 | Metros above 90% / above 92% | 57 of 99 / 23 | 2Q26 | [V] same |
 | Units under construction (99 metros) | **<24,000**, lowest since mid-2012 | 2Q26 | [V] same |
 | Units under construction (31 primary markets) | <16,000; inventory growth only **0.4% YoY** | 2Q26 | [V] nicmap.com occupancy-climbs release |
-| Construction starts, 31 primary markets | 1,076 units in 3Q25; starts down 77% from peak (JLL) | 3Q25 | [V-2] https://havenseniorinvestments.com/the-state-of-the-senior-housing-market-fall-2026/ |
+| Construction starts, 31 primary markets | Down 77% from recent peak (JLL) | 4Q25 | [V] https://www.jll.com/en-us/newsroom/seniors-housing-investment-reaches-decade-high-of-24-billion |
 | Delivery pace vs. need | About 10,445 units/yr, roughly 10% of the >100,000 units/yr needed to hold 90% through the late 2030s | 3Q26 | [V] https://irei.com/news/senior-housing-occupancy-nears-record-high-as-majority-of-markets-surpass-90/ |
 | National occupancy, 3Q26 | Above 90%; majority of markets above 90% | 3Q26 | [V] irei.com (NIC release Oct 2, 2026) |
 | Same-store asking-rent growth | **4.3% YoY** (AL 4.4%, IL 4.2%); pre-pandemic trend was 3.0 to 3.5% | 3Q25 | [V] https://www.nicmap.com/blog/senior-housing-five-key-trends-to-watch-in-2026/ |

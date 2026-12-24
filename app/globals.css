@@ -750,3 +750,6 @@ main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibre
 /* the dark button keeps its white words (a later .btn colour had hidden them), and page introductions print dark */
 .btn.btn-primary { color: #fff; }
 @media print { .hero .lede, .hero-credit, .hero-link { color: var(--ink) !important; } }
+
+/* contrast themes: a menu link keeps the link colour while its address is held aside */
+@media (forced-colors: active) { a[data-quiet] { color: LinkText !important; } }
