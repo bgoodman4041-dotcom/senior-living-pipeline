@@ -264,8 +264,8 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
             </div>
             <div className="card card-pad">
               <h3>Modeled Rates by Care Level</h3>
-              <table className="t"><thead><tr><th>Care</th><th className="num">Units</th><th className="num">$/mo</th><th className="num">Revenue</th></tr></thead>
-                <tbody>{mix.map((l) => <tr key={l.care}><td>{l.care}</td><td className="num">{l.units}</td><td className="num">{usd(l.monthly_rate)}</td><td className="num">{usdM(l.revenue, 2)}</td></tr>)}</tbody></table>
+              <div className="table-wrap"><table className="t"><thead><tr><th>Care</th><th className="num">Units</th><th className="num">$/mo</th><th className="num">Revenue</th></tr></thead>
+                <tbody>{mix.map((l) => <tr key={l.care}><td>{l.care}</td><td className="num">{l.units}</td><td className="num">{usd(l.monthly_rate)}</td><td className="num">{usdM(l.revenue, 2)}</td></tr>)}</tbody></table></div>
               <div style={{ marginTop: 14 }}>
                 <div className="label">Breakeven rent ratio</div>
                 <div style={{ fontFamily: "var(--serif)", fontSize: 28, fontWeight: 600 }}>{u.breakeven_rent_ratio?.toFixed(3) ?? "—"}</div>
@@ -331,7 +331,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div style={{ display: "flex", height: 30, borderRadius: 5, overflow: "hidden", gap: 2, background: "#fff" }}>
                 {costItems.map((c, i) => <div key={c.k} title={`${c.k}: ${usdM(c.v)}`} style={{ flex: c.v, background: COST_COLORS[i] }} />)}
               </div>
-              <table className="t" style={{ marginTop: 14 }}>
+              <div className="table-wrap"><table className="t" style={{ marginTop: 14 }}>
                 <thead><tr><th>Line</th><th className="num">Amount</th><th className="num">Per unit</th><th className="num">Share</th><th className="hide-sm">Basis</th></tr></thead>
                 <tbody>
                   {costItems.map((c, i) => (
@@ -340,7 +340,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                   ))}
                   <tr><td><b>Total development cost</b></td><td className="num"><b>{usdM(u.total_cost, 2)}</b></td><td className="num"><b>{usdK(u.total_cost / u.units)}</b></td><td className="num">100%</td><td className="hide-sm" /></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div className="card card-pad">
               <table className="kv"><tbody>
@@ -371,13 +371,13 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               ]} />
             </div>
             <div className="card card-pad">
-              <table className="t"><thead><tr><th>Structure</th><th className="num">YOC</th><th className="num">Max land</th><th className="num">Cushion</th></tr></thead>
+              <div className="table-wrap"><table className="t"><thead><tr><th>Structure</th><th className="num">YOC</th><th className="num">Max land</th><th className="num">Cushion</th></tr></thead>
                 <tbody>{(["full_tax", "pilot", "nonprofit_exempt"] as const).map((k) => (
                   <tr key={k}><td>{k === "full_tax" ? "Fully taxed" : k === "pilot" ? "PILOT" : "Nonprofit exempt"}</td>
                     <td className="num" style={{ fontWeight: 700, color: u.yoc_by_tax_structure[k] >= HURDLE ? "var(--pursue)" : "var(--ink-2)" }}>{pct(u.yoc_by_tax_structure[k])}</td>
                     <td className="num">{usdM(u.max_land_by_tax_structure[k])}</td>
                     <td className="num" style={{ color: u.max_land_by_tax_structure[k] - u.land_cost >= 0 ? "var(--pursue)" : "var(--danger)" }}>{usdM(u.max_land_by_tax_structure[k] - u.land_cost)}</td></tr>
-                ))}</tbody></table>
+                ))}</tbody></table></div>
             </div>
           </div>
         </section>

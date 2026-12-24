@@ -24,7 +24,7 @@ export default function Header() {
   const btn = useRef<HTMLButtonElement>(null);
   const isActive = (h: string) => (h === "/" ? path === "/" || path.startsWith("/sites") : path.startsWith(h));
 
-  // the phone menu closes on navigation, on Escape and on a tap outside it
+  // the phone menu closes on navigation, on Escape, on a tap outside it, when Tab moves past it, and when the window grows
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
     if (!open) return;
@@ -32,11 +32,13 @@ export default function Header() {
     const away = (e: PointerEvent) => { if (!hdr.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", away);
-    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", away); };
+    const wide = () => { if (window.innerWidth > 900) setOpen(false); };
+    window.addEventListener("resize", wide);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", away); window.removeEventListener("resize", wide); };
   }, [open]);
 
   return (
-    <header className="header" ref={hdr}>
+    <header className="header" ref={hdr} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <div className="wrap">
         <Link href="/" className="brand" aria-label={`${GCG.name} Senior Living home`}>
           <GcgLogo h={20} dark className="brand-logo" />
