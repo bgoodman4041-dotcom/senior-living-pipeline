@@ -104,7 +104,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
   };
   // dragging to select text in a row is not a click on it, and Ctrl, Cmd or Shift click opens a new tab as on any link
   const openRow = (e: React.MouseEvent, id: string) => {
-    if (window.getSelection()?.toString()) return;
+    if (!e.shiftKey && window.getSelection()?.toString()) return;
     if (e.ctrlKey || e.metaKey || e.shiftKey) window.open(`/sites/${id}`, "_blank", "noopener");
     else router.push(`/sites/${id}`);
   };
@@ -128,7 +128,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
           </select></label>
         <label className="f"><span>Min approval</span><input type="number" min={0} max={100} step={5} value={minApproval} onChange={(e) => setMinApproval(e.target.value)} onBlur={() => setMinApproval((v) => v || "0")} onWheel={noSpin} style={{ width: 80 }} /></label>
         <label className="f"><span>Min YOC %</span><input type="number" min={0} max={12} step={0.25} value={minYoc} onChange={(e) => setMinYoc(e.target.value)} onBlur={() => setMinYoc((v) => v || "0")} onWheel={noSpin} style={{ width: 80 }} /></label>
-        <label className="f"><span>Max drive (min)</span><input type="number" min={15} max={150} step={15} value={maxDrive} onChange={(e) => setMaxDrive(e.target.value)} onBlur={() => setMaxDrive((v) => v || "150")} onWheel={noSpin} style={{ width: 90 }} /></label>
+        <label className="f"><span>Max drive (min)</span><input type="number" min={15} max={150} step={15} value={maxDrive} onChange={(e) => setMaxDrive(e.target.value)} onBlur={() => setMaxDrive((v) => (+v ? v : "150"))} onWheel={noSpin} style={{ width: 90 }} /></label>
         <div className="f"><span>Tax structure</span>
           <div className="seg" role="group" aria-label="Tax structure">
             {(Object.keys(TAX_LABEL) as TaxKey[]).map((k) => <button key={k} aria-pressed={tax === k} onClick={() => setTax(k)}>{TAX_LABEL[k]}</button>)}
@@ -182,7 +182,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
               {sorted.map((r) => {
                 const cushion = r.max_land[tax] - r.land_cost;
                 return (
-                  <tr key={r.id} className={`row-link${r.short ? " short" : ""}`} onClick={(e) => openRow(e, r.id)}>
+                  <tr key={r.id} className={`row-link${r.short ? " short" : ""}`} onMouseDown={(e) => { if (e.shiftKey) e.preventDefault(); /* open the site, as on a link, not select text */ }} onClick={(e) => openRow(e, r.id)}>
                     <td className="num">{r.rank}</td>
                     <td style={{ minWidth: 230 }}><a href={`/sites/${r.id}`} className="site-name" onClick={(e) => e.stopPropagation()}>{r.name}</a><div className="xs muted">{r.municipality} · {r.county} · {r.acres} ac · {r.drive} min</div></td>
                     <td>{r.state}</td>
