@@ -1,6 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+// Back and Forward put the reader where they were, which need not be the section in the address
+let popped = -Infinity;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { popped = performance.now(); });
+const restored = () => performance.now() - popped < 3000 || (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type !== "navigate";
+
 /** Sticky in-page section bar: highlights the section being read, keeps that link in view on phones,
  *  and fades whichever edge has more links scrolled out of sight. */
 export default function SubNav({ items }: { items: [string, string][] }) {
@@ -38,6 +43,32 @@ export default function SubNav({ items }: { items: [string, string][] }) {
     window.addEventListener("resize", measureEdges);
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measureEdges); if (raf) cancelAnimationFrame(raf); };
   }, [items]);
+
+  // Gliding down past the map loads it, and its lists grow the page: finish on the chosen section, not short of it.
+  // Any input from the reader ends this at once.
+  useEffect(() => {
+    let goal: string | null = null, until = 0;
+    const aim = (h: string) => { goal = h; until = performance.now() + 6000; };
+    if (window.location.hash && !restored()) aim(window.location.hash.slice(1));
+    const click = (e: MouseEvent) => {
+      const a = e.button === 0 && e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+      if (a) aim(a.hash.slice(1));
+    };
+    const drop = () => { goal = null; };
+    const settle = () => { if (goal && performance.now() < until) document.getElementById(goal)?.scrollIntoView(); };
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    inputs.forEach((t) => window.addEventListener(t, drop, { passive: true }));
+    const pop = (e: PopStateEvent) => { if (e.state) drop(); }; // Back or Forward, not a jump to a section
+    window.addEventListener("popstate", pop);
+    document.addEventListener("click", click);
+    document.addEventListener("scrollend", settle);
+    return () => {
+      inputs.forEach((t) => window.removeEventListener(t, drop));
+      window.removeEventListener("popstate", pop);
+      document.removeEventListener("click", click);
+      document.removeEventListener("scrollend", settle);
+    };
+  }, []);
 
   useEffect(() => {
     const b = bar.current;

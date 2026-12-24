@@ -42,11 +42,31 @@ export default function FastLinks() {
       e.preventDefault();
       router.push(r);
     };
+    // Back and Forward return straight to the old position instead of gliding down the whole page to it
+    let calm = 0;
+    const back = (e: PopStateEvent) => {
+      if (!e.state) return; // a jump to a section also fires this, and that one should glide
+      const html = document.documentElement;
+      html.style.scrollBehavior = "auto";
+      window.clearTimeout(calm);
+      calm = window.setTimeout(() => { html.style.scrollBehavior = ""; }, 1000);
+    };
+    window.addEventListener("popstate", back);
+    // A native jump to #section leaves a history entry the router does not recognize, so Back to it from another page
+    // changed the address but kept showing the other page. Give that entry the router state of the page it belongs to.
+    let page: { path: string; state: unknown } | null = null;
+    const remember = () => { if (window.history.state) page = { path: window.location.pathname, state: window.history.state }; };
+    const hash = () => { if (!window.history.state && page?.path === window.location.pathname) window.history.replaceState(page.state, "", window.location.href); };
+    document.addEventListener("click", remember, true);
+    window.addEventListener("hashchange", hash);
     document.addEventListener("mouseover", warm, { passive: true });
     document.addEventListener("touchstart", warm, { passive: true });
     document.addEventListener("focusin", warm);
     document.addEventListener("click", click);
     return () => {
+      window.removeEventListener("popstate", back);
+      document.removeEventListener("click", remember, true);
+      window.removeEventListener("hashchange", hash);
       document.removeEventListener("mouseover", warm);
       document.removeEventListener("touchstart", warm);
       document.removeEventListener("focusin", warm);
