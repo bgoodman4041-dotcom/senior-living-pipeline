@@ -141,7 +141,7 @@ STUDIES["NJ-10"] = dict(
     ],
     cedar_grove_almc=90,
     local_comps=[
-        ("Sunrise of Mountain Lakes", "Mountain Lakes", 9971, "Class A; another Caring page shows $5,533"),
+        ("Sunrise of Mountain Lakes", "Mountain Lakes", 8100, "Class A; one-bedroom, operator's page, Dec 24, 2026 (studio $6,000)"),
         ("Sunrise of West Essex", "Fairfield", 8238, "Class A"),
         ("Fox Trail Memory Care", "Montville", 7500, "Small MC home"),
         ("Brookdale Wayne", "Wayne", 5975, "Older"),

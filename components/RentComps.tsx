@@ -2,7 +2,7 @@ import ev from "@/data/lp-evidence.json";
 import { int } from "@/lib/format";
 
 type Comp = [string, string, number | null, string];
-type R = { area?: string; comps?: Comp[]; classA_median?: number; area_avg?: [string, number][]; model: number; verdict: string; src?: [string, string][]; same_as?: string };
+type R = { area?: string; comps?: Comp[]; classA_median?: number; area_avg?: [string, number][]; basis?: string; model: number; verdict: string; src?: [string, string][]; same_as?: string };
 
 export function rentEvidence(id: string): (R & { base: R }) | null {
   const all = ev.rents as unknown as Record<string, R>;
@@ -33,7 +33,7 @@ export default function RentComps({ id, compact = false }: { id: string; compact
           {(b.area_avg || []).map((x) => <tr key={x[0]}><td className="small muted">{x[0]}</td><td className="hide-sm"></td><td className="num muted">${int(x[1])}</td>{!compact && <td className="hide-sm" />}<td className="hide-sm" /></tr>)}
         </tbody>
       </table></div>
-      <div className="xs muted card-pad" style={{ paddingTop: 8 }}>Listed starting prices exclude level-of-care fees ($1,000–3,500/mo). Sources: {(b.src || []).map((s, i) => <span key={s[1]}>{i ? "; " : ""}<a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></span>)}, pulled {ev.as_of}. A NIC MAP pull and a rate shop replace these before LOI.</div>
+      <div className="xs muted card-pad" style={{ paddingTop: 8 }}>{b.basis ?? "Listed starting prices exclude level-of-care fees ($1,000–3,500/mo)."} Sources: {(b.src || []).map((s, i) => <span key={s[1]}>{i ? "; " : ""}<a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></span>)}{b.basis ? "" : `, pulled ${ev.as_of}`}. A NIC MAP pull and a rate shop replace these before LOI.</div>
     </div>
   );
 }

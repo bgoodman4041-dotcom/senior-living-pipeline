@@ -23,14 +23,14 @@ const cap = (r: Run | null | undefined) => (!r ? "—" : r.capture === null || r
 const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info"; lead: string; findings: string[]; absorb: string; next: string[] }> = {
   "NJ-04": {
     status: "Supported, thin", tone: "warn",
-    lead: "The 7-mile market has the deepest income-qualified 75+ base of the five sites and the strongest Class A rents. The project needs about 30% of unmet AL/MC demand at a 10% need rate (16% at 12%). That is above the 10–15% lenders like, so the deal works only with pre-leasing and a confirmed rate shop. Woodmont's approved Parsippany building is the swing factor: if it is built, capture rises to about 38%.",
+    lead: "The 7-mile market has the deepest income-qualified 75+ base of the five sites. The project needs about 30% of unmet AL/MC demand at a 10% need rate (16% at 12%). That is above the 10–15% lenders like, so the deal works only with pre-leasing and a confirmed rate shop. Woodmont's approved Parsippany building is the swing factor: if it is built, capture rises to about 38%.",
     findings: [
-      "Rents are supported: the model's $10,780 private-pay AL rate sits 8% above the Class A median ($9,971) and below The Delaney at The Green ($10,800).",
-      "Much of the stock is older product listing at $6,900–7,450 (Brighton Gardens, Brookdale, Juniper Village, Benchmark Roseland). The Delaney at The Green is the newest Class A building, so a new building competes on product, not just price.",
+      "Rents are supported only for a building of mostly one-bedrooms. The model's $10,780 private-pay AL rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new product needs, but 33% above the Class A studio median ($8,100). The Delaney at The Green does not publish its price.",
+      "Much of the stock is older product starting at $6,300–8,060 (Brighton Gardens, Brookdale, Juniper Village, Benchmark Roseland). The Delaney at The Green is the newest Class A building, so a new building competes on product, not just price.",
       "Arbor Terrace Florham Park (80 AL/MC, under construction) is counted. Benchmark Cedar Grove (about 9 miles) and Peapack Senior Living (about 15 miles) sit outside the PMA and are not counted, but both draw from the same adult-child catchment and should be tracked as lease-up comps.",
     ],
     absorb: "The model assumes 30 months to stabilization, about 3.5 net move-ins a month. That is at the 2–4 a month industry norm. With capture near 30%, pre-leasing of 30–40% of AL units before opening (deposits from a priority list) is the main mitigant.",
-    next: ["Buy a NIC MAP PMA pull (occupancy, rents, pipeline) for the 7-mile ring before LOI.", "Call Woodmont: a JV or purchase of its approval removes the largest supply risk.", "Rate shop the nine comps, including care-level fees."],
+    next: ["Buy a NIC MAP PMA pull (occupancy, rents, pipeline) for the 7-mile ring before LOI.", "Call Woodmont: a JV or purchase of its approval removes the largest supply risk.", "Settle the studio and one-bedroom mix, then rate shop the nine comps, including care-level fees."],
   },
   "NJ-10": {
     status: "Not supported at model rents", tone: "bad",
@@ -59,7 +59,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
     status: "Supported for a life-plan campus", tone: "go",
     lead: "The Trumbull market's 75+ base is comparable to Florham Park's, incomes are lower, and AL/MC penetration is moderate. The 90 AL/MC units need about 14% of unmet demand at a 10% need rate (10% at 12%), inside the lender band. The 103 IL units need about 13% of income-qualified IL demand. The demand case holds; the conservative case is tighter (about 49% AL/MC capture), and Connecticut capacities are estimated because the state publishes no machine-readable unit counts.",
     findings: [
-      "Class A AL lists at a median of $8,963 (Sturges Ridge $11,180, Maplewood at Southport $9,475). The model's $9,680 is 8% above that median, which is inside the 15–20% premium CBRE says new product needs.",
+      "Class A one-bedrooms start at a median of $8,100 (Sturges Ridge $11,560, Sunrise of Fairfield $8,100, Benchmark at Split Rock $7,450). The model's $9,680 is about 20% above that median, the top of the 15–20% premium CBRE says new product needs. Studios start at $5,930–6,500, so the unit mix matters.",
       "65+ incomes vary widely: Easton ($202,000) and Southport ($133,000) at the top, north Bridgeport ($60,000) and south Stratford ($54,000) at the bottom. An entrance-fee campus draws on home equity, so median home values matter more than income here.",
       "No approved-but-unbuilt AL/MC pad was found in the market. The approved Rivers Edge program at this site is the only pipeline item; its approval validity still needs to be confirmed.",
     ],
@@ -188,7 +188,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
         <table className="memo-t full"><thead><tr><th>Community</th><th>Town</th><th className="num">Listed AL from</th><th>Note</th></tr></thead>
           <tbody><tr className="tot"><td>This site (model, private-pay AL)</td><td>—</td><td className="num">${int(rentModel)}</td><td className="xs">{classAMed ? `${pct(rentModel / classAMed - 1, 0)} vs Class A median` : ""}</td></tr>
             {comps.map((c) => <tr key={c[0]}><td>{c[0]}</td><td>{c[1]}</td><td className="num">{c[2] ? `$${int(c[2])}` : "n/p"}</td><td className="xs">{c[3]}</td></tr>)}</tbody></table>
-        <p className="memo-note xs">Listed starting prices from public directories, before level-of-care fees ($1,000–3,500 a month); not a rate shop. Sources: {(m.local_comps_src ?? re?.base.src ?? []).map((x: any, i: number) => <span key={x[1]}>{i ? "; " : ""}<a href={x[1]} target="_blank" rel="noreferrer">{x[0]}</a></span>)}.{id === "NJ-10" ? " The Morris County Class A set used by the model (median $9,971) is in the Florham Park study." : ""}</p>
+        <p className="memo-note xs">{!m.local_comps && re?.base.basis ? `${re.base.basis} Not a rate shop.` : "Listed starting prices from public directories, before level-of-care fees ($1,000–3,500 a month); not a rate shop."} Sources: {(m.local_comps_src ?? re?.base.src ?? []).map((x: any, i: number) => <span key={x[1]}>{i ? "; " : ""}<a href={x[1]} target="_blank" rel="noreferrer">{x[0]}</a></span>)}.{id === "NJ-10" ? ` The Morris County Class A set used by the model (one-bedroom median $${int(re?.base.classA_median ?? 0)}) is in the Florham Park study.` : ""}</p>
         </div>
 
         <h2>{m.il ? "8" : "7"} · Absorption</h2>

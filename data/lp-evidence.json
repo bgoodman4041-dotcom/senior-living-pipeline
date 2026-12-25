@@ -8,77 +8,110 @@
     [
      "The Delaney at The Green",
      "Florham Park",
-     10800,
-     "Class A, opened 2020s"
-    ],
-    [
-     "Sunrise of Livingston",
-     "Livingston",
-     9971,
-     "Class A"
-    ],
-    [
-     "Sunrise of Mountain Lakes",
-     "Mountain Lakes",
-     9971,
-     "Class A"
+     null,
+     "Class A, opened 2020s; operator does not publish its price"
     ],
     [
      "Sunrise of Summit",
      "Summit",
-     9546,
-     "Class A"
+     11000,
+     "Class A; studio $9,100"
+    ],
+    [
+     "Sunrise of Livingston",
+     "Livingston",
+     9400,
+     "Class A; studio $8,000"
     ],
     [
      "Sunrise of Madison",
      "Madison",
-     9333,
-     "Class A"
+     9400,
+     "Class A; studio $8,200"
     ],
     [
-     "Brookdale Florham Park",
-     "Florham Park",
-     7450,
-     "Older"
+     "Sunrise of Mountain Lakes",
+     "Mountain Lakes",
+     8100,
+     "Class A; studio $6,000"
+    ],
+    [
+     "Benchmark at Roseland",
+     "Roseland",
+     8060,
+     "Older; studio $7,605"
     ],
     [
      "Juniper Village at Chatham",
      "Chatham",
      7135,
-     "Older"
+     "Older; directory listing, Nov 2026, unit type not stated"
+    ],
+    [
+     "Brookdale Florham Park",
+     "Florham Park",
+     6340,
+     "Older; private apartment, unit type not stated"
     ],
     [
      "Brighton Gardens of Florham Park",
      "Florham Park",
-     6962,
-     "Older"
+     6300,
+     "Older; studio $4,600"
+    ]
+   ],
+   "classA_median": 9400,
+   "model": 10780,
+   "verdict": "Supported only if the building is mostly one-bedrooms. The model's $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15-20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix and rate shop before LOI.",
+   "src": [
+    [
+     "Sunrise of Summit",
+     "https://www.sunriseseniorliving.com/communities/nj/sunrise-of-summit"
+    ],
+    [
+     "Sunrise of Livingston",
+     "https://www.sunriseseniorliving.com/communities/nj/sunrise-of-livingston"
+    ],
+    [
+     "Sunrise of Madison",
+     "https://www.sunriseseniorliving.com/communities/nj/sunrise-of-madison"
+    ],
+    [
+     "Sunrise of Mountain Lakes",
+     "https://www.sunriseseniorliving.com/communities/nj/sunrise-of-mountain-lakes"
+    ],
+    [
+     "Brighton Gardens of Florham Park",
+     "https://www.sunriseseniorliving.com/communities/nj/brighton-gardens-of-florham-park"
     ],
     [
      "Benchmark at Roseland",
-     "Roseland",
-     6900,
-     "Older"
-    ]
-   ],
-   "classA_median": 9971,
-   "model": 10780,
-   "verdict": "Supported. The model's $10,780 private-pay rate sits 8% above the Class A median and below The Delaney, inside the 15-20% premium CBRE says new development needs. No change.",
-   "src": [
+     "https://www.benchmarkseniorliving.com/senior-living/nj/roseland/benchmark-at-roseland/"
+    ],
     [
-     "Caring.com Florham Park listings (listed monthly prices, Nov 2026; not a rate shop)",
+     "Brookdale Florham Park",
+     "https://www.brookdale.com/en/communities/brookdale-florham-park.html"
+    ],
+    [
+     "The Delaney at The Green (no price shown)",
+     "https://delaneyatthegreen.com/residences/"
+    ],
+    [
+     "Caring.com Florham Park (directory, Nov 2026)",
      "https://caring.com/senior-living/assisted-living/new-jersey/florham-park"
     ]
-   ]
+   ],
+   "basis": "One-bedroom starting prices from the operators' own pages, read December 24, 2026, unless the note says otherwise. Sunrise charges care on top; Benchmark's pages do not say what is included. Unconfirmed prices are left out of the median."
   },
   "NJ-06": {
    "same_as": "NJ-04",
    "model": 9900,
-   "verdict": "Supported by the same Morris comp set (Class A median $9,971). On hold for absorption, not rent."
+   "verdict": "Supported by the same Morris comp set on one-bedrooms: $9,900 is 5% above the Class A median ($9,400), but 22% above the studio median ($8,100). On hold for absorption, not rent."
   },
   "NJ-10": {
    "same_as": "NJ-04",
    "model": 9680,
-   "verdict": "3% under the Class A median of the Morris comp set, but that set sits outside Montville's own market, where listings run mostly $4,500-6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
+   "verdict": "3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville's own market, where listings run mostly $4,500-6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
   },
   "NY-03": {
    "area": "Northern and central Westchester",
@@ -211,55 +244,80 @@
     [
      "Sturges Ridge of Fairfield",
      "Fairfield",
-     11180,
-     "Class A"
-    ],
-    [
-     "Maplewood at Southport",
-     "Southport",
-     9475,
-     "Class A"
+     11560,
+     "Class A; no studio listed"
     ],
     [
      "Sunrise of Fairfield",
      "Fairfield",
-     8451,
-     "Class A"
+     8100,
+     "Class A; studio $6,500"
     ],
     [
      "Benchmark at Split Rock",
      "Shelton",
-     8440,
-     "Class A"
+     7450,
+     "Class A; studio $5,930"
     ],
     [
-     "Carriage Green at Milford",
-     "Milford",
-     7985,
-     ""
-    ],
-    [
-     "Middlebrook Farms at Trumbull",
-     "Trumbull",
-     7835,
-     ""
+     "Maplewood at Southport",
+     "Southport",
+     null,
+     "Class A; operator does not publish its price (a directory's $9,475 could not be confirmed)"
     ],
     [
      "Monarch Spring Meadows",
      "Trumbull",
      5995,
-     "Older"
+     "Older; directory listing, Nov 2026, unit type not stated"
+    ],
+    [
+     "Middlebrook Farms at Trumbull",
+     "Trumbull",
+     5625,
+     "Benchmark; no studio listed"
+    ],
+    [
+     "Carriage Green at Milford",
+     "Milford",
+     5325,
+     "Benchmark; studio also $5,325"
     ]
    ],
-   "classA_median": 8963,
+   "classA_median": 8100,
    "model": 9680,
-   "verdict": "Recalibrated from $10,120 to $9,680, 8% over the Class A median. The campus now works only as an entrance-fee life plan, not as a rental.",
+   "verdict": "At the top of the range. The model's $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15-20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The campus works only as an entrance-fee life plan, not as a rental.",
    "src": [
     [
-     "Caring.com Trumbull (listed monthly prices, Nov 2026; not a rate shop)",
+     "Sturges Ridge",
+     "https://www.benchmarkseniorliving.com/senior-living/ct/fairfield/sturges-ridge-of-fairfield/"
+    ],
+    [
+     "Sunrise of Fairfield",
+     "https://www.sunriseseniorliving.com/communities/ct/sunrise-of-fairfield"
+    ],
+    [
+     "Benchmark at Split Rock",
+     "https://www.benchmarkseniorliving.com/senior-living/ct/shelton/benchmark-senior-living-at-split-rock/"
+    ],
+    [
+     "Middlebrook Farms",
+     "https://www.benchmarkseniorliving.com/senior-living/ct/trumbull/middlebrook-farms-at-trumbull/"
+    ],
+    [
+     "Carriage Green",
+     "https://www.benchmarkseniorliving.com/senior-living/ct/milford/carriage-green-at-milford/"
+    ],
+    [
+     "Maplewood at Southport (no price shown)",
+     "https://www.maplewoodseniorliving.com/southport-connecticut/floor-plans/"
+    ],
+    [
+     "Caring.com Trumbull (directory, Nov 2026)",
      "https://www.caring.com/senior-living/connecticut/trumbull"
     ]
-   ]
+   ],
+   "basis": "One-bedroom starting prices from the operators' own pages, read December 24, 2026, unless the note says otherwise. Sunrise charges care on top; Benchmark's pages do not say what is included. Unconfirmed prices are left out of the median."
   }
  },
  "costs": {
