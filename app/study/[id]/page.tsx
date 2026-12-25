@@ -26,6 +26,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
     lead: "The 7-mile market has the deepest income-qualified 75+ base of the five sites. The project needs about 30% of unmet AL/MC demand at a 10% need rate (16% at 12%). That is above the 10–15% lenders like, so the deal works only with pre-leasing and a confirmed rate shop. Woodmont's approved Parsippany building is the swing factor: if it is built, capture rises to about 38%.",
     findings: [
       "Rents are supported only for a building of mostly one-bedrooms. The model's $10,780 private-pay AL rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new product needs, but 33% above the Class A studio median ($8,100). The Delaney at The Green does not publish its price.",
+      "Memory care: studios at the four Sunrise communities start at $11,200–13,700 (median $12,050), and three of the four charge care on top. The model's $14,700 is about 22% above that median, so it holds only as an all-in rate with care included. Confirm in the rate shop.",
       "Much of the stock is older product starting at $6,300–8,060 (Brighton Gardens, Brookdale, Juniper Village, Benchmark Roseland). The Delaney at The Green is the newest Class A building, so a new building competes on product, not just price.",
       "Arbor Terrace Florham Park (80 AL/MC, under construction) is counted. Benchmark Cedar Grove (about 9 miles) and Peapack Senior Living (about 15 miles) sit outside the PMA and are not counted, but both draw from the same adult-child catchment and should be tracked as lease-up comps.",
     ],
@@ -47,7 +48,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
     status: "Marginal; partner role only", tone: "warn",
     lead: "Northern Westchester has a solid, mid-income 75+ base, but state data show its licensed AL beds are not full. Across the eight private-pay residences in the market, the DOH-reported census is about 72% of certified beds. The base case needs about 31% of unmet demand (18% at 12% need); the conservative case shows none. The newest buildings lease well (Artis Briarcliff 98%, Artis Somers 92%, The Club at Briarcliff 81%), so the opportunity is product replacement, not unmet need.",
     findings: [
-      "Cortlandt itself has no Class A AL. The model's $9,680 equals the Class A median, which comes from Briarcliff and Thornwood, 10–13 miles south.",
+      "Cortlandt itself has no Class A AL. The model's $9,680 is about 3% above the Class A median ($9,415), which comes from Briarcliff and Thornwood, 10–13 miles south.",
       "Weighted 65+ household income is about $97,000; Peekskill ($64,000) and Croton ($74,000) pull it down, Yorktown, Briarcliff and Chappaqua lift it.",
       "Benchmark at Mount Pleasant (114 units, opened November 2025) is the live comp: 46 residents seven months in. Benchmark is also the operator VS Construction has named for this site.",
       "Certified beds overstate operating units (semi-private rooms, wings held offline), so true unit occupancy is higher than 72%. A NIC MAP pull would settle it; NIC MAP is not available to GCG today.",
@@ -60,6 +61,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
     lead: "The Trumbull market's 75+ base is comparable to Florham Park's, incomes are lower, and AL/MC penetration is moderate. The 90 AL/MC units need about 14% of unmet demand at a 10% need rate (10% at 12%), inside the lender band. The 103 IL units need about 13% of income-qualified IL demand. The demand case holds; the conservative case is tighter (about 49% AL/MC capture), and Connecticut capacities are estimated because the state publishes no machine-readable unit counts.",
     findings: [
       "Class A one-bedrooms start at a median of $8,100 (Sturges Ridge $11,560, Sunrise of Fairfield $8,100, Benchmark at Split Rock $7,450). The model's $9,680 is about 20% above that median, the top of the 15–20% premium CBRE says new product needs. Studios start at $5,930–6,500, so the unit mix matters.",
+      "Memory care studios start at $12,000 (Sunrise of Fairfield, care extra), $10,495 (Sturges Ridge), and $8,515 (Benchmark at Split Rock). The model's $13,200 is about 26% above the middle one, so it holds only as an all-in rate with care included.",
       "65+ incomes vary widely: Easton ($202,000) and Southport ($133,000) at the top, north Bridgeport ($60,000) and south Stratford ($54,000) at the bottom. An entrance-fee campus draws on home equity, so median home values matter more than income here.",
       "No approved-but-unbuilt AL/MC pad was found in the market. The approved Rivers Edge program at this site is the only pipeline item; its approval validity still needs to be confirmed.",
     ],
@@ -70,7 +72,7 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
     status: "Demand supported; rent and Erickson are the risks", tone: "warn",
     lead: "Rye Brook sits in the wealthiest market of the five: weighted 65+ household income of about $115,000, with Purchase, Armonk, Scarsdale and backcountry Greenwich well above that. The 85 AL units need about 10% of unmet demand, and the 126 IL units about 10% of IL demand. But licensed AL beds in the market report about 75% occupancy, recent openings have leased slowly, and Erickson's proposed 834-unit campus in the same village would take most of the IL headroom.",
     findings: [
-      "The model's $11,550 AL rate is about 18% above the Class A median ($9,800), at the top of the 15–20% band CBRE gives for new product. Only The Ambassador at Scarsdale has listed higher.",
+      "The model's $11,550 AL rate is about 25% above the Class A median ($9,275), over the 15–20% band CBRE gives for new product. Only Sunrise of Scarsdale (formerly The Ambassador) lists higher, at $12,900 for a one-bedroom. Three of the five Class A prices are directory listings, so a rate shop decides this.",
       "Brightview Harrison opened in November 2024 and reported 71 of 99 beds filled in mid-2026, about 3.7 a month. High Point at Broadview (an LCS campus) reported 20 of 68 after about 16 months.",
       "If Erickson's 834 units go ahead, IL capture at the high propensity case rises from about 7% to about 12%, still workable, but the two campuses would presell to the same households at the same time.",
       "Sunrise is already the contract vendee at 900 King Street, so GCG's path is fee development or GC with a nonprofit sponsor, not ownership.",

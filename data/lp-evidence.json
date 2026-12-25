@@ -117,16 +117,16 @@
    "area": "Northern and central Westchester",
    "comps": [
     [
-     "Benchmark at Mount Pleasant",
-     "Thornwood",
-     9810,
-     "Class A; same operator Benchmark proposes for this site"
-    ],
-    [
      "The Club at Briarcliff Manor",
      "Briarcliff Manor",
      9555,
      "Class A"
+    ],
+    [
+     "Benchmark at Mount Pleasant",
+     "Thornwood",
+     9275,
+     "Class A; one-bedroom, operator's page, Dec 24, 2026; same operator Benchmark proposes for this site"
     ],
     [
      "Atria Woodlands",
@@ -159,7 +159,7 @@
      "Older"
     ]
    ],
-   "classA_median": 9683,
+   "classA_median": 9415,
    "area_avg": [
     [
      "Westchester County average (A Place for Mom, updated 11/2/26)",
@@ -171,8 +171,12 @@
     ]
    ],
    "model": 9680,
-   "verdict": "Recalibrated from $9,900 to $9,680 to sit at the Class A median. Cortlandt itself has no Class A product; the rate assumes Benchmark prices it like Mount Pleasant.",
+   "verdict": "Recalibrated from $9,900 to $9,680, about 3% above the Class A median ($9,415). Cortlandt itself has no Class A product; the rate assumes Benchmark prices it slightly above Mount Pleasant ($9,275).",
    "src": [
+    [
+     "Benchmark at Mount Pleasant",
+     "https://www.benchmarkseniorliving.com/senior-living/ny/thornwood/benchmark-at-mount-pleasant/"
+    ],
     [
      "Caring.com Yorktown Heights listings (listed monthly prices, Nov 2026; not a rate shop)",
      "https://www.caring.com/senior-living/assisted-living/new-york/yorktown-heights"
