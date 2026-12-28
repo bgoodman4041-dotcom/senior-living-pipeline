@@ -15,7 +15,7 @@ export const int = (x: number | string | null | undefined) => {
   const n = Number(x);
   return x === null || x === undefined || x === "" || !Number.isFinite(n) ? "—" : (Math.round(n) < 0 ? "−" : "") + Math.abs(Math.round(n)).toLocaleString("en-US");
 };
-export const mult = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${x.toFixed(2)}x`);
+export const mult = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${signed(x, 2)}x`);
 export const miles = (m: number) => (m < 0.1 ? "<0.1 mi" : `${m.toFixed(1)} mi`);
 /** Research notes carry marks: "(V)", "[Verified]", "(Inferred - Nassau)". One pattern finds them all. */
 export const MARK = /\s*[([](?:V\/I|V|I|Verified|Inferred)\b(?:\s*[,-]\s*)?([^)\]]*)[)\]]/g;
@@ -26,4 +26,4 @@ export const longDate = (iso: string) => {
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 };
 /** Dates inside a sentence, written out: 2026-11-03 becomes November 3, 2026. File names and web addresses are left alone. */
-export const dates = (t: string) => t.replace(/(^|[^\w/-])(20\d\d-\d\d-\d\d)(?![\w/-])/g, (_, before, d) => before + longDate(d));
+export const dates = (t: string) => t.replace(/(^|[^\w/-])((?:19|20)\d\d-\d\d-\d\d)(?![\w/-])/g, (_, before, d) => before + longDate(d));

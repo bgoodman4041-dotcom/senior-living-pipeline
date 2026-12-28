@@ -158,7 +158,7 @@ STUDIES["NJ-10"] = dict(
 
 STUDIES["NY-03"] = dict(
     site=(41.29025, -73.88823),
-    pma_label="About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, and Briarcliff, Somers, and New Castle",
+    pma_label="About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
     pma_why="The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
     towns=[
         ("Cortlandt (incl. Croton-on-Hudson, Buchanan)", "Westchester NY", 43470, 1, ["10567", "10520"]),
@@ -234,7 +234,7 @@ STUDIES["CT-02"] = dict(
 
 STUDIES["NY-01"] = dict(
     site=(41.03312, -73.67591),
-    pma_label="About 7 miles (15 minutes) on I-287 and I-95: Rye Brook, Port Chester, Rye, Harrison, and Purchase, Mamaroneck, White Plains, North Castle, Scarsdale, Greenwich, and west Stamford",
+    pma_label="About 7 miles (15 minutes) on I-287 and I-95: Rye Brook, Port Chester, Rye, Harrison, Purchase, Mamaroneck, White Plains, North Castle, Scarsdale, Greenwich, and west Stamford",
     pma_why="The site sits at the I-287 / Hutchinson / King Street junction on the Connecticut line. Greenwich is part of the same market (backcountry Greenwich is minutes away); Long Island Sound is the south edge. Only the western half of Stamford is counted.",
     towns=[
         ("Rye Brook", "Westchester NY", 9856, 1, ["10573"]), ("Port Chester", "Westchester NY", 31693, 1, ["10573"]),

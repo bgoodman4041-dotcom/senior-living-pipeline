@@ -426,16 +426,14 @@
     "X"
    ],
    "flood_site": [
-    "AE",
-    "X (0.2%)",
     "X"
    ],
-   "sfha_site": true,
+   "sfha_site": false,
    "nwi_site": [
     "Freshwater Forested/Shrub Wetland",
     "Riverine"
    ],
-   "nwi_100ft": 4,
+   "nwi_100ft": 8,
    "epa": {
     "npl_1mi": {
      "n": 0,
@@ -916,7 +914,7 @@
     "in_sewer_service_area": true,
     "cafra": false,
     "historic": [
-     "Motherhouse at the Mallinckrodt Convent / The Quellen Spriritual Life Center / IDENTIFIED_INDV / Miscellaneous Resource Property Information File: Morris County"
+     "Motherhouse at the Mallinckrodt Convent / The Quellen Spiritual Life Center / IDENTIFIED_INDV / Miscellaneous Resource Property Information File: Morris County"
     ],
     "overburdened_community": false
    }
@@ -1147,9 +1145,9 @@
     "in_sewer_service_area": true,
     "cafra": false,
     "historic": [
-     "Presbyterian Church of Eatontown  / Eatown Community Center / IDENTIFIED_INDV / Monmouth County Historic Sites Inventory, Eatontown Borough: 1311.",
+     "Presbyterian Church of Eatontown  / Eatontown Community Center / IDENTIFIED_INDV / Monmouth County Historic Sites Inventory, Eatontown Borough: 1311.",
      "I. Hathaway House / Eatontown Community Center Annex / ELIGIBLE_INDV / Monmouth County Historic Sites Inventory, Eatontown Borough: 1311.",
-     "154 Broad Street  / Harmony Guest HOuse / IDENTIFIED_INDV / Monmouth County Historic Sites Inventory, Eatontown Borough: 1311.",
+     "154 Broad Street  / Harmony Guest House / IDENTIFIED_INDV / Monmouth County Historic Sites Inventory, Eatontown Borough: 1311.",
      "Benjamin C. White House / IDENTIFIED_INDV / Monmouth County Historic Sites Inventory, Eatontown Borough: 1311."
     ],
     "overburdened_community": false

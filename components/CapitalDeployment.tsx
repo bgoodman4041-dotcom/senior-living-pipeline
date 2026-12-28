@@ -117,7 +117,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
         <div className="table-wrap"><table className="t">
           <thead><tr><th>Gate</th><th>Timing</th><th className="num">Released</th><th className="num">% of total</th><th>Release test</th></tr></thead>
           <tbody>{p.gates.map((g) => (
-            <tr key={g.gate}><td className="site-name">{g.gate}</td><td>{g.when}</td><td className="num">{usdM(g.released, 2)}</td><td className="num">{pct(g.released / p.uses.total, 1)}</td><td className="small">{g.test}</td></tr>
+            <tr key={g.gate}><td className="site-name">{g.gate}</td><td>{g.when}</td><td className="num">{usdM(g.released, 2)}</td><td className="num">{pct(g.released / p.uses.total, 1)}</td><td className="small gate-test">{g.test}</td></tr>
           ))}</tbody>
         </table></div>
       </div>
@@ -159,7 +159,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
         <div className="card card-pad">
           <h3>Downside Protection and Reporting</h3>
           <ul className="list-clean small">
-            <li><b>Land cushion</b> {usdM(maxLand - u.land_cost, 1)}: max land at {pct(a.hurdle_yoc, 1)}, {p.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is {usdM(maxLand, 1)} against a land basis of {usdM(u.land_cost, 1)}.</li>
+            <li><b>Land cushion</b> <span className="nowrap">{usdM(maxLand - u.land_cost, 1)}</span>: max land at {pct(a.hurdle_yoc, 1)}, {p.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is <span className="nowrap">{usdM(maxLand, 1)}</span> against a land basis of {usdM(u.land_cost, 1)}.</li>
             <li><b>Stress:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
             <li><b>Take-out:</b> HUD 232/223(f) perm of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV); {p.perm.cashOut >= 0 ? <>returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, so the hold case needs that much more equity at refinance.</>}</li>
             <li><b>Investors get</b> a quarterly report (budget vs actual, draw log, schedule, occupancy, rate, labor %) and annual audited financials.</li>

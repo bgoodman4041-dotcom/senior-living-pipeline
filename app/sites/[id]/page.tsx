@@ -122,7 +122,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
     ["proforma", "Pro forma"], ["tax", "Tax structure"], ["stress", "Stress"], ...(ef ? [["fees", "Entrance fees"]] : []),
     ["whatif", "What-if"], ["capital", "Capital deployment"], ["model", "Excel model"], ...(fit ? [["operators", "Operator partners"]] : []), ["builder", "General contractor"], ["risks", "Risks"], ["diligence", "Diligence"], ["sources", "Sources"],
   ];
-  const cp = capitalPlan(s, assumptions);
+  const cp = capitalPlan(s, assumptions), pilot = cp.struct === "PILOT";
   const pbk = playbook(s, assumptions);
   let n = 0;
   const N = () => String(++n).padStart(2, "0");
@@ -298,7 +298,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div className="label" style={{ marginBottom: 8 }}>Unit mix</div>
               <div style={{ display: "flex", height: 34, borderRadius: 5, overflow: "hidden", gap: 2, background: "#fff" }}>
                 {mix.map((l, i) => (
-                  <div key={l.care} title={`${l.care}: ${l.units} units`} style={{ flex: l.units, background: ["#0f1d33", "#1f4e8c", "#8a5a33", "#7e6128"][i % 4], color: "#fff", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 600 }}>
+                  <div key={l.care} title={`${l.care}: ${l.units} units`} style={{ flex: l.units, background: ["#0f1d33", "#1f4e8c", "#8a5a33", "#7e6128"][i % 4], color: "#fff", display: "grid", placeItems: "center", fontSize: l.units / u.units < 0.1 ? 10 : 12, whiteSpace: "nowrap", fontWeight: 600 }}>
                     {l.care} {l.units}
                   </div>
                 ))}
@@ -307,7 +307,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                 <tr><td>Prototype</td><td>{u.prototype} · {u.prototype_name}</td></tr>
                 <tr><td>Units</td><td>{u.units}</td></tr>
                 <tr><td>Gross SF</td><td>{int(u.gsf)} SF <span className="muted">({int(u.gsf / u.units)} SF/unit)</span></td></tr>
-                <tr><td>Acres used vs available</td><td>{acresUsed?.toFixed(1)} of {s.acres} ac</td></tr>
+                <tr><td>Typical acreage for this program vs. site</td><td>{acresUsed?.toFixed(1)} vs. {Number(s.acres).toFixed(1)} ac{Number(acresUsed?.toFixed(1)) > Number(Number(s.acres).toFixed(1)) && <span className="muted"> · tighter than typical</span>}</td></tr>
                 <tr><td>Parking (rule of thumb)</td><td>~{parking} spaces <span className="muted small">(1.0/IL, 0.25/AL-MC, 0.5/staff on {staff} FTE)</span> <I tip="Rule of thumb, not a zoning count" /></td></tr>
               </tbody></table>
             </div>
@@ -422,9 +422,9 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
           <div className="card card-pad" style={{ marginTop: 18 }}>
             <div className="label" style={{ marginBottom: 8 }}>Exit and take-out</div>
             <ul className="list-clean small">
-              <li><b>Stabilized sale to REIT or operator</b> at {pct(a.exit_cap)} cap: {usdM(u.value_at_exit_cap)} on today&apos;s NOI, {pct(u.profit_on_cost, 1)} profit on cost.</li>
+              <li><b>Stabilized sale to REIT or operator</b> at {pct(a.exit_cap)} cap: {usdM(cp.noi / a.exit_cap)} on today&apos;s NOI{pilot && ", with the PILOT"}, {pct(cp.noi / a.exit_cap / u.total_cost - 1, 1)} profit on cost.</li>
               <li><b>HUD 232 refinance</b> after stabilization; long-term, non-recourse take-out of the construction loan.</li>
-              <li><b>Hold with operator</b> under a management agreement; DSCR {mult(u.dscr)} on construction-loan terms.</li>
+              <li><b>Hold with operator</b> under a management agreement; DSCR {mult(cp.noi / u.annual_debt_service)} on construction-loan terms.</li>
               {ef && <li><b>Entrance-fee life plan</b>: first-generation fees retire temporary debt; nonprofit sponsor plus fee developer is the financeable form.</li>}
             </ul>
           </div>

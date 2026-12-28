@@ -38,7 +38,7 @@ export default function Diligence() {
     ["What do LPs actually net?", "Partly closed", `Illustrative waterfall: ${pct(WF.pref, 0)} preferred return, then ${Math.round(WF.lpSplit * 100)}/${Math.round((1 - WF.lpSplit) * 100)}. GCG to set final terms.`, "#waterfall"],
     ["Who operates it?", "Needs GCG", "Lead operator per site, with draft outreach letters and term-sheet outlines (internal). None signed.", "#operators"],
     ["Is there a pipeline behind Florham Park?", "Partly closed", "Every other site re-run on the tougher assumptions: none clears with acceptable approval odds. Two new Morris and Somerset pads with approvals in hand (Woodmont Parsippany, Peapack) are partner targets.", "#pipeline"],
-    ["Is there a market study?", "Partly closed", "GCG internal market studies for all five active shortlist sites (PMA, 75+ demand, supply, and pipeline, capture, rents, absorption), as PDFs below. They are internal, not third-party: a NIC MAP pull or a commissioned study confirms them before LOI.", "#market-studies"],
+    ["Is there a market study?", "Partly closed", "GCG internal market studies for all five active shortlist sites (PMA, 75+ demand, supply, pipeline, capture, rents, and absorption), as PDFs below. They are internal, not third-party: a NIC MAP pull or a commissioned study confirms them before LOI.", "#market-studies"],
   ];
   const tone = { "Closed": "go", "Partly closed": "warn", "Needs GCG": "bad" } as const;
   return (

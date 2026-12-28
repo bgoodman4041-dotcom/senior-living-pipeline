@@ -138,7 +138,7 @@ export default function HomeStory() {
             <div className="card role">
               <div className="role-n">3</div>
               <h3>Clinical and Memory Care Partner</h3>
-              <p className="small">For communities a commercial operator runs, a nonprofit with deep clinical programs can provide memory care design and programming, rehabilitation, and referral pathways, and elder-justice and family support.</p>
+              <p className="small">For communities a commercial operator runs, a nonprofit with deep clinical programs can provide memory care design and programming, rehabilitation and referral pathways, and elder-justice and family support.</p>
               <ul className="small list-clean role-list">
                 <li>{int(byCare.MC || 0)} memory care apartments on the active shortlist</li>
                 <li>Referral relationships with nearby hospitals, built site by site</li>

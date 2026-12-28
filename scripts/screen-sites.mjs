@@ -91,7 +91,9 @@ await Promise.all(Array.from({ length: 2 }, async () => {
   }
 }));
 const sorted = Object.fromEntries(Object.keys(out).sort().map((k) => [k, out[k]]));
-writeFileSync(OUT, JSON.stringify({ screened_at: (kept && last.screened_at) || new Date().toISOString(), sources: {
+// spelling slips in the State's own historic-property names
+const fixNames = (t) => t.replaceAll("Spriritual", "Spiritual").replaceAll("Eatown Community", "Eatontown Community").replaceAll("Guest HOuse", "Guest House");
+writeFileSync(OUT, fixNames(JSON.stringify({ screened_at: (kept && last.screened_at) || new Date().toISOString(), sources: {
   fema: FEMA, nwi: NWI, epa: EPA, njdep: NJ, nysdec_wetlands: NYW,
-}, sites: sorted }, null, 1) + "\n");
+}, sites: sorted }, null, 1)) + "\n");
 console.log(`screen-sites: ${ok} screened, ${fail} failed${kept ? `, ${kept} answers kept from ${last.screened_at?.slice(0, 10)} because a service did not respond` : ""}`);

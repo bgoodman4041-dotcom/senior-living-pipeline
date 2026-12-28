@@ -15,7 +15,7 @@ const S = {
   site: ["riverspringliving.org", "https://www.riverspringliving.org/"] as [string, string],
 };
 const RS: [string, string, [string, string][]][] = [
-  ["A full continuum on one campus", "Independent living, assisted living, and memory care, short-term rehabilitation, the Hebrew Home's nursing care, home care, and hospice, so residents can move between levels of care without leaving the community.", [S.site, S.ny2019]],
+  ["A full continuum on one campus", "Independent living, assisted living, memory care, short-term rehabilitation, the Hebrew Home's nursing care, home care, and hospice, so residents can move between levels of care without leaving the community.", [S.site, S.ny2019]],
   ["New York City's first life plan community", "River's Edge: 260 independent living apartments financed with about $633M in February 2026, with more than 85% of the apartments reserved at financing. It shows deep demand for entrance-fee living in the region.", [S.ziegler]],
   ["Land as a long-term asset", "River's Edge is built on about 3 acres of the campus under a long-term ground lease to an affiliate, so land held for decades supports the next generation of housing.", [S.buildnyc]],
   ["Partnership with a hospital system", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus five days a week.", [S.nyp]],

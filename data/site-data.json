@@ -4976,7 +4976,7 @@
      "https://patch.com/new-york/riverhead/board-divided-over-assisted-living-proposal"
     ],
     "zoning": "Hamlet Residence; rezoning to Retirement Community requested [Verified]",
-    "senior_use_path": "Rezoning, Planning Board site plan, and subdivision, and ZBA variances; 81 AL/MC + 60 IL [Verified]",
+    "senior_use_path": "Rezoning, Planning Board site plan and subdivision approval, and ZBA variances; 81 AL/MC + 60 IL [Verified]",
     "prior_use": "Vacant land",
     "sewer_water": "Sewer and water reviews listed as required; availability not confirmed",
     "approval_evidence": "Town has a Retirement Community zoning district and no opposition was reported [Verified]; the 2013 Concordia CCRC on Mill Road split the board 3-2 [Verified]"
@@ -7231,13 +7231,13 @@
   {
    "id": "CT-14",
    "name": "Holy Family Passionist Retreat Center",
-   "municipality": "West Hartford",
+   "municipality": "Farmington",
    "county": "Hartford",
    "state": "CT",
    "acres": "48",
    "drive_min_midtown": "120",
-   "lat": "41.73663",
-   "lon": "-72.77292",
+   "lat": "41.73502",
+   "lon": "-72.77178",
    "approval_score": "50",
    "prototype": "A",
    "mix_IL": "",
@@ -7251,7 +7251,7 @@
    "land_note": "Operating; off-market",
    "deal_route": "Off-market approach to religious owner (ground lease)",
    "entitlement_status": "None",
-   "approval_case": "Town approved 292 units on the Sisters of St. Joseph convent land (opened 2023)",
+   "approval_case": "Neighboring West Hartford approved 292 units on convent land (opened 2023); no Farmington precedent found yet",
    "opposition_risk": "Medium",
    "next_step": "Approach the Passionists",
    "uw": {
@@ -7353,11 +7353,11 @@
      "https://hartfordbusiness.com/article/holy-family-retreat-and-conference-center/",
      "https://ctpublic.org/news/2023-10-25/hundreds-of-west-hartford-apartments-open-on-nunnery-grounds"
     ],
-    "zoning": "Unknown",
+    "zoning": "R20 residential, Farmington (state parcel layer) (Verified)",
     "senior_use_path": "Unknown",
     "prior_use": "Religious retreat center (Verified)",
     "sewer_water": "Likely public; not confirmed (Inferred)",
-    "approval_evidence": "West Hartford approved a 292-unit redevelopment of the Sisters of St. Joseph convent grounds (opened 2023), so the town is receptive to reuse of religious land (Verified)"
+    "approval_evidence": "The 48.2 acres are in Farmington (R20 zone), just over the West Hartford line (state parcel layer and Census boundary, checked December 28, 2026), so Farmington decides. Neighboring West Hartford approved a 292-unit redevelopment of the Sisters of St. Joseph convent grounds (opened 2023); no Farmington precedent found yet (Verified)"
    },
    "diligence": [
     {

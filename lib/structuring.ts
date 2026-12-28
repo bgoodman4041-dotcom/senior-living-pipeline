@@ -108,7 +108,7 @@ export function structVerdict(r: NonNullable<ReturnType<typeof structuring>>, si
   if (hold) return `On hold for absorption: do not pursue now. If a NIC MAP pull or the Arbor Terrace lease-up shows the demand is there, the contingency structure is ${r.rec.label}, which ${r.rec.ok ? "would hold breakeven in the combined downside" : "still would not hold breakeven"}.`;
   const o = r.rec, d = o.down;
   const m = (v: number) => `$${(Math.abs(v) / 1e6).toFixed(1)}M`;
-  if (r.nothing) return `Nothing keeps ${site.municipality} at breakeven, even fee development: the nonprofit sponsor would lose ${m(d.profit)} in the downside. Take it only as GC, or pass.`;
+  if (r.nothing) return `Nothing keeps this site at breakeven, even fee development: the nonprofit sponsor would lose ${m(d.profit)} in the downside. Take it only as GC, or pass.`;
   if (o.key === "fee") return `No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps ${m(d.profit)} of profit even in the downside, and GCG earns about ${m(o.sponsorProfitDown)} of fees with no ownership equity.`;
   const cond = o.availability && o.key.includes("pilot") ? ` Condition: ${o.availability}` : r.baseStruct === "PILOT" ? ` Condition: ${pilotPath(site).note}` : "";
   return `${o.label}${r.baseStruct === "PILOT" ? ", on top of the PILOT already in the base case," : ""} holds breakeven: the combined downside still returns ${m(d.profit)} of profit (${(d.yoc * 100).toFixed(2)}% YOC, ${(d.irrL * 100).toFixed(1)}% levered IRR).${cond}`;

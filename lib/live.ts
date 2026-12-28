@@ -63,7 +63,7 @@ export function readField(attrs: Record<string, any>, spec: string[]): string | 
       const n = Number(vals[0]);
       return Number.isFinite(n) ? `$${Math.round(n).toLocaleString("en-US")}` : String(vals[0]);
     }
-    if (keys.some((k) => /DATE/i.test(k)) && typeof vals[0] === "number" && vals[0] > 1e11) return new Date(vals[0]).toISOString().slice(0, 10);
+    if (keys.some((k) => /DATE/i.test(k)) && typeof vals[0] === "number" && !keys.includes("DEED_DATE")) return new Date(vals[0]).toISOString().slice(0, 10);
     // New Jersey writes deed dates as YYMMDD
     const six = keys.includes("DEED_DATE") && /^(\d\d)(\d\d)(\d\d)$/.exec(String(vals[0]));
     if (six) {
@@ -179,7 +179,7 @@ export function parseOverpass(json: any, lat: number, lon: number): Poi[] {
     if (!c) continue;
     const plon = e.lon ?? e.center?.lon, plat = e.lat ?? e.center?.lat;
     if (plon === undefined || plat === undefined) continue;
-    const name = t.name || t.brand || t.operator || (c.bus ? "Bus stop" : c.kind);
+    const name = (t.name || t.brand || t.operator || (c.bus ? "Bus stop" : c.kind)).split(";")[0].trim(); // OpenStreetMap joins second names with ";"
     if (!t.name && !c.bus && (c.cat === "retail" || c.cat === "civic")) continue; // skip unnamed minor POIs
     const mi = haversineMi([lon, lat], [plon, plat]);
     const key = `${c.cat}|${name.toLowerCase()}`;

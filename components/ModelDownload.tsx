@@ -27,7 +27,7 @@ export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
     cp.efCase
       ? ["Entrance-fee case, levered IRR", `${pct(cp.efCase.nonprofit.irrL, 1)} nonprofit · ${pct(cp.efCase.taxable.irrL, 1)} for-profit`]
       : ["Levered IRR · equity multiple", `${Number.isFinite(cp.irrLevered) ? pct(cp.irrLevered, 1) : "n/a"} · ${mult(cp.equityMultiple)}`],
-    ["Max land at 6.5%", usdM(u.max_land, 1)],
+    ["Max land at 6.5%", usdM(cp.struct === "PILOT" ? u.max_land_by_tax_structure.pilot : u.max_land, 1)],
   ];
   return (
     <div className="model-dl">

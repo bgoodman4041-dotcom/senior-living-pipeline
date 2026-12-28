@@ -798,3 +798,6 @@ img { -webkit-user-drag: none; }
   .t.stack td + td { margin-top: 8px; }
   .t.stack td[data-th]::before { content: attr(data-th); display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 }
+.nowrap { white-space: nowrap; }
+/* on a phone the gate table scrolls sideways: its last column stays readable instead of one word a line */
+@media (max-width: 720px) { .gate-test { min-width: 230px; } }
