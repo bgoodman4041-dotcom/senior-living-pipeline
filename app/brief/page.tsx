@@ -43,7 +43,7 @@ export default function Brief() {
             gsfPerUnit={Object.fromEntries(Object.entries<any>(a.care_levels).map(([k, v]) => [k, v.gsf_per_unit]))} /><span>Concept massing from the unit mix, not a design</span></div>
           <div>
             <h2 style={{ marginTop: 0 }}>Lead Opportunity · Florham Park, NJ</h2>
-            <p className="memo-note" style={{ marginTop: 0 }}>{fp.uw.units} apartments ({(fp.uw.lines as any[]).map((l) => `${l.units} ${l.care}`).join(", ")}) on a {fp.acres}-acre pad inside Garden Homes&apos; 305-home age-restricted community at the former ASCO headquarters, {fp.drive_min_midtown} minutes from Midtown.</p>
+            <p className="memo-note" style={{ marginTop: 0 }}>{fp.uw.units} apartments ({(fp.uw.lines as any[]).map((l) => `${l.units} ${l.care}`).join(", ")}) on a {fp.acres}-acre pad inside the 305-home, mostly age-restricted community Garden Homes plans at the former ASCO headquarters, {fp.drive_min_midtown} minutes from Midtown.</p>
             <div className="memo-kpis" style={{ marginTop: 8 }}>
               <div><span>Total capital</span><b>{usdM(cp.uses.total, 1)}</b></div>
               <div><span>Yield on cost, taxed</span><b>{pct(fp.uw.yoc)}</b></div>

@@ -33,11 +33,11 @@ const toCase = (p: ReturnType<typeof capitalPlan>, p50: ReturnType<typeof capita
 
 export function pilotPath(s: any): { available: boolean; note: string } {
   const tool = String(s.regulatory?.tax_tool || "");
-  // site evidence (data/lp-evidence.json "redevelopment"), checked 2026-11-03
+  // site evidence (data/lp-evidence.json "redevelopment"), checked 2026-11-03; NJ-04 and NJ-10 on 2026-12-28
   const NJ: Record<string, string> = {
-    "NJ-04": "Florham Park has declared the ASCO site an Area in Need of Redevelopment (Res. 20-94); the redevelopment plan is in draft, so a 40A:20 PILOT is available once it is adopted.",
+    "NJ-04": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "NJ-06": "The site's redevelopment approval (Ord. 2-2025) is for JMF's non-senior plan; an AL PILOT would need an amendment.",
-    "NJ-10": "No redevelopment designation found for Brookside. Montville has granted 30-year PILOTs through affordable-housing settlements (AvalonBay, Mill Creek); this needs a new agreement.",
+    "NJ-10": "Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
   };
   if (NJ[s.id]) return { available: true, note: NJ[s.id] };
   if (structureOf(s) === "PILOT") return { available: true, note: "Already in the base case; close only on a signed term sheet." };

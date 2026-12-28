@@ -6,7 +6,7 @@
       "projects": [
         { "p": "Benchmark at Mount Pleasant", "where": "Thornwood, Westchester County, NY", "what": "114 AL/MC residences, 91,000 SF, 4 stories, for Shelbourne Healthcare Development", "url": "https://www.kbebuilding.com/news/benchmark-at-mount-pleasant-opens-in-westchester-county" },
         { "p": "Sunrise of Tarrytown", "where": "Tarrytown, Westchester County, NY", "what": "85 AL/MC residences, 80,000 SF addition plus restoration of the Goebel House; started Nov 2025", "url": "https://www.kbebuilding.com/news/sunrise-senior-living-takes-shape-in-tarrytown" },
-        { "p": "StoneRidge expansion", "where": "Mystic, CT", "what": "$72M, 68 new units plus amenity renovations; started Oct 2026", "url": "https://www.kbebuilding.com/news/kbe-begins-construction-on-expansion-at-stoneridge-senior-living" },
+        { "p": "StoneRidge expansion", "where": "Mystic, CT", "what": "$51M, 68 new units (54 IL, 14 AL) plus amenity renovations; construction from June 2026", "url": "https://www.kbebuilding.com/news/kbe-begins-construction-on-expansion-at-stoneridge-senior-living" },
         { "p": "Maplewood at Princeton", "where": "Princeton, NJ", "what": "98,000 SF luxury senior living", "url": "https://www.kbebuilding.com/news/building-for-dignity-kbe-delivers-luxury-senior-living-in-princeton" },
         { "p": "Jefferson's Ferry expansion", "where": "South Setauket, Suffolk County, NY", "what": "Nine-phase life plan community expansion and renovation", "url": "https://www.kbebuilding.com/news" }
       ] },
@@ -52,7 +52,7 @@
   "override": {
     "NY-03": { "role": "GCG as GC or capital alongside the site owner, VS Construction, and Benchmark (already the named operator). Bring KBE's Benchmark at Mount Pleasant team as the pricing check.", "mode": "jv" },
     "NY-01": { "role": "Sunrise is the contract vendee and used KBE at Tarrytown. GCG's best entry is as GC or fee developer; on the nonprofit route, GCG builds for the sponsor.", "mode": "jv" },
-    "NJ-04": { "role": "If Engel Burman takes the pad, they build in-house and GCG's money is in the land. If GCG keeps it, self-perform with IMC as the bid check; O.A. Peterson is building Arbor Terrace next door.", "mode": "self" },
-    "NJ-10": { "role": "If Engel Burman takes the pad, they build in-house. If GCG keeps it, self-perform with IMC as the bid check.", "mode": "self" }
+    "NJ-04": { "role": "If B2K Development (The Bristal) takes the pad, they build in-house and GCG's money is in the land. If GCG keeps it, self-perform with IMC as the bid check; O.A. Peterson is building Arbor Terrace elsewhere in Florham Park.", "mode": "self" },
+    "NJ-10": { "role": "If B2K Development (The Bristal) takes the pad, they build in-house. If GCG keeps it, self-perform with IMC as the bid check.", "mode": "self" }
   }
 }

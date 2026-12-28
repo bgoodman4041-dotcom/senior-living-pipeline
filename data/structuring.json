@@ -74,10 +74,10 @@
    {
     "key": "gmp_pilot",
     "label": "GMP + PILOT",
-    "what": "PILOT at 50% of full taxes. Florham Park has declared the ASCO site an Area in Need of Redevelopment (Res. 20-94); the redevelopment plan is in draft, so a 40A:20 PILOT is available once it is adopted.",
+    "what": "PILOT at 50% of full taxes. Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "ok": true,
     "note": null,
-    "availability": "Florham Park has declared the ASCO site an Area in Need of Redevelopment (Res. 20-94); the redevelopment plan is in draft, so a 40A:20 PILOT is available once it is adopted.",
+    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "coverage": null,
     "base": {
      "yoc": 0.08019239532000312,
@@ -127,7 +127,7 @@
     "what": "Both of the above",
     "ok": true,
     "note": null,
-    "availability": "Florham Park has declared the ASCO site an Area in Need of Redevelopment (Res. 20-94); the redevelopment plan is in draft, so a 40A:20 PILOT is available once it is adopted.",
+    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "coverage": null,
     "base": {
      "yoc": 0.08222250996244673,
@@ -387,7 +387,7 @@
   "hold": false,
   "lead": "Recommended: GMP contract + PILOT",
   "nothing": false,
-  "verdict": "GMP contract, on top of the PILOT already in the base case, holds breakeven: the combined downside still returns $1.8M of profit (6.25% YOC, 1.5% levered IRR). Condition: No redevelopment designation found for Brookside. Montville has granted 30-year PILOTs through affordable-housing settlements (AvalonBay, Mill Creek); this needs a new agreement.",
+  "verdict": "GMP contract, on top of the PILOT already in the base case, holds breakeven: the combined downside still returns $1.8M of profit (6.25% YOC, 1.5% levered IRR). Condition: Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
   "opts": [
    {
     "key": "none",

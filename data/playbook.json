@@ -3,23 +3,26 @@
   "note": "Named officials and staff are taken from official municipal and county pages on the date above; confirm before outreach, since boards reorganize each January.",
   "sites": {
     "NJ-04": {
-      "path_note": "AL/MC is not in the approved 305-unit age-restricted plan, which is tied to the borough's fourth-round fair share plan. Adding a care pad means amending that plan and the site plan, with Garden Homes' cooperation and a DOH expedited CN running in parallel.",
-      "likelihood_note": "The borough already accepted senior housing on this site in its fair share plan and approved Arbor Terrace's 100-bed AL in 2024. Opposition is low to medium. The open question is whether Garden Homes and the borough will reopen an approval the town relies on for affordable-housing compliance.",
+      "researched_at": "2026-12-28",
+      "path_note": "The borough adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ord. 26-03), tied to its fourth-round fair share plan: 305 homes, at least 62 of them affordable. Neither document mentions AL/MC on this site, so expect a plan amendment for the care pad: the Council refers it to the Planning Board, then votes on an ordinance. It needs Garden Homes' cooperation, then a site plan, with a DOH expedited CN running in parallel.",
+      "likelihood_note": "The borough already accepted senior housing on this site, and its Zoning Board approved Arbor Terrace's 92 AL/MC beds 6-1 on April 2, 2025, but only after a 2024 vote fell short and the applicant sued. Opposition is low to medium. The open question is whether Garden Homes and the borough will reopen a plan the town relies on for affordable-housing compliance.",
       "contacts": [
-        { "group": "Counterparty", "name": "Garden Homes", "role": "Owner of the 55-acre former ASCO site; approved for 305 age-restricted units", "src": "https://njbiz.com/garden-homes-florham-park-55-acre-305-units/" },
+        { "group": "Counterparty", "name": "Garden Homes", "role": "Owner of the 55-acre former ASCO site; the redevelopment plan allows 305 homes, mostly age-restricted", "src": "https://njbiz.com/garden-homes-florham-park-55-acre-305-units/" },
+        { "group": "Municipal staff", "name": "Borough Clerk's Office", "role": "Holds the adopted 50 Hanover Road Redevelopment Plan; the posted copy of Ord. 26-03 does not attach it", "phone": "973-410-5304", "email": "clerk@florhamparknj.gov", "src": "https://www.florhamparknj.gov/departments/clerk/boroughordinances" },
         { "group": "Municipal staff", "name": "Alyssa Van Liew", "role": "Administrative Officer, Planning Board and Zoning Board of Adjustment", "phone": "973-410-5301", "email": "avanliew@florhamparknj.gov", "src": "https://www.florhamparknj.gov/departments/planningboard" },
         { "group": "Municipal staff", "name": "Kayla Kaplan", "role": "Borough Engineer and Zoning Official", "phone": "973-410-5334", "email": "kkaplan@florhamparknj.gov", "src": "https://www.florhamparknj.gov/directory/landusezoning" },
         { "group": "Elected", "name": "Mayor Mark Taylor", "role": "Mayor (term to 12/31/2027); Council President Scott Carpenter", "phone": "973-410-5300", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
         { "group": "Boards", "name": "Planning Board", "role": "Chair Michael DeAngelis, Vice Chair Joseph Guerin; meets the 2nd and 4th Mondays", "src": "https://www.florhamparknj.gov/departments/planningboard" },
-        { "group": "State and county", "name": "NJ DOH Certificate of Need and Licensing", "role": "Expedited CN for the AL beds; Arbor Terrace Florham Park ERCN (5/2024) is the local precedent", "src": "https://nj.gov/health/healthfacilities/documents/CN/2024/ercn-arbor-terrance-florham-park-05212024.pdf" }
+        { "group": "State and county", "name": "NJ DOH Certificate of Need and Licensing", "role": "Expedited CN for the AL beds; Arbor Terrace Florham Park ERCN (100 beds, 5/2024) is the local precedent", "src": "https://nj.gov/health/healthfacilities/documents/CN/2024/ercn-arbor-terrance-florham-park-05212024.pdf" }
       ],
       "methods": [
-        "Approach Garden Homes first with a pad purchase that does not reduce their affordable-unit count. The borough's fair share compliance rides on this site, so any amendment must keep or add credits.",
-        "Offer the 10% Medicaid AL beds the CN requires as additional fair share credit, subject to the age-restricted cap, and position the pad as helping the borough's compliance.",
-        "Hold a staff meeting with the Administrative Officer and the Borough Engineer before a concept plan goes to the Planning Board. Ask them which instrument applies: a fair share plan amendment, a redevelopment plan amendment, or an amended site plan.",
-        "Brief Mayor Taylor and the council president before filing. Any change to the fair share plan goes back through the governing body and the court-approved compliance process."
+        "Get the adopted redevelopment plan from the Borough Clerk and read its permitted uses before anything else. If it already allows AL/MC, the pad needs only a site plan; if not, it needs a plan amendment.",
+        "Approach Garden Homes with a pad purchase that does not reduce their affordable-unit count. The borough's fair share compliance rides on this site, so any amendment must keep at least the 62 affordable homes.",
+        "Do not lead with fair share credit for the 10% Medicaid AL beds the CN requires. The borough's 2026 plan uses 68 of its 69 age-restricted credits, and AL beds count against that cap, so only one more would count unless another is released.",
+        "Meet the Administrative Officer, the Borough Engineer, and the Borough Planner (Sarmad Planning Group, which wrote the redevelopment plan) before a concept goes to the Planning Board. Ask whether the pad also needs a fair share plan amendment.",
+        "Brief Mayor Taylor and the council president before filing. The Council votes on the plan amendment, the redeveloper designation, and any PILOT; a change to the fair share plan also goes back through the court-approved compliance process."
       ],
-      "sources": ["https://www.florhamparknj.gov/media/Public%20Notices/2026/2026-01-25%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan.pdf"]
+      "sources": ["https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/106/media/246287.pdf", "https://www.florhamparknj.gov/media/Planning/2026-02-09%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan%20(Adopted).pdf", "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/106/minutes/9044.pdf"]
     },
     "NJ-06": {
       "path_note": "OB-RL3 permits licensed nursing homes and hospitals (2019 code). Before any amendment, ask the zoning officer for a written determination, or the Zoning Board for an interpretation under N.J.S.A. 40:55D-70b, that licensed AL/MC falls within that health-care use. If it does not, add AL as a permitted or conditional use in the JMF plan.",
@@ -40,22 +43,23 @@
       "sources": ["https://njbiz.com/cushman-wakefield-morris-county-development-site/"]
     },
     "NJ-10": {
-      "path_note": "Brookside at Montville was approved by the Zoning Board of Adjustment (5-2, 18 variances, 10/4/2023) and appealed by Montville Residents for Responsible Growth LLC. Diversified closed title in March 2026. Adding AL/MC means amending that use-variance approval at the Zoning Board, which needs 5 of 7 votes and reopens the record to the same objectors. Montville is in the Highlands region, so Highlands consistency also applies.",
-      "likelihood_note": "The board has approved senior use here, but by a variance and over organized, funded opposition that appealed. A care component draws less traffic than the 266 units, but any amendment invites a second challenge.",
+      "researched_at": "2026-12-28",
+      "path_note": "The township adopted the Route 202 Redevelopment Plan for Brookside on June 23, 2026 (Ord. 2026-19). It permits age-restricted homes only, up to 266, and prohibits other uses, so AL/MC needs a plan amendment: the redeveloper asks, the Planning Board reviews, and the Township Committee votes on an ordinance. The settlement the Committee authorized on February 10, 2026 also limits the property to age-restricted units with no added density, so counsel must confirm that a care building fits. Montville is in the Highlands region, so Highlands consistency also applies.",
+      "likelihood_note": "The Zoning Board approved the 266 homes 5-2 in 2023, and a resident and the Township Committee each sued. The court upheld the approval on June 30, 2025; the Committee then authorized a settlement and adopted the plan 5-0. It would now decide any amendment, and a care component, though it draws less traffic, asks it to reopen those terms.",
       "contacts": [
-        { "group": "Counterparty", "name": "Diversified Properties (Nicholas Minoia, managing member)", "role": "Owner; approved for 266 age-restricted units with about 15 acres of conservation land", "src": "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/" },
+        { "group": "Counterparty", "name": "Diversified Properties (Nicholas Minoia, managing member)", "role": "Owner, as DP Brookside LLC, and designated redeveloper; approved for 266 age-restricted units with about 15 acres of conservation land", "src": "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/" },
         { "group": "Municipal staff", "name": "Land Use Office", "role": "Planning Board and Zoning Board of Adjustment administration", "phone": "973-331-3319", "src": "https://www.montvillenj.org/directory" },
-        { "group": "Elected", "name": "Mayor Frank W. Cooney", "role": "Mayor; Deputy Mayor Matthew S. Kayne; Committee: June Witty, Christopher Fano, Daria Senaldi", "phone": "973-331-3300", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
-        { "group": "Opposition", "name": "Montville Residents for Responsible Growth LLC", "role": "Appellant against the 2023 Zoning Board approval; organized and funded", "src": "https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal" },
+        { "group": "Elected", "name": "Mayor Frank W. Cooney", "role": "Mayor; Deputy Mayor Matthew S. Kayne; Committee: June Witty, Christopher Fano, Daria Senaldi. The Committee votes on any plan amendment or PILOT", "phone": "973-331-3300", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
+        { "group": "Opposition", "name": "Montville Residents for Responsible Growth LLC", "role": "Organized and funded against the 2023 Zoning Board approval; the court dismissed a resident's suit on June 30, 2025", "src": "https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal" },
         { "group": "State and county", "name": "NJ Highlands Council", "role": "Montville is a Highlands municipality; a consistency review applies to major development", "src": "https://www.nj.gov/njhighlands/region/local/montville_township.shtml" }
       ],
       "methods": [
-        "Confirm the status of the 2023 appeal before any LOI. Do not file an amendment while the original approval is being litigated.",
-        "Build the amendment on lower impact: AL/MC trips are a fraction of the 266 units, and placing the care building on the already-disturbed footprint avoids new wetlands or conservation-area impacts.",
-        "Meet with the objectors' leadership before the Zoning Board does. Offer a conservation and tree-replacement package and a construction traffic plan.",
-        "Use Diversified's existing professionals and approved stormwater design, so the board reviews a delta rather than a new project."
+        "Have counsel read the 2026 settlement (Resolution 2026-100) and the deed of age restriction (Ord. 2026-22) before any LOI, and confirm that no appeal is open. If either bars a care building, stop there.",
+        "Ask Diversified to request the plan amendment, and build it on lower impact: AL/MC trips are a fraction of the 266 units, and placing the care building on the already-disturbed footprint avoids new wetlands or conservation-area impacts.",
+        "Meet with the objectors' leadership before the Township Committee introduces an ordinance. Offer a conservation and tree-replacement package and a construction traffic plan.",
+        "Use Diversified's existing professionals and approved stormwater design, so the township reviews a delta rather than a new project."
       ],
-      "sources": ["https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal"]
+      "sources": ["https://www.montvillenj.org/DocumentCenter/View/14514/Ordinance-2026-19", "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_02102026-1510", "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_10132026-1588", "https://www.montvillenj.org/DocumentCenter/View/13492/Resolution-2025-294", "https://www.insidernj.com/montville-lawsuit-postmortem/", "https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal"]
     },
     "NY-10": {
       "path_note": "Hudson Heritage's approved master plan includes assisted living. The pad needs Planning Board site plan approval within the approved plan, and SEQRA consistency with the master plan's findings, so a new EIS is not needed if the program fits the envelope. DOH ALR / EALR licensure runs in parallel.",
