@@ -6,7 +6,7 @@ import { shortlist, markets, assumptions, sites, onHold } from "@/lib/data";
 import { capitalPlan } from "@/lib/capital";
 import { structuring, recLabel } from "@/lib/structuring";
 import { waterfall, WF } from "@/lib/waterfall";
-import { pct, usdM, mult, int } from "@/lib/format";
+import { pct, usdM, mult, int, dates, longDate } from "@/lib/format";
 import studies from "@/data/market-studies.json";
 
 export const metadata: Metadata = { title: "LP diligence", description: "The questions an institutional LP will ask, the public evidence behind each answer, and what still needs GCG's action." };
@@ -46,13 +46,13 @@ export default function Diligence() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">LP diligence</div><h1 className="page-h1">The Questions an LP Will Ask, Answered with Evidence</h1>
-          <p>Each answer cites public sources pulled {ev.as_of}. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
+          <p>Each answer cites public sources pulled {longDate(ev.as_of)}. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
         </div></div>
 
-        <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t">
+        <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>LP question</th><th>Status</th><th>What we did</th></tr></thead>
           <tbody>{score.map(([q, st, t, h]) => (
-            <tr key={q}><td style={{ minWidth: 170 }}><a href={h}><b>{q}</b></a></td><td><span className={`ic-chip ic-${tone[st]}`}>{st}</span></td><td className="small">{t}</td></tr>))}</tbody>
+            <tr key={q}><td style={{ minWidth: 170 }}><a href={h}><b>{q}</b></a></td><td><span className={`ic-chip ic-${tone[st]}`}>{st}</span></td><td data-th="What we did" className="small">{t}</td></tr>))}</tbody>
         </table></div></div>
 
         <h2 id="rents" className="anchor as-h3">1 · Rents</h2>
@@ -75,28 +75,28 @@ export default function Diligence() {
 
         <h2 id="control" className="anchor as-h3">3 · Site Control</h2>
         <p className="small" style={{ marginTop: 0 }}>GCG develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. The model carries land as a purchase price at closing, and max land is the most GCG can pay and still clear the floor. No site is under contract, LOI or option yet.</p>
-        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
+        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>Site</th><th>Owner of record</th><th>Status</th><th>Acquisition path</th></tr></thead>
           <tbody>{Object.entries(control).map(([id, c]) => { const s = sites.find((x) => x.id === id)!; return (
-            <tr key={id}><td style={{ minWidth: 130 }}><a href={`/sites/${id}`} className="site-name">{s.municipality}</a><div className="xs muted">{id}{flags[id] ? ` · ${flags[id].label}` : ""}</div></td><td className="small">{c.owner}</td><td className="small">{c.status}<div className="xs muted"><Src s={c.src} /></div></td><td className="small">{c.path}</td></tr>); })}</tbody>
+            <tr key={id}><td style={{ minWidth: 130 }}><a href={`/sites/${id}`} className="site-name">{s.municipality}</a><div className="xs muted">{id}{flags[id] ? ` · ${flags[id].label}` : ""}</div></td><td data-th="Owner of record" className="small">{c.owner}</td><td data-th="Status" className="small">{c.status}<div className="xs muted"><Src s={c.src} /></div></td><td data-th="Acquisition path" className="small">{c.path}</td></tr>); })}</tbody>
         </table></div></div>
 
         <h2 id="redevelopment" className="anchor as-h3">4 · NJ Redevelopment and PILOT Status</h2>
-        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
+        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>Site</th><th>Status</th><th>Evidence</th></tr></thead>
           <tbody>{Object.entries(rdv).map(([id, r]) => (
-            <tr key={id}><td><a href={`/sites/${id}`} className="site-name">{sites.find((x) => x.id === id)?.municipality}</a></td><td><span className={`ic-chip ic-${r.status === "Designated" ? "go" : r.status === "Not found" ? "bad" : "warn"}`}>{r.status}</span></td><td className="small">{r.text}<div className="xs muted"><Src s={r.src} /></div></td></tr>))}</tbody>
+            <tr key={id}><td><a href={`/sites/${id}`} className="site-name">{sites.find((x) => x.id === id)?.municipality}</a></td><td><span className={`ic-chip ic-${r.status === "Designated" ? "go" : r.status === "Not found" ? "bad" : "warn"}`}>{r.status}</span></td><td data-th="Evidence" className="small">{r.text}<div className="xs muted"><Src s={r.src} /></div></td></tr>))}</tbody>
         </table></div></div>
 
         <h2 id="cushion" className="anchor as-h3">5 · Downside Cushion</h2>
-        <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
+        <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>Site</th><th>Structure</th><th className="num">Downside profit</th><th className="num">Cushion, % of cost</th><th>What would raise it</th></tr></thead>
           <tbody>{cush.map(({ s, r, best, p }) => (
             <tr key={s.id}><td><a href={`/sites/${s.id}#structuring`} className="site-name">{s.municipality}</a></td>
-              <td className="small">{r ? recLabel(r, onHold(s)) : "Entrance-fee campus"}</td>
-              <td className="num">{r ? usdM(r.rec.sponsorProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
-              <td className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
-              <td className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit > r.rec.down.profit ? `${best.label}: ${usdM(best.down.profit, 1)} downside profit. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis or a rate-shop-confirmed rent premium are the remaining levers."}</td></tr>))}</tbody>
+              <td data-th="Structure" className="small">{r ? recLabel(r, onHold(s)) : "Entrance-fee campus"}</td>
+              <td data-th="Downside profit" className="num">{r ? usdM(r.rec.sponsorProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
+              <td data-th="Cushion, % of cost" className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
+              <td data-th="What would raise it" className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit > r.rec.down.profit ? `${best.label}: ${usdM(best.down.profit, 1)} downside profit. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis or a rate-shop-confirmed rent premium are the remaining levers."}</td></tr>))}</tbody>
         </table></div></div>
         <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. Its redevelopment designation makes a PILOT available, which is the cheapest way to widen it.</p>
 
@@ -114,24 +114,24 @@ export default function Diligence() {
         <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for Engel Burman, Benchmark / National Development, Sunrise and LCS are prepared for GCG (internal, not published). None is signed.</p>
 
         <h2 id="pipeline" className="anchor as-h3">8 · What Sits Behind the Anchor Deal</h2>
-        <p className="small">{ev.rescreen._note}</p>
-        <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
+        <p className="small">{dates(ev.rescreen._note)}</p>
+        <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>Watch site</th><th className="num">YOC fully taxed</th><th className="num hide-sm">With PILOT</th><th className="num hide-sm">Approval</th><th>Why it stays on Watch</th></tr></thead>
           <tbody>{(ev.rescreen.rows as (string | number)[][]).map((r) => (
-            <tr key={String(r[0])}><td style={{ minWidth: 120 }}><a href={`/sites/${r[0]}`} className="site-name">{r[1]}</a><div className="xs muted">{r[0]}</div></td><td className="num">{pct(Number(r[2]))}</td><td className="num hide-sm">{pct(Number(r[3]))}</td><td className="num hide-sm">{r[4]}</td><td className="small">{r[5]}</td></tr>))}</tbody>
+            <tr key={String(r[0])}><td style={{ minWidth: 120 }}><a href={`/sites/${r[0]}`} className="site-name">{r[1]}</a><div className="xs muted">{r[0]}</div></td><td data-th="YOC fully taxed" className="num">{pct(Number(r[2]))}</td><td data-th="With PILOT" className="num hide-sm">{pct(Number(r[3]))}</td><td data-th="Approval" className="num hide-sm">{r[4]}</td><td data-th="Why it stays on Watch" className="small">{r[5]}</td></tr>))}</tbody>
         </table></div></div>
-        <p className="small">{ev.candidates._note}</p>
-        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
+        <p className="small">{dates(ev.candidates._note)}</p>
+        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>New candidate</th><th>Program and status</th><th>Fit</th><th>GCG&apos;s way in</th></tr></thead>
           <tbody>{(ev.candidates.rows as { name: string; place: string; program: string; status: string; fit: string; route: string; tone: string; src: [string, string][] }[]).map((c) => (
             <tr key={c.name}><td style={{ minWidth: 150 }}><b>{c.name}</b><div className="xs muted">{c.place}</div><span className={`ic-chip ic-${c.tone}`} style={{ marginTop: 4 }}>{c.tone === "go" ? "Pursue as partner" : "Comp only"}</span></td>
-              <td className="small">{c.program}. {c.status}<div className="xs muted"><Src s={c.src} /></div></td><td className="small">{c.fit}</td><td className="small">{c.route}</td></tr>))}</tbody>
+              <td data-th="Program and status" className="small">{c.program}. {c.status}<div className="xs muted"><Src s={c.src} /></div></td><td data-th="Fit" className="small">{c.fit}</td><td data-th="GCG&apos;s way in" className="small">{c.route}</td></tr>))}</tbody>
         </table></div></div>
 
         <p className="small" style={{ marginTop: -12, marginBottom: 24 }}>{ev.candidates.screened_out} <span className="xs muted"><Src s={ev.candidates.screened_src as [string, string][]} /></span></p>
 
         <h2 id="market-studies" className="anchor as-h3">9 · Market Studies</h2>
-        <p className="small">GCG&apos;s own market study for each shortlist site, prepared {studies.as_of}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to GCG, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
+        <p className="small">GCG&apos;s own market study for each shortlist site, prepared {longDate(studies.as_of)}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to GCG, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th className="num">75+ qualified households</th><th className="num">AL/MC capture, 10% need</th><th className="num hide-sm">Penetration with project</th><th><span className="sr-only">Study</span></th></tr></thead>
           <tbody>{(studies.order as string[]).map((id) => { const m = (studies.studies as Record<string, { q75: number; base: { capture: number | null }; penetration: number }>)[id]; const s = sites.find((x) => x.id === id)!; return (

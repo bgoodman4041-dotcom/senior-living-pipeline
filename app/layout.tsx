@@ -13,6 +13,7 @@ import { dataUpdated, sites } from "@/lib/data";
 import { longDate } from "@/lib/format";
 import { GcgLogo } from "@/components/BrandLockup";
 import { GCG, NOT_AFFILIATED } from "@/lib/brand";
+import Year from "@/components/Year";
 
 // Great Captain Group type: Playfair Display for headings (the same self-hosted file as the GCG website) and Inter
 // for body text, tables and figures (the GCG logo kit's body face). Both self-hosted at build time.
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/operators">Operators</a><a href="/news">News</a><a href="/anchor">Anchor deal</a><a href="/diligence">LP diligence</a><a href="/data-room">Data room</a><a href="/model">The Model</a><a href="/method">Methodology</a><a href="/method#assumptions">Assumptions</a>
             </nav>
             <div className="xs" style={{ width: "100%", borderTop: "1px solid rgba(255,255,255,.14)", paddingTop: 14 }}>
-              © {new Date().getFullYear()} {GCG.name}. Confidential deal flow. Basemaps and imagery © Esri, HERE, Garmin, Maxar, Earthstar Geographics, and the GIS user community; © OpenStreetMap contributors. Parcels: NJGIN, NYS ITS GIS, CT OPM.
+              © <Year built={new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", year: "numeric" })} /> {GCG.name}. Confidential deal flow. Basemaps and imagery © Esri, HERE, Garmin, Maxar, Earthstar Geographics, and the GIS user community; © OpenStreetMap contributors. Parcels: NJGIN, NYS ITS GIS, CT OPM.
             </div>
           </div>
         </footer>

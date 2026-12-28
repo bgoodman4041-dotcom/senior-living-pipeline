@@ -84,11 +84,11 @@ export default function Method() {
 
         <section className="section anchor" id="assumptions">
           <div className="section-head"><div><h2 className="rule-title">Assumptions Register</h2><p>Every underwriting input, its value and its basis. [V] is a sourced figure; [I] is a calibrated estimate to replace before LOI. The Excel models carry the same inputs as blue cells.</p></div></div>
-          <div className="card"><div className="table-wrap"><table className="t">
+          <div className="card"><div className="table-wrap"><table className="t stack">
             <thead><tr><th>Input</th><th>Value</th><th>Basis</th></tr></thead>
             <tbody>
-              {reg.map((r) => <tr key={r[0]}><td style={{ minWidth: 150 }}><b><Inline text={r[0]} /></b></td><td className="small" style={{ minWidth: 200 }}><Inline text={r[1]} /></td><td className="small"><Inline text={r[2] || ""} /></td></tr>)}
-              {capRows.map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td className="small">{r[1]}</td><td className="small">{r[2]}</td></tr>)}
+              {reg.map((r) => <tr key={r[0]}><td style={{ minWidth: 150 }}><b><Inline text={r[0]} /></b></td><td data-th="Value" className="small" style={{ minWidth: 200 }}><Inline text={r[1]} /></td><td data-th="Basis" className="small"><Inline text={r[2] || ""} /></td></tr>)}
+              {capRows.map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td data-th="Value" className="small">{r[1]}</td><td data-th="Basis" className="small">{r[2]}</td></tr>)}
             </tbody>
           </table></div></div>
         </section>

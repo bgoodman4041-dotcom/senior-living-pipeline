@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import React from "react";
+import { dates } from "@/lib/format";
 
 export const readDoc = (rel: string) =>
   readFileSync(path.join(process.cwd(), rel), "utf8").replace(/\bBen's\b/g, "GCG's").replace(/\bBen\b/g, "GCG");
@@ -32,7 +33,7 @@ export function Inline({ text }: { text: string }) {
   const re = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`|\[(?:V|I|V-2|V\/I)\]|https?:\/\/[^\s<>()\]]+)/g;
   let last = 0, m: RegExpExecArray | null, k = 0;
   while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(dates(text.slice(last, m.index)));
     const t = m[0];
     if (t.startsWith("**")) out.push(<b key={k++}><Inline text={t.slice(2, -2)} /></b>);
     else if (t.startsWith("`")) out.push(<code key={k++}>{t.slice(1, -1)}</code>);
@@ -50,7 +51,7 @@ export function Inline({ text }: { text: string }) {
     }
     last = m.index + t.length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(dates(text.slice(last)));
   return <>{out}</>;
 }
 

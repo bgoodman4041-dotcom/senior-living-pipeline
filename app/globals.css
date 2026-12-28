@@ -758,3 +758,13 @@ a[data-quiet] { cursor: pointer; }
 img, button, summary, .btn, .topbar, header, .subnav { -webkit-user-select: none; user-select: none; }
 a, button, button.th-sort, summary, label, .topbar, header, .subnav { touch-action: manipulation; }
 img { -webkit-user-drag: none; }
+/* tables that hold sentences: on a phone each row stacks, every value under its own label, instead of squeezing text into a thin strip */
+@media screen and (max-width: 720px) {
+  .t.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .t.stack, .t.stack tbody, .t.stack tr, .t.stack td { display: block; }
+  .t.stack tr { padding: 14px; border-bottom: 1px solid var(--rule-strong); }
+  .t.stack tr:last-child { border-bottom: 0; }
+  .t.stack td, .t.stack td.num { min-width: 0 !important; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .t.stack td + td { margin-top: 8px; }
+  .t.stack td[data-th]::before { content: attr(data-th); display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+}

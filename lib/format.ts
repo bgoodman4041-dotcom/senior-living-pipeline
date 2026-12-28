@@ -17,3 +17,5 @@ export const longDate = (iso: string) => {
   const d = new Date(iso + "T12:00:00Z");
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 };
+/** Dates inside a sentence, written out: 2026-11-03 becomes November 3, 2026. File names and web addresses are left alone. */
+export const dates = (t: string) => t.replace(/(?<![\w/-])20\d\d-\d\d-\d\d(?![\w/-])/g, longDate);

@@ -185,15 +185,15 @@ export default function Anchor() {
 
         <h2 className="anchor as-h3" id="pilot">4 · PILOT Path</h2>
         <p className="small">{rdv.text}</p>
-        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
+        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>#</th><th>Step</th><th>What happens</th></tr></thead>
-          <tbody>{pilot.map(([n, t, d]) => <tr key={n}><td>{n}</td><td style={{ minWidth: 150 }}><b>{t}</b>{n === "1" && <> <span className="ic-chip ic-go">Done</span></>}</td><td className="small">{d}</td></tr>)}</tbody>
+          <tbody>{pilot.map(([n, t, d]) => <tr key={n}><td>{n}</td><td style={{ minWidth: 150 }}><b>{t}</b>{n === "1" && <> <span className="ic-chip ic-go">Done</span></>}</td><td data-th="What happens" className="small">{d}</td></tr>)}</tbody>
         </table></div></div>
 
         <h2 className="anchor as-h3" id="risks">5 · Risk Register</h2>
-        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
+        <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>Risk</th><th>Odds</th><th>Impact</th><th>Mitigant and evidence</th><th className="hide-sm">Owner</th></tr></thead>
-          <tbody>{risks.map(([r, l, i, m, o]) => <tr key={r}><td style={{ minWidth: 150 }}><b>{r}</b></td><td><span className={`ic-chip ic-${rc[l]}`}>{l}</span></td><td><span className={`ic-chip ic-${rc[i]}`}>{i}</span></td><td className="small">{m}</td><td className="small hide-sm">{o}</td></tr>)}</tbody>
+          <tbody>{risks.map(([r, l, i, m, o]) => <tr key={r}><td style={{ minWidth: 150 }}><b>{r}</b></td><td data-th="Odds"><span className={`ic-chip ic-${rc[l]}`}>{l}</span></td><td data-th="Impact"><span className={`ic-chip ic-${rc[i]}`}>{i}</span></td><td data-th="Mitigant and evidence" className="small">{m}</td><td data-th="Owner" className="small hide-sm">{o}</td></tr>)}</tbody>
         </table></div></div>
 
         <h2 className="anchor as-h3" id="gates">6 · Gates Before GCG Commits More Capital</h2>
