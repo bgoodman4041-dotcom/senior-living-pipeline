@@ -9,8 +9,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 const ROOT = new URL("..", import.meta.url);
 const d = JSON.parse(readFileSync(new URL("data/site-data.json", ROOT), "utf8"));
 const OUT = new URL("data/screening.json", ROOT);
-let prior = {};
-try { prior = JSON.parse(readFileSync(OUT, "utf8")).sites || {}; } catch { /* first run */ }
+let last = {};
+try { last = JSON.parse(readFileSync(OUT, "utf8")); } catch { /* first run */ }
+const prior = last.sites || {};
+// A service that is down keeps its last good answer. Without this, a site would read as clear of floodplain, wetlands, or
+// contamination only because nobody answered. Any kept answer also keeps the older screening date.
+let kept = 0;
+const keep = (now, was) => {
+  if (now === null || (typeof now === "object" && "err" in now)) { if (was === null || was === undefined) return now; kept++; return was; }
+  return typeof now === "object" && !Array.isArray(now) ? Object.fromEntries(Object.entries(now).map(([k, v]) => [k, keep(v, was?.[k])])) : now;
+};
 
 const FEMA = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28";
 const NWI = "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0";
@@ -78,12 +86,12 @@ let ok = 0, fail = 0;
 await Promise.all(Array.from({ length: 2 }, async () => {
   while (queue.length) {
     const s = queue.shift();
-    try { out[s.id] = await screen(s); ok++; }
-    catch (e) { fail++; if (prior[s.id]) out[s.id] = prior[s.id]; console.log(`screen-sites: ${s.id} failed (${e.message})`); }
+    try { const o = await screen(s); out[s.id] = { ...keep(o, prior[s.id]), radius_m: o.radius_m, pin_basis: o.pin_basis }; ok++; }
+    catch (e) { fail++; if (prior[s.id]) { out[s.id] = prior[s.id]; kept++; } console.log(`screen-sites: ${s.id} failed (${e.message})`); }
   }
 }));
 const sorted = Object.fromEntries(Object.keys(out).sort().map((k) => [k, out[k]]));
-writeFileSync(OUT, JSON.stringify({ screened_at: new Date().toISOString(), sources: {
+writeFileSync(OUT, JSON.stringify({ screened_at: (kept && last.screened_at) || new Date().toISOString(), sources: {
   fema: FEMA, nwi: NWI, epa: EPA, njdep: NJ, nysdec_wetlands: NYW,
 }, sites: sorted }, null, 1) + "\n");
-console.log(`screen-sites: ${ok} screened, ${fail} failed`);
+console.log(`screen-sites: ${ok} screened, ${fail} failed${kept ? `, ${kept} answers kept from ${last.screened_at?.slice(0, 10)} because a service did not respond` : ""}`);

@@ -7,6 +7,7 @@ import { circle, pointInGeom, geomAcres, geomCentroid, haversineMi, bboxOf } fro
 import { keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
 import MapState from "@/components/MapState";
 import { CATS, CAT_COLOR, fetchImageryDate, fetchOverlay, fetchPois, fetchParcels, parcelSourceFor, readField, type Cat, type Poi } from "@/lib/live";
+import { dates } from "@/lib/format";
 
 interface Props { id: string; name: string; lat: number; lon: number; state: string; county: string; acres: number; verdictColor: string; pinBasis?: string; pinAddress?: string; hasSnapshot?: boolean }
 type Load<T> = { status: "idle" | "loading" | "ok" | "error" | "na"; data?: T; msg?: string };
@@ -276,7 +277,7 @@ export default function SiteMap(p: Props) {
               <table className="kv">
                 <tbody>
                   {Object.entries(parcelSrc.fields).map(([label, spec]) => {
-                    const v = readField(sel.properties || {}, spec);
+                    const v = dates(readField(sel.properties || {}, spec) || "");
                     if (!v) return null;
                     return <tr key={label}><td>{label}</td><td>{label === "Assessor card" && /^https?:/.test(v) ? <a href={v} target="_blank" rel="noreferrer">Open card ↗</a> : v}</td></tr>;
                   })}
