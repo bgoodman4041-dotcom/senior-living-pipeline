@@ -239,8 +239,9 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .verdict-bar > div { padding: 14px 16px; border-left: 1px solid var(--rule); }
 .verdict-bar > div:first-child { border-left: 0; }
 .verdict-bar .label { color: var(--ink-3); }
-.verdict-bar .big { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 28px; font-weight: 500; color: var(--ink); line-height: 1.15; margin-top: 4px; }
-.verdict-bar .big.reason { font-family: var(--sans); font-size: 17px; font-weight: 400; }
+.verdict-bar .big { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 28px; white-space: nowrap; font-weight: 500; color: var(--ink); line-height: 1.15; margin-top: 4px; }
+.verdict-bar .big.reason { font-family: var(--sans); font-size: 17px; font-weight: 400; white-space: normal; }
+@media (max-width: 360px) { .verdict-bar .big { font-size: 23px; } }
 .verdict-bar .cap { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 .verdict-bar .cap b { color: var(--ink); font-weight: 500; }
 .verdict-bar .good { color: var(--pursue); }
