@@ -155,7 +155,7 @@
    "med_hh_inc_65plus": "80660",
    "med_home_value": "663200",
    "al_monthly_state_median": "7110",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -172,7 +172,7 @@
    "med_hh_inc_65plus": "82999",
    "med_home_value": "596900",
    "al_monthly_state_median": "7110",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -189,7 +189,7 @@
    "med_hh_inc_65plus": "82122",
    "med_home_value": "471300",
    "al_monthly_state_median": "7110",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -257,7 +257,7 @@
    "med_hh_inc_65plus": "100301",
    "med_home_value": "684700",
    "al_monthly_state_median": "7110",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -274,7 +274,7 @@
    "med_hh_inc_65plus": "87077",
    "med_home_value": "578400",
    "al_monthly_state_median": "7110",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -291,7 +291,7 @@
    "med_hh_inc_65plus": "65363",
    "med_home_value": "675500",
    "al_monthly_state_median": "7110",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -376,7 +376,7 @@
    "med_hh_inc_65plus": "82484",
    "med_home_value": "623000",
    "al_monthly_state_median": "8710",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -393,7 +393,7 @@
    "med_hh_inc_65plus": "67066",
    "med_home_value": "459500",
    "al_monthly_state_median": "8710",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -410,7 +410,7 @@
    "med_hh_inc_65plus": "88443",
    "med_home_value": "582500",
    "al_monthly_state_median": "8710",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -427,7 +427,7 @@
    "med_hh_inc_65plus": "92278",
    "med_home_value": "552100",
    "al_monthly_state_median": "8710",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -444,7 +444,7 @@
    "med_hh_inc_65plus": "72915",
    "med_home_value": "462900",
    "al_monthly_state_median": "8710",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
@@ -461,7 +461,7 @@
    "med_hh_inc_65plus": "82095",
    "med_home_value": "606100",
    "al_monthly_state_median": "8710",
-   "metro_occupancy": "NY metro >=91% (Q1 2026)",
+   "metro_occupancy": "NY metro, 91% or higher (Q1 2026)",
    "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {

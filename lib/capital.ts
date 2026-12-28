@@ -148,7 +148,6 @@ export function capitalPlan(s: any, a: any, structOverride?: Struct) {
     perm: { loan: permLoan, ds: permDs, ltv: permLoan / value, binding: (permLoan < value * CAP.permMaxLtv - 1 ? "DSCR" : "LTV") as "DSCR" | "LTV", upfrontMip: permLoan * CAP.permUpfrontMip, dscr: noiTrended / permDs, cashOut, equityLeft, cashYield: equityLeft > 0 ? (noiTrended - permDs) / equityLeft : null },
     noiTrended, yocTrended: noiTrended / total,
     peakEquityMonth: months.find((x) => x.cumEquity >= equityCommit - 1)?.m ?? N,
-    maxLand: u.max_land, landCushion: u.land_cushion,
   };
 }
 

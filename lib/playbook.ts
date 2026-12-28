@@ -119,7 +119,7 @@ function gatesFor(s: any, d: ReturnType<typeof dossier>, plan: Step[]): Gate[] {
   const at = (re: RegExp) => plan.findIndex((x) => re.test(x.t));
   const out: Gate[] = [];
   const g = (i: number, name: string, test: string, kill: string) => { if (i >= 0) out.push({ name, month: plan[i].end, atRisk: spentBy(i), test, kill }); };
-  g(at(/^Zoning opinion/), "Gate 1 · Feasibility", `Counsel confirms the approval path (${d.pathLabel.toLowerCase()}); the massing fits bulk and parking; Phase I and wetlands flagging are clean.`, "Walk if the use needs a rezoning the code does not contemplate, or wetlands cut the buildable area below the program.");
+  g(at(/^Zoning opinion/), "Gate 1 · Feasibility", `${d.path === "unknown" ? "Counsel identifies the approval path" : `Counsel confirms the approval path (${d.pathLabel.toLowerCase()})`}; the massing fits bulk and parking; Phase I and wetlands flagging are clean.`, "Walk if the use needs a rezoning the code does not contemplate, or wetlands cut the buildable area below the program.");
   const pol = Math.max(at(/^Neighbor/), at(/^Brief elected/));
   g(pol, "Gate 2 · Political read", `Staff sees a path; ${govTitle(s).toLowerCase()} and a board majority are neutral or supportive; no organized opposition after abutter meetings.`, "Walk or re-scope if the governing body will not sponsor a legislative step, or an HOA retains counsel before filing.");
   let leg = -1; plan.forEach((x, i) => { if (i > pol && !/^Inland|^Site plan|^Remaining approvals|licens|certificate|^Appeal|^Building/i.test(x.t)) leg = i; });

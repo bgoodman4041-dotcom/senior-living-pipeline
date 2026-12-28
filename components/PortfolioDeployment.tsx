@@ -71,7 +71,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
   return (
     <div className="grid" style={{ gap: 18, gridTemplateColumns: "minmax(0, 1fr)" }}>
       <div className="grid g4">
-        <div className="card kpi"><div className="label">Shortlist capitalization</div><div className="v">{usdM(sum((r) => r.p.uses.total, rows), 0)}</div><div className="s">{usdM(sum((r) => r.p.uses.total), 0)} rental · {usdM(sum((r) => r.p.uses.total, rows) - sum((r) => r.p.uses.total), 0)} entrance-fee campus</div></div>
+        <div className="card kpi"><div className="label">Shortlist capitalization</div><div className="v">{usdM(sum((r) => r.p.uses.total, rows), 0)}</div><div className="s">{usdM(sum((r) => r.p.uses.total), 0)} rental · {usdM(sum((r) => r.p.uses.total, rows) - sum((r) => r.p.uses.total), 0)} entrance-fee campuses</div></div>
         <div className="card kpi"><div className="label">Equity required · all {rows.length} sites</div><div className="v">{usdM(peakEquity, 0)}</div><div className="s">Fully drawn by month {cumE.findIndex((v) => v >= peakEquity - 1)} with one closing per quarter</div></div>
         <div className="card kpi"><div className="label">At risk before entitlement</div><div className="v">{usdM(atRisk, 1)}</div><div className="s">{pct(atRisk / peakEquity, 1)} of equity, spread over {rows.length} sites</div></div>
         <div className="card kpi"><div className="label">Rental portfolio returns</div><div className="v">{pct(wIrrL, 1)}</div><div className="s">Levered IRR, equity-weighted · {mult(wEm)} multiple · {pct(wIrrU, 1)} unlevered{held.length ? ` · includes ${held.map((r) => r.s.municipality).join(", ")}, on hold` : ""}</div></div>
@@ -153,7 +153,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
           </table></div>
         </div>
       </div>
-      <div className="xs muted">IRRs assume sale at stabilization at a {pct(a.exit_cap)} cap on NOI trended 3% a year from today, less 2% sale costs; equity funds before the {pct(a.debt.ltc, 0)} LTC construction loan. {rows.length > rental.length ? "Entrance-fee campus excluded from the rental return figures." : ""}</div>
+      <div className="xs muted">IRRs assume sale at stabilization at a {pct(a.exit_cap)} cap on NOI trended 3% a year from today, less 2% sale costs; equity funds before the {pct(a.debt.ltc, 0)} LTC construction loan. {rows.length > rental.length ? "Entrance-fee campuses are excluded from the rental return figures." : ""}</div>
     </div>
   );
 }
