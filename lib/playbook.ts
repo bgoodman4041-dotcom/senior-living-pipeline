@@ -19,21 +19,21 @@ const OWNER: Record<string, string> = {
 
 const govTitle = (s: any) => {
   const m = String(s.municipality || "");
-  if (s.state === "CT") return /West Hartford|Stamford|Wallingford|Windsor|Torrington|New Milford|Southington/.test(m) ? "Mayor / Town Manager" : "First Selectman";
+  if (s.state === "CT") return /Farmington|Southington/.test(m) ? "Town Council Chair / Town Manager" : /Windsor/.test(m) ? "Mayor / Town Manager" : /Stamford|Wallingford|Torrington|New Milford/.test(m) ? "Mayor" : "First Selectman";
   if (s.state === "NY") return /NYC/.test(m) ? "Borough President" : /^Village/.test(m) ? "Mayor" : "Town Supervisor";
   return "Mayor";
 };
 
 function roleContacts(s: any, path: Path, owner: string | null): Contact[] {
-  const town = s.municipality;
+  const nyc = /NYC/.test(String(s.municipality)), town = String(s.municipality).replace(/^NYC - /, "");
   const out: Contact[] = [];
   if (owner) out.push({ group: "Counterparty", name: owner, role: "Owner / current applicant: site control, existing approvals, and purchase terms" });
-  out.push({ group: "Municipal staff", name: s.state === "CT" ? `${town} Town Planner / Land Use Office` : s.state === "NY" ? `${town} Planning Department` : `${town} Land Use Administrator / Board Secretary`, role: "First call: path, submission checklist, escrow, consultants, and calendar" });
-  out.push({ group: "Municipal staff", name: s.state === "NJ" ? "Zoning Officer" : s.state === "NY" ? "Building Inspector / Code Enforcement" : "Zoning Enforcement Officer", role: "Written zoning determination on the use" });
+  out.push({ group: "Municipal staff", name: s.state === "CT" ? `${town} ${/Stamford|Torrington/.test(town) ? "City" : "Town"} Planner / Land Use Office` : nyc ? `NYC Department of City Planning, ${town} office` : s.state === "NY" ? `${town} Planning Department` : `${town} Land Use Administrator / Board Secretary`, role: "First call: path, submission checklist, escrow, consultants, and calendar" });
+  out.push({ group: "Municipal staff", name: s.state === "NJ" ? "Zoning Officer" : nyc ? `NYC Department of Buildings, ${town} office` : s.state === "NY" ? "Building Inspector / Code Enforcement" : "Zoning Enforcement Officer", role: "Written zoning determination on the use" });
   out.push({ group: "Elected", name: `${town} ${govTitle(s)}`, role: path === "rezone" || path === "redev" || path === "disposition" || path === "amend" ? "Legislative sponsor: brief before any filing" : "Courtesy briefing before the public hearing" });
-  out.push({ group: "Boards", name: s.state === "CT" ? "Planning & Zoning Commission chair" : "Planning Board chair", role: "Through staff only: concept review on the record" });
-  out.push({ group: "Counsel and consultants", name: s.state === "NJ" ? "Morris / Somerset / Bergen land-use counsel with local board history" : s.state === "NY" ? "Westchester / Hudson Valley land-use counsel with SEQRA experience" : "Connecticut land-use counsel with wetlands-commission experience", role: "Retain counsel who has appeared before this board on a recent approval; confirm conflicts" });
-  out.push({ group: "State and county", name: s.state === "NJ" ? "NJ DOH Certificate of Need and Licensing; county planning board" : s.state === "NY" ? "NYS DOH Adult Care Facilities; county planning (GML 239-m)" : "CT DPH Facility Licensing; CT DOT OSTA; regional COG", role: "Licensure and referral agencies" });
+  out.push({ group: "Boards", name: s.state === "CT" ? "Planning & Zoning Commission chair" : nyc ? "City Planning Commission and the local community board" : "Planning Board chair", role: "Through staff only: concept review on the record" });
+  out.push({ group: "Counsel and consultants", name: s.state === "NJ" ? `${s.county} County land-use counsel with local board history` : nyc ? "New York City land-use counsel with ULURP and CEQR experience" : s.state === "NY" ? `${s.county} County land-use counsel with SEQRA experience` : "Connecticut land-use counsel with wetlands-commission experience", role: "Retain counsel who has appeared before this board on a recent approval; confirm conflicts" });
+  out.push({ group: "State and county", name: s.state === "NJ" ? "NJ DOH Certificate of Need and Licensing; county planning board" : nyc ? "NYS DOH Adult Care Facilities; NYC Landmarks Preservation Commission where the site is in a historic district" : s.state === "NY" ? "NYS DOH Adult Care Facilities; county planning (GML 239-m)" : "CT DPH Facility Licensing; CT DOT OSTA; regional COG", role: "Licensure and referral agencies" });
   return out;
 }
 
