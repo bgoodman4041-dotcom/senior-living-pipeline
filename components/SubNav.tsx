@@ -83,7 +83,8 @@ export default function SubNav({ items }: { items: [string, string][] }) {
     <nav className="subnav no-print" aria-label="Sections">
       <div ref={bar} className={`wrap${edges.l ? " fade-l" : ""}${edges.r ? " fade-r" : ""}`} onScroll={measureEdges}>
         {items.map(([h, l]) => (
-          <a key={h} href={`#${h}`} className={active === h ? "on" : undefined} aria-current={active === h ? "location" : undefined}>{l}</a>
+          <a key={h} href={`#${h}`} className={active === h ? "on" : undefined} aria-current={active === h ? "location" : undefined}
+            onFocus={(e) => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ inline: "nearest", block: "nearest" }); }}>{l}</a>
         ))}
       </div>
     </nav>

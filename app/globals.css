@@ -100,7 +100,7 @@ p { margin: 0 0 12px; }
 .menu-btn { display: none; align-items: center; gap: 8px; background: none; border: 1px solid rgba(233,231,226,.4); color: #fff; border-radius: 2px; padding: 9px 12px; min-height: 40px; font-family: var(--serif); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 @media (max-width: 900px) {
   .brand-sub { display: none; }
-  .brand-logo { height: 42px; }
+  .brand-logo { height: 16px; }
   .menu-btn { display: inline-flex; }
   .nav { display: none; position: absolute; top: 77px; left: 0; right: 0; background: var(--gcg-night); flex-direction: column; padding: 8px 16px 16px; border-bottom: 1px solid var(--rule); box-shadow: var(--shadow); }
   .nav.open { display: flex; border-bottom: 1px solid var(--gcg-brass); max-height: calc(100dvh - 112px); overflow-y: auto; } /* scrolls when the window is shorter than the menu */
@@ -257,7 +257,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .subnav { position: sticky; top: 80px; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--rule); }
 .subnav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; position: relative; }
 .subnav .wrap::-webkit-scrollbar { display: none; }
-.subnav a { padding: 13px 12px; font-family: var(--serif); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; font-weight: 600; }
+.subnav a { scroll-margin-inline: 60px; padding: 13px 12px; font-family: var(--serif); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; font-weight: 600; }
 .subnav a:hover { color: var(--brand-navy); box-shadow: inset 0 -2px 0 var(--brand-navy); }
 .anchor { scroll-margin-top: 140px; }
 .sec-num { font-family: var(--serif); color: var(--brand-gold); font-size: 15px; margin-right: 10px; }
@@ -715,7 +715,6 @@ h2.as-h3 { font-size: 18px; line-height: 1.3; font-weight: 600; margin-bottom: 1
 .gcg-logo { display: block; width: auto; }
 .brand-sub { white-space: nowrap; }
 .header .brand-sub { display: none; } /* the one-line wordmark leaves no room beside the nav */
-@media (max-width: 400px) { .header .brand-logo { height: 38px; } }
 .footer-logo { height: 52px; width: auto; background: none; padding: 0; margin-bottom: 14px; }
 @media (max-width: 640px) { .memo-head { flex-wrap: wrap; gap: 10px; } .memo-head .gcg-logo { height: 38px; } .memo-head > div { text-align: left !important; } }
 
@@ -766,6 +765,10 @@ main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibre
   button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .dot, .sw, .site-pin, .map-legend .row > span { forced-color-adjust: none; }
   .brand-logo, .footer-logo { forced-color-adjust: none; background: #05070B; }
+  .gcg-logo:not(.brand-logo, .footer-logo) { forced-color-adjust: none; background: #fff; }
+  /* painted bars, dots, and key squares keep their colour, with an edge that shows on any background */
+  main [style*="background"]:empty, .bar-fill, .need-split span, .sw-i, .dossier-list .flag { forced-color-adjust: none; outline: 1px solid CanvasText; outline-offset: -1px; }
+  svg text { fill: CanvasText; }
 }
 /* the dark button keeps its white words (a later .btn colour had hidden them), and page introductions print dark */
 .btn.btn-primary { color: #fff; }
