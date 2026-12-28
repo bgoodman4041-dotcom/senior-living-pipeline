@@ -31,7 +31,7 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
         <div className="card kpi"><div className="label">Approval path</div><div className="v" style={{ fontSize: 20 }}>{d.pathLabel}</div><div className="s">{d.pathDesc}</div></div>
         <div className="card kpi"><div className="label">Entitlement risk</div><div className="v" style={{ color: bandC }}>{d.risk.score}<span style={{ fontSize: 14, color: "var(--ink-3)" }}> / 100</span></div><div className="s"><b style={{ color: bandC }}>{d.risk.band}</b> · higher is riskier; breakdown below</div></div>
         <div className="card kpi"><div className="label">Entitlement schedule</div><div className="v">{d.schedule.lo}–{d.schedule.hi} mo</div><div className="s">Site control to approvals{d.schedule.hi > d.schedule.modelMonths ? ` · the capital model carries ${d.schedule.modelMonths} months of predevelopment, so longer paths add carry` : ""}</div></div>
-        <div className="card kpi"><div className="label">Entitlement budget</div><div className="v">{money(d.budgetTotal)}</div><div className="s">Pursuit cost at risk before approval, by discipline below</div></div>
+        <div className="card kpi"><div className="label">Entitlement budget</div><div className="v">{money(d.budgetTotal)}</div><div className="s">Approval costs at risk before approval, by discipline below; further design and the land deposit are extra</div></div>
       </div>
 
       <div className="grid g2" style={{ alignItems: "start" }}>

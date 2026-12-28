@@ -8,7 +8,7 @@ export interface Massing {
   parts: GeoJSON.FeatureCollection; render: GeoJSON.FeatureCollection; center: [number, number];
   /** camera anchors for the guided tour, in lng/lat */
   anchors: { entry: [number, number]; arrival: [number, number]; courts: [number, number][]; parking: [number, number]; extent: number };
-  stats: { gsf: number; footprintSf: number; coveragePct: number; far: number; maxStories: number; heightFt: number; parking: number; parkingSf: number; openSpacePct: number; blocks: number; wings: { care: string; stories: number; sf: number; lengthFt: number }[] };
+  stats: { gsf: number; footprintSf: number; coveragePct: number; far: number; maxStories: number; heightFt: number; eaveFt: number; parking: number; parkingSf: number; openSpacePct: number; blocks: number; wings: { care: string; stories: number; sf: number; lengthFt: number }[] };
 }
 
 export const CARE_STYLE: Record<string, { color: string; stories: number; label: string }> = {
@@ -23,7 +23,8 @@ const FLOOR = 3.4, GROUND = 4.6; // m floor-to-floor
 const MAX_RING = 230;        // m of wing centreline per courtyard block
 const GAP = 28;              // m between blocks
 
-const heightOf = (st: number) => GROUND + FLOOR * (st - 1) + 1.2; // + parapet
+const PARAPET = 1.2;
+const heightOf = (st: number) => GROUND + FLOOR * (st - 1) + PARAPET;
 
 export function buildMassing(center: [number, number], lines: Line[], gsfPerUnit: Record<string, number>, acres: number, parkingSpaces: number): Massing {
   // 1. wings by care level, with length from footprint / depth
@@ -128,7 +129,7 @@ export function buildMassing(center: [number, number], lines: Line[], gsfPerUnit
     parts: { type: "FeatureCollection", features }, render, center, anchors,
     stats: {
       gsf, footprintSf, coveragePct: footprintSf / siteSf, far: gsf / siteSf, maxStories,
-      heightFt: heightOf(maxStories) / FT, parking: parkingSpaces, parkingSf,
+      heightFt: heightOf(maxStories) / FT, eaveFt: (heightOf(maxStories) - PARAPET) / FT, parking: parkingSpaces, parkingSf,
       openSpacePct: Math.max(0, 1 - (footprintSf + parkingSf) / siteSf), blocks: blocks.length,
       wings: segs.map((s) => ({ care: s.care, stories: s.stories, sf: s.sf, lengthFt: s.len / FT })),
     },

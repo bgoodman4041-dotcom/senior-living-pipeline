@@ -2,13 +2,13 @@
  "NJ-04": {
   "tone": "warn",
   "label": "Absorption thin",
-  "text": "The project needs about 30% of unmet demand in its 7-mile market (38% if Woodmont's approved Parsippany building goes ahead). The combined downside holds with a GMP, about $1.2M of cushion; the redevelopment plan adopted March 11, 2026 makes a PILOT possible to widen it, once the plan allows AL/MC. NIC MAP pull and pre-leasing plan before LOI.",
+  "text": "The project needs about 58% of unmet demand in its 7-mile market (99% if Woodmont's approved Parsippany building goes ahead), with eight more licensed residences still to count. The combined downside holds with a GMP, about $1.2M of cushion; the redevelopment plan adopted March 11, 2026 makes a PILOT possible to widen it, once the plan allows AL/MC. NIC MAP pull and pre-leasing plan before LOI.",
   "href": "#absorption"
  },
  "NJ-06": {
   "tone": "bad",
   "label": "Hold: absorption",
-  "text": "Arbor Terrace Florham Park (80 AL/MC, opening late 2027) uses up most of the unmet demand this pad needs. Hold behind Florham Park; do not pursue both.",
+  "text": "With Arbor Terrace Florham Park (80 AL/MC, opening late 2027) counted, no unmet demand is left for this pad at a 10% need rate. Hold behind Florham Park; do not pursue both.",
   "href": "#absorption"
  },
  "NY-03": {

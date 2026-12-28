@@ -344,13 +344,69 @@
      "units": 90,
      "basis": "I",
      "opened": null
+    },
+    {
+     "name": "Sunrise of Summit (licensed beds)",
+     "town": "Summit",
+     "type": "AL/MC",
+     "units": 97,
+     "basis": "V",
+     "opened": null,
+     "src": "https://healthapps.nj.gov/facilities/fsFacilityDetails.aspx?item=NJ20A014"
+    },
+    {
+     "name": "Benchmark at Roseland",
+     "town": "Roseland",
+     "type": "AL/MC",
+     "units": 85,
+     "basis": "V",
+     "opened": null,
+     "src": "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-national-development-expand-to-new-jersey-with-acquisition-of-first-assisted-living-community-in-roseland-nj/"
     }
    ],
-   "supply_src": "Morris County Housing Options 2024 (licensed AL residences and units); operator and press releases for Essex and Union",
+   "supply_src": "Morris County Housing Options 2024 (licensed AL residences and units); operator and press releases for Essex and Union; linked rows carry their own source",
    "supply_src_url": null,
    "excluded": [],
+   "not_counted": [
+    [
+     "Brandywine Living at Livingston",
+     150
+    ],
+    [
+     "Arbor Terrace Morris Plains",
+     100
+    ],
+    [
+     "Brandywine Living at Summit",
+     98
+    ],
+    [
+     "Harmony Village at CareOne Hanover Township",
+     83
+    ],
+    [
+     "The Terraces at Florham Park",
+     48
+    ],
+    [
+     "Lantern Hill, New Providence",
+     45
+    ],
+    [
+     "CareOne at Livingston II",
+     44
+    ],
+    [
+     "Livia Health at East Hanover",
+     37
+    ]
+   ],
+   "not_counted_src": [
+    "New Jersey Department of Health license list, December 11, 2026",
+    "https://healthapps.nj.gov/facilities/fsSearch.aspx"
+   ],
    "il_supply": [],
-   "existing": 1129,
+   "existing": 1311,
    "pipeline_counted": 80,
    "contingent": 80,
    "pipeline": [
@@ -393,82 +449,82 @@
    ],
    "base": {
     "demand": 1586,
-    "unmet": 377,
-    "capture": 0.30244541443935946
+    "unmet": 195,
+    "capture": 0.5848327624544748
    },
    "hi": {
     "demand": 1903,
-    "unmet": 694,
-    "capture": 0.16423838201889143
+    "unmet": 512,
+    "capture": 0.22260710948058207
    },
    "low": {
     "demand": 1054,
-    "unmet": -155,
+    "unmet": -337,
     "capture": null
    },
    "low_hi": {
     "demand": 1264,
-    "unmet": 55,
-    "capture": 2.0597179665371765
+    "unmet": -127,
+    "capture": null
    },
    "q75_low": 7902,
    "with_contingent": {
     "demand": 1586,
-    "unmet": 297,
-    "capture": 0.38393207877801266
+    "unmet": 115,
+    "capture": 0.9919295221892878
    },
    "grid": {
     "0.08": {
      "base": {
       "demand": 1269,
-      "unmet": 60,
-      "capture": 1.9082047716635426
+      "unmet": -122,
+      "capture": null
      },
      "contingent": {
       "demand": 1269,
-      "unmet": -20,
+      "unmet": -202,
       "capture": null
      }
     },
     "0.10": {
      "base": {
       "demand": 1586,
-      "unmet": 377,
-      "capture": 0.30244541443935946
+      "unmet": 195,
+      "capture": 0.5848327624544748
      },
      "contingent": {
       "demand": 1586,
-      "unmet": 297,
-      "capture": 0.38393207877801266
+      "unmet": 115,
+      "capture": 0.9919295221892878
      }
     },
     "0.12": {
      "base": {
       "demand": 1903,
-      "unmet": 694,
-      "capture": 0.16423838201889143
+      "unmet": 512,
+      "capture": 0.22260710948058207
      },
      "contingent": {
       "demand": 1903,
-      "unmet": 614,
-      "capture": 0.1856335813519564
+      "unmet": 432,
+      "capture": 0.26381986579511185
      }
     },
     "0.14": {
      "base": {
       "demand": 2220,
-      "unmet": 1011,
-      "capture": 0.11272635808681804
+      "unmet": 829,
+      "capture": 0.13746557620804067
      },
      "contingent": {
       "demand": 2220,
-      "unmet": 931,
-      "capture": 0.12240972853765744
+      "unmet": 749,
+      "capture": 0.15214229808282762
      }
     }
    },
-   "penetration": 0.11122828614513228,
-   "penetration_now": 0.10164398937979208,
+   "penetration": 0.12652953185821925,
+   "penetration_now": 0.11694523509287906,
    "occupancy_doh": null,
    "il": null,
    "local_comps": null,
@@ -772,6 +828,40 @@
    "supply_src": "Morris County Housing Options 2024 (licensed AL units); Caring.com listings for Passaic and Essex communities (capacity estimated where not published)",
    "supply_src_url": null,
    "excluded": [],
+   "not_counted": [
+    [
+     "Brightview Wayne",
+     108
+    ],
+    [
+     "Cedar Crest, Pompton Plains",
+     92
+    ],
+    [
+     "Lutheran Social Ministries, West Caldwell",
+     70
+    ],
+    [
+     "Arden Courts at Wayne",
+     56
+    ],
+    [
+     "Livia Health at East Hanover",
+     37
+    ],
+    [
+     "The Oaks at Denville",
+     34
+    ],
+    [
+     "Beverwyck House of Merry Heart, Parsippany",
+     24
+    ]
+   ],
+   "not_counted_src": [
+    "New Jersey Department of Health license list, December 11, 2026",
+    "https://healthapps.nj.gov/facilities/fsSearch.aspx"
+   ],
    "il_supply": [],
    "existing": 1010,
    "pipeline_counted": 90,
@@ -1172,6 +1262,8 @@
      "45 Medicaid ALP beds of its 85"
     ]
    ],
+   "not_counted": [],
+   "not_counted_src": null,
    "il_supply": [],
    "existing": 931,
    "pipeline_counted": 0,
@@ -1456,6 +1548,8 @@
    "supply_src": "Caring.com and operator listings (Connecticut does not publish unit counts in a machine-readable list; capacities estimated)",
    "supply_src_url": null,
    "excluded": [],
+   "not_counted": [],
+   "not_counted_src": null,
    "il_supply": [
     {
      "name": "The Watermark at 3030 Park (CCRC)",
@@ -1764,7 +1858,7 @@
      "beds": 190
     },
     {
-     "name": "The Ambassador at Scarsdale",
+     "name": "Sunrise of Scarsdale (formerly The Ambassador)",
      "town": "Scarsdale",
      "type": "EHP/ALR",
      "units": 144,
@@ -1837,6 +1931,8 @@
    "supply_src": "NYS DOH Adult Care Facility quarterly statistical report, 2026 Q2 (certified beds and census); Caring.com for Greenwich and Stamford (capacities estimated)",
    "supply_src_url": "https://health.data.ny.gov/resource/h5s5-hcxg.json?county=Westchester&reporting_year=2026&reporting_quarter=2",
    "excluded": [],
+   "not_counted": [],
+   "not_counted_src": null,
    "il_supply": [
     {
      "name": "The Osborn (IL, CCRC)",

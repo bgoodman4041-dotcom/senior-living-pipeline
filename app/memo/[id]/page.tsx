@@ -4,7 +4,7 @@ import icFlags from "@/data/ic-flags.json";
 import ops from "@/data/operators.json";
 import { onHold, shortlist, siteById, markets, assumptions, meta, HURDLE } from "@/lib/data";
 import { capitalPlan, CAP } from "@/lib/capital";
-import { scenarios } from "@/lib/scenarios";
+import { scenarios, leaseupNote } from "@/lib/scenarios";
 import { underwrite } from "@/lib/underwrite";
 import { structuring, structVerdict, recLabel } from "@/lib/structuring";
 import { waterfall } from "@/lib/waterfall";
@@ -46,7 +46,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
   const uses = [["Land", cp.uses.land], ["Hard cost", cp.uses.hard], ["Site work", cp.uses.siteWork], ["Contingency", cp.uses.contingency], ["FF&E", cp.uses.ffe], ["Soft cost", cp.uses.soft], ["Construction interest", cp.uses.interest], ["Lease-up reserve", cp.uses.leaseup]] as [string, number][];
   const risks: [string, string][] = [
     ["Entitlement", `${pb.d.pathLabel}; approval odds ${pb.like}% (${pb.likeBand}). ${clean(s.entitlement_status)}.`],
-    ["Lease-up", `${u.leaseup_months} months to stabilization at industry-norm net move-ins (2–4 a month for AL/MC, 3–6 for IL; NIC MAP). The downside case adds 6 months.`],
+    ["Lease-up", `${u.leaseup_months} months to stabilization at industry-norm net move-ins (2–4 a month for AL/MC, 3–6 for IL; NIC MAP).${sc ? " The downside case adds 6 months." : ""}`],
     ["Rents", rentEvidence(s.id) ? `${rentEvidence(s.id)!.verdict} A NIC MAP pull and a rate shop confirm before LOI.` : `Rents run at ${tw.rent_index.toFixed(2)}x the base rate card, a calibrated estimate. A NIC MAP pull and a rate shop of the competitive set come before LOI.`],
     ...(ab?.v ? [["Absorption", `${ab.v.status}. ${ab.v.text}`] as [string, string]] : []),
     ["Taxes", cp.struct === "PILOT" ? `The return depends on a PILOT (fully taxed YOC ${pct(u.yoc)}). Close only on a signed term sheet.` : `Underwritten fully taxed at $${int(Math.round(tw.tax_per_unit))} a unit; an assessor letter confirms it before LOI.`],
@@ -102,6 +102,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
               <tr><td>Lease-up to stabilization</td><td className="num">{cp.L} mo</td></tr>
               <tr className="tot"><td>Site control to sale</td><td className="num">{cp.N} mo</td></tr>
             </tbody></table></div>
+            {pb.totalMonths > cp.P && <p className="memo-note xs">Fast case. The town playbook allows about {Math.round(pb.totalMonths)} months from LOI to permits; a longer path moves the sale out.</p>}
             <h2>Team</h2>
             <div className="memo-scroll"><table className="memo-t"><tbody>
               <tr><td>Operator, first call</td><td>{fit?.first ?? "To be selected"}</td></tr>
@@ -115,7 +116,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
           <div className="memo-scroll"><table className="memo-t full"><thead><tr><th>Case</th><th className="num">YOC</th><th className="num">Unlev. IRR</th><th className="num">Lev. IRR</th><th className="num">Multiple</th><th className="num">Profit</th></tr></thead>
             <tbody>{sc.map((r) => <tr key={r.key} className={r.key === "all" ? "tot" : undefined}><td>{r.label}</td><td className="num">{pct(r.yoc)}</td><td className="num">{pct(r.irrU, 1)}</td><td className="num">{pct(r.irrL, 1)}</td><td className="num">{mult(r.em)}</td><td className="num">{usdM(r.profit, 1)}</td></tr>)}</tbody>
           </table></div>
-          {all && <p className="memo-note">All four shocks at once (rents −10%, hard costs +10%, exit cap +50 bps, lease-up +6 months) take yield on cost to {pct(all.yoc)} and the levered IRR to {pct(all.irrL, 1)}{all.profit < 0 ? `, a loss of ${usdM(-all.profit, 1)} on a sale at stabilization` : `, still ${usdM(all.profit, 1)} of profit at stabilization`}.</p>}
+          {all && <p className="memo-note">All four shocks at once (rents −10%, hard costs +10%, exit cap +50 bps, lease-up +6 months) take yield on cost to {pct(all.yoc)} and the levered IRR to {pct(all.irrL, 1)}{all.profit < 0 ? `, a loss of ${usdM(-all.profit, 1)} on a sale at stabilization` : `, still ${usdM(all.profit, 1)} of profit at stabilization`}. {leaseupNote(sc)}</p>}
         </div></>}
         {st && <div className="memo-keep">
           <h2>Structuring the Downside</h2>
