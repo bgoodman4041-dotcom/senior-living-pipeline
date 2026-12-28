@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-12-28",
   "note": "Every contractor listed here is named on a built or under-construction senior living project in the region, with the source linked. The pick for each site is GCG's judgment from those comparables; confirm capacity, bonding, and current backlog in preconstruction.",
   "gcs": {
     "KBE": { "name": "KBE Building Corporation", "hq": "Farmington, CT", "role": "Construction manager at risk",
@@ -12,7 +12,7 @@
       ] },
     "IMC": { "name": "IMC Construction", "hq": "Malvern / Philadelphia, PA", "role": "General contractor",
       "projects": [
-        { "p": "Benchmark at Scotch Plains", "where": "Scotch Plains, Union County, NJ", "what": "86 AL/MC units for National Development and Benchmark; started Jan 2025, opening late 2026", "url": "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-expanding-to-new-jersey/" },
+        { "p": "Benchmark at Scotch Plains", "where": "Scotch Plains, Union County, NJ", "what": "86 AL/MC units for National Development and Benchmark; started Jan 2025, opened by December 2026", "url": "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-expanding-to-new-jersey/" },
         { "p": "Benchmark at Cedar Grove", "where": "Cedar Grove, Essex County, NJ", "what": "138 IL/AL/MC units; completion 2027", "url": "https://www.multihousingnews.com/benchmark-senior-living-breaks-ground-on-new-jersey-community/" },
         { "p": "Brightview Joy's Farm", "where": "Paramus, Bergen County, NJ", "what": "332 units (162 IL, 170 AL/MC); under construction from 2025", "url": "https://seniorhousingnews.com/2025/06/26/in-the-pipeline-benchmark-starts-on-next-development-332-unit-new-jersey-project-now-underway/" }
       ] },

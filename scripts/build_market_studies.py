@@ -85,7 +85,6 @@ STUDIES["NJ-04"] = dict(
         ("The Delaney at The Green (AL/MC share of 220)", "Florham Park", "AL/MC", 70, "I", 2021),
         ("Arden Courts of Whippany", "Hanover Twp", "MC", 60, "V", None),
         ("Weston Assisted Living", "Hanover Twp", "AL", 60, "V", None),
-        ("Lester Senior Housing (AL)", "Hanover Twp", "AL", 55, "V", None),
         ("CareOne at Morris (AL)", "Parsippany", "AL", 61, "V", None),
         ("Juniper Village at Chatham", "Chatham", "AL/MC", 95, "V", None),
         ("Spring Hills Morristown", "Morristown", "AL/MC", 104, "V", None),
@@ -103,6 +102,8 @@ STUDIES["NJ-04"] = dict(
     },
     not_counted=[("Brandywine Living at Livingston", 150), ("Arbor Terrace Morris Plains", 100), ("Brandywine Living at Summit", 98), ("Harmony Village at CareOne Hanover Township", 83),
                  ("The Terraces at Florham Park", 48), ("Lantern Hill, New Providence", 45), ("CareOne at Livingston II", 44), ("Livia Health at East Hanover", 37)],
+    not_counted_half=[("Brighton Gardens of West Orange", 132), ("Brookdale West Orange", 116), ("The Chelsea at West Orange", 100), ("Green Hill, West Orange", 88), ("The Cliffs at Eagle Rock, West Orange", 85), ("Arden Courts at West Orange", 56),
+                      ("Beverwyck House of Merry Heart, Parsippany", 24)],  # towns counted at half, within 7 miles of the site
     pipeline=[
         ("Arbor Terrace Florham Park", "AL/MC", 80, "100-bed ERCN May 2024; construction from Oct 2026", "counted", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022 (52 AL + 28 MC + 70 IL); nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
@@ -145,7 +146,7 @@ STUDIES["NJ-10"] = dict(
         ("Weston Assisted Living", "Hanover Twp", "AL", 60, "V", None),
     ],
     not_counted=[("Brightview Wayne", 108), ("Cedar Crest, Pompton Plains", 92), ("Lutheran Social Ministries, West Caldwell", 70), ("Arden Courts at Wayne", 56),
-                 ("Livia Health at East Hanover", 37), ("The Oaks at Denville", 34), ("Beverwyck House of Merry Heart, Parsippany", 24)],
+                 ("Livia Health at East Hanover", 37), ("The Oaks at Denville", 34), ("Beverwyck House of Merry Heart, Parsippany", 24), ("The Country Home, Parsippany", 38)],
     pipeline=[
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022; nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
         ("Benchmark at Cedar Grove", "IL/AL/MC", 138, "Under construction since June 2025; opens 2027. Counted at its estimated AL/MC share", "counted_part", (40.852, -74.229), "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-to-open-retirement-community-in-cedar-grove-nj/"),
@@ -387,7 +388,7 @@ def build():
                         **({"census": r[6], "beds": r[7]} if len(r) > 6 else {}),
                         **({"src": st["supply_links"][r[0]]} if r[0] in st.get("supply_links", {}) else {})} for r in st["supply"]],
             "supply_src": st["supply_src"], "supply_src_url": st.get("supply_src_url"),
-            "excluded": st.get("excluded", []), "not_counted": st.get("not_counted", []), "not_counted_src": NJ_LICENSES if st.get("not_counted") else None, "il_supply": [{"name": r[0], "town": r[1], "units": r[2], "basis": r[3]} for r in st.get("il_supply", [])],
+            "excluded": st.get("excluded", []), "not_counted": st.get("not_counted", []), "not_counted_half": st.get("not_counted_half", []), "not_counted_src": NJ_LICENSES if st.get("not_counted") else None, "il_supply": [{"name": r[0], "town": r[1], "units": r[2], "basis": r[3]} for r in st.get("il_supply", [])],
             "existing": existing, "pipeline_counted": counted, "contingent": contingent, "pipeline": pipe_rows,
             "base": run(NEED), "hi": run(NEED_HI), "low": run(NEED, q=q75_low), "low_hi": run(NEED_HI, q=q75_low), "q75_low": round(q75_low), "with_contingent": run(NEED, contingent) if contingent else None,
             "grid": grid,

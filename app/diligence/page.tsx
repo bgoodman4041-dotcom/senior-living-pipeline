@@ -46,7 +46,7 @@ export default function Diligence() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">LP diligence</div><h1 className="page-h1">The Questions an LP Will Ask, Answered with Evidence</h1>
-          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)} and the Florham Park and Montville redevelopment records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
+          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)}, and the Florham Park, Montville, Cortlandt, Rye Brook, and Trumbull town records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
         </div></div>
 
         <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t stack">

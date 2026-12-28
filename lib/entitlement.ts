@@ -87,7 +87,7 @@ function review(s: any, path: Path, units: number): Item[] {
   if (st === "NY") {
     const nyc = /NYC/.test(s.municipality);
     const typeI = units >= 250 || (path === "rezone" && units >= 100);
-    return [{ k: nyc ? "CEQR" : "SEQRA", v: nyc ? "City Environmental Quality Review; EAS with a likely EIS for a modified disposition." : `${typeI ? "Likely Type I" : "Likely Unlisted"} action under 6 NYCRR 617.4; ${path === "rezone" || typeI ? "budget for a positive declaration and DEIS/FEIS (adds 6–9 months)" : "a negative declaration is achievable with traffic, stormwater, and visual studies"}.`, flag: typeI || path === "rezone" ? "watch" : "ok" }];
+    return [{ k: nyc ? "CEQR" : "SEQRA", v: nyc ? "City Environmental Quality Review; EAS with a likely EIS for a modified disposition. A negative declaration or a completed draft EIS must be in hand before City Planning can certify a ULURP application, so start it with the application." : `${typeI ? "Likely Type I" : "Likely Unlisted"} action under 6 NYCRR 617.4; ${path === "rezone" || typeI ? "budget for a positive declaration and DEIS/FEIS (adds 6–9 months)" : "a negative declaration is achievable with traffic, stormwater, and visual studies"}.`, flag: typeI || path === "rezone" ? "watch" : "ok" }];
   }
   if (st === "NJ") return [{ k: "Environmental review", v: "No state EIS for private projects; the municipal environmental impact statement checklist plus NJDEP permits (wetlands, flood hazard, stormwater) carry the review.", flag: "ok" }];
   return [{ k: "Environmental review", v: "No CEPA review for private projects without state action; wetlands agency, stormwater general permit, and OSTA traffic review carry the load.", flag: "ok" }];

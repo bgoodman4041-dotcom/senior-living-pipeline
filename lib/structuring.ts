@@ -42,6 +42,7 @@ export function pilotPath(s: any): { available: boolean; note: string } {
   if (NJ[s.id]) return { available: true, note: NJ[s.id] };
   if (structureOf(s) === "PILOT") return { available: true, note: "Already in the base case; close only on a signed term sheet." };
   if (s.state === "NJ") return { available: true, note: "Needs a redevelopment-area designation for a long-term tax exemption (N.J.S.A. 40A:20). Not yet confirmed with the township." };
+  if (/NYC/.test(String(s.municipality))) return { available: true, note: "Through the New York City Industrial Development Agency (NYCIDA); needs an application and a public hearing." };
   if (s.state === "NY") return { available: true, note: "Through the county IDA; needs an IDA application and a public hearing." };
   return { available: /12-65b|PILOT|abat/i.test(tool), note: tool || "Local fixed assessment agreement." };
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ms from "@/data/market-studies.json";
 import ev from "@/data/lp-evidence.json";
+import pb from "@/data/playbook.json";
 import { siteById } from "@/lib/data";
 import { rentEvidence } from "@/components/RentComps";
 import { pct, int, longDate } from "@/lib/format";
@@ -9,7 +10,7 @@ import { GcgLogo } from "@/components/BrandLockup";
 import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 
 type Run = { demand: number; unmet: number; capture: number | null };
-type Study = (typeof ms.studies)["NJ-04"] & { il: any; local_comps: any; local_comps_src: any; tract: any; occupancy_doh: number | null; with_contingent: Run | null; supply_src_url: string | null; not_counted: [string, number][]; not_counted_src: [string, string] | null };
+type Study = (typeof ms.studies)["NJ-04"] & { il: any; local_comps: any; local_comps_src: any; tract: any; occupancy_doh: number | null; with_contingent: Run | null; supply_src_url: string | null; not_counted: [string, number][]; not_counted_half: [string, number][]; not_counted_src: [string, string] | null };
 
 const ORDER = ms.order as string[];
 export function generateStaticParams() { return ORDER.map((id) => ({ id })); }
@@ -25,19 +26,19 @@ const cap = (r: Run | null | undefined) => (!r ? "—" : r.capture === null || r
 const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info"; lead: string; findings: string[]; absorb: string; next: string[] }> = {
   "NJ-04": {
     status: "Not yet supported on public supply data", tone: "warn",
-    lead: "The 7-mile market has the second-deepest income-qualified 75+ base of the five sites, after Rye Brook. On the supply counted here, the project needs about 58% of unmet AL/MC demand at a 10% need rate (22% at 12%), far above the 10–15% lenders like, and about 99% if Woodmont's approved Parsippany building goes ahead. Eight more licensed residences in these towns (605 beds) are not yet counted; at licensed beds they would leave no unmet demand. A full supply count comes before any LOI.",
+    lead: "The 7-mile market has the second-deepest income-qualified 75+ base of the five sites, after Rye Brook. On the supply counted here, the project needs about 46% of unmet AL/MC demand at a 10% need rate (20% at 12%), far above the 10–15% lenders like, and about 67% if Woodmont's approved Parsippany building goes ahead. Eight more licensed residences in the towns counted in full (605 beds), and seven within 7 miles in the two towns counted at half (601 beds), are not yet counted; at licensed beds the first eight alone would leave no unmet demand. A full supply count comes before any LOI.",
     findings: [
       "Rents are supported only for a building of mostly one-bedrooms. The model's $10,780 private-pay AL rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new product needs, but 33% above the Class A studio median ($8,100). The Delaney at The Green does not publish its price.",
       "Memory care: studios at the four Sunrise communities start at $11,200–13,700 (median $12,050), and three of the four charge care on top. The model's $14,700 is about 22% above that median, so it holds only as an all-in rate with care included. Confirm in the rate shop.",
       "Much of the stock is older product starting at $6,300–8,060 (Brighton Gardens, Brookdale, Juniper Village, Benchmark Roseland). The Delaney at The Green is the newest Class A building, so a new building competes on product, not just price.",
-      "Arbor Terrace Florham Park (80 AL/MC, under construction) is counted. Benchmark Cedar Grove (about 9 miles) and Peapack Senior Living (about 15 miles) sit outside the PMA and are not counted, but both draw from the same adult-child catchment and should be tracked as lease-up comps.",
+      "Arbor Terrace Florham Park (80 AL/MC, financed, with construction set to begin as of October 2026) is counted. Benchmark Cedar Grove (about 9 miles) and Peapack Senior Living (about 16 miles) sit outside the PMA and are not counted, but both draw from the same adult-child catchment and should be tracked as lease-up comps.",
     ],
-    absorb: "The model assumes 30 months to stabilization, about 3.5 net move-ins a month. That is at the 2–4 a month industry norm. With capture at 58% or more, pre-leasing of 30–40% of AL units before opening (deposits from a priority list) is needed but does not close the gap by itself.",
+    absorb: "The model assumes 30 months to stabilization, about 3.5 net move-ins a month. That is at the 2–4 a month industry norm. With capture at 46% or more, pre-leasing of 30–40% of AL units before opening (deposits from a priority list) is needed but does not close the gap by itself.",
     next: ["Buy a NIC MAP PMA pull (occupancy, rents, pipeline) for the 7-mile ring before LOI, and check it against every residence on the state license list.", "Call Woodmont: a JV or purchase of its approval removes the largest supply risk.", "Settle the studio and one-bedroom mix, then rate shop the nine comps, including care-level fees."],
   },
   "NJ-10": {
     status: "Not supported at model rents", tone: "bad",
-    lead: "Montville's market has about as many 75+ residents as Florham Park's but lower incomes and a cheaper existing stock. The project needs about 33% of unmet demand at a 10% need rate, about 43% if Woodmont is built, and the conservative case shows no unmet demand at all. Seven more licensed residences in these towns (421 beds) are not yet counted. The bigger problem is rent: listed prices inside this market are mostly $4,500–6,000 a month, far below the $9,680 the model takes from the Morris County Class A set.",
+    lead: "Montville's market has about as many 75+ residents as Florham Park's but lower incomes and a cheaper existing stock. The project needs about 33% of unmet demand at a 10% need rate, about 43% if Woodmont is built, and the conservative case shows no unmet demand at all. Eight more licensed residences in the towns counted in full (459 beds) are not yet counted. The bigger problem is rent: listed prices inside this market are mostly $4,500–6,000 a month, far below the $9,680 the model takes from the Morris County Class A set.",
     findings: [
       "The model rent is borrowed from Florham Park's comp set (Madison, Livingston, Summit). Those towns are outside Montville's market. Only Sunrise of Mountain Lakes and Sunrise of West Essex list above $8,000 here.",
       "Weighted 65+ household income across the market is about $89,000, against about $103,000 around Florham Park. About 56% of 65+ households clear $75,000 (62% around Florham Park).",
@@ -110,7 +111,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
       <article className="memo-page study">
         <header className="memo-head">
           <GcgLogo h={46} stacked />
-          <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Internal market study · Confidential</div><div className="xs">{longDate(ms.as_of)}, prices read {longDate(ev.rents_read)} · Site {id}</div></div>
+          <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Internal market study · Confidential</div><div className="xs">{longDate(ms.as_of)}, prices read {longDate(ev.rents_read)}{(pb.sites as any)[id]?.researched_at ? `, approvals checked ${longDate((pb.sites as any)[id].researched_at)}` : ""} · Site {id}</div></div>
         </header>
         <div className="study-flag">Prepared by Great Captain Group for its own underwriting. This is not a third-party market study or an appraisal, and it is not a substitute for a NIC MAP pull or a study commissioned from CBRE, JLL, or a similar firm.</div>
         <h1>Market Study: {s.municipality}</h1>
@@ -150,7 +151,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
           <tbody>{m.supply.map((x: any) => <tr key={x.name}><td>{x.src ? <a href={x.src} target="_blank" rel="noreferrer">{x.name}</a> : x.name}</td><td>{x.town}</td><td>{x.type}</td><td className="num">{int(x.units)}{x.basis === "I" ? <span className="xs muted"> est.</span> : null}</td>{doh && <td className="num">{x.census ? `${x.census}${x.beds !== x.units ? ` of ${x.beds} beds` : ""} (${pct(x.census / x.beds, 0)})` : "—"}</td>}<td className="num">{x.opened ?? "—"}</td></tr>)}
             <tr className="tot"><td colSpan={3}>Existing competitive AL/MC</td><td className="num">{int(m.existing)}</td>{doh && <td className="num">{m.occupancy_doh ? pct(m.occupancy_doh, 0) : ""}</td>}<td></td></tr>
           </tbody></table></div>
-        <p className="memo-note xs">Source: {m.supply_src_url ? <a href={m.supply_src_url} target="_blank" rel="noreferrer">{m.supply_src}</a> : m.supply_src}. &quot;est.&quot; marks GCG estimates where capacity is not published.{m.excluded.length ? ` Excluded: ${m.excluded.map((e: any) => `${e[0]} (${e[1]})`).join("; ")}.` : ""}{doh ? " Census is residents reported to DOH against certified beds; certified beds exceed operating units, so this understates unit occupancy." : ""}{m.not_counted_src && <> Also licensed in the towns counted in full above, but not in this table: {m.not_counted.map(([n, b]) => `${n} (${b})`).join("; ")}. That is {int(uncounted)} licensed beds in all (<a href={m.not_counted_src[1]} target="_blank" rel="noreferrer">{m.not_counted_src[0]}</a>). Their unit counts and private-pay shares are not confirmed. At licensed beds they would leave no unmet demand{uncounted > m.hi.unmet ? `, even at a ${pct(A.need_hi, 0)}` : ` at a ${pct(A.need, 0)}`} need rate.</>}</p>
+        <p className="memo-note xs">Source: {m.supply_src_url ? <a href={m.supply_src_url} target="_blank" rel="noreferrer">{m.supply_src}</a> : m.supply_src}. &quot;est.&quot; marks GCG estimates where capacity is not published.{m.excluded.length ? ` Excluded: ${m.excluded.map((e: any) => `${e[0]} (${e[1]})`).join("; ")}.` : ""}{doh ? " Census is residents reported to DOH against certified beds; certified beds exceed operating units, so this understates unit occupancy." : ""}{m.not_counted_src && <> Also licensed in the towns counted in full above, but not in this table: {m.not_counted.map(([n, b]) => `${n} (${b})`).join("; ")}. That is {int(uncounted)} licensed beds in all (<a href={m.not_counted_src[1]} target="_blank" rel="noreferrer">{m.not_counted_src[0]}</a>). Their unit counts and private-pay shares are not confirmed.{m.not_counted_half.length > 0 && <> West Orange and Parsippany, each counted at half, have {m.not_counted_half.length === 7 ? "seven" : m.not_counted_half.length} more within 7 miles that are not in this table: {m.not_counted_half.map(([n, b]) => `${n} (${b})`).join("; ")}. That is {int(m.not_counted_half.reduce((x, r) => x + Number(r[1]), 0))} licensed beds.</>} At licensed beds the residences in the towns counted in full would leave no unmet demand{uncounted > m.hi.unmet ? `, even at a ${pct(A.need_hi, 0)}` : ` at a ${pct(A.need, 0)}`} need rate.</>}</p>
         </div>
 
         <h2>4 · Pipeline</h2>

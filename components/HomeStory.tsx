@@ -70,7 +70,7 @@ export default function HomeStory() {
             <div><b>{int(homes)}</b><span>apartments on the active shortlist</span><em>{["IL", "AL", "MC"].filter((c) => byCare[c]).map((c) => `${byCare[c]} ${c}`).join(" · ")}</em></div>
             <div><b>{int(byCare.MC || 0)}</b><span>memory care apartments</span><em>in secured wings of each AL building</em></div>
             <div><b>~{medicaid}</b><span>Medicaid assisted living apartments</span><em>New Jersey's 10% commitment on {int(njAL)} AL apartments, held permanently</em></div>
-            <div><b>{int(abFP.q)}</b><span>qualified households 75+ near Florham Park</span><em>within 7 miles, with the income or home equity to pay privately</em></div>
+            <div><b>{int(abFP.q)}</b><span>qualified households 75+ near Florham Park</span><em>within 7 miles, with household income of $75,000 or more; most would also need home equity to pay privately</em></div>
           </div>
         </div>
       </section>
@@ -85,7 +85,7 @@ export default function HomeStory() {
           <div className="grid g4">
             {[
               ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside planned, mostly age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care would complete a continuum next door."],
-              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside approved master plans. Each pro forma shows both a sale once the building fills and a long-term hold."],
+              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside planned communities whose redevelopment plans still have to allow AL/MC. Each pro forma shows both a sale once the building fills and a long-term hold."],
               ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
               ["Clinical partnership", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus.", "Each operator agreement would name a clinical and referral partner, as Hauser does with NewYork-Presbyterian."],
             ].map(([t, rs, us]) => (

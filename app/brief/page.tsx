@@ -78,7 +78,7 @@ export default function Brief() {
           <div>
             <h2>What Great Captain Group Brings</h2>
             <ul>
-              <li>Land and approvals: GCG plans to buy and own the land fee simple, on pads inside approved master plans, with a playbook for each town</li>
+              <li>Land and approvals: GCG plans to buy and own the land fee simple, on pads inside planned communities, with a playbook for each town's approvals</li>
               <li>Construction at a guaranteed maximum price, with open books</li>
               <li>Capital: equity and construction debt, released in gates</li>
               <li>Underwriting a partner can check: every input listed with its source or marked as an estimate, and an Excel model for each site</li>

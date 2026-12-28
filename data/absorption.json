@@ -38,7 +38,7 @@
    "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-national-development-expand-to-new-jersey-with-acquisition-of-first-assisted-living-community-in-roseland-nj/"
   ],
   [
-   "New Jersey Department of Health license list, December 11, 2026: eight more residences in these towns, 605 licensed beds, not yet counted (named in the market study)",
+   "New Jersey Department of Health license list, December 11, 2026: eight more residences in the towns counted in full, 605 licensed beds, and seven more within 7 miles in West Orange and Parsippany, 601 licensed beds, not yet counted (named in the market study)",
    "https://healthapps.nj.gov/facilities/fsSearch.aspx"
   ]
  ],
@@ -61,11 +61,6 @@
   [
    "Weston Assisted Living, Whippany",
    60,
-   "v"
-  ],
-  [
-   "Lester Senior Housing, Whippany",
-   55,
    "v"
   ],
   [
@@ -143,11 +138,11 @@
  "verdict": {
   "NJ-04": {
    "status": "Not yet supported",
-   "text": "With Arbor Terrace counted the project needs about 58% of unmet demand at a 10% need rate (22% at 12%), far above the 10–15% lender band; about 99% if Woodmont's Parsippany building goes ahead. Eight more licensed residences (605 beds), not yet counted, would leave none. NIC MAP pull, supply count, and pre-leasing plan before LOI."
+   "text": "With Arbor Terrace counted the project needs about 46% of unmet demand at a 10% need rate (20% at 12%), far above the 10–15% lender band; about 67% if Woodmont's Parsippany building goes ahead. Eight more licensed residences (605 beds), not yet counted, would leave none. NIC MAP pull, supply count, and pre-leasing plan before LOI."
   },
   "NJ-06": {
    "status": "Hold",
-   "text": "Whippany sits closer to the existing Whippany and Parsippany cluster and has a smaller 75+ base. With Arbor Terrace counted, no unmet demand is left at a 10% need rate, so the pad does not support 114 units on its own. Hold it behind Florham Park; only one of the two should go forward."
+   "text": "Whippany sits closer to the existing Whippany and Parsippany cluster and has a smaller 75+ base. With Arbor Terrace counted, almost no unmet demand is left at a 10% need rate, so the pad does not support 114 units on its own. Hold it behind Florham Park; only one of the two should go forward."
   }
  },
  "contingent": [

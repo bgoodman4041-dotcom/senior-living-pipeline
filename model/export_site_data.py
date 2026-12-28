@@ -123,6 +123,8 @@ def main():
         s["research"] = src.get(s["id"], {})
         s["diligence"] = [{"key": k, "item": v, "status": "Not started"} for k, v in DILIGENCE]
         s["regulatory"] = REGULATORY[s["state"]]
+        if "NYC" in s["municipality"]:  # the five boroughs have their own agency
+            s["regulatory"] = {**s["regulatory"], "tax_tool": "NYCIDA PILOT + sales-tax exemption"}
         s.pop("market", None)  # county row lives in markets[]; join on state+county
     funnel = {
         "sourced": len(src), "underwritten": len(sites),  # one row per site in research/sites-*.csv

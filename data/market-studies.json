@@ -274,14 +274,6 @@
      "opened": null
     },
     {
-     "name": "Lester Senior Housing (AL)",
-     "town": "Hanover Twp",
-     "type": "AL",
-     "units": 55,
-     "basis": "V",
-     "opened": null
-    },
-    {
      "name": "CareOne at Morris (AL)",
      "town": "Parsippany",
      "type": "AL",
@@ -401,12 +393,42 @@
      37
     ]
    ],
+   "not_counted_half": [
+    [
+     "Brighton Gardens of West Orange",
+     132
+    ],
+    [
+     "Brookdale West Orange",
+     116
+    ],
+    [
+     "The Chelsea at West Orange",
+     100
+    ],
+    [
+     "Green Hill, West Orange",
+     88
+    ],
+    [
+     "The Cliffs at Eagle Rock, West Orange",
+     85
+    ],
+    [
+     "Arden Courts at West Orange",
+     56
+    ],
+    [
+     "Beverwyck House of Merry Heart, Parsippany",
+     24
+    ]
+   ],
    "not_counted_src": [
     "New Jersey Department of Health license list, December 11, 2026",
     "https://healthapps.nj.gov/facilities/fsSearch.aspx"
    ],
    "il_supply": [],
-   "existing": 1311,
+   "existing": 1256,
    "pipeline_counted": 80,
    "contingent": 80,
    "pipeline": [
@@ -449,82 +471,82 @@
    ],
    "base": {
     "demand": 1586,
-    "unmet": 195,
-    "capture": 0.5848327624544748
+    "unmet": 250,
+    "capture": 0.4561322418595596
    },
    "hi": {
     "demand": 1903,
-    "unmet": 512,
-    "capture": 0.22260710948058207
+    "unmet": 567,
+    "capture": 0.20101813073508246
    },
    "low": {
     "demand": 1054,
-    "unmet": -337,
+    "unmet": -282,
     "capture": null
    },
    "low_hi": {
     "demand": 1264,
-    "unmet": -127,
+    "unmet": -72,
     "capture": null
    },
    "q75_low": 7902,
    "with_contingent": {
     "demand": 1586,
-    "unmet": 115,
-    "capture": 0.9919295221892878
+    "unmet": 170,
+    "capture": 0.6708742645099504
    },
    "grid": {
     "0.08": {
      "base": {
       "demand": 1269,
-      "unmet": -122,
+      "unmet": -67,
       "capture": null
      },
      "contingent": {
       "demand": 1269,
-      "unmet": -202,
+      "unmet": -147,
       "capture": null
      }
     },
     "0.10": {
      "base": {
       "demand": 1586,
-      "unmet": 195,
-      "capture": 0.5848327624544748
+      "unmet": 250,
+      "capture": 0.4561322418595596
      },
      "contingent": {
       "demand": 1586,
-      "unmet": 115,
-      "capture": 0.9919295221892878
+      "unmet": 170,
+      "capture": 0.6708742645099504
      }
     },
     "0.12": {
      "base": {
       "demand": 1903,
-      "unmet": 512,
-      "capture": 0.22260710948058207
+      "unmet": 567,
+      "capture": 0.20101813073508246
      },
      "contingent": {
       "demand": 1903,
-      "unmet": 432,
-      "capture": 0.26381986579511185
+      "unmet": 487,
+      "capture": 0.23403192767024014
      }
     },
     "0.14": {
      "base": {
       "demand": 2220,
-      "unmet": 829,
-      "capture": 0.13746557620804067
+      "unmet": 884,
+      "capture": 0.12891574099736597
      },
      "contingent": {
       "demand": 2220,
-      "unmet": 749,
-      "capture": 0.15214229808282762
+      "unmet": 804,
+      "capture": 0.14173841680834204
      }
     }
    },
-   "penetration": 0.12652953185821925,
-   "penetration_now": 0.11694523509287906,
+   "penetration": 0.12190552903283583,
+   "penetration_now": 0.11232123226749563,
    "occupancy_doh": null,
    "il": null,
    "local_comps": null,
@@ -856,8 +878,13 @@
     [
      "Beverwyck House of Merry Heart, Parsippany",
      24
+    ],
+    [
+     "The Country Home, Parsippany",
+     38
     ]
    ],
+   "not_counted_half": [],
    "not_counted_src": [
     "New Jersey Department of Health license list, December 11, 2026",
     "https://healthapps.nj.gov/facilities/fsSearch.aspx"
@@ -1263,6 +1290,7 @@
     ]
    ],
    "not_counted": [],
+   "not_counted_half": [],
    "not_counted_src": null,
    "il_supply": [],
    "existing": 931,
@@ -1549,6 +1577,7 @@
    "supply_src_url": null,
    "excluded": [],
    "not_counted": [],
+   "not_counted_half": [],
    "not_counted_src": null,
    "il_supply": [
     {
@@ -1932,6 +1961,7 @@
    "supply_src_url": "https://health.data.ny.gov/resource/h5s5-hcxg.json?county=Westchester&reporting_year=2026&reporting_quarter=2",
    "excluded": [],
    "not_counted": [],
+   "not_counted_half": [],
    "not_counted_src": null,
    "il_supply": [
     {

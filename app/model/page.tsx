@@ -24,7 +24,7 @@ const RS: [string, string, [string, string][]][] = [
 ];
 const LEVERS: string[][] = [
   ["Continuum of care", "Every level of care on one campus", "AL and memory care pads inside planned age-restricted communities (Florham Park, Montville)", "GCG builds; operator runs care"],
-  ["Land", "Long-owned land, ground-leased for new housing", "Pads inside approved master plans, to be bought and owned fee simple; modeled as a sale once full and as a long-term hold", "GCG, with landowners"],
+  ["Land", "Long-owned land, ground-leased for new housing", "Pads inside planned communities, to be bought and owned fee simple; modeled as a sale once full and as a long-term hold", "GCG, with landowners"],
   ["Ownership and tax status", "Nonprofit ownership and tax-exempt bonds", "Entrance-fee campuses (Rye Brook, Trumbull) owned by a nonprofit sponsor; GCG as fee developer", "Nonprofit partner"],
   ["Entrance fees", "Refundable entrance fees fund River's Edge", "Modeled on both campuses; fees must cover at least 70% of IL cost", "Nonprofit sponsor and manager"],
   ["Nursing care", "Existing licensed beds back the life-care promise", "New nursing beds are effectively unavailable in all three states; care by contract with an existing provider", "Operator or partner"],
