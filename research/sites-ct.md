@@ -20,10 +20,10 @@ Companion CSV: `/mnt/project-files/senior-living/research/sites-ct.csv`
 ## Tier 1: strongest candidates
 
 ### CT-02 Trumbull, 48 Monroe Turnpike (former Oxford Health HQ), 17.6 ac. ENTITLED.
-- **Zoning:** The zone change and site plan are approved (4-1 vote) after a three-year process that included an appeal and wetlands approval. Approved program is 340 units: 193 IL/AL/MC in the converted office building plus 147 active-adult units. (Verified: [NEREJ](https://nerej.com/340-unit-senior-housing-campus-approved-in-trumbull), [SHN 2023](https://seniorhousingnews.com/2023/04/19/former-united-healthcare-offices-slated-for-senior-living-redevelopment/))
+- **Zoning:** The zone change and site plan are approved (4-1 vote, effective October 1, 2021, [notice of decision](https://trumbull-ct.gov/DocumentCenter/View/5370)) after a three-year process that included an appeal and wetlands approval. Approved program is 340 units: 193 IL/AL/MC in the converted office building plus 147 active-adult units. (Verified: [NEREJ](https://nerej.com/340-unit-senior-housing-campus-approved-in-trumbull), [SHN 2023](https://seniorhousingnews.com/2023/04/19/former-united-healthcare-offices-slated-for-senior-living-redevelopment/))
 - **Owner:** Senior Living Development LLC (Mark De Pecol). Bought in 2018 for about $3.3-3.4M. The owner said it would either sell or JV with an operator. (Verified: [Westfair](https://westfaironline.com/?p=140739), [Patch 2018](https://patch.com/connecticut/trumbull/senior-living-complex-expected-trumbull))
 - **Why it fits:** It is the cleanest match to the 150-220-unit IL/AL/MC prototype, and the town has already decided the use question. Reusing an existing building cuts hard cost, which helps reach the 6.5% yield.
-- **To verify:** Whether the approvals are still valid or have expired, whether any operator JV has closed, the asking price, and sewer capacity (Inferred to be public).
+- **To verify:** Whether the approvals are still valid: CGS 8-3(i) gives five years to finish the work (about October 1, 2026) unless extended, and no extension was found in the Commission's posted agendas and minutes. Also, whether any operator JV has closed, the asking price, and sewer capacity (Inferred to be public).
 - **Drive:** about 75 min (Inferred).
 
 ### CT-01 Wilton, 329/331/345 Belden Hill Rd (former School Sisters of Notre Dame campus), 38.17 ac

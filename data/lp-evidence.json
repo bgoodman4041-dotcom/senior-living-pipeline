@@ -127,7 +127,7 @@
      "Benchmark at Mount Pleasant",
      "Thornwood",
      9275,
-     "Class A; one-bedroom, operator's page, Dec 24, 2026; same operator Benchmark proposes for this site"
+     "Class A; one-bedroom, operator's page, Dec 24, 2026"
     ],
     [
      "Atria Woodlands",
@@ -172,7 +172,7 @@
     ]
    ],
    "model": 9680,
-   "verdict": "Recalibrated from $9,900 to $9,680, about 3% above the Class A median ($9,415). Cortlandt itself has no Class A product; the rate assumes Benchmark prices it slightly above Mount Pleasant ($9,275).",
+   "verdict": "Recalibrated from $9,900 to $9,680, about 3% above the Class A median ($9,415). Cortlandt itself has no Class A product; the rate assumes a new building prices slightly above Benchmark at Mount Pleasant ($9,275).",
    "src": [
     [
      "Benchmark at Mount Pleasant",
@@ -443,24 +443,36 @@
    ]
   },
   "NY-03": {
-   "owner": "VS Construction Corp. is the applicant (Gyrodyne shares the off-site improvements)",
-   "status": "Site plan for a 100-unit, 118-bed AL (96,850 SF) in public hearing; Benchmark is the prospective operator.",
-   "path": "GCG as capital partner or GC alongside VS and Benchmark, not as owner-developer.",
+   "owner": "VS Construction Corp. is the owner and applicant (Gyrodyne shares the off-site improvements)",
+   "status": "Site plan for a 100-unit, 118-bed AL. Hearing closed July 7, 2026; listed for a resolution December 1, 2026, vote not confirmed. Sunrise replaced Benchmark as the named operator in July 2026.",
+   "path": "GCG as capital partner or GC alongside VS and Sunrise, not as owner-developer.",
    "src": [
     [
      "Cortlandt Planning Board minutes, Feb 3 2026",
      "https://www.townofcortlandtny.gov/uppages/2_3_2026%20Minutes.pdf"
+    ],
+    [
+     "Minutes, Jul 7 2026",
+     "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2007_07_2026.pdf"
+    ],
+    [
+     "Agenda, Dec 1 2026",
+     "https://www.townofcortlandtny.gov/uppages/12_01_2026%20PB%20Agenda%20Packet_Redacted%20-%20part%201%20of%202(2).pdf"
     ]
    ]
   },
   "CT-02": {
    "owner": "Senior Living Development, LLC (Mark De Pecol), bought 2018",
-   "status": "Approved 4-1 by Trumbull P&Z for 193 IL/AL/MC units plus 147 active-adult units; the property was marketed for sale in 2023.",
+   "status": "Approved 4-1 by Trumbull P&Z, effective October 1, 2021, for 193 IL/AL/MC units plus 147 active-adult units; no extension of the five-year limit was found. The property was marketed for sale in 2023.",
    "path": "Buy the entitlement or JV with the owner; entrance-fee structure with a nonprofit sponsor.",
    "src": [
     [
      "NEREJ",
      "https://nerej.com/340-unit-senior-housing-campus-approved-in-trumbull"
+    ],
+    [
+     "Trumbull P&Z notice of decision, Sep 22 2021",
+     "https://trumbull-ct.gov/DocumentCenter/View/5370"
     ],
     [
      "The Real Deal, Apr 2023",
@@ -470,12 +482,16 @@
   },
   "NY-01": {
    "owner": "900 King Street Owner, LLC",
-   "status": "Village lists it as 'Awaiting Construction'; Sunrise is reported as contract vendee.",
+   "status": "Village lists it as 'Awaiting Construction'; Sunrise was still contract vendee on November 12, 2026.",
    "path": "GC or fee developer to Sunrise or a nonprofit sponsor; not an ownership play.",
    "src": [
     [
      "Village of Rye Brook",
      "https://ryebrookny.gov/900-king-street"
+    ],
+    [
+     "Planning Board packet, Nov 12 2026",
+     "https://ryebrook.civicweb.net/document/202968/"
     ],
     [
      "Westfair",
@@ -535,7 +551,7 @@
    [
     "NY-07",
     "Town of Hempstead",
-    "Below the floor fully taxed; clears only with a Nassau IDA PILOT, and the Town's approval record for AL is mixed. Promote on an IDA inducement."
+    "Below the floor fully taxed; clears only with a Nassau IDA PILOT. The Town rezoned the club for 55+ housing in December 2025, but AL/MC is not in that plan and the Town's approval record for AL is mixed. Promote on an IDA inducement."
    ],
    [
     "CT-08",
