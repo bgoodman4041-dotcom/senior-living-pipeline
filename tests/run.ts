@@ -96,7 +96,13 @@ import { capitalPlan } from "../lib/capital.ts";
   const r = (x: number | null) => (x === null ? null : Math.round(x * 100));
   const S = ms.studies;
   for (const id of ms.order) ck(existsSync(new URL(`../public/studies/GCG-${id}-market-study.pdf`, import.meta.url)), `${id} PDF`);
-  ck(S["NJ-04"].pop75 === 28680 && r(S["NJ-04"].base.capture) === 30 && r(S["NJ-04"].hi.capture) === 16 && r(S["NJ-04"].with_contingent.capture) === 38, "Florham Park ties to absorption.json (30% / 16% / 38%)");
+  ck(S["NJ-04"].pop75 === 28680 && r(S["NJ-04"].base.capture) === 58 && r(S["NJ-04"].hi.capture) === 22 && r(S["NJ-04"].with_contingent.capture) === 99, "Florham Park ties to absorption.json (58% / 22% / 99%)");
+  // the same supply set sits in absorption.json (site page, home, brief, anchor), and the residences not yet counted are quoted by number and beds
+  const ab = JSON.parse(readFileSync(new URL("../data/absorption.json", import.meta.url), "utf8"));
+  ck(ab.supply.reduce((x: number, y: any) => x + y[1], 0) === S["NJ-04"].existing, "absorption.json supply equals the Florham Park study");
+  const beds = (id: string) => S[id].not_counted.reduce((x: number, y: any) => x + y[1], 0);
+  ck(S["NJ-04"].not_counted.length === 8 && beds("NJ-04") === 605 && beds("NJ-04") > S["NJ-04"].base.unmet, "Florham Park: 8 uncounted residences, 605 beds, more than unmet demand");
+  ck(S["NJ-10"].not_counted.length === 7 && beds("NJ-10") === 421 && beds("NJ-10") > S["NJ-10"].base.unmet, "Montville: 7 uncounted residences, 421 beds, more than unmet demand");
   ck(r(S["NJ-10"].base.capture) === 33 && r(S["NJ-10"].with_contingent.capture) === 43 && S["NJ-10"].low.capture === null, "Montville 33% / 43% / none");
   ck(r(S["NY-03"].base.capture) === 31 && r(S["NY-03"].hi.capture) === 18 && Math.round(S["NY-03"].occupancy_doh * 100) === 72, "Cortlandt 31% / 18% / 72% occ");
   ck(r(S["CT-02"].base.capture) === 14 && r(S["CT-02"].hi.capture) === 10 && r(S["CT-02"].il.base.capture) === 13 && r(S["CT-02"].low.capture) === 49, "Trumbull 14% / 10% / IL 13% / low 49%");

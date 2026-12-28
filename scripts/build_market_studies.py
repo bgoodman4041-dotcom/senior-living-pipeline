@@ -56,6 +56,9 @@ def zipmed(zs):
     v = [ZIP65[z] for z in zs if z in ZIP65]
     return round(sum(v) / len(v)) if v else None
 
+# not_counted: residences on the state license list, in towns counted at 100% and inside the ring, that are not in the supply table; licensed beds
+NJ_LICENSES = ("New Jersey Department of Health license list, December 11, 2026", "https://healthapps.nj.gov/facilities/fsSearch.aspx")
+
 # Town rows: name, county, 2020 Census population (rounded), share of the town inside the PMA, ZIPs for income, lat, lon
 STUDIES = {}
 
@@ -75,7 +78,7 @@ STUDIES["NJ-04"] = dict(
         ("Millburn / Short Hills", "Essex NJ", 21710, 1, []), ("West Orange (west half)", "Essex NJ", 48843, 0.5, []),
         ("Summit", "Union NJ", 22719, 1, ["07901"]), ("New Providence", "Union NJ", 13650, 1, []),
     ],
-    supply_src="Morris County Housing Options 2024 (licensed AL residences and units); operator and press releases for Essex and Union",
+    supply_src="Morris County Housing Options 2024 (licensed AL residences and units); operator and press releases for Essex and Union; linked rows carry their own source",
     supply=[
         ("Brighton Gardens of Florham Park", "Florham Park", "AL/MC", 116, "V", 1997),
         ("Brookdale Florham Park", "Florham Park", "AL", 68, "V", None),
@@ -91,7 +94,15 @@ STUDIES["NJ-04"] = dict(
         ("Sunrise of Livingston", "Livingston", "AL/MC", 100, "I", None),
         ("CareOne at Livingston (AL)", "Livingston", "AL", 80, "I", None),
         ("Spring Hills Livingston", "Livingston", "AL/MC", 90, "I", None),
+        ("Sunrise of Summit (licensed beds)", "Summit", "AL/MC", 97, "V", None),
+        ("Benchmark at Roseland", "Roseland", "AL/MC", 85, "V", None),
     ],
+    supply_links={
+        "Sunrise of Summit (licensed beds)": "https://healthapps.nj.gov/facilities/fsFacilityDetails.aspx?item=NJ20A014",  # 97 AL beds, read 2026-12-28; the operator does not publish a unit count
+        "Benchmark at Roseland": "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-national-development-expand-to-new-jersey-with-acquisition-of-first-assisted-living-community-in-roseland-nj/",  # "85-apartment assisted living and memory care community", 2025-10-22; 100 licensed beds
+    },
+    not_counted=[("Brandywine Living at Livingston", 150), ("Arbor Terrace Morris Plains", 100), ("Brandywine Living at Summit", 98), ("Harmony Village at CareOne Hanover Township", 83),
+                 ("The Terraces at Florham Park", 48), ("Lantern Hill, New Providence", 45), ("CareOne at Livingston II", 44), ("Livia Health at East Hanover", 37)],
     pipeline=[
         ("Arbor Terrace Florham Park", "AL/MC", 80, "100-bed ERCN May 2024; construction from Oct 2026", "counted", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022 (52 AL + 28 MC + 70 IL); nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
@@ -133,6 +144,8 @@ STUDIES["NJ-10"] = dict(
         ("Arden Courts of Whippany", "Hanover Twp", "MC", 60, "V", None),
         ("Weston Assisted Living", "Hanover Twp", "AL", 60, "V", None),
     ],
+    not_counted=[("Brightview Wayne", 108), ("Cedar Crest, Pompton Plains", 92), ("Lutheran Social Ministries, West Caldwell", 70), ("Arden Courts at Wayne", 56),
+                 ("Livia Health at East Hanover", 37), ("The Oaks at Denville", 34), ("Beverwyck House of Merry Heart, Parsippany", 24)],
     pipeline=[
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022; nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
         ("Benchmark at Cedar Grove", "IL/AL/MC", 138, "Under construction since June 2025; opens 2027. Counted at its estimated AL/MC share", "counted_part", (40.852, -74.229), "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-to-open-retirement-community-in-cedar-grove-nj/"),
@@ -252,7 +265,7 @@ STUDIES["NY-01"] = dict(
         ("The Osborn (CCRC AL)", "Rye", "EHP/ALR", 103, "V", 2012, 101, 103),
         ("Brightview Harrison", "Harrison", "EHP/ALR", 99, "V", 2024, 71, 99),
         ("The Bristal at White Plains", "White Plains", "EHP/ALR", 190, "V", 2012, 151, 190),
-        ("The Ambassador at Scarsdale", "Scarsdale", "EHP/ALR", 144, "V", 2015, 117, 144),
+        ("Sunrise of Scarsdale (formerly The Ambassador)", "Scarsdale", "EHP/ALR", 144, "V", 2015, 117, 144),
         ("The Kensington", "White Plains", "ALR/MC", 130, "V", 2011, 91, 130),
         ("The Bristal at Armonk", "North Castle", "EHP/ALR", 171, "V", 2014, 126, 171),
         ("Benchmark at Stamford", "Stamford", "AL/MC", 80, "I", None, None, None),
@@ -371,9 +384,10 @@ def build():
             "hh75": round(hh), "q75": round(q75), "q100": round(q100),
             "almc_units": almc_units, "il_units": il_units,
             "supply": [{"name": r[0], "town": r[1], "type": r[2], "units": r[3], "basis": r[4], "opened": r[5],
-                        **({"census": r[6], "beds": r[7]} if len(r) > 6 else {})} for r in st["supply"]],
+                        **({"census": r[6], "beds": r[7]} if len(r) > 6 else {}),
+                        **({"src": st["supply_links"][r[0]]} if r[0] in st.get("supply_links", {}) else {})} for r in st["supply"]],
             "supply_src": st["supply_src"], "supply_src_url": st.get("supply_src_url"),
-            "excluded": st.get("excluded", []), "il_supply": [{"name": r[0], "town": r[1], "units": r[2], "basis": r[3]} for r in st.get("il_supply", [])],
+            "excluded": st.get("excluded", []), "not_counted": st.get("not_counted", []), "not_counted_src": NJ_LICENSES if st.get("not_counted") else None, "il_supply": [{"name": r[0], "town": r[1], "units": r[2], "basis": r[3]} for r in st.get("il_supply", [])],
             "existing": existing, "pipeline_counted": counted, "contingent": contingent, "pipeline": pipe_rows,
             "base": run(NEED), "hi": run(NEED_HI), "low": run(NEED, q=q75_low), "low_hi": run(NEED_HI, q=q75_low), "q75_low": round(q75_low), "with_contingent": run(NEED, contingent) if contingent else None,
             "grid": grid,

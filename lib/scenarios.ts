@@ -1,6 +1,6 @@
 // Downside scenarios for investment-committee review: each shock alone, then all four together.
 import { underwrite } from "./underwrite.ts";
-import { capitalPlan, structureOf } from "./capital.ts";
+import { capitalPlan, structureOf, CAP } from "./capital.ts";
 
 export const SHOCKS = { rent: -0.10, hard: 0.10, exitBps: 50, leaseupMonths: 6 };
 
@@ -28,3 +28,9 @@ export function scenarios(s: any, markets: any[], a: any): Scenario[] | null {
     run("all", "Combined downside", { ...rent, ...hard, ...lu }, x),
   ];
 }
+
+/** Shown under a downside table when the slower lease-up earns more in dollars than the base case, which looks like a mistake without a reason. */
+export const leaseupNote = (rows: Scenario[]) => {
+  const p = (k: string) => rows.find((r) => r.key === k)!.profit;
+  return p("lease") > p("base") ? `A slower lease-up can show slightly more profit because income grows ${Math.round(CAP.trend * 100)}% a year to the later sale; the IRR shows the cost.` : "";
+};

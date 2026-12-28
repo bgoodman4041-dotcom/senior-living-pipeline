@@ -127,8 +127,8 @@ export default function Massing3D(p: Props) {
     const stops: { t: string; d: string; o: any; dwell: number }[] = [
       { t: "The site in context", d: `${units} units on ${p.acres} acres: ${Math.round(st.coveragePct * 100)}% lot coverage, ${Math.round(st.openSpacePct * 100)}% open space.`, o: { center: m.center, zoom: z0, pitch: 40, bearing: -10, duration: 2600 }, dwell: 1600 },
       { t: "Arrival", d: "Drive-in from the parking field to a covered porte-cochère drop-off, with the lobby on axis.", o: { center: m.anchors.entry, zoom: 18.7, pitch: 66, bearing: 0, duration: 3200 }, dwell: 1400 },
-      { t: "Eye level", d: `${st.maxStories} stories at most, about ${Math.round(st.heightFt)} ft to the eave: a residential scale the planning board can approve.`, o: { center: m.anchors.arrival, zoom: 19.2, pitch: 75, bearing: 6, duration: 2800 }, dwell: 1800 },
-      { t: "The courtyard", d: `${st.blocks > 1 ? `${st.blocks} secured courtyards` : "A secured courtyard"} with a paver walking loop, shade trees and a water feature${care.includes("MC") ? ", enclosed for memory care" : ""}.`, o: { center: m.anchors.courts[0], zoom: 18.8, pitch: 62, bearing: 125, duration: 3400 }, dwell: 1800 },
+      { t: "Eye level", d: `${st.maxStories} stories at most, about ${Math.round(st.eaveFt)} ft to the eave: a residential scale the planning board can approve.`, o: { center: m.anchors.arrival, zoom: 19.2, pitch: 75, bearing: 6, duration: 2800 }, dwell: 1800 },
+      { t: "The courtyard", d: `${st.blocks > 1 ? `${st.blocks} secured courtyards` : "A secured courtyard"} with a paver walking loop, shade trees, and a water feature${care.includes("MC") ? ", enclosed for memory care" : ""}.`, o: { center: m.anchors.courts[0], zoom: 18.8, pitch: 62, bearing: 125, duration: 3400 }, dwell: 1800 },
       { t: "The program", d: care.map((c) => `${CARE_STYLE[c]?.label} ${CARE_STYLE[c]?.stories} st`).join(" · ") + (care.includes("IL") ? ". Balconies on the independent-living wings." : "."), o: { center: m.center, zoom: (wide?.zoom ?? 17) - 0.2, pitch: 58, bearing: 205, duration: 3600 }, dwell: 1600 },
     ];
     for (let i = 0; i < stops.length; i++) {

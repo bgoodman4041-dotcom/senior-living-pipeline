@@ -57,7 +57,7 @@ export default function HomeStory() {
                 <div><span>Yield on cost, fully taxed</span><b>{pct(fp.uw.yoc)}</b></div>
                 <div><span>Downside profit, with a GMP</span><b>{gmp.down.profit >= 0 ? "+" : "−"}{usdM(Math.abs(gmp.down.profit), 1)}</b></div>
               </div>
-              <div className="xs feature-next"><b>Before an LOI:</b> a market study, since the project needs about {pct(abFP.run(ab.assumptions.needRate, fp.uw.units).capture, 0)} of unmet demand, and a land deal with Garden Homes.</div>
+              <div className="xs feature-next"><b>Before an LOI:</b> a market study, since the project needs at least {pct(abFP.run(ab.assumptions.needRate, fp.uw.units).capture, 0)} of unmet demand, and a land deal with Garden Homes.</div>
             </div>
           </a>
         </div>

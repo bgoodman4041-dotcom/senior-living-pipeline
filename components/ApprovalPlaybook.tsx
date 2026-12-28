@@ -86,7 +86,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
               <tr key={g.name}><td><b>{g.name}</b><div className="xs muted"><span style={{ color: "#1f4e8c" }}>Go:</span> {g.test}</div><div className="xs muted"><span style={{ color: "#A3282C" }}>Stop:</span> {g.kill}</div></td><td className="num">M{Math.round(g.month)}</td><td className="num">{usdK(g.atRisk)}</td></tr>
             ))}</tbody>
           </table>
-          <div className="xs muted" style={{ marginTop: 8 }}>Cumulative share of the {money(p.d.budgetTotal)} pursuit budget spent by each gate. Land is not at risk until Gate 5.</div>
+          <div className="xs muted" style={{ marginTop: 8 }}>Cumulative share of the {money(p.d.budgetTotal)} pursuit budget spent by each gate. Land beyond the initial deposit is not at risk until Gate {p.gates.length}.</div>
         </div>
         <div className="card card-pad">
           <h3>Contract Terms to Protect the Pursuit</h3>

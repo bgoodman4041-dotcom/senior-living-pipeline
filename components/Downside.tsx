@@ -1,4 +1,4 @@
-import { scenarios, SHOCKS } from "@/lib/scenarios";
+import { scenarios, leaseupNote, SHOCKS } from "@/lib/scenarios";
 import { pct, usdM, mult } from "@/lib/format";
 
 /** Base vs. downside table for IC: each shock alone, then combined. */
@@ -33,7 +33,7 @@ export default function Downside({ site, markets, a }: { site: any; markets: any
             <td className="num">{usdM(r.equity, 1)}</td>
           </tr>))}</tbody>
       </table></div>
-      <div className="xs muted card-pad" style={{ paddingTop: 8 }}>Each shock re-runs the full pro forma and capital plan: lower rents cut NOI and the lease-up reserve; higher hard costs carry through soft costs, contingency, and interest; a longer lease-up adds reserve and pushes the sale out. Exit cap moves value only.</div>
+      <div className="xs muted card-pad" style={{ paddingTop: 8 }}>Each shock re-runs the full pro forma and capital plan: lower rents cut NOI and the lease-up reserve; higher hard costs carry through soft costs, contingency, and interest; a longer lease-up adds reserve and pushes the sale out. Exit cap moves value only. {leaseupNote(rows)}</div>
     </div>
   );
 }

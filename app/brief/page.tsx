@@ -50,9 +50,9 @@ export default function Brief() {
               <div><span>With a PILOT</span><b>{pct(fp.uw.yoc_by_tax_structure.pilot)}</b></div>
               <div><span>Downside, with GMP</span><b>{m(gmp.down.profit)}</b></div>
               <div><span>Medicaid AL (NJ CN)</span><b>~{Math.round(((fp.uw.lines as any[]).find((l) => l.care === "AL")?.units || 0) * 0.1)} apts</b></div>
-              <div><span>Market capture needed</span><b>~{pct(cap, 0)}</b></div>
+              <div><span>Market capture needed</span><b>{pct(cap, 0)}+</b></div>
             </div>
-            <p className="memo-note">The open question is demand: about {pct(cap, 0)} of unmet demand against a 10–15% lender norm. A market study comes before any LOI.</p>
+            <p className="memo-note">The open question is demand: at least {pct(cap, 0)} of unmet demand against a 10–15% lender norm, with more licensed supply still to count. A market study comes before any LOI.</p>
           </div>
         </div>
 

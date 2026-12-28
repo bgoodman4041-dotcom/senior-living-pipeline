@@ -160,7 +160,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           <h3>Downside Protection and Reporting</h3>
           <ul className="list-clean small">
             <li><b>Land cushion</b> {usdM(maxLand - u.land_cost, 1)}: max land at {pct(a.hurdle_yoc, 1)}, {p.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is {usdM(maxLand, 1)} against a land basis of {usdM(u.land_cost, 1)}.</li>
-            <li><b>Stress:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
+            <li><b>Stress, fully taxed:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
             <li><b>Take-out:</b> HUD 232/223(f) perm of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV); {p.perm.cashOut >= 0 ? <>returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, so the hold case needs that much more equity at refinance.</>}</li>
             <li><b>Investors get</b> a quarterly report (budget vs actual, draw log, schedule, occupancy, rate, labor %) and annual audited financials.</li>
           </ul>

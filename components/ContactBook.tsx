@@ -7,11 +7,13 @@ const ORDER = ["Counterparty", "Municipal staff", "Elected", "Boards", "Counsel 
 export default function ContactBook({ contacts, site }: { contacts: Contact[]; site: string }) {
   const groups = useMemo(() => ORDER.filter((g) => contacts.some((c) => c.group === g)), [contacts]);
   const [g, setG] = useState<string>("All");
-  const [copied, setCopied] = useState<string | null>(null);
+  const [copied, setCopied] = useState<{ n: string; t: string } | null>(null);
   const list = contacts.filter((c) => g === "All" || c.group === g);
   const copy = async (c: Contact) => {
     const txt = [c.name, c.role, c.phone, c.email].filter(Boolean).join(" · ");
-    try { await navigator.clipboard.writeText(txt); setCopied(c.name); setTimeout(() => setCopied(null), 1500); } catch { /* clipboard blocked */ }
+    let t = "Copied";
+    try { await navigator.clipboard.writeText(txt); } catch { t = "Could not copy; select the text"; } // the browser can refuse, or have no clipboard
+    setCopied({ n: c.name, t }); setTimeout(() => setCopied(null), t === "Copied" ? 1500 : 4000);
   };
   const download = () => {
     const q = (v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -40,7 +42,7 @@ export default function ContactBook({ contacts, site }: { contacts: Contact[]; s
               {c.phone && <a href={`tel:${c.phone.replace(/[^0-9+]/g, "")}`}>{c.phone}</a>}
               {c.email && <a href={`mailto:${c.email}?subject=${encodeURIComponent(`GCG: senior living proposal, ${site}`)}`}>{c.email}</a>}
               {c.src && <a href={c.src} target="_blank" rel="noopener noreferrer" className="xs">Source ↗</a>}
-              <button className="linkish xs no-print" onClick={() => copy(c)}>{copied === c.name ? "Copied" : "Copy"}</button>
+              <button className="linkish xs no-print" onClick={() => copy(c)}>{copied?.n === c.name ? copied.t : "Copy"}</button>
             </div>
           </div>
         ))}
