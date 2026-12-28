@@ -23,7 +23,8 @@ import { playbook } from "@/lib/playbook";
 import { capitalPlan } from "@/lib/capital";
 import { VerdictChip, I, NV, Bar, SectionHead, Evidence } from "@/components/ui";
 import { onHold, sites, siteById, marketOf, markets, assumptions, comps, HURDLE, TARGET, VERDICT_COLOR, STATE_NAME, breakevenLine, trackOf, isShortlist } from "@/lib/data";
-import { pct, usdM, usdK, usd, int, mult } from "@/lib/format";
+import { pct, bps, usdM, usdK, usd, int, mult, unmarked } from "@/lib/format";
+import { inHighlands } from "@/lib/entitlement";
 
 export function generateStaticParams() {
   return sites.map((s) => ({ id: s.id }));
@@ -96,14 +97,16 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
   const risks: { t: string; d: string }[] = [];
   if (s.opposition_risk) risks.push({ t: `Opposition: ${s.opposition_risk}`, d: s.approval_case || "" });
   if (u.breakeven_rent_ratio > 0.95) risks.push({ t: "Thin rent cushion", d: breakevenLine(s) });
-  if (!/Verified|\(V\)/.test(r.sewer_water || "")) risks.push({ t: "Utilities unverified", d: `Sewer/water: ${r.sewer_water || "Not yet verified"}. Will-serve letters needed.` });
+  if (!/Verified|\(V\)/.test(r.sewer_water || "")) risks.push({ t: "Utilities unverified", d: `Sewer and water: ${unmarked(r.sewer_water) || "not yet verified"}. Will-serve letters needed.` });
   if (s.state === "NJ") risks.push({ t: "NJ Medicaid set-aside", d: "Expedited CN requires 10% of AL beds at Medicaid within 3 years, held permanently; already priced into AL rates." });
-  if (/Highlands/i.test(JSON.stringify(s))) risks.push({ t: "NJ Highlands", d: "Highlands Act review may limit disturbance and septic density." });
-  if (/litigation|appeal|lawsuit/i.test(JSON.stringify(s))) risks.push({ t: "Litigation history", d: "Prior appeal or litigation noted in the record; confirm it is resolved and the approval vested." });
+  if (inHighlands(s)) risks.push({ t: "NJ Highlands", d: "The town is in the Highlands Region; Highlands Act review may limit disturbance and septic density." });
+  // read from this site's own record, not its source links; Simsbury's appeal is over the McLean campus, a separate property
+  if (s.id === "NJ-12") risks.push({ t: "Active litigation", d: "The Zoning Board denied the project and a builder's remedy suit is pending; nothing is approved until it settles." });
+  else if (s.id !== "CT-05" && /litigation|appeal|lawsuit/i.test(`${s.entitlement_status} ${s.approval_case}`)) risks.push({ t: "Litigation history", d: "Prior appeal or litigation noted in the record; confirm it is resolved and the approval vested." });
   if (u.land_cost_basis === "market comp/unit") risks.push({ t: "Land basis is a market comp", d: "No ask or estimate on file; the land cost is the county comp per unit. Price discovery is the first diligence step." });
   if (s.kills?.length) risks.push({ t: "Gate failure", d: s.kills.join("; ") });
   const programRisks = [
-    "Calibrated rent, tax and land indices [I]: confirm with NIC MAP, rate shops and an assessor letter.",
+    "Calibrated rent, tax, and land indices [I]: confirm with NIC MAP, rate shops, and an assessor letter.",
     `Lease-up pace: ${u.leaseup_months} months to stabilization at industry-norm move-ins (AL/MC 2.5–3.5, IL 4–5 a month); the operating deficit is funded in the budget. A slower fill erodes equity returns and adds reserve.`,
     `Exit-cap spread: Class A AL trades near ${pct(a.exit_cap)} (CBRE H2 2026) and our Northeast research range is 6.75–7.25% [I]; the development spread depends on clearing the ${pct(TARGET, 1)} target.`,
     "Labor and agency cost in AL/MC operations; margin assumptions are operator-dependent.",
@@ -161,7 +164,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
             <div><div className="label">Equity required</div><div className="big">{usdM(cp.equityCommit, 1)}</div><div className="cap">LP {usdM(cp.lp, 1)} · GP / GCG {usdM(cp.gp, 1)}</div></div>
             <div><div className="label">Construction debt</div><div className="big">{usdM(cp.loanCommit, 1)}</div><div className="cap">{pct(assumptions.debt.ltc, 0)} LTC · funds after equity</div></div>
             <div><div className="label">Town approval</div><div className="big"><a href="#playbook" style={{ color: "inherit" }}>{pbk.like}%</a></div><div className="cap">{pbk.likeBand} · {pbk.d.pathLabel} · ~{Math.round(pbk.totalMonths)} mo to permits</div></div>
-            <div><div className="label">At risk pre-approval</div><div className="big">{usdM(cp.atRiskPreEntitlement, 2)}</div><div className="cap">Deposit, design and entitlement, months 0–{cp.P - 1}</div></div>
+            <div><div className="label">At risk pre-approval</div><div className="big">{usdM(cp.atRiskPreEntitlement, 2)}</div><div className="cap">Deposit, design, and entitlement, months 0–{cp.P - 1}</div></div>
           </div>
         </div>
       </section>
@@ -178,7 +181,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                   { k: "Town approval", v: s.scores.approval, w: a.score_weights.approval, d: s.entitlement_status },
                   { k: "Rent support", v: s.scores.rent_support, w: a.score_weights.rent_support, d: breakevenLine(s) },
                   { k: "Need", v: s.scores.need, w: a.score_weights.need, d: m ? `County unmet-demand ratio ${m.unmet_demand_ratio}` : "" },
-                  { k: "Yield", v: s.scores.yield, w: a.score_weights.yield, d: `${Math.round((u.yoc - HURDLE) * 10000)} bps vs ${pct(HURDLE, 1)} floor, fully taxed` },
+                  { k: "Yield", v: s.scores.yield, w: a.score_weights.yield, d: `${bps(u.yoc - HURDLE)} vs ${pct(HURDLE, 1)} floor, fully taxed` },
                 ].map((g) => (
                   <div key={g.k} className="gauge">
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
@@ -209,7 +212,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="location" n={N()} title="Site and surroundings" sub="Satellite view with the tax parcel under the pin, the program footprint to scale, and the hospitals, transit, retail and competing senior communities around it." />
+          <SectionHead id="location" n={N()} title="Site and surroundings" sub="Satellite view with the tax parcel under the pin, the program footprint to scale, and the hospitals, transit, retail, and competing senior communities around it." />
           <SiteMap id={s.id} name={s.name} lat={Number(s.lat)} lon={Number(s.lon)} state={s.state} county={s.county} acres={Number(s.acres)} pinBasis={(s as any).pin_basis} pinAddress={(s as any).pin_address} hasSnapshot={existsSync(path.join(process.cwd(), "public", "places", `${s.id}.json`))} verdictColor={VERDICT_COLOR[s.verdict as keyof typeof VERDICT_COLOR]} />
         </section>
 
@@ -221,7 +224,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="entitlement" n={N()} title="Entitlement and town approval" sub="Approval path, boards, environmental screening from official GIS, utilities, traffic, licensing, a risk score and the pursuit budget and schedule." />
+          <SectionHead id="entitlement" n={N()} title="Entitlement and town approval" sub="Approval path, boards, environmental screening from official GIS, utilities, traffic, licensing, a risk score, and the pursuit budget and schedule." />
           <EntitlementDossier site={s} a={a} evidence={
             <table className="kv"><tbody>
               <tr><td>Current zoning</td><td><Evidence text={r.zoning} /></td></tr>
@@ -238,12 +241,12 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="playbook" n={N()} title="Approval playbook" sub="How likely the town is to approve, the step-by-step path, who to talk to and how to run the approval." />
+          <SectionHead id="playbook" n={N()} title="Approval playbook" sub="How likely the town is to approve, the step-by-step path, who to talk to, and how to run the approval." />
           <ApprovalPlaybook site={s} a={a} />
         </section>
 
         <section className="section">
-          <SectionHead id="market" n={N()} title="Market, rent support and need" sub={breakevenLine(s)} />
+          <SectionHead id="market" n={N()} title="Market, rent support, and need" sub={breakevenLine(s)} />
           {hasAbs && <div id="absorption" className="anchor" style={{ marginBottom: 18 }}><Absorption id={s.id} units={u.units} /></div>}
           {rentEvidence(s.id) && <div id="rent-comps" className="anchor" style={{ marginBottom: 18 }}><RentComps id={s.id} /></div>}
           <div className="grid g3">
@@ -258,7 +261,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                   <tr><td>County rent index <I /></td><td className="num">{Number(m.rent_index).toFixed(2)}</td></tr>
                   <tr><td>Submarket rent index <I /></td><td className="num">{s.rent_index_site ? Number(s.rent_index_site).toFixed(2) : "County"}</td></tr>
                   <tr><td>Unmet-demand ratio <I /></td><td className="num">{m.unmet_demand_ratio}</td></tr>
-                  <tr><td>Metro occupancy</td><td className="num" style={{ fontWeight: 400 }}>{m.metro_occupancy}</td></tr>
+                  {m.metro_occupancy && <tr><td>Metro occupancy</td><td className="num" style={{ fontWeight: 400 }}>{m.metro_occupancy}</td></tr>}
                 </tbody></table>
               ) : <span className="muted">Not yet verified</span>}
             </div>
@@ -281,7 +284,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <h4 style={{ marginTop: 14 }}>Benchmark communities</h4>
               <ul className="list-clean small">
                 {(stateComps.length ? stateComps : comps.slice(0, 3)).slice(0, 4).map((c) => (
-                  <li key={c.name}>{c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : <span>{c.name}</span>}<div className="xs muted">{c.town} · {c.type} · {c.units} units · {c.pricing}</div></li>
+                  <li key={c.name}>{c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : <span>{c.name}</span>}<div className="xs muted">{[c.town, c.type, c.units && `${c.units} units`, c.pricing].filter(Boolean).join(" · ")}</div></li>
                 ))}
               </ul>
             </div>
@@ -412,7 +415,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="capital" n={N()} title="Capital deployment" sub={<>How the capital is raised, released and returned: sources and uses, the draw schedule, the gates that release each tranche, cost controls and returns per dollar. <a href={`/models/GCG-${s.id}-proforma.xlsx`} download>Download the Excel model</a>.</>} />
+          <SectionHead id="capital" n={N()} title="Capital deployment" sub={<>How the capital is raised, released, and returned: sources and uses, the draw schedule, the gates that release each tranche, cost controls, and returns per dollar. <a href={`/models/GCG-${s.id}-proforma.xlsx`} download>Download the Excel model</a>.</>} />
           <CapitalDeployment site={s} a={assumptions} />
           <div id="downside" style={{ marginTop: 18 }}><Downside site={s} markets={markets} a={assumptions} /></div>
           <div id="structuring" style={{ marginTop: 18 }}><Structuring site={s} markets={markets} a={assumptions} /></div>
@@ -506,7 +509,6 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               {(r.sources || []).map((u2: string) => <li key={u2} style={{ marginBottom: 6 }}><a href={u2} target="_blank" rel="noreferrer">{u2}</a></li>)}
             </ol>
             {!r.sources?.length && <span className="muted">Not yet verified</span>}
-            <div className="xs muted" style={{ marginTop: 12 }}>Research files: research/sites-{s.state.toLowerCase()}.md, research/market-demand.md, research/riverspring-model.md. Model: model/underwrite.py with model/assumptions.json.</div>
           </div>
         </section>
 

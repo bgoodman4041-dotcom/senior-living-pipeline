@@ -62,7 +62,7 @@ STUDIES = {}
 STUDIES["NJ-04"] = dict(
     site=(40.79302, -74.37645),
     pma_label="7-mile radius (about 15-20 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
-    pma_why="Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
+    pma_why="Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
     tract=dict(pop75=28680, share75k=0.619, src="ACS 2024 5-year, census tracts within 7 miles (B01001, B19037), data/absorption.json"),
     towns=[
         ("Florham Park", "Morris NJ", 12585, 1, ["07932"]), ("Madison", "Morris NJ", 16937, 1, ["07940"]),
@@ -105,7 +105,7 @@ STUDIES["NJ-04"] = dict(
 STUDIES["NJ-10"] = dict(
     site=(40.91, -74.36),
     pma_label="7-mile radius (about 15 minutes): Montville, the Route 23 / Route 202 corridor, Wayne and the Caldwells",
-    pma_why="Route 287, Route 46 and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
+    pma_why="Route 287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
     towns=[
         ("Montville (Towaco, Pine Brook)", "Morris NJ", 22450, 1, ["07045", "07082", "07058"]),
         ("Lincoln Park", "Morris NJ", 10915, 1, ["07035"]), ("Pequannock (Pompton Plains)", "Morris NJ", 15571, 1, ["07444"]),
@@ -158,8 +158,8 @@ STUDIES["NJ-10"] = dict(
 
 STUDIES["NY-03"] = dict(
     site=(41.29025, -73.88823),
-    pma_label="About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining and Briarcliff, Somers and New Castle",
-    pma_why="The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
+    pma_label="About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, and Briarcliff, Somers, and New Castle",
+    pma_why="The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
     towns=[
         ("Cortlandt (incl. Croton-on-Hudson, Buchanan)", "Westchester NY", 43470, 1, ["10567", "10520"]),
         ("Peekskill", "Westchester NY", 25431, 1, ["10566"]),
@@ -194,7 +194,7 @@ STUDIES["NY-03"] = dict(
 
 STUDIES["CT-02"] = dict(
     site=(41.29026, -73.23345),
-    pma_label="About 7-8 miles (15-20 minutes) along Route 8, Route 25 and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport and south Newtown",
+    pma_label="About 7-8 miles (15-20 minutes) along Route 8, Route 25, and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport, and south Newtown",
     pma_why="Route 25 and Route 111 run straight through the site; Route 8 ties in Shelton and north Bridgeport; the Merritt Parkway brings in Fairfield. Only the north end of Bridgeport and the south end of Newtown are counted.",
     towns=[
         ("Trumbull", "Fairfield CT", 36827, 1, ["06611"]), ("Monroe", "Fairfield CT", 18825, 1, ["06468"]),
@@ -234,7 +234,7 @@ STUDIES["CT-02"] = dict(
 
 STUDIES["NY-01"] = dict(
     site=(41.03312, -73.67591),
-    pma_label="About 7 miles (15 minutes) on I-287 and I-95: Rye Brook, Port Chester, Rye, Harrison and Purchase, Mamaroneck, White Plains, North Castle, Scarsdale, Greenwich and west Stamford",
+    pma_label="About 7 miles (15 minutes) on I-287 and I-95: Rye Brook, Port Chester, Rye, Harrison, and Purchase, Mamaroneck, White Plains, North Castle, Scarsdale, Greenwich, and west Stamford",
     pma_why="The site sits at the I-287 / Hutchinson / King Street junction on the Connecticut line. Greenwich is part of the same market (backcountry Greenwich is minutes away); Long Island Sound is the south edge. Only the western half of Stamford is counted.",
     towns=[
         ("Rye Brook", "Westchester NY", 9856, 1, ["10573"]), ("Port Chester", "Westchester NY", 31693, 1, ["10573"]),
@@ -269,7 +269,7 @@ STUDIES["NY-01"] = dict(
     ],
     pipeline=[
         ("Erickson senior PUD, Rye Brook", "CCRC (IL-led)", 834, "Application under review; positive declaration under SEQRA Aug 2026", "contingent", None, "https://ryebrookny.gov/900-king-street"),
-        ("Greenwich Woods (8-30g)", "Assisted housing", 170, "Approved Nov 2025 (replaces a nursing home)", "counted", (41.03, -73.63), "https://patch.com/connecticut/greenwich/plan-demolish-nursing-home-170-unit-assisted-housing-development-okd-greenwich"),
+        ("Greenwich Woods (8-30g)", "Apartments (51 affordable)", 170, "Approved Nov 2025 (replaces a nursing home); not age-restricted", "not_senior", (41.03, -73.63), "https://patch.com/connecticut/greenwich/plan-demolish-nursing-home-170-unit-assisted-housing-development-okd-greenwich"),
         ("900 King Street (this site)", "IL/AL + townhomes", 211, "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; Sunrise is contract vendee", "subject", (41.03312, -73.67591), "https://ryebrookny.gov/900-king-street"),
     ],
     local_comps=[
@@ -284,7 +284,7 @@ STUDIES["NY-01"] = dict(
         ("The Bristal at Armonk", "Armonk", 5800, "Starting price"),
         ("The Kensington", "White Plains", 4400, "Starting price"),
     ],
-    local_comps_src=[("Caring.com Rye Brook, White Plains, Stamford and Greenwich listings (listed prices, Nov 2026; not a rate shop)", "https://www.caring.com/senior-living/assisted-living/new-york/rye-brook")],
+    local_comps_src=[("Caring.com Rye Brook, White Plains, Stamford, and Greenwich listings (listed prices, Nov 2026; not a rate shop)", "https://www.caring.com/senior-living/assisted-living/new-york/rye-brook")],
     rent_key="NY-01",
     product="campus",
 )

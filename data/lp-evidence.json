@@ -1,5 +1,6 @@
 {
  "as_of": "2026-11-03",
+ "rents_read": "2026-12-24",
  "rents": {
   "_note": "Listed starting prices for assisted living (base rent before level-of-care fees, which typically add $1,000-3,500 a month). Pulled from public directory listings on 2026-11-03; operators confirm on a rate shop. Model rate is the private-pay AL base rent the underwriting uses.",
   "NJ-04": {
@@ -400,7 +401,7 @@
    ]
   ],
   "psf_src": "https://seniorhousingnews.com/2026/02/03/assisted-living-construction-costs-rise-in-2026-independent-living-costs-remain-flat/",
-  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342-360/SF hard cost sits in the upper part of Weitz's national mid-level AL range ($280-356) and below its high-level range ($363-452), before any New York-area premium; the +10% downside case takes it to about $376-396, the bottom of the high-level range, so a GC estimate is the remaining test (GCG to commission)."
+  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342-360/SF hard cost sits at or just above the top of Weitz's national mid-level AL range ($280-356) and below its high-level range ($363-452), before any New York-area premium; the +10% downside case takes it to about $376-396, the bottom of the high-level range, so a GC estimate is the remaining test (GCG to commission)."
  },
  "control": {
   "NJ-04": {
@@ -421,7 +422,7 @@
   },
   "NJ-06": {
    "owner": "JMF Properties (bought from Bayer)",
-   "status": "Closed; JMF's approved plan is 320 townhomes, 80 rentals, a hotel, office and retail, with no senior housing.",
+   "status": "Closed; JMF's approved plan is 320 townhomes, 80 rentals, a hotel, office, and retail, with no senior housing.",
    "path": "None now. An AL pad would need JMF to amend its approved plan. On hold.",
    "src": [
     [
@@ -529,31 +530,22 @@
    [
     "CT-09",
     "New Canaan (Waveny Parcel E)",
-    0.0698,
-    0.0752,
-    40,
     "Clears 6.5% fully taxed, but approval is the problem: a preliminary 150-unit proposal went to the Town in July 2026 and neighbors are organized against it. Promote only if the Town issues an RFP or a P&Z pre-application goes well."
    ],
    [
     "NY-07",
     "Town of Hempstead",
-    0.062,
-    0.0711,
-    45,
     "Below the floor fully taxed; clears only with a Nassau IDA PILOT, and the Town's approval record for AL is mixed. Promote on an IDA inducement."
    ],
    [
     "CT-08",
     "Greenwich",
-    0.0638,
-    0.0688,
-    35,
     "Below the floor fully taxed and the hardest approval in the set. Keep on Watch for an owner-driven special-permit filing."
    ]
   ]
  },
  "candidates": {
-  "_note": "New AL/MC pads in the geography found in NJ DOH certificate-of-need letters and planning-board records, checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG's way in is as capital, JV partner, GC or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
+  "_note": "New AL/MC pads in the geography found in NJ DOH certificate-of-need letters and planning-board records, checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG's way in is as capital, JV partner, GC, or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
   "rows": [
    {
     "name": "Woodmont Senior Living, 79 Interpace Pkwy",

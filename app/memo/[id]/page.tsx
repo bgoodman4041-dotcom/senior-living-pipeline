@@ -12,17 +12,18 @@ import { rentEvidence } from "@/components/RentComps";
 import { playbook } from "@/lib/playbook";
 import { gcFor } from "@/lib/contractors";
 import { absorptionFor } from "@/components/Absorption";
-import { pct, usdM, mult, int, longDate } from "@/lib/format";
+import { pct, usdM, mult, int, longDate, unmarked } from "@/lib/format";
 import { GcgLogo } from "@/components/BrandLockup";
 import { GCG } from "@/lib/brand";
 
 export function generateStaticParams() { return shortlist.map((s) => ({ id: s.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const s = siteById((await params).id);
-  return { title: s ? `IC memo · ${s.municipality}` : "IC memo", robots: { index: false } };
+  if (!s) return { title: "IC memo", robots: { index: false } };
+  return { title: `IC memo · ${s.municipality}`, description: `Investment committee memo for ${s.name}, ${s.municipality}: program, approvals, returns, risks, and the ask.`, robots: { index: false } };
 }
 
-const clean = (t: unknown) => String(t ?? "").replace(/\s*\((V|I)\)\s*/g, " ").replace(/\.\s*$/, "").trim();
+const clean = (t: unknown) => unmarked(t).replace(/\.\s*$/, "");
 
 export default async function Memo({ params }: { params: Promise<{ id: string }> }) {
   const s = siteById((await params).id);
@@ -79,58 +80,58 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
         <ul>
           <li><b>Approvability.</b> {clean(s.approval_case)}. Opposition risk is {String(s.opposition_risk).toLowerCase()}.</li>
           <li><b>Deal route.</b> {clean(s.deal_route)}. {clean(s.land_note)}.</li>
-          <li><b>Need and rents.</b> Need {s.scores.need}, rent support {s.scores.rent_support} and approval {s.scores.approval} on a 100-point scale.{ab ? ` About ${int(Math.round(ab.q))} age- and income-qualified households 75+ in the 7-mile market.` : ""}</li>
+          <li><b>Need and rents.</b> Need {s.scores.need}, rent support {s.scores.rent_support}, and approval {s.scores.approval} on a 100-point scale.{ab ? ` About ${int(Math.round(ab.q))} age- and income-qualified households 75+ in the 7-mile market.` : ""}</li>
           {ef ? <li><b>Returns.</b> Judged as an entrance-fee life plan, not a rental: first-generation fees cover {Math.round(u.entrance_fee.coverage * 100)}% of IL cost against a 70% screen. Owned tax-exempt by a nonprofit sponsor it makes {usdM(ef.nonprofit.profit, 1)}; GCG&apos;s development fee is about {usdM(u.entrance_fee.developer_fee, 1)}, plus the GC contract.</li> :
-          <li><b>Returns.</b> {pct(cp.yoc)} yield on cost against a {pct(HURDLE, 1)} floor. Value at a {pct(a.exit_cap)} exit cap is {usdM(cp.value, 1)} on trended NOI of {usdM(cp.noiTrended, 2)}. Max land at the floor is {usdM(u.max_land, 1)} against a {usdM(u.land_cost, 1)} basis. LP net IRR after an 8% pref and 80/20 split: {wf ? pct(wf.lpIrr, 1) : "n/m"}.</li>}
+          <li><b>Returns.</b> {pct(cp.yoc)} yield on cost against a {pct(HURDLE, 1)} floor. Value at a {pct(a.exit_cap)} exit cap is {usdM(cp.value, 1)} on trended NOI of {usdM(cp.noiTrended, 2)}. Max land at the floor, {cp.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is {usdM(cp.struct === "PILOT" ? u.max_land_by_tax_structure.pilot : u.max_land, 1)} against a land basis of {usdM(u.land_cost, 1)}. LP net IRR after an 8% pref and 80/20 split: {wf ? pct(wf.lpIrr, 1) : "n/m"}.</li>}
         </ul>
         <div className="memo-cols">
           <div>
             <h2>Sources and Uses</h2>
-            <table className="memo-t"><tbody>
+            <div className="memo-scroll"><table className="memo-t"><tbody>
               {uses.map(([k, v]) => <tr key={k}><td>{k}</td><td className="num">{usdM(v, 2)}</td></tr>)}
               <tr className="tot"><td>Total uses</td><td className="num">{usdM(cp.uses.total, 2)}</td></tr>
               <tr><td>Equity, {pct(1 - a.debt.ltc, 0)} (LP {pct(CAP.lpShare, 0)} / GP {pct(1 - CAP.lpShare, 0)})</td><td className="num">{usdM(cp.equityCommit, 2)}</td></tr>
               <tr><td>Construction loan, {pct(a.debt.ltc, 0)} LTC</td><td className="num">{usdM(cp.loanCommit, 2)}</td></tr>
-            </tbody></table>
+            </tbody></table></div>
           </div>
           <div>
             <h2>Schedule</h2>
-            <table className="memo-t"><tbody>
+            <div className="memo-scroll"><table className="memo-t"><tbody>
               <tr><td>Predevelopment and approvals</td><td className="num">{cp.P} mo</td></tr>
               <tr><td>Construction</td><td className="num">{cp.B} mo</td></tr>
               <tr><td>Lease-up to stabilization</td><td className="num">{cp.L} mo</td></tr>
               <tr className="tot"><td>Site control to sale</td><td className="num">{cp.N} mo</td></tr>
-            </tbody></table>
+            </tbody></table></div>
             <h2>Team</h2>
-            <table className="memo-t"><tbody>
+            <div className="memo-scroll"><table className="memo-t"><tbody>
               <tr><td>Operator, first call</td><td>{fit?.first ?? "To be selected"}</td></tr>
               <tr><td>Operator, second</td><td>{fit?.second ?? "—"}</td></tr>
               <tr><td>General contractor</td><td>{g.primary.name} (alternate {g.alt.name})</td></tr>
-            </tbody></table>
+            </tbody></table></div>
           </div>
         </div>
         {sc && <>
           <div className="memo-keep"><h2>Downside Cases</h2>
-          <table className="memo-t full"><thead><tr><th>Case</th><th className="num">YOC</th><th className="num">Unlev. IRR</th><th className="num">Lev. IRR</th><th className="num">Multiple</th><th className="num">Profit</th></tr></thead>
+          <div className="memo-scroll"><table className="memo-t full"><thead><tr><th>Case</th><th className="num">YOC</th><th className="num">Unlev. IRR</th><th className="num">Lev. IRR</th><th className="num">Multiple</th><th className="num">Profit</th></tr></thead>
             <tbody>{sc.map((r) => <tr key={r.key} className={r.key === "all" ? "tot" : undefined}><td>{r.label}</td><td className="num">{pct(r.yoc)}</td><td className="num">{pct(r.irrU, 1)}</td><td className="num">{pct(r.irrL, 1)}</td><td className="num">{mult(r.em)}</td><td className="num">{usdM(r.profit, 1)}</td></tr>)}</tbody>
-          </table>
-          {all && <p className="memo-note">All four shocks at once (rents −10%, hard costs +10%, exit cap +50 bps, lease-up +6 months) take yield on cost to {pct(all.yoc)} and the levered IRR to {pct(all.irrL, 1)}{all.profit < 0 ? `, a ${usdM(-all.profit, 1)} loss on a sale at stabilization` : `, still ${usdM(all.profit, 1)} of profit at stabilization`}.</p>}
+          </table></div>
+          {all && <p className="memo-note">All four shocks at once (rents −10%, hard costs +10%, exit cap +50 bps, lease-up +6 months) take yield on cost to {pct(all.yoc)} and the levered IRR to {pct(all.irrL, 1)}{all.profit < 0 ? `, a loss of ${usdM(-all.profit, 1)} on a sale at stabilization` : `, still ${usdM(all.profit, 1)} of profit at stabilization`}.</p>}
         </div></>}
         {st && <div className="memo-keep">
           <h2>Structuring the Downside</h2>
           <div className={`memo-rec ic-${onHold(s) || st.nothing ? "bad" : st.rec.key === "fee" ? "warn" : "go"}`} style={{ marginBottom: 6 }}><b>{recLabel(st, onHold(s))}.</b> {structVerdict(st, s, onHold(s))}</div>
-          <table className="memo-t full"><thead><tr><th>Structure</th><th className="num">Base YOC</th><th className="num">Base profit</th><th className="num">Downside YOC</th><th className="num">Downside profit</th><th>Breakeven?</th></tr></thead>
+          <div className="memo-scroll"><table className="memo-t full"><thead><tr><th>Structure</th><th className="num">Base YOC</th><th className="num">Base profit</th><th className="num">Downside YOC</th><th className="num">Downside profit</th><th>Breakeven?</th></tr></thead>
             <tbody>{st.opts.map((o) => <tr key={o.key} className={o.key === st.rec.key ? "tot" : undefined}><td>{o.label}</td><td className="num">{pct(o.base.yoc)}</td><td className="num">{usdM(o.base.profit, 1)}</td><td className="num">{pct(o.down.yoc)}</td><td className="num">{usdM(o.down.profit, 1)}</td><td>{o.ok ? "Yes" : "No"}</td></tr>)}</tbody>
-          </table>
+          </table></div>
         </div>}
         <h2>Key Risks and How We Close Them</h2>
-        <table className="memo-t full"><tbody>{risks.map(([k, v]) => <tr key={k}><td style={{ width: 96, fontWeight: 700 }}>{k}</td><td>{v}</td></tr>)}</tbody></table>
+        <div className="memo-scroll"><table className="memo-t full"><tbody>{risks.map(([k, v]) => <tr key={k}><td style={{ width: 96, fontWeight: 700 }}>{k}</td><td>{v}</td></tr>)}</tbody></table></div>
         <h2>Next Steps</h2>
         <ol>
           <li>{clean(s.next_step)}.</li>
           {pb.gates.slice(0, 2).map((gt) => <li key={gt.name}>{gt.name} by month {gt.month}, {usdM(gt.atRisk, 2)} at risk. {clean(gt.test)}.</li>)}
         </ol>
-        <footer className="memo-foot"><span>{GCG.name} · Model outputs for screening, not an appraisal, offer or investment advice. Estimates are replaced with NIC MAP and assessor data before LOI. Full dossier: senior-living-pipeline-1cia.vercel.app/sites/{s.id}. Excel model: senior-living-pipeline-1cia.vercel.app/models/GCG-{s.id}-proforma.xlsx</span></footer>
+        <footer className="memo-foot"><span>{GCG.name} · Model outputs for screening, not an appraisal, offer, or investment advice. Estimates are replaced with NIC MAP and assessor data before LOI. Full dossier: senior-living-pipeline-1cia.vercel.app/sites/{s.id}. Excel model: senior-living-pipeline-1cia.vercel.app/models/GCG-{s.id}-proforma.xlsx</span></footer>
       </article>
     </div>
   );

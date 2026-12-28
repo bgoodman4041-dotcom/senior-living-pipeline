@@ -55,9 +55,9 @@ export default function WhatIf({ site, markets, a }: { site: any; markets: any[]
             ? <>At these inputs the deal clears the {pct(h, 1)} floor fully taxed, with {usdM(u.land_cushion)} of land headroom.</>
             : u.yoc_by_tax_structure.pilot >= h
               ? <>Fully taxed misses the floor; a PILOT carries it to {pct(u.yoc_by_tax_structure.pilot)}.</>
-              : <>Below the floor under taxed and PILOT structures. Land would need to fall to {usdM(Math.max(0, u.max_land))} to reach {pct(h, 1)} fully taxed.</>}
+              : <>Below the floor under taxed and PILOT structures. {u.max_land > 0 ? <>Land would need to fall to {usdM(u.max_land)} to reach {pct(h, 1)} fully taxed.</> : <>Even at no land cost it would not reach {pct(h, 1)} fully taxed.</>}</>}
         </div>
-        <div className="xs muted" style={{ marginTop: 8 }}>Runs the same model as the underwriting (TypeScript port of underwrite.py, verified against all sites). Changes are not saved.</div>
+        <div className="xs muted" style={{ marginTop: 8 }}>Runs the same model as the underwriting, checked against every site. Changes are not saved.</div>
       </div>
     </div>
   );

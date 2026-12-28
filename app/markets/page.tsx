@@ -20,7 +20,7 @@ export default function Markets() {
       <section className="hero"><div className="wrap">
         <div className="eyebrow">Markets</div>
         <h1>Where the Rents and the Need Already Exist</h1>
-        <p className="lede">The county table drives every pro forma: demographics are verified Census figures; rent, cost, tax, land and unmet-demand indices are calibrated estimates to be replaced with NIC MAP and assessor data before LOI.</p>
+        <p className="lede">The county table drives every pro forma: demographics are verified Census figures; rent, cost, tax, land, and unmet-demand indices are calibrated estimates to be replaced with NIC MAP and assessor data before LOI.</p>
       </div></section>
 
       <section className="section"><div className="wrap">

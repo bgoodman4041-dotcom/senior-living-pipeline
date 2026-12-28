@@ -156,7 +156,7 @@
    "med_home_value": "663200",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -173,7 +173,7 @@
    "med_home_value": "596900",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -190,7 +190,7 @@
    "med_home_value": "471300",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -207,7 +207,7 @@
    "med_home_value": "387900",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -224,7 +224,7 @@
    "med_home_value": "400600",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -241,7 +241,7 @@
    "med_home_value": "352500",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -258,7 +258,7 @@
    "med_home_value": "684700",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -275,7 +275,7 @@
    "med_home_value": "578400",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NY",
@@ -292,7 +292,7 @@
    "med_home_value": "675500",
    "al_monthly_state_median": "7110",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "CT",
@@ -309,7 +309,7 @@
    "med_home_value": "652900",
    "al_monthly_state_median": "9118",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "CT",
@@ -326,7 +326,7 @@
    "med_home_value": "353100",
    "al_monthly_state_median": "9118",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "CT",
@@ -343,7 +343,7 @@
    "med_home_value": "323700",
    "al_monthly_state_median": "9118",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "CT",
@@ -360,7 +360,7 @@
    "med_home_value": "335600",
    "al_monthly_state_median": "9118",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -377,7 +377,7 @@
    "med_home_value": "623000",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -394,7 +394,7 @@
    "med_home_value": "459500",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -411,7 +411,7 @@
    "med_home_value": "582500",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -428,7 +428,7 @@
    "med_home_value": "552100",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -445,7 +445,7 @@
    "med_home_value": "462900",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -462,7 +462,7 @@
    "med_home_value": "606100",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "NY metro >=91% (Q1 2026)",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   },
   {
    "state": "NJ",
@@ -479,13 +479,13 @@
    "med_home_value": "377700",
    "al_monthly_state_median": "8710",
    "metro_occupancy": "",
-   "basis": "Demographics [V] from research/county_markets.csv; rent/cost/tax/land/unmet indices [I] analyst calibration from operator rent listings (research/market-demand.md s2), CBRE 2Q26 cost, land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP + assessor"
+   "basis": "Demographics [V] from GCG's county market research; rent, cost, tax, land, and unmet-demand indices [I] are analyst calibrations from operator rent listings, CBRE 2Q26 cost, and land trades (Paramus $57k/unit, Oceanside $89k/unit); verify with NIC MAP and the assessor"
   }
  ],
  "regulatory": {
   "NY": {
    "rental_il": "Local zoning (special permit / floating zone typical)",
-   "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+   "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
    "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
    "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
    "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -499,7 +499,7 @@
   },
   "CT": {
    "rental_il": "Local zoning (P&Z special permit / text amendment)",
-   "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+   "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
    "snf": "Moratorium, except CCRC beds not used for Medicaid",
    "ccrc": "DSS registration; for-profit precedent (Edgehill)",
    "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -519,17 +519,17 @@
    "name": "Broadview at Purchase College (LCS)",
    "town": "Purchase NY",
    "type": "Institutional ground-lease CCRC",
-   "units": 174,
+   "units": 220,
    "pricing": "n/d",
-   "status": "Opened May 2024, 90%+ reserved (174 units per the cited article; an earlier 220 figure is unsourced)",
-   "url": "https://seniorshousingbusiness.com/lcs-opens-174-unit-broadview-at-purchase-college-in-westchester-new-york/"
+   "status": "Independent living opened Dec 2023 and is fully occupied: 174 apartments and 46 villas (Westfair, Sept 2025)",
+   "url": "https://westfaironline.com/construction/high-point-opens-at-broadview-complex/"
   },
   {
-   "name": "Benchmark Mount Pleasant",
+   "name": "Benchmark at Mount Pleasant",
    "town": "Thornwood NY",
    "type": "Rental AL/MC",
-   "units": 100,
-   "pricing": "$9,810 base AL",
+   "units": 114,
+   "pricing": "from $7,605 studio, $9,275 one-bedroom (operator, Dec 24, 2026)",
    "status": "Approved 2022, opened late 2025",
    "url": "https://westfaironline.com/apartments/benchmark-senior-facility-opens-in-thornwood"
   },
@@ -548,7 +548,7 @@
    "type": "IL/AL/MC",
    "units": 225,
    "pricing": "n/d",
-   "status": "$84.7M bonds closed Aug 2026",
+   "status": "$84.7M bonds closed Aug 2026; the 225 units include 11 extended-stay",
    "url": "https://seniorshousingbusiness.com/?p=32457"
   },
   {
@@ -609,10 +609,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Garden Homes owns 55 ac for 305 age-restricted; pad carve-out",
-   "deal_route": "JV with Garden Homes to add AL/MC",
-   "entitlement_status": "305 age-restricted tied to 4th-round plan; AL needs amendment + CN",
-   "approval_case": "Town relies on this site for affordable compliance; Arbor Terrace 100-bed AL approved 2024",
+   "land_note": "Garden Homes owns 55 acres planned for 305 age-restricted homes; pad carve-out",
+   "deal_route": "Fee-simple pad purchase from Garden Homes to add AL/MC",
+   "entitlement_status": "305 age-restricted homes tied to the fourth-round fair share plan; AL needs an amendment and CN",
+   "approval_case": "Town relies on this site for affordable compliance; Arbor Terrace, a 100-bed AL, approved 2024",
    "opposition_risk": "Low-Medium",
    "next_step": "Pitch Garden Homes",
    "uw": {
@@ -701,11 +701,11 @@
      "https://njbiz.com/garden-homes-florham-park-55-acre-305-units/",
      "https://nj.gov/health/healthfacilities/documents/CN/2024/ercn-arbor-terrance-florham-park-05212024.pdf"
     ],
-    "zoning": "Not stated; tied to 4th-round fair share plan adopted 6/23/2025 (V)",
-    "senior_use_path": "Planned 305 age-restricted MF (61 affordable); AL/MC would need JV + amendment (I)",
-    "prior_use": "Corporate HQ, vacant (V)",
+    "zoning": "Not stated; tied to the fourth-round fair share plan adopted June 23, 2025 (V)",
+    "senior_use_path": "305 age-restricted apartments planned (61 affordable); AL/MC would need a JV and an amendment (I)",
+    "prior_use": "Corporate headquarters, vacant (V)",
     "sewer_water": "Public (I)",
-    "approval_evidence": "Arbor Terrace 100-bed AL ERCN 2024 in same borough; age-restricted project in fair share plan (V)"
+    "approval_evidence": "Arbor Terrace, a 100-bed AL, received its expedited CN in 2024 in the same borough; an age-restricted project is in the fair share plan (V)"
    },
    "diligence": [
     {
@@ -816,10 +816,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "JMF owns 86 ac; pad carve-out",
+   "land_note": "JMF owns 86 acres; pad carve-out",
    "deal_route": "Pad from JMF",
-   "entitlement_status": "OB-RL3 permits nursing homes/hospitals; JMF approved for 400 homes + hotel",
-   "approval_case": "Care use permitted in zone; AL may need interpretation",
+   "entitlement_status": "OB-RL3 permits nursing homes and hospitals; JMF approved for 400 homes and a hotel",
+   "approval_case": "Care use permitted in the zone; AL may need an interpretation",
    "opposition_risk": "Low",
    "next_step": "Confirm AL under OB-RL3; call JMF",
    "uw": {
@@ -908,7 +908,7 @@
      "https://re-nj.com/forging-ahead-jmf-eyes-400-homes-hotel-in-whippany-after-acquiring-coveted-development-site/"
     ],
     "zoning": "OB-RL3 permits licensed hospitals and nursing homes (V, 2019)",
-    "senior_use_path": "Nursing home permitted by right (V); AL/IL would need JMF pad or rezoning (I)",
+    "senior_use_path": "Nursing home permitted by right (V); AL/IL would need the JMF pad or a rezoning (I)",
     "prior_use": "Corporate campus land (V)",
     "sewer_water": "Public (I)",
     "approval_evidence": "Approvals secured by JMF (V)"
@@ -1022,10 +1022,10 @@
    "cost_factor": "0.82",
    "asking_price": "",
    "est_land_value": "7700000",
-   "land_note": "Owner paid ~$3.4M (2018); entitled value est. ~$40k/unit x 193",
+   "land_note": "Owner paid about $3.4M (2018); entitled value estimated at about $40k a unit for 193 units",
    "deal_route": "Buy or JV with Senior Living Development (De Pecol)",
-   "entitlement_status": "Zone change + site plan approved 4-1: 193 IL/AL/MC in converted office + 147 active adult",
-   "approval_case": "Town decided the use after 3-yr process incl. appeal; adaptive reuse",
+   "entitlement_status": "Zone change and site plan approved 4-1: 193 IL/AL/MC in the converted office + 147 active adult",
+   "approval_case": "Town decided the use after a three-year process, including an appeal; adaptive reuse",
    "opposition_risk": "Low (verify approval validity)",
    "next_step": "Call De Pecol: price, approval status, JV terms",
    "uw": {
@@ -1130,10 +1130,10 @@
      "https://patch.com/connecticut/trumbull/senior-living-complex-expected-trumbull"
     ],
     "zoning": "Rezoned for senior housing (zone change approved; district name not confirmed)",
-    "senior_use_path": "Entitled: zone change + site plan approved (4-1) after 3-yr process incl. appeal and wetlands approval (Verified)",
-    "prior_use": "Corporate office HQ (vacant since 2015) (Verified)",
-    "sewer_water": "Unknown - likely public sewer/water on Rte 111 corridor (Inferred)",
-    "approval_evidence": "Town already granted zone change + site plan for exactly this use (Verified)"
+    "senior_use_path": "Entitled: zone change and site plan approved 4-1 after a three-year process, including an appeal and wetlands approval (Verified)",
+    "prior_use": "Corporate office headquarters (vacant since 2015) (Verified)",
+    "sewer_water": "Likely public sewer and water on the Route 111 corridor; not confirmed (Inferred)",
+    "approval_evidence": "Town already granted a zone change and site plan for exactly this use (Verified)"
    },
    "diligence": [
     {
@@ -1214,7 +1214,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -1244,10 +1244,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Diversified Properties owns; approved 266 age-restricted",
-   "deal_route": "JV to add AL/MC",
-   "entitlement_status": "Approved 266 age-restricted; AL needs amendment + CN",
-   "approval_case": "Town approved age-restricted; Highlands region",
+   "land_note": "Owned by Diversified Properties; approved for 266 age-restricted homes",
+   "deal_route": "Fee-simple pad purchase from Diversified Properties to add AL/MC",
+   "entitlement_status": "Approved for 266 age-restricted homes; AL needs an amendment and CN",
+   "approval_case": "Town approved age-restricted housing; in the Highlands Region",
    "opposition_risk": "Medium",
    "next_step": "Pitch Diversified",
    "uw": {
@@ -1334,9 +1334,9 @@
     "sources": [
      "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/"
     ],
-    "zoning": "Fully approved 266 age-restricted (V)",
-    "senior_use_path": "AL/MC add-on via JV (I)",
-    "prior_use": "Includes historic Benjamin Lawrence Tavern (V)",
+    "zoning": "Fully approved for 266 age-restricted homes (V)",
+    "senior_use_path": "AL/MC added through a JV (I)",
+    "prior_use": "Includes the historic Benjamin Lawrence Tavern (V)",
     "sewer_water": "Unknown",
     "approval_evidence": "Fully approved (V)"
    },
@@ -1447,12 +1447,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Developer-controlled (VS Construction); AL pad ~6 of 28 ac",
-   "deal_route": "Buy AL pad or JV with VS Construction",
-   "entitlement_status": "In Planning Board review; hearing adjourned to 6/2026 (stormwater, fire access); NYSDOT work required (as of Jun 2026; Planning Board minutes since then not yet checked)",
-   "approval_case": "Town created MOD unanimously (2023) to encourage AL/IL/SNF across from NYP Hudson Valley Hospital; grew out of Envision Cortlandt plan",
+   "land_note": "Controlled by VS Construction; the AL pad is about 6 of 28 acres",
+   "deal_route": "Buy the AL pad, or JV with VS Construction",
+   "entitlement_status": "In Planning Board review; hearing adjourned to June 2026 (stormwater, fire access); NYSDOT work required (as of June 2026; Planning Board minutes since then not yet checked)",
+   "approval_case": "Town Board created the MOD unanimously (2023) to encourage AL, IL, and SNF across from NYP Hudson Valley Hospital; it grew out of the Envision Cortlandt plan",
    "opposition_risk": "Low-Medium (technical, not use)",
-   "next_step": "Get PB outcome; approach VS Construction",
+   "next_step": "Get the Planning Board outcome; approach VS Construction",
    "uw": {
     "prototype": "C*",
     "prototype_name": "Site program (AL/MC infill scale)",
@@ -1540,11 +1540,11 @@
      "https://peekskillherald.com/24305/news/coming-soon-to-cortlandt-a-big-box-store-assisted-living-and-plenty-more",
      "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2005_05_2026.pdf"
     ],
-    "zoning": "Medical Oriented District (MOD, created 2023) - AL, IL and SNF encouraged; MOD Campus Designation requested [Verified]",
-    "senior_use_path": "MOD site plan - 100-120 AL/MC units + 99 townhomes + commercial [Verified]",
+    "zoning": "Medical Oriented District (MOD, created 2023): AL, IL, and SNF encouraged; MOD Campus Designation requested [Verified]",
+    "senior_use_path": "MOD site plan: 100-120 AL/MC units, 99 townhomes, and commercial space [Verified]",
     "prior_use": "Former Evergreen Manor hotel",
     "sewer_water": "Municipal sewer and water available [Verified]",
-    "approval_evidence": "Town Board unanimously created MOD; aligned with 2016 Envision Cortlandt comp plan [Verified]"
+    "approval_evidence": "Town Board created the MOD unanimously, in line with the 2016 Envision Cortlandt comprehensive plan [Verified]"
    },
    "diligence": [
     {
@@ -1625,7 +1625,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -1655,12 +1655,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "15800000",
-   "land_note": "Est. ~$75k per entitled IL/AL unit (Paramus $57k/unit 55+ apt comp; Oceanside AL $89k/unit)",
-   "deal_route": "Buy entitlement or JV with owner (George Comfort & Sons)",
-   "entitlement_status": "Rezoned + site plan approved: 126 IL / 85 AL / 20 townhomes; village page 'Awaiting Construction'; Sunrise Senior Living became contract vendee to buy the project, with approvals extended to Sept. 15, 2025 (Westfair, Jan 2, 2025) [Verified]; whether they were extended again or Sunrise closed is unverified as of Dec 2026",
-   "approval_case": "Already entitled after ~5-yr process; village is now reviewing Erickson's 834-unit senior PUD, so senior use is accepted",
+   "land_note": "Estimated at about $75k per entitled IL/AL unit (comps: Paramus 55+ apartments at $57k a unit, Oceanside AL at $89k a unit)",
+   "deal_route": "Buy the entitlement, or JV with the owner (George Comfort & Sons)",
+   "entitlement_status": "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; the village page reads 'Awaiting Construction' [Verified]. Sunrise Senior Living became contract vendee, with approvals extended to Sept. 15, 2025 (Westfair, Jan. 2, 2025) [Verified]. A press report says the Planning Board approved an amended site plan on May 14, 2026; the current expiry date and whether Sunrise closed are not confirmed",
+   "approval_case": "Already entitled after a process of about five years; the village is now reviewing Erickson's 834-unit senior PUD, so senior use is accepted",
    "opposition_risk": "Low",
-   "next_step": "Confirm with the Village of Rye Brook whether approvals were extended past Sept. 15, 2025 and whether Sunrise closed; then call owner on JV/sale appetite",
+   "next_step": "Confirm with the Village of Rye Brook when the approvals now expire and whether Sunrise closed; then call the owner on JV or sale appetite",
    "uw": {
     "prototype": "B*",
     "prototype_name": "Site program (Rental IL/AL/MC community scale)",
@@ -1756,10 +1756,10 @@
      "https://westfaironline.com/94495/senior-housing-planned-for-rye-brook-office-building-campus/"
     ],
     "zoning": "Rezoned by village for age-restricted senior community (zoning petition filed 2017; site plan approved by Board of Trustees) [Verified]",
-    "senior_use_path": "Approved (entitled) - 126 IL + 85 AL + 20 townhomes = 231 units; 14 affordable [Verified]",
+    "senior_use_path": "Approved (entitled): 126 IL + 85 AL + 20 townhomes = 231 units; 14 affordable [Verified]",
     "prior_use": "Largely vacant office building + surface parking",
-    "sewer_water": "Municipal sewer/water (Inferred - developed office site)",
-    "approval_evidence": "Board of Trustees approved site plan after ~5-yr process; Rye Brook also accepting Erickson 834-unit senior PUD application (pos dec Aug 2026) [Verified]"
+    "sewer_water": "Municipal sewer and water (Inferred - developed office site)",
+    "approval_evidence": "Board of Trustees approved the site plan after a process of about five years; Rye Brook is also reviewing Erickson's 834-unit senior PUD (positive declaration, Aug. 2026) [Verified]"
    },
    "diligence": [
     {
@@ -1840,7 +1840,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -1870,10 +1870,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "1500000",
-   "land_note": "Town land, ground lease",
+   "land_note": "Town land under a ground lease",
    "deal_route": "Partner with Waveny LifeCare (nonprofit)",
-   "entitlement_status": "Preliminary 150-unit proposal (7/2026)",
-   "approval_case": "Strong need (16% seniors, ~80 age-restricted units) but high opposition, deed claims",
+   "entitlement_status": "Preliminary 150-unit proposal (July 2026)",
+   "approval_case": "Strong need (16% seniors, about 80 age-restricted units) but high opposition and deed claims",
    "opposition_risk": "High",
    "next_step": "Offer development services to Waveny",
    "uw": {
@@ -1968,10 +1968,10 @@
      "https://newcanaanite.com/?p=15113234"
     ],
     "zoning": "Unknown (town park land)",
-    "senior_use_path": "Long-term land lease from town; zoning path not specified; deed-restriction dispute (Verified)",
-    "prior_use": "Town park / wooded land (Verified)",
+    "senior_use_path": "Long-term land lease from the town; zoning path not specified; deed-restriction dispute (Verified)",
+    "prior_use": "Town park and wooded land (Verified)",
     "sewer_water": "Unknown",
-    "approval_evidence": ">16% of residents are seniors; only ~80 age-restricted units in town; Housing Authority chair + State Rep support review (Verified)"
+    "approval_evidence": "More than 16% of residents are seniors, with only about 80 age-restricted units in town; the Housing Authority chair and a state representative support review (Verified)"
    },
    "diligence": [
     {
@@ -2052,7 +2052,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -2082,10 +2082,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Owners propose over-55 condos on 34 ac; AL/MC pad would be a JV carve-out",
-   "deal_route": "JV with owners to add licensed AL/MC to 55+ plan",
+   "land_note": "Owners propose over-55 condos on 34 acres; an AL/MC pad would be a JV carve-out",
+   "deal_route": "JV with the owners to add licensed AL/MC to the 55+ plan",
    "entitlement_status": "Hearing held; no vote scheduled",
-   "approval_case": "Woodsburgh mayor supports senior plan; but Hempstead took ~9 yrs to entitle Sunrise Oceanside (84 AL)",
+   "approval_case": "Woodsburgh mayor supports the senior plan, but Hempstead took about nine years to entitle Sunrise Oceanside (84 AL)",
    "opposition_risk": "Medium-High",
    "next_step": "Approach Weiss/Gerszberg about AL/MC pad",
    "uw": {
@@ -2174,10 +2174,10 @@
      "https://www.lee-associates.com/new-york/2026/07/09/sunrise-senior-living-oceanside-land-acquisition/"
     ],
     "zoning": "Rezoning requested for over-55 luxury condos [Verified]",
-    "senior_use_path": "Rezoning by Town Board; ~160 units cited by resident [Verified]",
-    "prior_use": "Country club / golf",
+    "senior_use_path": "Rezoning by the Town Board; about 160 units cited by a resident [Verified]",
+    "prior_use": "Country club and golf course",
     "sewer_water": "Municipal (Inferred - Nassau)",
-    "approval_evidence": "Woodsburgh mayor called senior plan 'most appropriate option' [Verified]; Hempstead took ~9 yrs to entitle Sunrise Oceanside 84-unit AL [Verified]"
+    "approval_evidence": "Woodsburgh mayor called the senior plan the 'most appropriate option' [Verified]; Hempstead took about nine years to entitle Sunrise Oceanside, an 84-unit AL [Verified]"
    },
    "diligence": [
     {
@@ -2258,7 +2258,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -2288,10 +2288,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Approved 8-30g 170 units replacing 217-bed SNF; price not public",
-   "deal_route": "Buy SNF bed rights / senior re-plan",
-   "entitlement_status": "8-30g approval 11/2025 (not senior); sewer agreement dependent",
-   "approval_case": "Senior re-plan needs new approval; Byram neighbors oppose sewage",
+   "land_note": "Approved for 170 units under 8-30g, replacing a 217-bed SNF; price not public",
+   "deal_route": "Buy the SNF bed rights, or re-plan the site for seniors",
+   "entitlement_status": "8-30g approval November 2025 (not senior); depends on the sewer agreement",
+   "approval_case": "A senior re-plan needs a new approval; Byram neighbors oppose the sewage discharge",
    "opposition_risk": "High",
    "next_step": "Explore bed-rights purchase",
    "uw": {
@@ -2386,10 +2386,10 @@
      "https://patch.com/connecticut/greenwich/plan-demolish-nursing-home-170-unit-assisted-housing-development-okd-greenwich",
      "https://greenwichfreepress.com/?p=238545"
     ],
-    "zoning": "Special permit + final site plan approved under CGS 8-30g",
+    "zoning": "Special permit and final site plan approved under CGS 8-30g",
     "senior_use_path": "Approved 8-30g housing (not senior-restricted); SNF (217 beds) currently on site (Verified)",
     "prior_use": "Skilled nursing facility (217 beds) (Verified)",
-    "sewer_water": "Sewer via Westchester County agreement (50k gpd to 2064); possible on-site plant discharging to Byram River (Verified)",
+    "sewer_water": "Sewer through a Westchester County agreement (50,000 gallons a day through 2064); possible on-site plant discharging to the Byram River (Verified)",
     "approval_evidence": "Approved by Greenwich P&Z; Affordable Housing Trust loan (Verified)"
    },
    "diligence": [
@@ -2471,7 +2471,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -2501,8 +2501,8 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Under contract per broker flyer (date unknown); price not public",
-   "deal_route": "Confirm contract vendee; JV or step in if lapsed",
+   "land_note": "Under contract per the broker's flyer (date unknown); price not public",
+   "deal_route": "Confirm the contract vendee; JV, or step in if the contract has lapsed",
    "entitlement_status": "Town Board applied Service Enriched Senior Housing floating zone unanimously (3/2021) for 170 units; site plan status unverified",
    "approval_case": "Unanimous Town Board vote; town created a senior floating zone; Benchmark Thornwood approved 2022 and opened 2025 in same town",
    "opposition_risk": "Medium (traffic, EMS load)",
@@ -2610,8 +2610,8 @@
     "zoning": "R-20 with Service Enriched Senior Housing floating zone applied (Town Board unanimous, Mar 2021) [Verified]",
     "senior_use_path": "Floating zone granted for 170 units (89 IL/45 AL/36 MC); site plan to Planning Board [Verified]",
     "prior_use": "Vacant, previously cleared land",
-    "sewer_water": "Developer committed ~$1M water main/district extension [Verified]; sewer unknown",
-    "approval_evidence": "Town created floating zone specifically to allow IL+AL+MC on 8+ ac sites on state/county roads; neg dec expected 2021 [Verified]"
+    "sewer_water": "Developer committed about $1M to a water main and district extension [Verified]; sewer unknown",
+    "approval_evidence": "Town created the floating zone to allow IL, AL, and MC on sites of 8+ acres on state or county roads; a negative declaration was expected in 2021 [Verified]"
    },
    "diligence": [
     {
@@ -2692,7 +2692,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -2722,10 +2722,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "156-ac master plan under construction by EFG/Saber; pad price not public",
+   "land_note": "156-acre master plan under construction by EFG/Saber; pad price not public",
    "deal_route": "Pad purchase or operator JV",
    "entitlement_status": "Approved 750-unit master plan including AL; under construction",
-   "approval_case": "AL already in approved master plan",
+   "approval_case": "AL already in the approved master plan",
    "opposition_risk": "Low",
    "next_step": "Ask EFG/Saber for AL pad terms",
    "uw": {
@@ -2812,10 +2812,10 @@
     "sources": [
      "https://realestateindepth.com/work-progresses-on-300m-hudson-heritage-mixed-use-project-in-town-of-poughkeepsie"
     ],
-    "zoning": "Approved mixed-use plan incl. assisted living [Verified]",
-    "senior_use_path": "Entitled master plan - pad/JV with master developer [Inferred]",
+    "zoning": "Approved mixed-use plan including assisted living [Verified]",
+    "senior_use_path": "Entitled master plan; pad purchase or JV with the master developer [Inferred]",
     "prior_use": "State psychiatric hospital",
-    "sewer_water": "Unknown (Inferred municipal)",
+    "sewer_water": "Likely municipal; not confirmed (Inferred)",
     "approval_evidence": "750-unit 'intergenerational' plan with AL approved by town [Verified]"
    },
    "diligence": [
@@ -2897,7 +2897,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -2925,12 +2925,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Owner Country Club Meadows LLC / GTP; price not public",
-   "deal_route": "JV or takeout of approved project",
-   "entitlement_status": "Final major site plan approved unanimously 7/27/2026 (196 units); needs D&R Canal + NJDEP",
+   "land_note": "Owned by Country Club Meadows LLC / GTP; price not public",
+   "deal_route": "JV or takeout of the approved project",
+   "entitlement_status": "Final major site plan approved unanimously July 27, 2026 (196 units); needs D&R Canal and NJDEP approvals",
    "approval_case": "Redevelopment plan written for this exact use; unanimous; no opposition",
    "opposition_risk": "Low",
-   "next_step": "Approach Pike/Thrive about capital or takeout",
+   "next_step": "Approach Pike and Thrive about capital or a takeout",
    "uw": {
     "prototype": "B*",
     "prototype_name": "Site program (Rental IL/AL/MC community scale)",
@@ -3032,10 +3032,10 @@
      "https://www.themontynews.org/single-post/196-unit-assisted-living-community-eyed-for-belle-mead"
     ],
     "zoning": "Country Club Meadows Senior Living Redevelopment Plan (V)",
-    "senior_use_path": "Permitted: Senior Living Facility IL/AL/MC max 196 units; 20 Medicaid AL beds as affordable (V)",
+    "senior_use_path": "Permitted: senior living facility with IL, AL, and MC, up to 196 units; 20 Medicaid AL beds as affordable (V)",
     "prior_use": "Vacant land (V)",
-    "sewer_water": "Sewer access historically a constraint (V); D&R Canal/NJDEP approvals pending (V)",
-    "approval_evidence": "Redevelopment area 6/2024; unanimous PB approval 2026 (V)"
+    "sewer_water": "Sewer access has been a constraint (V); D&R Canal and NJDEP approvals pending (V)",
+    "approval_evidence": "Redevelopment area June 2024; unanimous Planning Board approval 2026 (V)"
    },
    "diligence": [
     {
@@ -3146,12 +3146,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Sold 7/2026 to unnamed NJ developer; price undisclosed",
-   "deal_route": "JV / forward purchase with new owner",
-   "entitlement_status": "Approved 175 IL/AL/MC; ERCN 5/28/2026",
-   "approval_case": "Approved + state CN in hand; second AL app filed in town 2024",
+   "land_note": "Sold July 2026 to an unnamed NJ developer; price undisclosed",
+   "deal_route": "JV or forward purchase with the new owner",
+   "entitlement_status": "Approved for 175 IL/AL/MC; expedited CN May 28, 2026",
+   "approval_case": "Approved, with the state CN in hand; a second AL application was filed in town in 2024",
    "opposition_risk": "Low",
-   "next_step": "Identify buyer via SLIB",
+   "next_step": "Identify the buyer through SLIB",
    "uw": {
     "prototype": "B*",
     "prototype_name": "Site program (Rental IL/AL/MC community scale)",
@@ -3246,10 +3246,10 @@
      "https://www.nj.gov/health/healthfacilities/certificate-need/expedited.shtml"
     ],
     "zoning": "Approved (V); zone not stated",
-    "senior_use_path": "Approved 175 IL/AL/MC (V)",
+    "senior_use_path": "Approved for 175 IL/AL/MC (V)",
     "prior_use": "Unknown",
     "sewer_water": "Unknown",
-    "approval_evidence": "Approved; second 75-unit senior/AL app on Commerce Blvd 2024 (V)"
+    "approval_evidence": "Approved; a second application, for 75 senior and AL units on Commerce Boulevard, was filed in 2024 (V)"
    },
    "diligence": [
     {
@@ -3358,12 +3358,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "JLL listing, price not public; 31,420 sf MOB in place",
-   "deal_route": "Bid via JLL; pair with NYP Hudson Valley Hospital",
+   "land_note": "JLL listing, price not public; 31,420 SF of medical offices in place",
+   "deal_route": "Bid through JLL; pair with NYP Hudson Valley Hospital",
    "entitlement_status": "MOD-eligible; needs site plan + special permit",
    "approval_case": "Same MOD policy support as NY-03; hospital adjacency is the town's stated goal",
    "opposition_risk": "Low",
-   "next_step": "Request JLL OM and price guidance",
+   "next_step": "Request the JLL offering memorandum and price guidance",
    "uw": {
     "prototype": "B",
     "prototype_name": "Rental IL/AL/MC community",
@@ -3456,11 +3456,11 @@
      "https://peekskillherald.com/24305/news/coming-soon-to-cortlandt-a-big-box-store-assisted-living-and-plenty-more",
      "https://www.globenewswire.com/fr/news-release/2025/08/04/3126773/0/en/GYRODYNE-LLC-ANNOUNCES-AGREEMENT-TO-SELL-49-ACRE-PARCEL-IN-SMITHTOWN-NEW-YORK-AS-PART-OF-STRATEGIC-LIQUIDATION-PLAN.html"
     ],
-    "zoning": "MOD - AL/IL/SNF permitted under MOD; JLL cites 150,000 sf medical office entitlement capacity [Verified]",
-    "senior_use_path": "As-of-right-ish under MOD with site plan (Inferred)",
-    "prior_use": "Medical office park (5 bldgs, 31,420 sf)",
-    "sewer_water": "Municipal (Inferred - developed office park in MOD)",
-    "approval_evidence": "Same MOD as NY-03; adjacent hospital creates care-continuum/health-system JV angle [Verified/Inferred]"
+    "zoning": "MOD: AL, IL, and SNF permitted; JLL cites 150,000 SF of medical office entitlement capacity [Verified]",
+    "senior_use_path": "Encouraged use under the MOD; still needs a site plan and special permit (Inferred)",
+    "prior_use": "Medical office park (5 buildings, 31,420 SF)",
+    "sewer_water": "Municipal (Inferred - developed office park in the MOD)",
+    "approval_evidence": "Same MOD as NY-03 [Verified]; the adjacent hospital could support a care-continuum or health-system JV [Inferred]"
    },
    "diligence": [
     {
@@ -3541,7 +3541,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -3571,12 +3571,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "~148-ac campus; CopperWood took 40 ac; remainder price not public",
-   "deal_route": "Land buy / JV with Melillo",
-   "entitlement_status": "Master plan amendment for 55+ rentals + AL; CopperWood financed 8/2026",
-   "approval_case": "Borough already rezoned for senior continuum; 55+ are >1/3 of population",
+   "land_note": "Campus of about 148 acres; CopperWood took 40 acres; price of the remainder not public",
+   "deal_route": "Land purchase, or JV with Melillo",
+   "entitlement_status": "Master plan amendment for 55+ rentals and AL; CopperWood financed August 2026",
+   "approval_case": "Borough already rezoned for a senior continuum; people 55 and over are more than a third of the population",
    "opposition_risk": "Low-Medium (Highlands check)",
-   "next_step": "Highlands area check; call Melillo",
+   "next_step": "Check which Highlands area applies; call Melillo",
    "uw": {
     "prototype": "A",
     "prototype_name": "Continuum campus (RiverSpring-style)",
@@ -3677,11 +3677,11 @@
      "https://seniorshousingbusiness.com/?p=32457",
      "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"
     ],
-    "zoning": "Master plan amendment for 55+ rental + AL heard 2024 (V)",
-    "senior_use_path": "Approved: CopperWood 225 units (118 IL/66 AL/30 MC/11 ext stay); remaining campus potential (I)",
-    "prior_use": "Pfizer corporate HQ (V)",
+    "zoning": "Master plan amendment for 55+ rentals and AL heard 2024 (V)",
+    "senior_use_path": "Approved: CopperWood, 225 units (118 IL, 66 AL, 30 MC, 11 extended stay); the rest of the campus may have potential (I)",
+    "prior_use": "Pfizer corporate headquarters (V)",
     "sewer_water": "Existing campus utilities (I)",
-    "approval_evidence": "Borough-commissioned Burgis report: office reuse not realistic; 55+ > 1/3 of residents (V)"
+    "approval_evidence": "Borough-commissioned Burgis report: office reuse not realistic; people 55 and over are more than a third of residents (V)"
    },
    "diligence": [
     {
@@ -3792,12 +3792,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "12000000",
-   "land_note": "Sold 1/2026 at $9.25M ($57k/unit); resale est. $12M",
-   "deal_route": "Buy from new owner; re-approve as IL/AL/MC",
-   "entitlement_status": "Approved 162 age-restricted apartments",
-   "approval_case": "Use already approved as 55+; AL conversion needs amended approval + CN",
+   "land_note": "Sold January 2026 at $9.25M ($57k a unit); resale estimated at $12M",
+   "deal_route": "Buy from the new owner; re-approve as IL/AL/MC",
+   "entitlement_status": "Approved for 162 age-restricted apartments",
+   "approval_case": "Use already approved as 55+; AL conversion needs an amended approval and CN",
    "opposition_risk": "Medium",
-   "next_step": "Identify buyer; test re-plan appetite",
+   "next_step": "Identify the buyer; test appetite for a re-plan",
    "uw": {
     "prototype": "B",
     "prototype_name": "Rental IL/AL/MC community",
@@ -3889,9 +3889,9 @@
     "sources": [
      "https://re-nj.com/paramus-tract-slated-for-162-unit-luxury-senior-housing-project-sells-for-9-25-million/"
     ],
-    "zoning": "Approved 162 age-restricted apts (V)",
-    "senior_use_path": "Approved 55+; AL would require amendment + CN (I)",
-    "prior_use": "Family farm/garden center (V)",
+    "zoning": "Approved for 162 age-restricted apartments (V)",
+    "senior_use_path": "Approved 55+; AL would require an amendment and CN (I)",
+    "prior_use": "Family farm and garden center (V)",
     "sewer_water": "Unknown",
     "approval_evidence": "Approvals in place (V)"
    },
@@ -4004,8 +4004,8 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "3000000",
-   "land_note": "Capital Health ground lease; capitalized rent est.",
-   "deal_route": "Replace stalled redeveloper; ground lease from Capital Health",
+   "land_note": "Capital Health ground lease; capitalized rent estimated",
+   "deal_route": "Replace the stalled redeveloper; ground lease from Capital Health",
    "entitlement_status": "Designated CCRC redevelopment site (up to 500 beds) under Fair Share settlement; redeveloper named 2018; stalled",
    "approval_case": "Town-designated use tied to its affordable-housing settlement; hospital-adjacent",
    "opposition_risk": "Low",
@@ -4110,10 +4110,10 @@
      "https://communitynews.org/towns/hopewell-express/a-look-ahead-to-2024-in-hopewell-township/"
     ],
     "zoning": "Redevelopment designation (V); zoning district not stated",
-    "senior_use_path": "Redevelopment plan for CCRC up to 500 beds: <=400 IL/condo + AL + MC + SNF; 10% AL Medicaid (V)",
+    "senior_use_path": "Redevelopment plan for a CCRC of up to 500 beds: no more than 400 IL or condo units, plus AL, MC, and SNF; 10% of AL for Medicaid (V)",
     "prior_use": "Vacant land adjacent to hospital (V)",
-    "sewer_water": "Unknown; hospital adjacency suggests available (I)",
-    "approval_evidence": "Part of FSHC affordable settlement; township named redeveloper (V)"
+    "sewer_water": "Unknown; the hospital next door suggests service is available (I)",
+    "approval_evidence": "Part of the Fair Share Housing Center settlement; township named a redeveloper (V)"
    },
    "diligence": [
     {
@@ -4224,12 +4224,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "2000000",
-   "land_note": "Town ground lease; capitalized rent est.",
+   "land_note": "Town ground lease; capitalized rent estimated",
    "deal_route": "Respond to town developer solicitation (ground lease)",
-   "entitlement_status": "Town master plan: 100-unit AL + 32 cottages + 24-30 townhomes; overlay zone + Town Meeting vote needed",
-   "approval_case": "The town drew this program itself; Selectmen split (Oct 2025 tie)",
+   "entitlement_status": "Town master plan: 100-unit AL, 32 cottages, and 24-30 townhomes; overlay zone and Town Meeting vote needed",
+   "approval_case": "The town drew this program itself; the Board of Selectmen split (October 2025 tie)",
    "opposition_risk": "Medium-High",
-   "next_step": "Get on solicitation list; meet First Selectman",
+   "next_step": "Get on the solicitation list; meet the First Selectman",
    "uw": {
     "prototype": "A*",
     "prototype_name": "Site program (Continuum campus (RiverSpring-style) scale)",
@@ -4323,10 +4323,10 @@
      "https://www.woodbridgetownnews.com/news/letter-our-land-our-legacy-what-youre-not-being-told-about-the-ccw-master-plan"
     ],
     "zoning": "Residential A",
-    "senior_use_path": "New Zoning Overlay District required (plan's next step); multifamily needs public water+sewer and special exception; not allowed in public watershed portion (Verified)",
-    "prior_use": "Private country club / golf course (Verified)",
-    "sewer_water": "Sewer: Woodfield Rd line to clubhouse; water: public supply via private pump; both likely need replacement (town capital cost) (Verified)",
-    "approval_evidence": "Town's own master plan names AL + senior housing as preferred uses (Verified)"
+    "senior_use_path": "New Zoning Overlay District required (the plan's next step); multifamily needs public water and sewer and a special exception; not allowed in the public watershed portion (Verified)",
+    "prior_use": "Private country club and golf course (Verified)",
+    "sewer_water": "Sewer: Woodfield Road line to the clubhouse; water: public supply through a private pump; both likely need replacement at town cost (Verified)",
+    "approval_evidence": "The town's own master plan names AL and senior housing as preferred uses (Verified)"
    },
    "diligence": [
     {
@@ -4407,7 +4407,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -4437,9 +4437,9 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "~167-ac remainder; ownership unverified; 28 ac carve-out modeled",
+   "land_note": "Remainder of about 167 acres; ownership unverified; 28-acre carve-out modeled",
    "deal_route": "Title search, then off-market approach",
-   "entitlement_status": "None; may qualify for senior floating zone (8+ ac, state/county road frontage)",
+   "entitlement_status": "None; may qualify for the senior floating zone (8+ acres with state or county road frontage)",
    "approval_case": "Mount Pleasant has the floating zone and has approved two senior projects (Brightview zone, Benchmark Thornwood)",
    "opposition_risk": "Medium",
    "next_step": "Title search on remainder",
@@ -4543,8 +4543,8 @@
      "https://www.theexaminernews.com/changes-may-be-on-the-way-for-thornwood-legion-of-christ-property",
      "https://www.bishop-accountability.org/?p=141841"
     ],
-    "zoning": "Unknown (residential/institutional) - would need rezoning or Service Enriched Senior Housing floating zone if on state/county road [Inferred]",
-    "senior_use_path": "Floating zone (8+ ac, frontage on state/county road) - Columbus Ave is CR (Inferred)",
+    "zoning": "Unknown (residential or institutional); would need a rezoning, or the Service Enriched Senior Housing floating zone if the site fronts a state or county road [Inferred]",
+    "senior_use_path": "Floating zone (8+ acres with frontage on a state or county road); Columbus Avenue appears to be a county road (Inferred)",
     "prior_use": "Corporate conference center / seminary",
     "sewer_water": "Unknown",
     "approval_evidence": "Mount Pleasant adopted senior floating zone 2021 [Verified]"
@@ -4628,7 +4628,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -4658,10 +4658,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "2500000",
-   "land_note": "Religious order prefers ground lease; capitalized rent est.",
+   "land_note": "The religious order prefers a ground lease; capitalized rent estimated",
    "deal_route": "Ground lease from Sisters of Christian Charity",
-   "entitlement_status": "2023 Accordia 111-unit MF app; outcome unknown",
-   "approval_case": "Mission fit; affluent base; Highlands region",
+   "entitlement_status": "2023 Accordia application for 111 apartments; outcome unknown",
+   "approval_case": "Mission fit; affluent base; in the Highlands Region",
    "opposition_risk": "Medium",
    "next_step": "Approach the order",
    "uw": {
@@ -4764,7 +4764,7 @@
     ],
     "zoning": "Not stated",
     "senior_use_path": "Ground lease from Sisters of Christian Charity; senior use would need approval (I)",
-    "prior_use": "Convent/motherhouse (V)",
+    "prior_use": "Convent and motherhouse (V)",
     "sewer_water": "Unknown",
     "approval_evidence": "Owner previously sought residential approvals (V)"
    },
@@ -4877,8 +4877,8 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Owner Harrison Avenue LLC; price not public",
-   "deal_route": "JV with applicant / operator role",
+   "land_note": "Owned by Harrison Avenue LLC; price not public",
+   "deal_route": "JV with the applicant, or an operator role",
    "entitlement_status": "Rezoning to Retirement Community district filed 12/2025: 81 AL/MC + 60 IL",
    "approval_case": "Town has a Retirement Community zoning district; no opposition reported; board split 3-2 on 2013 CCRC",
    "opposition_risk": "Medium",
@@ -4975,11 +4975,11 @@
      "https://riverheadlocal.com/2026/08/21/riverhead-assisted-living-zone-change/",
      "https://patch.com/new-york/riverhead/board-divided-over-assisted-living-proposal"
     ],
-    "zoning": "Hamlet Residence -> Retirement Community (straight rezoning requested) [Verified]",
-    "senior_use_path": "Rezoning + PB site plan/subdivision + ZBA variances; 81 AL/MC + 60 IL [Verified]",
+    "zoning": "Hamlet Residence; rezoning to Retirement Community requested [Verified]",
+    "senior_use_path": "Rezoning, Planning Board site plan, and subdivision, and ZBA variances; 81 AL/MC + 60 IL [Verified]",
     "prior_use": "Vacant land",
-    "sewer_water": "Sewer/water reviews listed as required (availability unverified)",
-    "approval_evidence": "Town has a Retirement Community zoning district; no opposition reported [Verified]; 2013 Concordia CCRC on Mill Rd split board 3-2 [Verified]"
+    "sewer_water": "Sewer and water reviews listed as required; availability not confirmed",
+    "approval_evidence": "Town has a Retirement Community zoning district and no opposition was reported [Verified]; the 2013 Concordia CCRC on Mill Road split the board 3-2 [Verified]"
    },
    "diligence": [
     {
@@ -5060,7 +5060,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -5090,8 +5090,8 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "1",
-   "land_note": "City sale at $1 with $91M investment obligation",
-   "deal_route": "Partner with Masucci / NYCEDC",
+   "land_note": "City sale at $1 with a $91M investment obligation",
+   "deal_route": "Partner with Masucci and NYCEDC",
    "entitlement_status": "City approved 344 55+ condos (2016); appears stalled",
    "approval_case": "City approval exists; landmark constraints",
    "opposition_risk": "Medium",
@@ -5188,7 +5188,7 @@
      "https://www.6sqft.com/staten-islands-abandoned-farm-colony-to-undergo-91m-development-for-senior-housing/"
     ],
     "zoning": "City-approved disposition (ULURP) for 55+ condos (2016) [Verified]",
-    "senior_use_path": "Approved 344 55+ condos incl. 34 affordable [Verified]",
+    "senior_use_path": "Approved for 344 55+ condos, including 34 affordable [Verified]",
     "prior_use": "Historic poorhouse campus (landmark ruins)",
     "sewer_water": "Municipal (Inferred)",
     "approval_evidence": "City Council approved sale Jan 2016 [Verified]"
@@ -5272,7 +5272,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -5302,7 +5302,7 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Stale 2017 lead",
+   "land_note": "2017 lead; no recent activity",
    "deal_route": "Off-market",
    "entitlement_status": "2017 concept only",
    "approval_case": "No activity since 2017",
@@ -5491,7 +5491,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -5520,11 +5520,11 @@
    "asking_price": "",
    "est_land_value": "2000000",
    "land_note": "Township-owned",
-   "deal_route": "Township RFP",
-   "entitlement_status": "2021 plan: 212 senior affordable + 180-bed nursing; status unknown",
+   "deal_route": "Respond to a township request for proposals",
+   "entitlement_status": "2021 plan: 212 senior affordable homes and 180-bed nursing; status unknown",
    "approval_case": "Town-initiated senior program",
    "opposition_risk": "Low-Medium",
-   "next_step": "Ask township",
+   "next_step": "Ask the township",
    "uw": {
     "prototype": "B",
     "prototype_name": "Rental IL/AL/MC community",
@@ -5617,10 +5617,10 @@
      "https://jerseydigs.com/new-senior-housing-complex-and-nursing-home-could-come-to-south-brunswick-township/"
     ],
     "zoning": "Township site plan (V); zoning not stated",
-    "senior_use_path": "Proposed 212 senior affordable + 180-bed nursing (V)",
+    "senior_use_path": "212 senior affordable homes and 180-bed nursing proposed (V)",
     "prior_use": "Farm (I)",
     "sewer_water": "Unknown",
-    "approval_evidence": "Township itself sponsored senior/nursing plan (V)"
+    "approval_evidence": "The township itself sponsored the senior and nursing plan (V)"
    },
    "diligence": [
     {
@@ -5730,11 +5730,11 @@
    "asking_price": "",
    "est_land_value": "",
    "land_note": "Under contract to Hines; price not public",
-   "deal_route": "Backup buyer / JV with Hines",
-   "entitlement_status": "Text amendment + special permit for 280-unit CCRC; hearings from late 9/2026",
-   "approval_case": "Organized neighbor opposition, wetlands appeal, 2013 sewer deed cap; organized supporters too",
+   "deal_route": "Backup buyer, or JV with Hines",
+   "entitlement_status": "Text amendment and special permit for a 280-unit CCRC; hearings from late September 2026",
+   "approval_case": "Organized neighbor opposition, a wetlands appeal, and a 2013 sewer deed cap; organized supporters too",
    "opposition_risk": "High",
-   "next_step": "Attend P&Z hearings; contact Hines + SSND trust",
+   "next_step": "Attend P&Z hearings; contact Hines and the SSND trust",
    "uw": {
     "prototype": "A*",
     "prototype_name": "Site program (Continuum campus (RiverSpring-style) scale)",
@@ -5838,9 +5838,9 @@
      "https://goodmorningwilton.com/school-sisters-notre-dame-property-senior-housing-proposal-wilton-preapplication/"
     ],
     "zoning": "R-2A single family",
-    "senior_use_path": "Text amendment #26-426 (new CCRC definition) + special permit; R-2A allows 'senior care facilities' but not full IL/AL/MC mix (Verified)",
-    "prior_use": "Convent retirement housing + 40-bed SNF (closed 2019) (Verified)",
-    "sewer_water": "Sewer connection exists via 2013 Miller-Driscoll sewer agreement with deed restriction capping expansion at 10% GFA; town sign-off needed to release (Verified). Water: unknown",
+    "senior_use_path": "Text amendment #26-426 (new CCRC definition) and special permit; R-2A allows 'senior care facilities' but not the full IL/AL/MC mix (Verified)",
+    "prior_use": "Convent retirement housing and 40-bed SNF (closed 2019) (Verified)",
+    "sewer_water": "Sewer connection exists under the 2013 Miller-Driscoll sewer agreement, with a deed restriction capping expansion at 10% of GFA; the town must agree to release it (Verified). Water: unknown",
     "approval_evidence": "WestCOG: minimal intermunicipal impact (Sep 2026); 'Support the Sisters' group; some neighbors in support (Verified)"
    },
    "diligence": [
@@ -5922,7 +5922,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -5952,10 +5952,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Prism owns 33 ac approved for 400 MF; 12-ac senior swap modeled",
-   "deal_route": "Swap part of MF entitlement to senior rental",
-   "entitlement_status": "Approved up to 400 MF (20% affordable)",
-   "approval_case": "Senior swap cuts school/traffic impact; needs amended approval + CN",
+   "land_note": "Prism owns 33 acres approved for 400 apartments; 12-acre senior swap modeled",
+   "deal_route": "Swap part of the apartment entitlement to senior rental",
+   "entitlement_status": "Approved for up to 400 apartments (20% affordable)",
+   "approval_case": "A senior swap cuts school and traffic impact; needs an amended approval and CN",
    "opposition_risk": "Medium",
    "next_step": "Pitch Prism",
    "uw": {
@@ -6050,11 +6050,11 @@
      "https://prismpartners.net/news/press-release/prism-capital-partners-acquires-33-acres-for-multifamily-redevelopment-in-woodland-park-n-j/",
      "https://re-nj.com/jll-buyer-wanted-for-woodland-park-office-campus-potential-redevelopment-site/"
     ],
-    "zoning": "Existing approval up to 400 MF units, 20% affordable (V)",
-    "senior_use_path": "Senior rental would require amendment (I)",
-    "prior_use": "Corporate campus, 172,635 sf vacant office (V)",
+    "zoning": "Existing approval for up to 400 apartments, 20% affordable (V)",
+    "senior_use_path": "Senior rental would require an amendment (I)",
+    "prior_use": "Corporate campus, 172,635 SF of vacant office (V)",
     "sewer_water": "Public (I)",
-    "approval_evidence": "Town already granted 400-unit residential approval (V)"
+    "approval_evidence": "Town already granted a 400-unit residential approval (V)"
    },
    "diligence": [
     {
@@ -6165,12 +6165,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "FMERA motivated public seller; 82 ac; 30 ac modeled",
-   "deal_route": "FMERA proposal",
-   "entitlement_status": "2021 RFOTP for 302 units; two developers dropped",
+   "land_note": "FMERA is a motivated public seller; 82 acres, of which 30 are modeled",
+   "deal_route": "Proposal to FMERA",
+   "entitlement_status": "2021 request for offers to purchase, for 302 units; two developers dropped out",
    "approval_case": "Public seller wants a deal",
    "opposition_risk": "Low",
-   "next_step": "Ask FMERA re senior program",
+   "next_step": "Ask FMERA about a senior program",
    "uw": {
     "prototype": "A",
     "prototype_name": "Continuum campus (RiverSpring-style)",
@@ -6269,11 +6269,11 @@
     "sources": [
      "https://re-nj.com/fmera-issues-requests-for-proposals-to-redevelop-82-acre-fort-monmouth-parcel/"
     ],
-    "zoning": "FMERA reuse plan: mixed-use, 302 res units, 20% affordable (V)",
+    "zoning": "FMERA reuse plan: mixed-use, 302 residential units, 20% affordable (V)",
     "senior_use_path": "Senior use would need FMERA approval (I)",
-    "prior_use": "Army base buildings (~1M sf to demolish) (V)",
+    "prior_use": "Army base buildings (about 1M SF to demolish) (V)",
     "sewer_water": "Base infrastructure (I)",
-    "approval_evidence": "Public seller with residential plan (V)"
+    "approval_evidence": "Public seller with a residential plan (V)"
    },
    "diligence": [
     {
@@ -6383,7 +6383,7 @@
    "asking_price": "",
    "est_land_value": "8000000",
    "land_note": "Owner paid $8M (2021)",
-   "deal_route": "Acquire from owner if approvals stall",
+   "deal_route": "Acquire from the owner if approvals stall",
    "entitlement_status": "RSH floating zone by special permit; FEIS accepted 2025; variances pending",
    "approval_case": "Village has the zone, but Rockland County Planning disapproved (overdevelopment, flood zone, wetlands)",
    "opposition_risk": "High",
@@ -6481,9 +6481,9 @@
      "https://rcbizjournal.com/2025/05/18/real-estate-roundup-residential-projects-advance-at-new-york-country-club-and-blue-rill-day-camp-rent-stabilization-argued-at-ny-court-of-appeals-lynmark-rehabs-suffern-crowne-plaza/"
     ],
     "zoning": "R-35/RR-50; eligible for RSH (Specialized Housing Residential) floating zone by Village Board special permit [Verified]",
-    "senior_use_path": "Special permit + variances; 105 senior duplex units proposed [Verified]",
+    "senior_use_path": "Special permit and variances; 105 senior duplex units proposed [Verified]",
     "prior_use": "Day camp",
-    "sewer_water": "Unknown; partly in 100-yr flood zone [Verified]",
+    "sewer_water": "Unknown; partly in the 100-year flood zone [Verified]",
     "approval_evidence": "Airmont RSH district exists for senior housing [Verified]"
    },
    "diligence": [
@@ -6565,7 +6565,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -6595,8 +6595,8 @@
    "cost_factor": "",
    "asking_price": "26370000",
    "est_land_value": "",
-   "land_note": "Contract to B2K at $24.0M-$28.74M (midpoint used)",
-   "deal_route": "JV with B2K or backup position",
+   "land_note": "Under contract to B2K at $24.0M to $28.74M (midpoint used)",
+   "deal_route": "JV with B2K, or a backup position",
    "entitlement_status": "8-lot subdivision approved 2022; upheld, appeal pending; AL intended",
    "approval_case": "Town approved subdivision, but preservation coalition litigating and neighbors fought nearby Whisper Mills AL",
    "opposition_risk": "High",
@@ -6702,10 +6702,10 @@
      "https://tbrnewsmedia.com/?p=154545"
     ],
     "zoning": "8-lot subdivision approved 2022 (35.4 ac open space); assisted living requires site plan approval [Verified]",
-    "senior_use_path": "Original Gyrodyne plan: 250-unit AL + hotel + medical office; buyer B2K proposing assisted living [Verified]",
+    "senior_use_path": "Original Gyrodyne plan: 250-unit AL, hotel, and medical office; buyer B2K proposes assisted living [Verified]",
     "prior_use": "Vacant land (former fairgrounds/flower fields)",
-    "sewer_water": "Unknown - Suffolk often requires on-site STP (Inferred)",
-    "approval_evidence": "Smithtown PB approved subdivision; court upheld town; appeal pending [Verified]"
+    "sewer_water": "Unknown; Suffolk often requires an on-site STP (Inferred)",
+    "approval_evidence": "Smithtown Planning Board approved the subdivision; the court upheld the town; appeal pending [Verified]"
    },
    "diligence": [
     {
@@ -6786,7 +6786,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -6816,10 +6816,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "106 ac owned by Atlantic Realty group (2024); 25-ac carve-out modeled",
-   "deal_route": "Pitch senior component to owner to help rezoning",
-   "entitlement_status": "Office Park zoning; owner seeking amendment for 342 townhomes/condos; full EIS",
-   "approval_case": "Rezoning + EIS needed; senior use lowers school impact",
+   "land_note": "106 acres owned by the Atlantic Realty group (2024); 25-acre carve-out modeled",
+   "deal_route": "Pitch a senior component to the owner to help the rezoning",
+   "entitlement_status": "Office Park zoning; owner seeking an amendment for 342 townhomes and condos; full EIS",
+   "approval_case": "Rezoning and EIS needed; senior use lowers school impact",
    "opposition_risk": "Medium-High",
    "next_step": "Meet owner group",
    "uw": {
@@ -6922,10 +6922,10 @@
      "https://www.orangetown.com/project/2007-hovnanian-senior-housing-proposal-at-rockland-psych-center/"
     ],
     "zoning": "Office Park (hotel/conference allowed; residential not) [Verified]",
-    "senior_use_path": "Requires zoning amendment; owner seeking it for 342 townhomes/condos - senior component could be pitched [Inferred]",
+    "senior_use_path": "Requires a zoning amendment; the owner seeks one for 342 townhomes and condos, and a senior component could be pitched [Inferred]",
     "prior_use": "Corporate conference center",
     "sewer_water": "Unknown",
-    "approval_evidence": "Orangetown previously entertained senior housing at Rockland Psych Center (Hovnanian 2007) [Verified title]"
+    "approval_evidence": "Orangetown earlier considered senior housing at the Rockland Psychiatric Center (Hovnanian, 2007) [Inferred]"
    },
    "diligence": [
     {
@@ -7006,7 +7006,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -7037,9 +7037,9 @@
    "asking_price": "",
    "est_land_value": "",
    "land_note": "Price not public",
-   "deal_route": "Approach owner; re-scope to IL/AL",
+   "deal_route": "Approach the owner; re-scope to IL/AL",
    "entitlement_status": "Age-restricted by special permit in R-4A; DEIS stage for 72 active-adult units",
-   "approval_case": "Town allows age-restricted by special permit; septic/well limits density",
+   "approval_case": "Town allows age-restricted housing by special permit; septic and wells limit density",
    "opposition_risk": "Medium",
    "next_step": "Confirm Maybrook water option",
    "uw": {
@@ -7133,10 +7133,10 @@
     "sources": [
      "https://dec.ny.gov/news/environmental-notice-bulletin/2025-07-09/seqr/town-of-hamptonburgh-all-mine-of-orange-inc-active-adult-community"
     ],
-    "zoning": "R-4A; age-restricted housing by Town Board special permit + PB site plan [Verified]",
-    "senior_use_path": "Special permit - currently 72 active-adult units (low density); pivot to IL/AL would need new review [Inferred]",
-    "prior_use": "Undeveloped/agricultural (Inferred)",
-    "sewer_water": "On-site septic + wells base case; alt. Village of Maybrook water [Verified]",
+    "zoning": "R-4A; age-restricted housing by Town Board special permit and Planning Board site plan [Verified]",
+    "senior_use_path": "Special permit; currently 72 active-adult units at low density. A change to IL/AL would need new review [Inferred]",
+    "prior_use": "Undeveloped or agricultural (Inferred)",
+    "sewer_water": "On-site septic and wells in the base case; Village of Maybrook water is the alternative [Verified]",
     "approval_evidence": "Town code expressly provides age-restricted special permit path [Verified]"
    },
    "diligence": [
@@ -7218,7 +7218,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -7251,9 +7251,9 @@
    "land_note": "Operating; off-market",
    "deal_route": "Off-market approach to religious owner (ground lease)",
    "entitlement_status": "None",
-   "approval_case": "Town approved 292 units on Sisters of St. Joseph convent land (opened 2023)",
+   "approval_case": "Town approved 292 units on the Sisters of St. Joseph convent land (opened 2023)",
    "opposition_risk": "Medium",
-   "next_step": "Approach Passionists",
+   "next_step": "Approach the Passionists",
    "uw": {
     "prototype": "A",
     "prototype_name": "Continuum campus (RiverSpring-style)",
@@ -7356,8 +7356,8 @@
     "zoning": "Unknown",
     "senior_use_path": "Unknown",
     "prior_use": "Religious retreat center (Verified)",
-    "sewer_water": "Unknown (Inferred public)",
-    "approval_evidence": "West Hartford approved 292-unit redevelopment of Sisters of St. Joseph convent grounds (opened 2023) - town receptive to religious-land reuse (Verified)"
+    "sewer_water": "Likely public; not confirmed (Inferred)",
+    "approval_evidence": "West Hartford approved a 292-unit redevelopment of the Sisters of St. Joseph convent grounds (opened 2023), so the town is receptive to reuse of religious land (Verified)"
    },
    "diligence": [
     {
@@ -7438,7 +7438,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -7468,10 +7468,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "3000000",
-   "land_note": "Silverman paid ~$8.5M for ~175 ac",
+   "land_note": "Silverman paid about $8.5M for about 175 acres",
    "deal_route": "CCRC carve-out from Silverman",
-   "entitlement_status": "518-unit plan denied 2024; 689-unit plan in wetlands review 5/2026",
-   "approval_case": "Town approved McLean CCRC expansion 7/2026 (under appeal); senior lowers school impact",
+   "entitlement_status": "518-unit plan denied 2024; 689-unit plan in wetlands review, May 2026",
+   "approval_case": "Town approved the separate McLean CCRC expansion in July 2026 (under appeal); senior use lowers school impact",
    "opposition_risk": "Medium-High",
    "next_step": "Pitch Silverman",
    "uw": {
@@ -7575,11 +7575,11 @@
      "https://hartfordbusiness.com/article/540-additional-residential-units-planned-for-the-hartfords-former-simsbury-campus/",
      "https://patch.com/connecticut/simsbury/controversial-decision-senior-living-expansion-simsbury-being-challenged-court"
     ],
-    "zoning": "New town zoning code enabled redevelopment (zone name not confirmed) (Verified)",
-    "senior_use_path": "Buy/JV a 20-40 ac parcel for CCRC within master site; a 120-unit AL was already built on part of the campus by another developer (Verified)",
+    "zoning": "New town zoning code enabled redevelopment; zone name not confirmed (Verified)",
+    "senior_use_path": "Buy or JV a 20-40 acre parcel for a CCRC within the master site; another developer already built a 120-unit AL on part of the campus (Verified)",
     "prior_use": "Insurance corporate campus (Verified)",
-    "sewer_water": "Unknown (Inferred public)",
-    "approval_evidence": "Simsbury Zoning approved McLean CCRC 40-unit IL expansion Jul 2026 via text amendment ZC 26-06/26-07 (Verified)"
+    "sewer_water": "Likely public; not confirmed (Inferred)",
+    "approval_evidence": "Simsbury's Zoning Commission approved the McLean CCRC's 40-unit IL expansion in July 2026 by text amendment, ZC 26-06 and 26-07 (Verified)"
    },
    "diligence": [
     {
@@ -7660,7 +7660,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -7690,9 +7690,9 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "2900000",
-   "land_note": "Greenberg paid $7.5M for ~73 ac",
+   "land_note": "Greenberg paid $7.5M for about 73 acres",
    "deal_route": "Carve-out from Greenberg",
-   "entitlement_status": "Owner exploring apartments/industrial",
+   "entitlement_status": "Owner exploring apartments and industrial",
    "approval_case": "Business-friendly town; no senior precedent found",
    "opposition_risk": "Low-Medium",
    "next_step": "Call Greenberg",
@@ -7795,8 +7795,8 @@
      "https://hartfordbusiness.com/article/prominent-developer-greenberg-acquires-the-hartfords-windsor-office-campus/"
     ],
     "zoning": "Unknown",
-    "senior_use_path": "Unknown; owner exploring ~200 apartments + industrial + self-storage on excess land (Verified) - senior parcel would be negotiated (Inferred)",
-    "prior_use": "Insurance office campus (457k SF) (Verified)",
+    "senior_use_path": "Unknown; the owner is exploring about 200 apartments, industrial, and self-storage on excess land (Verified); a senior parcel would be negotiated (Inferred)",
+    "prior_use": "Insurance office campus (457,000 SF) (Verified)",
     "sewer_water": "Unknown",
     "approval_evidence": "No site-specific evidence"
    },
@@ -7879,7 +7879,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -7907,7 +7907,7 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "2550000",
-   "land_note": "KS Partners paid $9.1M for ~100 ac (~$91k/ac)",
+   "land_note": "KS Partners paid $9.1M for about 100 acres (about $91k an acre)",
    "deal_route": "Carve-out from KS Partners",
    "entitlement_status": "Zoning unknown; owner discussing development with town",
    "approval_case": "Owner-led; no senior precedent found",
@@ -8011,11 +8011,11 @@
     "sources": [
      "https://hartfordbusiness.com/article/mass-real-estate-firm-aims-to-revive-struggling-wallingford-office-campus-after-9-13m-purchase/"
     ],
-    "zoning": "Unknown (office/industrial - Inferred)",
-    "senior_use_path": "Unknown; likely special permit or text/zone change for senior housing (Inferred)",
+    "zoning": "Unknown; likely office or industrial (Inferred)",
+    "senior_use_path": "Unknown; likely a special permit, or a text or zone change, for senior housing (Inferred)",
     "prior_use": "Corporate office campus (Verified)",
     "sewer_water": "Unknown",
-    "approval_evidence": "No site-specific evidence; Wallingford is home to a large nonprofit CCRC operator (Masonicare) (Inferred, not sourced)"
+    "approval_evidence": "No site-specific evidence; Wallingford is home to a large nonprofit CCRC operator, Masonicare (Inferred)"
    },
    "diligence": [
     {
@@ -8096,7 +8096,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -8126,8 +8126,8 @@
    "est_land_value": "",
    "land_note": "Price not public",
    "deal_route": "Builder's-remedy settlement alternative",
-   "entitlement_status": "ZBA denied 285-unit 55+ 7/2025; 610-unit builder's remedy suit",
-   "approval_case": "Denied; settlement could open a lower-density care campus",
+   "entitlement_status": "Zoning Board denied a 285-unit 55+ plan in July 2025; 610-unit builder's remedy suit",
+   "approval_case": "Denied; a settlement could open a lower-density care campus",
    "opposition_risk": "High",
    "next_step": "Monitor litigation",
    "uw": {
@@ -8223,10 +8223,10 @@
      "https://cgajlaw.com/?p=329350"
     ],
     "zoning": "Use variance required (V)",
-    "senior_use_path": "Requires rezoning/settlement (I)",
-    "prior_use": "2 homes + wooded land (V)",
+    "senior_use_path": "Requires a rezoning or settlement (I)",
+    "prior_use": "Two homes and wooded land (V)",
     "sewer_water": "Unknown",
-    "approval_evidence": "Denial (V); settlement leverage (I)"
+    "approval_evidence": "The Zoning Board denied the project (V); a settlement could still open the site (I)"
    },
    "diligence": [
     {
@@ -8335,10 +8335,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Hospital-owned; stale concept",
+   "land_note": "Hospital-owned; concept from about 2008",
    "deal_route": "Hospital partnership",
-   "entitlement_status": "Concept only (c. 2008)",
-   "approval_case": "Stale",
+   "entitlement_status": "Concept only (about 2008)",
+   "approval_case": "No activity found since about 2008",
    "opposition_risk": "Unknown",
    "next_step": "None",
    "uw": {
@@ -8524,7 +8524,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -8554,7 +8554,7 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "CBRE marketing for lease/redevelopment; price not stated",
+   "land_note": "CBRE is marketing it for lease or redevelopment; price not stated",
    "deal_route": "Bid via CBRE",
    "entitlement_status": "OPD zoning; septic; text amendment needed",
    "approval_case": "No senior use in zone",
@@ -8659,7 +8659,7 @@
      "https://images1.showcase.com/d2/OXpj48pQxUvpB0xpVmTGrQM0pBhCptmXUanpimPYTx4/document.pdf"
     ],
     "zoning": "Office Park District (OPD)",
-    "senior_use_path": "Senior housing NOT listed among marketed uses -> text amendment / zone change needed (Verified listing; path Inferred)",
+    "senior_use_path": "Senior housing is not among the marketed uses (Verified); a text amendment or zone change would be needed (Inferred)",
     "prior_use": "Corporate office campus (Verified)",
     "sewer_water": "City water; septic (no sewer) (Verified)",
     "approval_evidence": "No site-specific evidence found"
@@ -8743,7 +8743,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -8773,10 +8773,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Saadia bought 45 ac 6/2026 (~$31-56M); carve-out",
-   "deal_route": "Ground lease/carve-out from Saadia",
-   "entitlement_status": "Plans not public; likely needs redevelopment designation",
-   "approval_case": "Unknown",
+   "land_note": "Saadia bought 45 acres in June 2026 (about $31M to $56M); carve-out",
+   "deal_route": "Ground lease or carve-out from Saadia",
+   "entitlement_status": "Plans not public; likely needs a redevelopment designation",
+   "approval_case": "No public record of the town's position yet",
    "opposition_risk": "Unknown",
    "next_step": "Unsolicited approach",
    "uw": {
@@ -8878,8 +8878,8 @@
      "https://hoodline.com/2026/06/saadia-group-snaps-up-piscataway-office-campus-in-57m-play/"
     ],
     "zoning": "Unknown; likely office (I)",
-    "senior_use_path": "Requires rezoning/redevelopment (I)",
-    "prior_use": "Office campus 694k sf (V)",
+    "senior_use_path": "Requires a rezoning or redevelopment designation (I)",
+    "prior_use": "Office campus, 694,000 SF (V)",
     "sewer_water": "Public (I)",
     "approval_evidence": "None found"
    },
@@ -8991,9 +8991,9 @@
    "asking_price": "",
    "est_land_value": "",
    "land_note": "Price not stated",
-   "deal_route": "Listing (verify)",
-   "entitlement_status": "Golf; none",
-   "approval_case": "No evidence",
+   "deal_route": "Listing (to be verified)",
+   "entitlement_status": "No approvals on file; golf course",
+   "approval_case": "No senior-housing precedent found",
    "opposition_risk": "Unknown",
    "next_step": "Verify listing",
    "uw": {
@@ -9179,7 +9179,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -9209,12 +9209,12 @@
    "cost_factor": "0.92",
    "asking_price": "",
    "est_land_value": "5000000",
-   "land_note": "PGX paid $3.5M; prior Colliers ask $8.92M",
+   "land_note": "PGX paid $3.5M; the earlier Colliers asking price was $8.92M",
    "deal_route": "Acquire from PGX",
-   "entitlement_status": "55+ ARCHZ rezoning withdrawn 4/2025 after pushback",
-   "approval_case": "Town has age-restricted cluster zone but neighbors pushed back",
+   "entitlement_status": "55+ ARCHZ rezoning withdrawn April 2025 after pushback",
+   "approval_case": "Town has an age-restricted cluster zone, but neighbors pushed back",
    "opposition_risk": "High",
-   "next_step": "Ask PGX on sale",
+   "next_step": "Ask PGX about a sale",
    "uw": {
     "prototype": "A",
     "prototype_name": "Continuum campus (RiverSpring-style)",
@@ -9317,10 +9317,10 @@
      "https://hartfordbusiness.com/article/developer-eyes-new-school-at-former-briarwood-college-campus-in-southington/"
     ],
     "zoning": "Residential",
-    "senior_use_path": "Zone change to ARCHZ (Age-Restricted Cluster Housing Zone) - exists in town regs (Verified)",
-    "prior_use": "College campus w/ classrooms/dorms (vacant since 2018) (Verified)",
+    "senior_use_path": "Zone change to ARCHZ (Age-Restricted Cluster Housing Zone), which exists in the town regulations (Verified)",
+    "prior_use": "College campus with classrooms and dorms (vacant since 2018) (Verified)",
     "sewer_water": "Unknown",
-    "approval_evidence": "ARCHZ age-restricted zone exists; town PZC engaged (Verified)"
+    "approval_evidence": "ARCHZ age-restricted zone exists; the Planning & Zoning Commission has engaged on it (Verified)"
    },
    "diligence": [
     {
@@ -9401,7 +9401,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -9431,10 +9431,10 @@
    "cost_factor": "",
    "asking_price": "4300000",
    "est_land_value": "",
-   "land_note": "$4.3M reported ask (date unknown)",
-   "deal_route": "Listing (verify)",
-   "entitlement_status": "Golf; none",
-   "approval_case": "No evidence",
+   "land_note": "$4.3M reported asking price (date unknown)",
+   "deal_route": "Listing (to be verified)",
+   "entitlement_status": "No approvals on file; golf course",
+   "approval_case": "No senior-housing precedent found",
    "opposition_risk": "Unknown",
    "next_step": "Verify listing",
    "uw": {
@@ -9620,7 +9620,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (P&Z special permit / text amendment)",
-    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA licence + managed residential community",
+    "al_mc": "No CON (CGS 19a-638(b)(5)); ALSA license + managed residential community",
     "snf": "Moratorium, except CCRC beds not used for Medicaid",
     "ccrc": "DSS registration; for-profit precedent (Edgehill)",
     "tax_tool": "CGS 12-65b tax abatement agreement"
@@ -9650,7 +9650,7 @@
    "cost_factor": "",
    "asking_price": "13000000",
    "est_land_value": "",
-   "land_note": "$13M LoopNet ask (2023)",
+   "land_note": "$13M LoopNet asking price (2023)",
    "deal_route": "Listing (status unknown)",
    "entitlement_status": "None",
    "approval_case": "No senior zoning evidence",
@@ -9756,8 +9756,8 @@
     "sources": [
      "https://wpdh.com/hudson-valley-golf-course-on-market-could-become-gated-community-saugerties/"
     ],
-    "zoning": "Unknown [not verified]",
-    "senior_use_path": "Rezoning/special permit likely needed (Inferred)",
+    "zoning": "Unknown",
+    "senior_use_path": "Rezoning or special permit likely needed (Inferred)",
     "prior_use": "Golf course",
     "sewer_water": "Unknown",
     "approval_evidence": "None found"
@@ -9841,7 +9841,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"
@@ -9872,9 +9872,9 @@
    "asking_price": "",
    "est_land_value": "",
    "land_note": "Town-owned",
-   "deal_route": "RFP only",
+   "deal_route": "Request for proposals only",
    "entitlement_status": "Voters rejected sales 2021 and 2022",
-   "approval_case": "Voter rejection twice",
+   "approval_case": "Voters rejected a sale twice",
    "opposition_risk": "High",
    "next_step": "None",
    "uw": {
@@ -9980,7 +9980,7 @@
     ],
     "zoning": "Town-owned; referendum required in Stony Point [Verified]",
     "senior_use_path": "Town RFP/disposition; senior use not yet proposed [Inferred]",
-    "prior_use": "State developmental center + golf course",
+    "prior_use": "State developmental center and golf course",
     "sewer_water": "Unknown",
     "approval_evidence": "Repeated referendum failures [Verified]"
    },
@@ -10063,7 +10063,7 @@
    ],
    "regulatory": {
     "rental_il": "Local zoning (special permit / floating zone typical)",
-    "al_mc": "ALR / EALR / SNALR licence; no bed-need test; ~9-18 months",
+    "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
     "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
     "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
     "tax_tool": "County IDA PILOT + sales-tax exemption"

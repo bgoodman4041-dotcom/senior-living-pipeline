@@ -57,35 +57,35 @@ export default function Brief() {
         </div>
 
         <h2>Where a Partner Fits</h2>
-        <table className="memo-t">
+        <div className="memo-scroll"><table className="memo-t">
           <thead><tr><th>Role</th><th>Sites</th><th>What the numbers say</th></tr></thead>
           <tbody>
             <tr><td><b>Operator and co-owner</b> of AL / memory care</td><td>Florham Park, Montville (NJ)</td><td>{pct(fp.uw.yoc)} fully taxed at Florham Park; {pct(mv.uw.yoc_by_tax_structure.pilot)} at Montville with a PILOT. Management fee subordinated through lease-up.</td></tr>
             <tr><td><b>Nonprofit sponsor</b> of a life plan community</td><td>Rye Brook, NY ({rb.uw.units} apts); Trumbull, CT ({tb.uw.units})</td><td>Profit if nonprofit-owned: {m(cpRB.efCase!.nonprofit.profit)} and {m(cpTB.efCase!.nonprofit.profit)}; if for-profit-owned: {m(cpRB.efCase!.taxable.profit)} and {m(cpTB.efCase!.taxable.profit)}. GCG develops and builds for a fee, with no ownership.</td></tr>
-            <tr><td><b>Clinical and memory care partner</b></td><td>All {int(mcUnits)} memory care apartments</td><td>Programming, rehabilitation and referral pathways for communities a commercial operator runs. Terms to shape together.</td></tr>
+            <tr><td><b>Clinical and memory care partner</b></td><td>All {int(mcUnits)} memory care apartments</td><td>Programming, rehabilitation, and referral pathways for communities a commercial operator runs. Terms to shape together.</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div className="memo-cols">
           <div>
             <h2>The Pipeline</h2>
             <p className="memo-note" style={{ marginTop: 0 }}>{funnel.sourced} sites sourced, {funnel.underwritten} underwritten with full pro formas, {funnel.shortlist} shortlisted. Active today: {int(homes)} apartments.</p>
-            <table className="memo-t" style={{ marginTop: 4 }}>
+            <div className="memo-scroll"><table className="memo-t" style={{ marginTop: 4 }}>
               <tbody>{rows.map(({ s, c, ef, label }) => (
                 <tr key={s.id}><td>{s.municipality.replace(/^(Town of|Village of) /, "").replace(/ Twp$/, "")}, {s.state}</td><td>{s.uw.units}</td><td>{label}</td><td className="num">{ef ? `${Math.round(s.uw.entrance_fee.coverage * 100)}% fees` : pct(c.yoc)}</td></tr>))}</tbody>
-            </table>
+            </table></div>
           </div>
           <div>
             <h2>What Great Captain Group Brings</h2>
             <ul>
-              <li>Land and approvals: GCG buys and owns the land fee simple, on pads inside approved master plans, with a playbook for each town</li>
+              <li>Land and approvals: GCG plans to buy and own the land fee simple, on pads inside approved master plans, with a playbook for each town</li>
               <li>Construction at a guaranteed maximum price, with open books</li>
               <li>Capital: equity and construction debt, released in gates</li>
-              <li>Underwriting a partner can check: every input sourced, Excel models for each site</li>
+              <li>Underwriting a partner can check: every input listed with its source or marked as an estimate, and an Excel model for each site</li>
             </ul>
             <h2>Next Step</h2>
             <p className="memo-note" style={{ marginTop: 0 }}>A working session on Florham Park and the two life plan campuses: which role fits, and what a partner would need to see.</p>
-            <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span className="ph">[phone] · [email]</span></p>
+            <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span style={{ whiteSpace: "nowrap" }}>{GCG.phone}</span> · {GCG.email}</p>
           </div>
         </div>
         <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. Owned-rental floor {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span></div>

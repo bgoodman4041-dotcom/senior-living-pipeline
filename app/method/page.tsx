@@ -14,7 +14,7 @@ const F = ({ children }: { children: React.ReactNode }) => (
 export default function Method() {
   const reg = parseTable(readDoc("model/ASSUMPTIONS.md")).slice(1);
   const capRows: [string, string, string][] = [
-    ["Schedule", `${CAP.predevMonths} mo predevelopment; build ${CAP.buildMonths.C}–${CAP.buildMonths.A} mo; lease-up sized per site: AL/MC ${a.leaseup.almc_pace} and IL ${a.leaseup.il_pace} net move-ins a month, ±${a.leaseup.adj} by county unmet demand, minimum ${a.leaseup.min_months} months`, "Industry norm of 2–4 AL/MC and 3–6 IL net move-ins a month (research/market-demand.md s5; NIC MAP). A 114-unit AL/MC pad takes about 30 months."],
+    ["Schedule", `${CAP.predevMonths} mo predevelopment; build ${CAP.buildMonths.C}–${CAP.buildMonths.A} mo; lease-up sized per site: AL/MC ${a.leaseup.almc_pace} and IL ${a.leaseup.il_pace} net move-ins a month, ±${a.leaseup.adj} by county unmet demand, minimum ${a.leaseup.min_months} months`, "Industry norm of 2–4 AL/MC and 3–6 IL net move-ins a month (NIC MAP). A 114-unit AL/MC pad takes about 30 months."],
     ["Growth to sale", `${pct(CAP.trend, 0)} a year on rent and expense`, "[I] in line with recent AL rate increases"],
     ["Sale costs", pct(CAP.saleCostPct, 0), "[I]"],
     ["Equity split", `LP ${pct(CAP.lpShare, 0)} / GP ${pct(1 - CAP.lpShare, 0)}`, "[I] typical programmatic JV"],
@@ -50,7 +50,7 @@ export default function Method() {
           </div>
           <div className="card card-pad prose">
             <h3>3. Pro Forma</h3>
-            <p>Rents are Westchester base rates × the submarket rent index, checked against public Class A comps for every shortlist market (see <a href="/diligence#rents">LP diligence</a>); building size is {a.care_levels.AL.gsf_per_unit} gross SF a unit for AL and {a.care_levels.MC.gsf_per_unit} for MC, calibrated to public NJ/NY comps; hard costs are ${a.hard_cost_psf}/SF × the county cost index. Opex is a margin on revenue by care level; property tax is added per unit because it varies five-fold by town.</p>
+            <p>Rents are Westchester base rates × the submarket rent index, checked against public Class A comps for every shortlist market (see <a href="/diligence#rents">LP diligence</a>); building size is {a.care_levels.AL.gsf_per_unit} gross SF a unit for AL and {a.care_levels.MC.gsf_per_unit} for MC, calibrated to public NJ/NY comps; hard costs are ${a.hard_cost_psf}/SF × the county cost index. Opex is a margin on revenue by care level; property tax is added per unit because it varies widely by county.</p>
             <F>YOC = stabilized NOI ÷ all-in cost (incl. land)</F>
             <F>Max land = NOI ÷ {pct(HURDLE, 1)} − cost ex-land</F>
             <F>Land cushion = max land − land basis (ask → estimate → county comp per unit)</F>
@@ -83,7 +83,7 @@ export default function Method() {
         </div></section>
 
         <section className="section anchor" id="assumptions">
-          <div className="section-head"><div><h2 className="rule-title">Assumptions Register</h2><p>Every underwriting input, its value and its basis. [V] is a sourced figure; [I] is a calibrated estimate to replace before LOI. The Excel models carry the same inputs as blue cells.</p></div></div>
+          <div className="section-head"><div><h2 className="rule-title">Assumptions Register</h2><p>Every underwriting input, its value, and its basis. [V] is a sourced figure; [I] is a calibrated estimate to replace before LOI. The Excel models carry the same inputs as blue cells.</p></div></div>
           <div className="card"><div className="table-wrap"><table className="t stack">
             <thead><tr><th>Input</th><th>Value</th><th>Basis</th></tr></thead>
             <tbody>
@@ -98,14 +98,14 @@ export default function Method() {
             <h3>8. Data Gaps <span className="badge-i">I</span></h3>
             <p>{meta.note}</p>
             <ol>{gaps.map((g, i) => <li key={i}><Inline text={g} /></li>)}</ol>
-            <p className="small muted">Live layers on site pages (tax parcels from NJGIN, NYS ITS and CT OPM; places from OpenStreetMap) load in the viewer&apos;s browser from public services and can lag official records.</p>
+            <p className="small muted">Live layers on site pages (tax parcels from NJGIN, NYS ITS, and CT OPM; places from OpenStreetMap) load in the viewer&apos;s browser from public services and can lag official records.</p>
           </div>
         </section>
 
         <section className="section anchor" id="disclaimer">
           <div className="card card-pad prose" style={{ borderLeft: "4px solid var(--brand-navy)" }}>
             <h3>Important Notice</h3>
-            <p className="small">This site and the linked Excel models are a screening tool prepared by {GCG.name} for internal discussion with prospective partners. They are not an offer to sell or a solicitation of an offer to buy any security or interest, and they are not investment, tax, legal or accounting advice. Figures are model outputs built on stated assumptions, many of them calibrated estimates marked [I]; they are not appraisals, market studies, bids or guarantees of future results. Rents, costs, taxes, absorption, entitlement odds and returns will differ from what is shown, possibly materially. Site information comes from public records, news reports and third-party data believed reliable but not independently verified; {GCG.name} has no agreement with any landowner, operator or contractor named unless stated. Verify every figure before relying on it.</p>
+            <p className="small">This site and the linked Excel models are a screening tool prepared by {GCG.name} for internal discussion with prospective partners. They are not an offer to sell or a solicitation of an offer to buy any security or interest, and they are not investment, tax, legal, or accounting advice. Figures are model outputs built on stated assumptions, many of them calibrated estimates marked [I]; they are not appraisals, market studies, bids, or guarantees of future results. Rents, costs, taxes, absorption, entitlement odds, and returns will differ from what is shown, possibly materially. Site information comes from public records, news reports, and third-party data believed reliable but not independently verified; {GCG.name} has no agreement with any landowner, operator, or contractor named unless stated. Verify every figure before relying on it.</p>
           </div>
         </section>
       </div>

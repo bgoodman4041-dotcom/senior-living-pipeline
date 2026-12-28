@@ -64,6 +64,12 @@ export function readField(attrs: Record<string, any>, spec: string[]): string | 
       return Number.isFinite(n) ? `$${Math.round(n).toLocaleString("en-US")}` : String(vals[0]);
     }
     if (keys.some((k) => /DATE/i.test(k)) && typeof vals[0] === "number" && vals[0] > 1e11) return new Date(vals[0]).toISOString().slice(0, 10);
+    // New Jersey writes deed dates as YYMMDD
+    const six = keys.includes("DEED_DATE") && /^(\d\d)(\d\d)(\d\d)$/.exec(String(vals[0]));
+    if (six) {
+      if (+six[2] < 1 || +six[2] > 12 || +six[3] < 1 || +six[3] > 31) continue;
+      return `${+six[1] > new Date().getFullYear() % 100 ? 19 : 20}${six[1]}-${six[2]}-${six[3]}`;
+    }
     return keys.length > 1 ? vals.join(" · ") : String(vals[0]);
   }
   return null;

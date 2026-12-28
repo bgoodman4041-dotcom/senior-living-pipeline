@@ -17,7 +17,7 @@
 | Metric | Value | Period | Source |
 |---|---|---|---|
 | Occupancy, NIC MAP Primary + Secondary markets (99 metros) | **90.1%**, highest since late 2007 | 2Q26 | [V] https://www.nicmap.com/blog/senior-housing-construction-trends/ |
-| Occupancy, 31 Primary Markets | 89.9% (1Q26: 89.5%) | 2Q26 | [V] https://www.nicmap.com/news/occupancy-in-senior-housing-climbs-as-half-of-primary-markets-top-90/ |
+| Occupancy, 31 Primary Markets | 89.9% as first reported, 89.8% as restated in October (1Q26: 89.5%) | 2Q26 | [V] https://www.nicmap.com/news/occupancy-in-senior-housing-climbs-as-half-of-primary-markets-top-90/ |
 | Majority-IL occupancy / Majority-AL occupancy | 91.5% / 88.6% (AL projected to pass 90% in early to mid 2027) | 2Q26 | [V] nicmap.com construction-trends blog |
 | Metros above 90% / above 92% | 57 of 99 / 23 | 2Q26 | [V] same |
 | Units under construction (99 metros) | **<24,000**, lowest since mid-2012 | 2Q26 | [V] same |
@@ -136,7 +136,7 @@ Data notes: 75+ population is from ACS 2019-23 (CT from ACS 2017-21). Median 65+
 | County / region | 65+ income | Median home value |
 |---|---|---|
 | Nassau | $100,301 | $684,700 |
-| Fairfield / Western CT PR | $92,472 | $652,900 |
+| Fairfield / Western CT planning region | $92,472 | $652,900 |
 | Hunterdon | $92,323 | |
 | Somerset | $92,278 | |
 | Morris | $88,443 | |
@@ -189,7 +189,7 @@ Supply-gap calls are [I] until a NIC MAP or rate-shop pull confirms competitive 
 |---|---|---|
 | 1 | **Central/North Westchester: New Castle (Chappaqua), Bedford, Mount Kisco, Pleasantville, Yorktown, Briarcliff** | 65+ income $97,000 to $163,000; county 75+ base 78k; Club at Briarcliff $9,555 and Benchmark Mt Pleasant $9,810 set the ceiling; 40 to 55 min to Midtown; much of the stock is older Atria product ($6,700 to $8,400). Closest analog to RiverSpring's Riverdale demographic. |
 | 2 | **Scarsdale / Greenburgh / Ardsley / Hartsdale / Edgemont** | Scarsdale 65+ top-coded at $250,001+, Ardsley $156,860, Greenburgh $96,827; Sunrise of Scarsdale starts at $12,900 for a one-bedroom ($11,100 studio). Land is scarce and expensive, so target redevelopment of institutional sites (churches, office parks). |
-| 3 | **Greenwich / Stamford / Darien / New Canaan** | Greenwich 65+ $134,990; Western CT PR value $652,900; Atria and Maplewood Darien at $8,300 to $8,550; **no CON for AL in CT**; 45 to 60 min to Midtown. |
+| 3 | **Greenwich / Stamford / Darien / New Canaan** | Greenwich 65+ $134,990; Western CT planning region home value $652,900; Atria and Maplewood Darien at $8,300 to $8,550; **no CON for AL in CT**; 45 to 60 min to Midtown. |
 | 4 | **Westport / Fairfield / Wilton / Weston / Redding / Ridgefield** | Westport $130,833, Fairfield $103,653, Ridgefield $105,725; Sturges Ridge $11,560 (one-bedroom) and Meadow Ridge $12,850 (directory) prove the top of market; 65 to 85 min. |
 | 5 | **Morris "golden triangle": Morristown, Morris Twp, Madison, Chatham, Florham Park, Harding, Mendham** | 65+ income $92,000 to $211,000; one-bedrooms at Sunrise Madison $9,400, Mountain Lakes $8,100; county 75+ 39.8k; 45 to 60 min. NJ AL CN is expedited review. |
 | 6 | **North Shore Nassau: Manhasset, Great Neck, Port Washington, Roslyn, Flower Hill** | North Hempstead 65+ $112,010 (Manhasset ZIP $162,031); Nassau's 75+ base of 107k is the deepest affluent base in the band; existing Great Neck Atrias at only $6,100 to $6,600 point to aged product and a Class A gap; 40 to 50 min. |
@@ -197,22 +197,22 @@ Supply-gap calls are [I] until a NIC MAP or rate-shop pull confirms competitive 
 | 8 | **Huntington / Dix Hills / Cold Spring Harbor / Smithtown (NW Suffolk)** | Huntington Town $107,063 (11743 ZIP $133,914); Sunrise Huntington $9,029, Dix Hills $8,086; Suffolk's 75+ base of 113k is the largest suburban one; 60 to 75 min. |
 | 9 | **NW Bergen: Ridgewood, Saddle River, Franklin Lakes, Wyckoff, Ho-Ho-Kus, Allendale** | Ridgewood 65+ $160,181; Sunrise Franklin Lakes $8,907; Bergen 75+ 73.9k; 35 to 45 min. A mid-$5,000s Sunrise cluster elsewhere in Bergen means pricing must be justified by product. |
 | 10 | **West Essex + Summit corridor: Livingston, Millburn/Short Hills, Montclair, Summit, New Providence, Berkeley Heights** | Livingston $132,875, Berkeley Heights $122,712, Summit $91,932; Sunrise Livingston $9,400 (one-bedroom), Montclair $11,250 (directory); 30 to 45 min. |
-| 11 | **Somerset Hills: Bernards (Basking Ridge), Bedminster, Bridgewater, Far Hills, Warren, plus Hunterdon's Readington** | Somerset and Hunterdon 65+ about $92,000, county MHI above $140,000, 74 to 85% owner rates; Sunrise Bridgewater $9,394, Delaney $8,700; 55 to 65 min. Land is cheaper than in Bergen or Westchester, which helps YOC. |
+| 11 | **Somerset Hills: Bernards (Basking Ridge), Bedminster, Bridgewater, Far Hills, Warren, plus Hunterdon's Readington** | Somerset and Hunterdon 65+ about $92,000, county median household income above $140,000, 74 to 85% owner rates; Sunrise Bridgewater $9,394, Delaney $8,700; 55 to 65 min. Land is cheaper than in Bergen or Westchester, which helps YOC. |
 | 12 | **Two River Monmouth: Rumson, Fair Haven, Holmdel, Middletown, Red Bank, Shrewsbury** | Monmouth 65+ $82,095 (Middletown $83,028, higher in Rumson and Holmdel [I]); $606,100 values; Sunrise Shrewsbury $9,424; 48k aged 75+; 60 to 75 min. |
 
 **Watch list**
 - **Princeton / West Windsor / Hopewell / Montgomery:** 65+ income $110,000 to $169,000, but listed Mercer AL rents are only $4,500 to $7,800. Rent upside is unproven and the site is 80 min out.
 - **Clarkstown / New City (Rockland):** $96,750, but Sunrise New City is at $7,296.
 - **Madison / Guilford, CT shoreline:** $104,719 and about 2 hr out.
-- **West Hartford / Avon / Farmington:** River Ridge at Avon is $8,745, but the drive is over 2 hr and Capitol PR 65+ income is $66,388.
+- **West Hartford / Avon / Farmington:** River Ridge at Avon is $8,745, but the drive is over 2 hr and Capitol planning region 65+ income is $66,388.
 - **Northern Putnam / Carmel:** high owner rate (83.8%) but a small base (7.3k aged 75+).
-- **Dutchess and Ulster** fail the rent test today. Pursue them only with very low land cost or an affordable/ALP structure.
+- **Dutchess and Ulster** fail the rent test today. Pursue them only with very low land cost or an affordable or Assisted Living Program structure.
 
 **Avoid for a 6.5% YOC private-pay program:** the Bronx, Brooklyn and Hudson medians, unless there is a RiverSpring-style nonprofit, mission or Medicaid strategy. Also Sullivan, Greene, Columbia, Windham, Ocean (Class A) and Camden.
 
 ## 9. Next steps to close the data gaps
-1. **NIC MAP (or CBRE/JLL) PMA pulls** for the 12 clusters: existing IL, AL and MC units by year built, occupancy, asking rents and pipeline, giving penetration and capture per section 5.
-2. **Census API key** (free) to pull B19037 (income by age of householder), B25007 (owner-occupancy by age) and B01001 2019 vs 2024 for exact 75+ growth by tract. The CSV leaves `pop75_growth_5yr` and `owner_occ_65plus_pct` blank because those tables could not be retrieved.
-3. **CareScout metro data** from the interactive tool (Bridgeport-Stamford, New Haven, Hartford, Norwich, Trenton, Kingston, Poughkeepsie and NYC metro).
-4. **Rate shop** 3 to 5 comps per cluster for all-in AL, MC and IL rents including care levels.
+1. **NIC MAP (or CBRE/JLL) PMA pulls** for the 12 clusters: existing IL, AL, and MC units by year built, occupancy, asking rents, and pipeline, giving penetration and capture per section 5.
+2. **Census tract tables** still to pull: B19037 (income by age of householder), B25007 (ownership by age), and B01001 for 2019 and 2024, which gives exact 75+ growth by tract.
+3. **CareScout metro data** from the interactive tool (Bridgeport-Stamford, New Haven, Hartford, Norwich, Trenton, Kingston, Poughkeepsie, and NYC metro).
+4. **Rate shop** 3 to 5 comps per cluster for all-in AL, MC, and IL rents including care levels.
 5. **Zoning screen** per town for a senior-housing overlay or special-permit path, and any recent approvals or denials.

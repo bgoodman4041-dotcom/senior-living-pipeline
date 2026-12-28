@@ -91,7 +91,7 @@ export default function Operators() {
           <tbody>{allGCs().map((g) => <tr key={g.key}><td style={{ minWidth: 170 }}><b>{g.name}</b><div className="xs muted">{g.role} · {g.hq}</div></td><td className="small">{g.projects.map((c, i) => <span key={c.p}>{i ? " · " : ""}<a href={c.url} target="_blank" rel="noreferrer">{c.p}</a> ({c.where})</span>)}</td></tr>)}</tbody>
         </table></div></div>
         <p className="xs muted" style={{ marginTop: 10 }}>{gcData.note}</p>
-        <p className="xs muted" style={{ marginTop: 12 }}>Facts are sourced; items marked inferred are GCG&apos;s judgment and need a call to confirm. Full research: research/operator-partners.md.</p>
+        <p className="xs muted" style={{ marginTop: 12 }}>Facts are sourced; items marked inferred are GCG&apos;s judgment and need a call to confirm.</p>
       </div></section>
     </>
   );

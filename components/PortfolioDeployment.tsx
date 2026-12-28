@@ -47,6 +47,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
   const dEq = down.reduce((acc, x) => acc + x.d!.equity, 0);
   const dIrr = down.reduce((acc, x) => acc + x.d!.equity * x.d!.irrL, 0) / (dEq || 1);
   const dProfit = down.reduce((acc, x) => acc + x.d!.profit, 0);
+  const base = down.map((x) => x.r), bIrr = sum((r) => r.p.equityCommit * r.p.irrLevered, base) / (sum((r) => r.p.equityCommit, base) || 1); // the same sites the downside covers
   const dHold = down.filter((x) => x.d!.profit > 0).map((x) => x.r.s.municipality);
   // with each site's recommended structure (lib/structuring.ts); fee-development sites contribute the fee and no equity
   const stAll = rental.map((r) => ({ r, x: structuring(r.s, markets, a)!, d: scenarios(r.s, markets, a)?.at(-1), hold: onHold(r.s) })).filter((y) => y.x);
@@ -73,7 +74,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
         <div className="card kpi"><div className="label">Shortlist capitalization</div><div className="v">{usdM(sum((r) => r.p.uses.total, rows), 0)}</div><div className="s">{usdM(sum((r) => r.p.uses.total), 0)} rental · {usdM(sum((r) => r.p.uses.total, rows) - sum((r) => r.p.uses.total), 0)} entrance-fee campus</div></div>
         <div className="card kpi"><div className="label">Equity required · all {rows.length} sites</div><div className="v">{usdM(peakEquity, 0)}</div><div className="s">Fully drawn by month {cumE.findIndex((v) => v >= peakEquity - 1)} with one closing per quarter</div></div>
         <div className="card kpi"><div className="label">At risk before entitlement</div><div className="v">{usdM(atRisk, 1)}</div><div className="s">{pct(atRisk / peakEquity, 1)} of equity, spread over {rows.length} sites</div></div>
-        <div className="card kpi"><div className="label">Rental portfolio returns</div><div className="v">{pct(wIrrL, 1)}</div><div className="s">Levered IRR, equity-weighted · {mult(wEm)} multiple · {pct(wIrrU, 1)} unlevered</div></div>
+        <div className="card kpi"><div className="label">Rental portfolio returns</div><div className="v">{pct(wIrrL, 1)}</div><div className="s">Levered IRR, equity-weighted · {mult(wEm)} multiple · {pct(wIrrU, 1)} unlevered{held.length ? ` · includes ${held.map((r) => r.s.municipality).join(", ")}, on hold` : ""}</div></div>
       </div>
       <div className="grid g-side">
         <div className="card card-pad">
@@ -109,7 +110,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
           return (
             <tr key={s.id}>
               <td style={{ minWidth: 200 }}><a href={`/sites/${s.id}#capital`} className="site-name">{s.name}</a><div className="xs muted">{s.municipality}, {s.state}</div></td>
-              <td>{p.struct}</td><td className="num">Q{i + 1}</td><td className="num">Q{i + 1 + Math.round(p.N / 3)}</td>
+              <td>{p.struct}</td><td className="num">Q{i + 1}</td><td className="num">Q{i + 1 + Math.floor(p.N / 3)}</td>
               <td className="num">{usdM(p.equityCommit)}</td><td className="num">{usdM(p.loanCommit)}</td><td className="num">{usdM(p.atRiskPreEntitlement, 2)}</td>
               <td className="num">{ef ? <span className="muted">n/m</span> : pct(p.irrUnlevered, 1)}</td>
               <td className="num" style={{ fontWeight: 700 }}>{ef ? <span className="muted">n/m</span> : pct(p.irrLevered, 1)}</td>
@@ -127,7 +128,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
             <tr key={c.y}><td>{c.y}</td><td className="num">{c.equity ? usdM(c.equity, 1) : "—"}</td><td className="num">{c.loan ? usdM(c.loan, 1) : "—"}</td>
               <td className="num">{c.dist ? usdM(c.dist, 1) : "—"}</td><td className="num" style={{ fontWeight: 700, color: c.net < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(c.net, 1)}</td>
               <td className="small hide-sm">{c.sales.join(", ") || "—"}</td></tr>))}</tbody>
-        </table></div></div>
+        </table></div>{rows.length > rental.length && <p className="xs muted" style={{ padding: "8px 16px 12px", margin: 0 }}>Equity called includes {usdM(sum((r) => r.p.equityCommit, rows) - eqR, 1)} for the {rows.length - rental.length} entrance-fee campuses. Their entrance fees and sale proceeds are not shown, so the running total does not return to zero.</p>}</div>
         <div className="card">
           <div className="card-pad" style={{ paddingBottom: 6 }}>
             <h3>Portfolio Downside, and How We Structure Around It</h3>
@@ -135,7 +136,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
           </div>
           <div className="grid g2" style={{ padding: "8px 24px 4px", gap: 18 }}>
             <div className="kpi" style={{ padding: 0 }}><div className="label">As underwritten · levered IRR</div><div className="v" style={{ color: dIrr < 0 ? "#7e2023" : undefined }}>{pct(dIrr, 1)}</div>
-              <div className="s">{dProfit >= 0 ? `${usdM(dProfit, 1)} portfolio profit` : `${usdM(-dProfit, 1)} portfolio loss`} vs. {pct(wIrrL, 1)} base. {dHold.length ? `Still profitable: ${dHold.join(", ")}.` : "No site stays profitable."}</div></div>
+              <div className="s">{dProfit >= 0 ? `${usdM(dProfit, 1)} portfolio profit` : `${usdM(-dProfit, 1)} portfolio loss`} vs. {pct(bIrr, 1)} base for the same sites. {dHold.length ? `Still profitable: ${dHold.join(", ")}.` : "No site stays profitable."}</div></div>
             <div className="kpi" style={{ padding: 0 }}><div className="label">With recommended structures · levered IRR</div><div className="v" style={{ color: sIrr < 0 ? "#7e2023" : "#1f4e8c" }}>{pct(sIrr, 1)}</div>
               <div className="s">{sProfit >= 0 ? `${usdM(sProfit, 1)} to GCG and its investors` : `${usdM(-sProfit, 1)} loss`} on {usdM(sEq, 0)} of equity, fees included. {sBreak === st.length ? "Every active site at or above breakeven." : `${st.length - sBreak} site(s) still below breakeven.`}</div></div>
           </div>

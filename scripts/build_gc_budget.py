@@ -21,7 +21,7 @@ DIVS = [
     ("03", "Concrete", "Foundations, slab on grade, podium if any", 0.07),
     ("04", "Masonry", "Veneer at base, site walls", 0.03),
     ("05", "Metals", "Structural steel at common areas, stairs, rails", 0.04),
-    ("06", "Wood, plastics and composites", "Wood framing, trusses, sheathing, rough carpentry", 0.11),
+    ("06", "Wood, plastics, and composites", "Wood framing, trusses, sheathing, rough carpentry", 0.11),
     ("07", "Thermal and moisture protection", "Roofing (hipped slate-look), insulation, air barrier, siding", 0.07),
     ("08", "Openings", "Windows, storefront, doors, hardware incl. MC delayed egress", 0.05),
     ("09", "Finishes", "Drywall, flooring, ceilings, paint, tile", 0.12),
@@ -44,8 +44,8 @@ B = Font(name="Arial", bold=True); N = Font(name="Arial"); H = Font(name="Arial"
 HF = PatternFill("solid", fgColor="FF0F1D33"); SF = PatternFill("solid", fgColor="FFF1EFE9")
 ws["B2"] = f"Florham Park AL/MC pad: GC budget outline ({s['name']})".upper(); ws["B2"].font = Font(name="Arial", size=14, bold=True, color="FF292929")
 ws["B3"] = (f"{u['units']} units ({', '.join(str(l['units']) + ' ' + l['care'] for l in u['lines'])}), {u['gsf']:,.0f} GSF. Model building hard cost ${u['hard']:,.0f} "
-            f"(${u['hard'] / u['gsf']:,.0f}/GSF). Division shares are GCG planning allocations; GC enters its price in column G.")
-ws["B3"].font = Font(name="Arial", italic=True, size=9)
+            f"(${u['hard'] / u['gsf']:,.0f}/GSF). Division shares are GCG planning allocations; GC enters its price in column H.")
+ws["B3"].font = Font(name="Arial", size=9)
 hdr = ["Div.", "Scope", "Includes", "Share", "Model budget", "$/GSF", "GC price", "Variance", "GC notes / exclusions"]
 for i, h in enumerate(hdr):
     c = ws.cell(row=5, column=2 + i, value=h); c.font = H; c.fill = HF
@@ -83,10 +83,16 @@ notes = ["Pricing basis: GMP at financial close, open book, 10% retainage; owner
          "Excluded from this budget: land, FF&E, soft costs, construction interest, lease-up reserve (see the site pro forma).",
          "Benchmarks: Weitz/ASHA AL hard cost $280-356/SF mid-level and $363-452/SF high-level (national, Feb 2026)."]
 for t in notes:
-    ws.cell(row=r, column=2, value=t).font = Font(name="Arial", italic=True, size=9); r += 1
-for col, w in {"A": 2, "B": 7, "C": 34, "D": 52, "E": 8, "F": 14, "G": 9, "H": 14, "I": 12, "J": 30, "L": 18, "M": 14}.items():
+    ws.cell(row=r, column=2, value=t).font = Font(name="Arial", size=9); r += 1
+for col, w in {"A": 2, "B": 8, "C": 42, "D": 71, "E": 9, "F": 15, "G": 9, "H": 14, "I": 13, "J": 30, "K": 3, "L": 19, "M": 14}.items():
     ws.column_dimensions[col].width = w
+for row in ws.iter_rows():
+    for c in row:
+        if c.font.name != "Arial": c.font = N
 ws.freeze_panes = "B6"
+ws.page_setup.orientation = "landscape"; ws.page_setup.paperSize = ws.PAPERSIZE_LETTER
+ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
+ws.print_title_rows = "5:5"; ws.page_margins.left = ws.page_margins.right = 0.4
 wb.calculation.fullCalcOnLoad = True
 out = ROOT / "public" / "models" / "GCG-NJ-04-GC-budget.xlsx"
 brand(wb, "Great Captain Group · Confidential · Planning allocations for GC pricing").save(out); print("wrote", out)

@@ -46,7 +46,8 @@ export function pilotPath(s: any): { available: boolean; note: string } {
   return { available: /12-65b|PILOT|abat/i.test(tool), note: tool || "Local fixed assessment agreement." };
 }
 
-export const recLabel = (r: { rec: { label: string; key: string }; baseStruct?: string }, hold = false) => {
+export const recLabel = (r: { rec: { label: string; key: string }; baseStruct?: string; nothing?: boolean }, hold = false) => {
+  if (r.nothing && !hold) return "No structure recommended";
   const l = r.baseStruct === "PILOT" && !r.rec.key.includes("pilot") && r.rec.key !== "fee" ? `${r.rec.label} + PILOT` : r.rec.label;
   return hold ? `On hold · contingency: ${l}` : `Recommended: ${l}`;
 };
@@ -93,7 +94,7 @@ export function structuring(s: any, markets: any[], a: any): { opts: Opt[]; rec:
   {
     const o = mk("fee", "Fee development for a nonprofit", `A tax-exempt sponsor owns and finances it; GCG earns a ${(a.entrance_fee.developer_fee_pct * 100).toFixed(1)}% development fee plus the GC contract`, "Nonprofit exempt", (u) => u, STRUCT.gmpOwnerShare);
     const fee = s.uw.total_cost * a.entrance_fee.developer_fee_pct;
-    opts.push({ ...o, ok: o.down.profit >= 0, sponsorProfitDown: fee, note: `GCG's fee is about $${(fee / 1e6).toFixed(1)}M with no ownership equity. The sponsor's downside profit is $${(o.down.profit / 1e6).toFixed(1)}M${o.down.profit < 0 ? ", so a sponsor is unlikely to take it on" : ""}.` });
+    opts.push({ ...o, ok: o.down.profit >= 0, sponsorProfitDown: fee, note: `GCG's fee is about $${(fee / 1e6).toFixed(1)}M with no ownership equity. The sponsor's downside profit is ${o.down.profit < 0 ? "−" : ""}$${(Math.abs(o.down.profit) / 1e6).toFixed(1)}M${o.down.profit < 0 ? ", so a sponsor is unlikely to take it on" : ""}.` });
   }
   // a GMP at close is standard practice, so the recommendation starts there
   const order: OptKey[] = ["gmp", "gmp_pilot", "gmp_ground", "gmp_pilot_ground", "gmp_lease", "fee"];

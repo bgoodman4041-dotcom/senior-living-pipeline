@@ -7,6 +7,7 @@ import { underwrite } from "@/lib/underwrite";
 import { structuring } from "@/lib/structuring";
 import { waterfall } from "@/lib/waterfall";
 import { buildMassing } from "@/lib/massing";
+import { playbook } from "@/lib/playbook";
 import AxonRender from "@/components/AxonRender";
 import { absorptionFor } from "@/components/Absorption";
 import abData from "@/data/absorption.json";
@@ -33,7 +34,7 @@ function PlanSvg({ m, acres }: { m: ReturnType<typeof buildMassing>; acres: numb
       {feats.map((f, i) => {
         const pts = f.geometry.coordinates[0].map(xy).map((p: number[]) => p.join(",")).join(" ");
         const k = f.properties.kind, c = f.properties.care;
-        return <polygon key={i} points={pts} fill={k === "building" ? col[c] || "#999" : k === "court" ? "#8A5A33" : "#c9ccd3"} fillOpacity={k === "parking" ? 0.6 : 1} stroke="#fff" strokeWidth={0.6} />;
+        return <polygon key={i} points={pts} fill={k === "building" ? col[c] || "#999" : k === "court" ? "#8A5A33" : "#c0c4cb"} stroke="#fff" strokeWidth={0.6} />;
       })}
     </svg>
   );
@@ -86,7 +87,7 @@ export default function Anchor() {
   const pilot: [string, string, string][] = [
     ["1", "Area in need of redevelopment", "Done. Borough Resolution 20-94 covers the ASCO site."],
     ["2", "Redevelopment plan", "The ASCO / 50 Hanover Road plan is in draft. Ask the Borough to permit AL/MC on a 4–5 acre pad inside it before adoption; the Planning Board reviews for consistency with the master plan, then Council adopts by ordinance."],
-    ["3", "Designated redeveloper", "Council names GCG redeveloper for the pad and signs a redevelopment agreement: program, schedule, design standards and the 10% Medicaid AL commitment."],
+    ["3", "Designated redeveloper", "Council names GCG redeveloper for the pad and signs a redevelopment agreement: program, schedule, design standards, and the 10% Medicaid AL commitment."],
     ["4", "Financial agreement (N.J.S.A. 40A:20)", "The project entity applies for a long-term tax exemption. Council approves the financial agreement by ordinance. The annual service charge is a percentage of gross revenue or of project cost, stepping up over a term of up to 30 years from completion; 5% goes to Morris County."],
     ["5", "Underwriting rule", `Model the PILOT at ${pct(a.tax_structures.pilot, 0)} of full taxes (about $${int(Math.round(taxSave / 1000))}K a year saved). Close fully taxed (${pct(u.yoc)} YOC, which already clears) and treat the PILOT as upside until the ordinance passes.`],
   ];
@@ -108,7 +109,7 @@ export default function Anchor() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">Anchor deal · {s.id}</div><h1 className="page-h1">Florham Park: 114-Unit AL/MC Pad at the Former ASCO HQ</h1>
-          <p>{ctl.owner.split(" (")[0]} owns the 55-acre site. Great Captain Group (GCG) plans to buy a {s.acres}-acre pad fee simple, subdivided from the site, and own it outright; no contract or LOI yet. This is the only site that clears {pct(HURDLE, 1)} fully taxed, and its redevelopment designation makes a PILOT available on top.</p>
+          <p>{ctl.owner.split(" (")[0]} owns the 55-acre site. Great Captain Group (GCG) plans to buy a {s.acres}-acre pad fee simple, subdivided from the site, and own it outright; no contract or LOI yet. This is the only active shortlist site that clears {pct(HURDLE, 1)} fully taxed, and its redevelopment designation makes a PILOT available on top.</p>
           <p><b>Who it serves.</b> {lines.map((l) => `${l.units} ${l.care === "AL" ? "assisted living" : l.care === "MC" ? "memory care" : l.care} apartments`).join(" and ")}, about {Math.round((lines.find((l) => l.care === "AL")?.units || 0) * 0.1)} of the assisted living apartments held for Medicaid residents under New Jersey&apos;s certificate-of-need condition, next door to Garden Homes&apos; 305 age-restricted homes, so residents there can add care without leaving the community.</p>
         </div></div>
 
@@ -130,7 +131,7 @@ export default function Anchor() {
         </div>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 18, marginBottom: 24 }}>
           <div className="card card-pad"><PlanSvg m={mass} acres={Number(s.acres)} />
-            <div className="xs muted" style={{ marginTop: 8 }}><span style={{ color: "#B08D3F" }}>■</span> AL, 3 stories · <span style={{ color: "#0f1d33" }}>■</span> MC, 2 stories · <span style={{ color: "#8A5A33" }}>■</span> courtyard · <span style={{ color: "#9aa0a6" }}>■</span> parking. Illustrative massing from the unit mix, not a site plan.</div></div>
+            <div className="xs muted" style={{ marginTop: 8 }}><span style={{ color: "#B08D3F" }}>■</span> AL, 3 stories · <span style={{ color: "#0f1d33" }}>■</span> MC, 2 stories · <span style={{ color: "#8A5A33" }}>■</span> courtyard · <span style={{ color: "#c0c4cb" }}>■</span> parking. Illustrative massing from the unit mix, not a site plan.</div></div>
           <div className="card"><div className="table-wrap"><table className="t">
             <tbody>
               {lines.map((l) => <tr key={l.care}><td>{l.care === "AL" ? "Assisted living" : l.care === "MC" ? "Memory care" : l.care} units</td><td className="num">{l.units}</td></tr>)}
@@ -142,7 +143,7 @@ export default function Anchor() {
               <tr><td>Open space</td><td className="num">{pct(ms.openSpacePct, 0)} of the pad</td></tr>
               <tr><td>Utilities</td><td className="num">Public water and sewer</td></tr>
             </tbody></table></div>
-            <p className="xs muted card-pad" style={{ margin: 0 }}>The pad sits inside Garden Homes&apos; 305-unit age-restricted community, so AL and MC give its buyers a continuum of care on the same campus. Setbacks, grading and access come with the civil and zoning work.</p></div>
+            <p className="xs muted card-pad" style={{ margin: 0 }}>The pad sits inside Garden Homes&apos; 305-unit age-restricted community, so AL and MC give its buyers a continuum of care on the same campus. Setbacks, grading, and access come with the civil and zoning work.</p></div>
         </div>
 
         <h2 className="anchor as-h3" id="sources-uses">2 · Sources and Uses</h2>
@@ -181,7 +182,7 @@ export default function Anchor() {
               </div>))}
           </div>
         </div>
-        <p className="small" style={{ marginBottom: 24 }}>{P} months from LOI to financial close, {B} months to build, {L} months of lease-up at the industry-norm pace, then a sale or HUD 232 take-out at month {N} ({when(N)}). Approvals run in parallel; the only critical-path items are the plan amendment and the CN, which both have to land before the GMP and the loan close. Month 0 is {when(0)}.</p>
+        <p className="small" style={{ marginBottom: 24 }}>{P} months from LOI to financial close, {B} months to build, {L} months of lease-up at the industry-norm pace, then a sale or HUD 232 take-out at month {N} ({when(N)}). Approvals run in parallel; the only critical-path items are the plan amendment and the CN, which both have to land before the GMP and the loan close. Month 0 is {when(0)}. This is the fast case: the <a href={`/sites/${ID}#playbook`}>town playbook</a> allows about {Math.round(playbook(s, a).totalMonths)} months from LOI to permits, and a longer path adds carry and moves the sale out.</p>
 
         <h2 className="anchor as-h3" id="pilot">4 · PILOT Path</h2>
         <p className="small">{rdv.text}</p>

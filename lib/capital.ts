@@ -1,4 +1,4 @@
-// Capital deployment model: how each dollar is raised, released and returned.
+// Capital deployment model: how each dollar is raised, released, and returned.
 // Pure functions shared by the site pages and the Excel generator's reconciliation test
 // (scripts/build_models.py writes the same logic as live Excel formulas).
 

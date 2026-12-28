@@ -5,10 +5,12 @@ export default function Diligence({ id, items }: { id: string; items: { key: str
   const key = `gcg-dd-v1:${id}`;
   const legacy = `atco-dd-v1:${id}`; // pre-Dec 2026 key: carry saved checklists over once
   const [st, setSt] = useState<Record<string, string>>({});
-  useEffect(() => { try { setSt(JSON.parse(localStorage.getItem(key) || localStorage.getItem(legacy) || "{}")); } catch { /* storage blocked */ } }, [key, legacy]);
+  const saved = () => { try { return JSON.parse(localStorage.getItem(key) || localStorage.getItem(legacy) || "{}"); } catch { return null; /* storage blocked */ } };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { setSt(saved() || {}); }, [key, legacy]);
   const cycle = (k: string, cur: string) => {
     const next = STATES[(STATES.indexOf(cur) + 1) % STATES.length];
-    const ns = { ...st, [k]: next };
+    const ns = { ...(saved() || st), [k]: next }; // read again first: another tab may have saved since
     setSt(ns);
     try { localStorage.setItem(key, JSON.stringify(ns)); } catch { /* storage blocked */ }
   };

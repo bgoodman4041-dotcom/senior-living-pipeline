@@ -27,20 +27,20 @@ export default function YocDotPlot({ rows, hurdle, target, highlight }: { rows: 
         <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#B08D3F" strokeWidth="1.6" strokeDasharray="4 3" /></svg> {(target * 100).toFixed(1)}% target</span>
         <span className="muted">Name color = verdict. Active toggle: <b>{highlight === "full_tax" ? "Fully taxed" : highlight === "pilot" ? "PILOT" : "Nonprofit"}</b></span>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(120px, 260px) 1fr", columnGap: 14 }}>
-        <div />
-        <div style={{ position: "relative", height: 18, fontSize: 11, color: "var(--ink-3)" }}>
+      <div className="yoc">
+        <div className="yoc-corner" />
+        <div className="yoc-ticks">
           {ticks.map((t) => <span key={t} style={{ position: "absolute", left: xp(t), transform: "translateX(-50%)" }}>{(t * 100).toFixed(0)}%</span>)}
         </div>
         {sorted.map((r) => {
           const y = r.yoc;
           return (
             <div key={r.id} style={{ display: "contents" }}>
-              <a href={`/sites/${r.id}`} className="small" style={{ padding: "5px 0", borderTop: "1px solid var(--rule)", color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={r.name}>
+              <a href={`/sites/${r.id}`} className="small yoc-name" title={r.name}>
                 <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: VERDICT_COLOR[r.verdict], marginRight: 7 }} />
                 {r.municipality.replace(/^(Town|Village|City) of /, "")} <span className="muted">· {r.name}</span>
               </a>
-              <div style={{ position: "relative", borderTop: "1px solid var(--rule)", height: 28 }}
+              <div className="yoc-row"
                 onMouseMove={(e) => setTip({ x: e.clientX, y: e.clientY, r })} onMouseLeave={() => setTip(null)}>
                 {ticks.map((t) => <span key={t} style={{ position: "absolute", left: xp(t), top: 0, bottom: 0, width: 1, background: "#f0ece4" }} />)}
                 <span style={{ position: "absolute", left: xp(hurdle), top: 0, bottom: 0, borderLeft: "1.6px dashed #A3282C" }} />

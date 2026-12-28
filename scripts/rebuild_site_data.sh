@@ -7,7 +7,7 @@ W="$(mktemp -d)"
 mkdir -p "$W/model" "$W/data" "$W/build-spec" "$W/research"
 cp "$ROOT"/model/*.py "$ROOT"/model/assumptions.json "$W/model/"
 cp "$ROOT"/data/markets.csv "$ROOT"/data/sites.csv "$W/data/"
-cp -r /mnt/project-files/senior-living/research/. "$W/research/" 2>/dev/null || true
+cp -r "$ROOT"/research/. "$W/research/"
 (cd "$W" && python3 model/underwrite.py >/dev/null && python3 model/export_site_data.py >/dev/null)
 python3 - "$ROOT/data/site-data.json" "$W/build-spec/site-data.json" <<'PY'
 import json, sys

@@ -13,7 +13,7 @@ for (const id of ids) {
   await page.goto(`${base}/study/${id}`, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
   const file = new URL(`GCG-${id}-market-study.pdf`, out);
-  await page.pdf({ path: file.pathname, format: "Letter", printBackground: true, preferCSSPageSize: false, displayHeaderFooter: true, headerTemplate: "<span></span>", footerTemplate: `<div style="font-size:7px;width:100%;padding:0 0.45in;color:#888;display:flex;justify-content:space-between;font-family:Roboto,Arial"><span>GCG · Great Captain Group · Internal market study, not a third-party study · Neither company is affiliated with RiverSpring Living</span><span><span class=pageNumber></span> / <span class=totalPages></span></span></div>`, margin: { top: "0.45in", bottom: "0.55in", left: "0.45in", right: "0.45in" } });
+  await page.pdf({ path: file.pathname, format: "Letter", printBackground: true, preferCSSPageSize: false, displayHeaderFooter: true, headerTemplate: "<span></span>", footerTemplate: `<div style="font-size:7px;width:100%;padding:0 0.45in;color:#888;display:flex;justify-content:space-between;font-family:Roboto,Arial"><span>GCG · Great Captain Group · Internal market study, not a third-party study · Not affiliated with RiverSpring Living</span><span><span class=pageNumber></span> / <span class=totalPages></span></span></div>`, margin: { top: "0.45in", bottom: "0.55in", left: "0.45in", right: "0.45in" } });
   console.log(id, fs.statSync(file).size);
 }
 await browser.close();

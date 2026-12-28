@@ -10,7 +10,7 @@ import { gcFor } from "@/lib/contractors";
 import { capitalPlan } from "@/lib/capital";
 import { playbook } from "@/lib/playbook";
 import { onHold, sites, shortlist, funnel, meta, dataUpdated, HURDLE, TARGET, trackOf, satThumb, assumptions } from "@/lib/data";
-import { pct, usdM, usdK, int, longDate } from "@/lib/format";
+import { pct, usdM, money, int, longDate } from "@/lib/format";
 
 export default function Home() {
   const pursue = sites.filter((s) => s.verdict === "Pursue" && !onHold(s)); // on-hold sites are not active Pursue
@@ -45,7 +45,7 @@ export default function Home() {
           <div className="section-head"><div>
             <div className="eyebrow">How the pipeline was built</div>
             <h2>{funnel.sourced} Sites Sourced, {funnel.shortlist} Worth Pursuing</h2>
-            <p>Every site within two hours of Midtown in New York and New Jersey, and two and a half hours in Connecticut, was underwritten with a full pro forma under three tax structures. Most did not survive: the reasons are shown for each one.</p>
+            <p>We sourced {funnel.sourced} sites within two hours of Midtown in New York and New Jersey, and two and a half hours in Connecticut, and underwrote {funnel.underwritten} of them with a full pro forma under three tax structures. Most did not survive: the reasons are shown for each one.</p>
           </div></div>
           <div className="funnel funnel-light">
             <div><div className="n">{funnel.sourced}</div><div className="t">Sourced</div><div className="d">NY ≤2 hr · NJ ≤2 hr · CT ≤2.5 hr</div></div>
@@ -71,9 +71,9 @@ export default function Home() {
           </div>
 
           <div className="grid g3" style={{ marginTop: 18 }}>
-            <div className="callout brand"><b>What clears.</b> Rental AL/MC pads of ~{protoC} units inside approved master plans clear {pct(HURDLE, 1)} fully taxed only in the Florham Park submarket, on comp-checked rents, comp-sized buildings and industry-norm lease-up. Montville and northern Westchester need a PILOT; Dutchess rents do not support new Class A product. See the <a href="/anchor">Florham Park anchor deal</a> and the <a href="/diligence">LP diligence</a> evidence.</div>
-            <div className="callout brand"><b>What needs structure.</b> IL-led campuses miss as rentals everywhere. They work only with entrance fees, a nonprofit sponsor or PILOT, or ground-leased land: the RiverSpring structure.</div>
-            <div className="callout brand"><b>Where the risk sits.</b> Calibrated rent, tax and land indices drive the spread. NIC MAP pulls, rate shops and assessor letters on the shortlist come before any LOI.</div>
+            <div className="callout brand"><b>What clears.</b> Rental AL/MC pads of ~{protoC} units inside approved master plans clear {pct(HURDLE, 1)} fully taxed only in the Florham Park submarket, on comp-checked rents, comp-sized buildings, and industry-norm lease-up. Montville and northern Westchester need a PILOT; Dutchess rents do not support new Class A product. See the <a href="/anchor">Florham Park anchor deal</a> and the <a href="/diligence">LP diligence</a> evidence.</div>
+            <div className="callout brand"><b>What needs structure.</b> IL-led campuses miss as rentals everywhere. They work only with entrance fees, a nonprofit sponsor, or PILOT, or ground-leased land: the RiverSpring structure.</div>
+            <div className="callout brand"><b>Where the risk sits.</b> Calibrated rent, tax, and land indices drive the spread. NIC MAP pulls, rate shops, and assessor letters on the shortlist come before any LOI.</div>
           </div>
         </div>
       </section>
@@ -82,7 +82,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Capital summary</div><h2>The Shortlist as a Portfolio</h2>
-              <p>Stabilized, fully taxed unless the verdict depends on a PILOT, in which case NOI, value and DSCR reflect it. Debt at {pct(assumptions.debt.ltc, 0)} LTC; value at a {pct(assumptions.exit_cap)} exit cap. Entrance-fee campuses are judged on fee coverage and presales, not on rental metrics (n/m), and sit outside the portfolio total, as does Whippany while it is on hold.</p></div>
+              <p>Stabilized, fully taxed unless the verdict depends on a PILOT, in which case NOI, value, and DSCR reflect it. Debt at {pct(assumptions.debt.ltc, 0)} LTC; value at a {pct(assumptions.exit_cap)} exit cap. Entrance-fee campuses are judged on fee coverage and presales, not on rental metrics (n/m), and sit outside the portfolio total, as does Whippany while it is on hold.</p></div>
           </div>
           <div className="card"><div className="table-wrap"><table className="t">
             <thead><tr><th>#</th><th>Site</th><th>Structure</th><th className="num">Units</th><th className="num">Total cost</th><th className="num">Cost / unit</th><th className="num">NOI</th><th className="num">YOC</th><th className="num">Value @ exit</th><th className="num">Profit on cost</th><th className="num">Equity</th><th className="num">DSCR</th></tr></thead>
@@ -123,7 +123,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Capital deployment</div><h2>How the Capital Is Used</h2>
-              <p>Every dollar has a gate, a control and a return. Equity funds pursuit costs first and is committed in full only after approvals; senior loans fund behind it on certified draws. The Excel models show every month and every input.</p></div>
+              <p>Every dollar has a gate, a control, and a return. Equity funds pursuit costs first and is committed in full only after approvals; senior loans fund behind it on certified draws. The Excel models show every month and every input.</p></div>
             <a className="btn" href="/models/GCG-senior-living-portfolio.xlsx" download>Portfolio model (.xlsx)</a>
           </div>
           <PortfolioDeployment shortlist={shortlist} a={assumptions} />
@@ -134,7 +134,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">The Shortlist</div><h2>{["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][shortlist.length] ?? shortlist.length} Sites That Clear the Model</h2>
-              <p>Ranked by verdict and composite score. Imagery centers on the underwriting pin; open a dossier for parcel lines, what is nearby, the full pro forma and the live what-if.</p></div>
+              <p>Ranked by verdict and composite score. Imagery centers on the underwriting pin; open a dossier for parcel lines, what is nearby, the full pro forma, and the live what-if.</p></div>
           </div>
           <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t ic-table">
             <caption className="label" style={{ textAlign: "left", padding: "14px 16px 4px" }}>Investment committee view · base case, {pct(assumptions.exit_cap)} exit cap</caption>
@@ -180,8 +180,8 @@ export default function Home() {
                   {(() => { const pb = playbook(s, assumptions); const first = pb.contacts.find((c) => c.group === "Municipal staff"); return (
                     <div className="approve-strip">
                       <div><span className="xs muted">Town approval</span><b style={{ color: pb.like >= 65 ? "#1f4e8c" : pb.like < 50 ? "#7e6128" : "#8a5a33" }}>{pb.like}% · {pb.likeBand}</b></div>
-                      <div className="xs muted">{pb.d.pathLabel} · ~{Math.round(pb.totalMonths)} mo · pursuit {usdK(pb.d.budgetTotal)}</div>
-                      {first && <div className="xs muted">First call: <b style={{ color: "var(--ink-2)" }}>{first.name}</b>{first.phone ? ` · ${first.phone}` : ""}</div>}
+                      <div className="xs muted">{pb.d.pathLabel} · ~{Math.round(pb.totalMonths)} mo · pursuit {money(pb.d.budgetTotal)}</div>
+                      {first && <div className="xs muted">First call: <b style={{ color: "var(--ink-2)" }}>{first.name}</b>{first.phone && <> · <span style={{ whiteSpace: "nowrap" }}>{first.phone}</span></>}</div>}
                     </div>); })()}
                 </div>
               </a>
@@ -207,7 +207,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Why now</div><h2>The Market Is Short on New Supply</h2>
-              <p>{news.pulse.slice(0, 3).map((p) => `${p.k}: ${p.v}`).join(" · ")}. Latest coverage from the data houses, brokers and the business press.</p></div>
+              <p>{news.pulse.slice(0, 3).map((p) => `${p.k}: ${p.v}`).join(" · ")}. Latest coverage from the data houses, brokers, and the business press.</p></div>
             <a href="/news" className="btn">All market news →</a>
           </div>
           <NewsFeed items={news.items} limit={3} />
@@ -226,7 +226,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Full pipeline</div><h2>All {sites.length} Underwritten Sites</h2>
-              <p>Filter by geography, verdict, track and thresholds. The tax toggle reprices every site under fully taxed, PILOT ({pct(assumptions.tax_structures.pilot, 0)} of taxes) or nonprofit-exempt ({pct(assumptions.tax_structures.nonprofit_exempt, 0)}) treatment.</p></div>
+              <p>Filter by geography, verdict, track, and thresholds. The tax toggle reprices every site under fully taxed, PILOT ({pct(assumptions.tax_structures.pilot, 0)} of taxes) or nonprofit-exempt ({pct(assumptions.tax_structures.nonprofit_exempt, 0)}) treatment.</p></div>
           </div>
           <PipelineExplorer rows={rows} hurdle={HURDLE} target={TARGET} />
         </div>

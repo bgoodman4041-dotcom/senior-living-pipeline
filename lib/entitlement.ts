@@ -10,12 +10,12 @@ export type Path = "entitled" | "siteplan" | "special" | "amend" | "redev" | "re
 export const PATH_INFO: Record<Path, { label: string; desc: string; months: [number, number]; cost: number; base: number }> = {
   entitled: { label: "Entitled", desc: "Use and density approved; confirm the approval covers this program and is vested, then building permits and conditions of approval.", months: [4, 8], cost: 350_000, base: 10 },
   siteplan: { label: "Site plan approval", desc: "Use is permitted (or a floating zone is already applied); discretionary review is limited to site plan, with conditions.", months: [6, 10], cost: 550_000, base: 25 },
-  special: { label: "Special permit / conditional use", desc: "Use allowed by special permit, conditional use or floating zone; findings-based approval with public hearing.", months: [9, 15], cost: 850_000, base: 40 },
-  amend: { label: "Amend existing approval", desc: "An approval exists for a different program; amend the plan, approval or settlement to add AL/MC.", months: [9, 15], cost: 900_000, base: 42 },
+  special: { label: "Special permit / conditional use", desc: "Use allowed by special permit, conditional use, or floating zone; findings-based approval with public hearing.", months: [9, 15], cost: 850_000, base: 40 },
+  amend: { label: "Amend existing approval", desc: "An approval exists for a different program; amend the plan, approval, or settlement to add AL/MC.", months: [9, 15], cost: 900_000, base: 42 },
   redev: { label: "Redevelopment plan", desc: "Designated redevelopment or reuse area; the governing body adopts or amends the plan and designates a redeveloper.", months: [10, 18], cost: 1_000_000, base: 45 },
   rezone: { label: "Rezoning / text amendment", desc: "Legislative act by the governing body or commission, then site plan; widest discretion and most exposure to opposition.", months: [12, 24], cost: 1_250_000, base: 60 },
   variance: { label: "Use variance", desc: "Board of adjustment / ZBA use variance with a supermajority and positive-and-negative-criteria proofs; appeal risk.", months: [10, 18], cost: 1_100_000, base: 68 },
-  disposition: { label: "Public land disposition", desc: "Municipal sale or lease (RFP, referendum or permissive referendum), then the zoning path.", months: [18, 30], cost: 1_400_000, base: 78 },
+  disposition: { label: "Public land disposition", desc: "Municipal sale or lease (RFP, referendum, or permissive referendum), then the zoning path.", months: [18, 30], cost: 1_400_000, base: 78 },
   unknown: { label: "Path not yet identified", desc: "Zoning not confirmed; treat as a rezoning until a zoning opinion says otherwise.", months: [12, 24], cost: 1_250_000, base: 65 },
 };
 
@@ -42,8 +42,8 @@ function boards(s: any, path: Path): Board[] {
   const village = /^Village/.test(muni);
   if (s.state === "NJ") {
     const b: Board[] = [];
-    if (path === "rezone" || path === "redev" || path === "amend") b.push({ body: "Governing body (council / committee)", role: path === "redev" ? "Adopts or amends the redevelopment plan (N.J.S.A. 40A:12A-7), designates the redeveloper, approves any PILOT financial agreement" : "Adopts the zoning ordinance or plan amendment after Planning Board consistency review (N.J.S.A. 40:55D-26)" });
-    if (path === "variance") b.push({ body: "Zoning Board of Adjustment", role: "d(1) use variance with positive and negative criteria (N.J.S.A. 40:55D-70d)", vote: "5 of 7 members" });
+    if (path === "rezone" || path === "redev" || (path === "amend" && !byZoningBoard(s, path))) b.push({ body: "Governing body (council / committee)", role: path === "redev" ? "Adopts or amends the redevelopment plan (N.J.S.A. 40A:12A-7), designates the redeveloper, approves any PILOT financial agreement" : "Adopts the zoning ordinance or plan amendment after Planning Board consistency review (N.J.S.A. 40:55D-26)" });
+    if (byZoningBoard(s, path)) b.push({ body: "Zoning Board of Adjustment", role: `${path === "amend" ? "Amends the d(1) use variance" : "d(1) use variance"} with positive and negative criteria (N.J.S.A. 40:55D-70d), and hears the site plan with it (40:55D-76)`, vote: "5 of 7 members" });
     b.push({ body: "Planning Board", role: "Preliminary and final major site plan, conditional use findings, subdivision (N.J.S.A. 40:55D-46 to 50); 95-day clock after completeness" });
     b.push({ body: `${s.county} County Planning Board`, role: "Site plan review for county-road access and drainage (N.J.S.A. 40:27-6.6)" });
     b.push({ body: "NJDEP", role: "Freshwater wetlands LOI / permits, flood hazard area, stormwater (N.J.A.C. 7:8), sewer extension (TWA); Highlands applicability where relevant" });
@@ -78,7 +78,7 @@ function boards(s: any, path: Path): Board[] {
   b.push({ body: "Water Pollution Control Authority", role: "Sewer capacity allocation and connection approval" });
   b.push({ body: "CT DOT Office of the State Traffic Administration", role: "Major traffic generator certificate if 100,000+ SF or 200+ parking spaces (CGS 14-311)" });
   b.push({ body: "CT DEEP", role: "Construction stormwater general permit; diversion / water permits as needed" });
-  b.push({ body: "CT Department of Public Health", role: "Assisted living services agency licence and managed residential community; no CON for AL (CGS 19a-638)" });
+  b.push({ body: "CT Department of Public Health", role: "Assisted living services agency license and managed residential community; no CON for AL (CGS 19a-638)" });
   return b;
 }
 
@@ -87,10 +87,10 @@ function review(s: any, path: Path, units: number): Item[] {
   if (st === "NY") {
     const nyc = /NYC/.test(s.municipality);
     const typeI = units >= 250 || (path === "rezone" && units >= 100);
-    return [{ k: nyc ? "CEQR" : "SEQRA", v: nyc ? "City Environmental Quality Review; EAS with a likely EIS for a modified disposition." : `${typeI ? "Likely Type I" : "Likely Unlisted"} action under 6 NYCRR 617.4; ${path === "rezone" || typeI ? "budget for a positive declaration and DEIS/FEIS (adds 6–9 months)" : "a negative declaration is achievable with traffic, stormwater and visual studies"}.`, flag: typeI || path === "rezone" ? "watch" : "ok" }];
+    return [{ k: nyc ? "CEQR" : "SEQRA", v: nyc ? "City Environmental Quality Review; EAS with a likely EIS for a modified disposition." : `${typeI ? "Likely Type I" : "Likely Unlisted"} action under 6 NYCRR 617.4; ${path === "rezone" || typeI ? "budget for a positive declaration and DEIS/FEIS (adds 6–9 months)" : "a negative declaration is achievable with traffic, stormwater, and visual studies"}.`, flag: typeI || path === "rezone" ? "watch" : "ok" }];
   }
   if (st === "NJ") return [{ k: "Environmental review", v: "No state EIS for private projects; the municipal environmental impact statement checklist plus NJDEP permits (wetlands, flood hazard, stormwater) carry the review.", flag: "ok" }];
-  return [{ k: "Environmental review", v: "No CEPA review for private projects without state action; wetlands agency, stormwater general permit and OSTA traffic review carry the load.", flag: "ok" }];
+  return [{ k: "Environmental review", v: "No CEPA review for private projects without state action; wetlands agency, stormwater general permit, and OSTA traffic review carry the load.", flag: "ok" }];
 }
 
 function licensing(s: any): Item[] {
@@ -99,13 +99,13 @@ function licensing(s: any): Item[] {
   const out: Item[] = [];
   if (s.state === "NJ") {
     if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Expedited certificate of need (N.J.A.C. 8:33-5.1), about 12 months, run in parallel with site plan. 10% of AL residents on Medicaid within three years, held permanently (N.J.S.A. 26:2H-12.16). Memory care licensed as AL with a dementia program.", flag: "watch" });
-    if (has("IL")) out.push({ k: "Independent living", v: "No health licence for rental IL. A CCRC with entrance fees registers with DCA under the Continuing Care Retirement Community Regulation and Financial Disclosure Act.", flag: "ok" });
+    if (has("IL")) out.push({ k: "Independent living", v: "No health license for rental IL. A CCRC with entrance fees registers with DCA under the Continuing Care Retirement Community Regulation and Financial Disclosure Act.", flag: "ok" });
   } else if (s.state === "NY") {
-    if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Adult home or enriched housing licence plus ALR, EALR (aging in place) and SNALR (memory care) certifications from DOH; no public-need test for private-pay ALR. Allow 9–18 months; file at schematic design.", flag: "watch" });
-    if (has("IL")) out.push({ k: "Independent living", v: "Rental IL needs no DOH licence. Entrance-fee life-plan communities need an Article 46 Certificate of Authority before collecting more than 10% deposits.", flag: "ok" });
+    if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Adult home or enriched housing license plus ALR, EALR (aging in place) and SNALR (memory care) certifications from DOH; no public-need test for private-pay ALR. Allow 9–18 months; file at schematic design.", flag: "watch" });
+    if (has("IL")) out.push({ k: "Independent living", v: "Rental IL needs no DOH license. Entrance-fee life-plan communities need an Article 46 Certificate of Authority before collecting more than 10% deposits.", flag: "ok" });
   } else {
-    if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Managed residential community registration plus an assisted living services agency licence from DPH; no certificate of need for AL (CGS 19a-638(b)). Memory care needs a dementia special care unit disclosure.", flag: "ok" });
-    if (has("IL")) out.push({ k: "Independent living", v: "No licence for rental IL. A CCRC with entrance fees registers with DSS (CGS 17b-520 et seq.).", flag: "ok" });
+    if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Managed residential community registration plus an assisted living services agency license from DPH; no certificate of need for AL (CGS 19a-638(b)). Memory care needs a dementia special care unit disclosure.", flag: "ok" });
+    if (has("IL")) out.push({ k: "Independent living", v: "No license for rental IL. A CCRC with entrance fees registers with DSS (CGS 17b-520 et seq.).", flag: "ok" });
   }
   return out;
 }
@@ -118,8 +118,20 @@ export interface Screening {
 export const SCREENED_AT: string | null = (screening as any).screened_at || null;
 export const screeningFor = (id: string): Screening | null => ((screening as any).sites || {})[id] || null;
 
+/** Towns named in the Highlands Water Protection and Planning Act (N.J.S.A. 13:20-7) that hold one of our sites. */
+export const inHighlands = (s: any) => s.state === "NJ" && /^(Peapack-Gladstone|Roxbury|Hanover|Mendham|Montville)\b/.test(s.municipality);
+/** A use variance is granted, and later amended, by the Zoning Board of Adjustment. Brookside (NJ-10) was approved that way. */
+const byZoningBoard = (s: any, path: Path) => s.state === "NJ" && (path === "variance" || s.id === "NJ-10");
+
 const isErr = (x: any) => x && typeof x === "object" && "err" in x;
 const list = (x: any) => (Array.isArray(x) ? x : []);
+
+/** "Building 9  / ELIGIBLE_HD / Beneficial … Campus / C" reads "Building 9 (Beneficial … Campus)": the property and its district, without the state's codes. */
+function resource(t: string) {
+  const p = t.split(" / ").map((x) => x.trim()), i = p.findIndex((x) => /^[A-Z]+_[A-Z]+$/.test(x));
+  const name = p.slice(0, i < 0 ? undefined : i).join(", ").replace(/\b([A-Z])([A-Z]+)(?=[a-z])/g, (_, a, b) => a + b.toLowerCase());
+  return i > 0 && /_HD$/.test(p[i]) && p[i + 1] ? `${name} (${p[i + 1]})` : name;
+}
 
 function environmental(s: any, sc: Screening | null): Item[] {
   const r = s.research || {};
@@ -129,20 +141,21 @@ function environmental(s: any, sc: Screening | null): Item[] {
   out.push({ k: "FEMA flood zone", v: isErr(sc.flood_site) ? "FEMA service did not respond at screening" : sc.sfha_site ? `Special Flood Hazard Area touches the site area (${fz}); at the pin: ${list(sc.flood_pin).join(", ") || "n/a"}. Keep the building out of the SFHA or budget flood-hazard permits and elevation.` : `Outside the 1% annual-chance floodplain (${fz}).`, flag: sc.sfha_site ? "risk" : "ok", src: "FEMA NFHL" });
   const nwi = list(sc.nwi_site);
   out.push({ k: "Wetlands (federal NWI)", v: isErr(sc.nwi_site) ? "NWI service did not respond at screening" : nwi.length ? `Mapped within the site area: ${nwi.join(", ")}. Order a field delineation before LOI.` : Number(sc.nwi_100ft) > 0 ? `None in the site area; ${sc.nwi_100ft} mapped within 100 ft (state buffers and upland review areas apply).` : "None mapped within 100 ft of the site area.", flag: nwi.length ? "risk" : Number(sc.nwi_100ft) > 0 ? "watch" : "ok", src: "USFWS NWI" });
-  if (sc.ny && !isErr(sc.ny.dec_wetlands_within_100ft)) out.push({ k: "NYSDEC wetlands", v: sc.ny.dec_wetlands_within_100ft > 0 ? `${sc.ny.dec_wetlands_within_100ft} informational DEC wetland polygon(s) within 100 ft; under the 2025 rules a jurisdictional determination is needed.` : "No informational DEC freshwater wetland mapping within 100 ft.", flag: sc.ny.dec_wetlands_within_100ft > 0 ? "watch" : "ok", src: "NYSDEC" });
+  if (sc.ny && !isErr(sc.ny.dec_wetlands_within_100ft)) out.push({ k: "NYSDEC wetlands", v: sc.ny.dec_wetlands_within_100ft > 0 ? `${sc.ny.dec_wetlands_within_100ft} informational DEC wetland ${sc.ny.dec_wetlands_within_100ft === 1 ? "polygon" : "polygons"} within 100 ft; under the 2025 rules a jurisdictional determination is needed.` : "No informational DEC freshwater wetland mapping within 100 ft.", flag: sc.ny.dec_wetlands_within_100ft > 0 ? "watch" : "ok", src: "NYSDEC" });
   const e = sc.epa || ({} as any);
   const n = (x: any) => (x && !isErr(x) ? x.n : 0);
-  const names = (x: any) => (x && !isErr(x) && x.names?.length ? ` (${x.names.slice(0, 2).join("; ")})` : "");
+  const names = (x: any) => { const l = x && !isErr(x) ? list(x.names).filter((t: string) => !/DO NOT USE/i.test(t)).slice(0, 2) : []; return l.length ? ` (${l.join("; ")})` : ""; };
+  const count = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
   const npl = n(e.npl_1mi), bf = n(e.brownfield_half_mi), rc = n(e.rcra_adjacent), tri = n(e.tri_half_mi);
-  out.push({ k: "EPA-listed sites", v: npl || bf || rc || tri ? [npl && `${npl} Superfund within 1 mi${names(e.npl_1mi)}`, bf && `${bf} brownfield within ½ mi${names(e.brownfield_half_mi)}`, rc && `${rc} RCRA hazardous-waste handler within 650 ft${names(e.rcra_adjacent)}`, tri && `${tri} toxic-release facility within ½ mi`].filter(Boolean).join("; ") + ". Phase I to assess vapor and groundwater pathways." : "No Superfund within 1 mi, brownfield or toxic-release facility within ½ mi, or RCRA handler adjacent.", flag: npl ? "risk" : bf || rc ? "watch" : "ok", src: "EPA EMEF" });
+  out.push({ k: "EPA-listed sites", v: npl || bf || rc || tri ? [npl && `${count(npl, "Superfund site", "Superfund sites")} within 1 mi${names(e.npl_1mi)}`, bf && `${count(bf, "brownfield", "brownfields")} within ½ mi${names(e.brownfield_half_mi)}`, rc && `${count(rc, "RCRA hazardous-waste handler", "RCRA hazardous-waste handlers")} within 650 ft${names(e.rcra_adjacent)}`, tri && `${count(tri, "toxic-release facility", "toxic-release facilities")} within ½ mi`].filter(Boolean).join("; ") + ". Phase I to assess vapor and groundwater pathways." : "No Superfund within 1 mi, brownfield or toxic-release facility within ½ mi, or RCRA handler adjacent.", flag: npl ? "risk" : bf || rc ? "watch" : "ok", src: "EPA EMEF" });
   if (sc.nj) {
     const j = sc.nj;
-    out.push({ k: "NJ known contaminated sites", v: list(j.kcs_on_site).length ? `On or at the site area: ${list(j.kcs_on_site).join("; ")}. LSRP file review required.` : isErr(j.kcs_quarter_mi) ? "NJDEP service did not respond" : `${j.kcs_quarter_mi || 0} within ¼ mi; none at the site area.`, flag: list(j.kcs_on_site).length ? "risk" : j.kcs_quarter_mi > 0 ? "watch" : "ok", src: "NJDEP KCSL" });
+    out.push({ k: "NJ known contaminated sites", v: list(j.kcs_on_site).length ? `On or at the site area: ${list(j.kcs_on_site).map((t: string) => t.replace(" / ", ", NJDEP no. ")).join("; ")}. LSRP file review required.` : isErr(j.kcs_quarter_mi) ? "NJDEP service did not respond" : `${j.kcs_quarter_mi || 0} within ¼ mi; none at the site area.`, flag: list(j.kcs_on_site).length ? "risk" : j.kcs_quarter_mi > 0 ? "watch" : "ok", src: "NJDEP KCSL" });
     if (j.cafra === true) out.push({ k: "CAFRA", v: "Inside the CAFRA zone: Coastal Zone Management rules and a CAFRA permit apply.", flag: "watch", src: "NJDEP" });
-    if (list(j.historic).length) out.push({ k: "Historic resources", v: `Listed or eligible resources at the site area: ${list(j.historic).join("; ")}. SHPO consultation if any state or federal nexus.`, flag: "watch", src: "NJDEP HPO" });
+    if (list(j.historic).length) out.push({ k: "Historic resources", v: `Listed, eligible, or identified resources at the site area: ${list(j.historic).map(resource).join("; ")}. SHPO consultation if any state or federal nexus.`, flag: "watch", src: "NJDEP HPO" });
     if (j.overburdened_community === true) out.push({ k: "Environmental justice", v: "Inside an overburdened community under the NJ EJ Law; residential use is not a covered facility, but expect community-engagement scrutiny.", flag: "watch", src: "NJDEP" });
   }
-  if (s.state === "NJ" && /Highlands/i.test(JSON.stringify(s))) out.push({ k: "NJ Highlands", v: "Highlands Act applicability: preservation-area major development needs a Highlands Preservation Area Approval; planning area follows the conformed municipal plan.", flag: "watch" });
+  if (inHighlands(s)) out.push({ k: "NJ Highlands", v: "The town is in the Highlands Region: preservation-area major development needs a Highlands Preservation Area Approval; planning area follows the conformed municipal plan.", flag: "watch" });
   if (/Westchester|Putnam/.test(s.county) && s.state === "NY") out.push({ k: "NYC watershed", v: "Check whether the site drains to the Croton or Kensico basins; DEP Watershed Rules govern stormwater and sewage.", flag: "watch" });
   if (r.prior_use) out.push({ k: "Prior use", v: r.prior_use, flag: /industrial|gas|manufactur|landfill|dump/i.test(r.prior_use) ? "risk" : "ok" });
   return out;
@@ -187,7 +200,7 @@ export function dossier(s: any, a: any) {
   if (sc?.nj?.in_sewer_service_area === false) flags.push({ t: "Outside the sewer service area", pts: 8 });
   else if (!/\(V\)|Verified/.test(String(s.research?.sewer_water || ""))) flags.push({ t: "Utilities not verified", pts: 4 });
   if (s.state === "NY" && (path === "rezone" || u.units >= 250)) flags.push({ t: "SEQRA EIS likely", pts: 5 });
-  if (/litigation|appeal|lawsuit|referendum|rejected|denied|withdrawn/i.test(`${s.entitlement_status} ${s.approval_case} ${s.research?.senior_use_path}`)) flags.push({ t: "Denial, appeal or litigation in the record", pts: 7 });
+  if (/litigation|appeal|lawsuit|referendum|rejected|denied|withdrawn/i.test(`${s.entitlement_status} ${s.approval_case} ${s.research?.senior_use_path}`)) flags.push({ t: "Denial, appeal, or litigation in the record", pts: 7 });
   if (s.pin_basis && /Approximate/i.test(s.pin_basis)) flags.push({ t: "Pin approximate: screening is indicative", pts: 2 });
   const score = Math.min(100, flags.reduce((x, f) => x + f.pts, 0));
   const band = score < 35 ? "Low" : score < 55 ? "Moderate" : score < 70 ? "Elevated" : "High";
@@ -198,11 +211,11 @@ export function dossier(s: any, a: any) {
   if (s.state === "NY" && (path === "rezone" || u.units >= 250)) adders.push({ t: "SEQRA DEIS / FEIS", months: 7, cost: 400_000 });
   if (list(sc?.nwi_site).length || sc?.sfha_site) adders.push({ t: "Wetlands / flood-hazard permits", months: 4, cost: 150_000 });
   if (sc?.nj?.in_sewer_service_area === false || /septic|STP/i.test(String(s.research?.sewer_water))) adders.push({ t: "Sewer: WQMP amendment or on-site treatment design", months: 6, cost: 250_000 });
-  if (/litigation|appeal|lawsuit/i.test(`${s.entitlement_status} ${s.approval_case}`)) adders.push({ t: "Appeal period and defence", months: 4, cost: 200_000 });
+  if (/litigation|appeal|lawsuit/i.test(`${s.entitlement_status} ${s.approval_case}`)) adders.push({ t: "Appeal period and defense", months: 4, cost: 200_000 });
   for (const x of adders) { lo += Math.round(x.months * 0.5); hi += x.months; cost += x.cost; }
   const budget = [
     { k: "Land-use counsel and hearings", pct: 0.24 }, { k: "Civil engineering, survey, stormwater", pct: 0.22 }, { k: "Architecture through approvals", pct: 0.18 },
-    { k: "Traffic study", pct: 0.07 }, { k: "Environmental: Phase I/II, wetlands delineation", pct: 0.1 }, { k: "Market, fiscal-impact and need studies", pct: 0.06 },
+    { k: "Traffic study", pct: 0.07 }, { k: "Environmental: Phase I/II, wetlands delineation", pct: 0.1 }, { k: "Market, fiscal-impact, and need studies", pct: 0.06 },
     { k: "Application fees and escrows", pct: 0.08 }, { k: "Community outreach and visuals", pct: 0.05 },
   ].map((b) => ({ ...b, v: Math.round((cost * b.pct) / 5000) * 5000 }));
 

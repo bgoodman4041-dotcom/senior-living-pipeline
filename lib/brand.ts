@@ -9,6 +9,9 @@ export const GCG = {
   name: "Great Captain Group",
   short: "GCG",
   tagline: "Built to Stand. Built to Guide.",
+  /** Public contact line, the same one the company website prints. */
+  phone: "(929) 249-1797",
+  email: "inquiries@greatcaptaingroup.com",
   /** One-line wordmark: header, document heads. */
   line: "/brand/gcg-wordmark-oneline-navy.svg",
   lineWhite: "/brand/gcg-wordmark-oneline-white.svg",

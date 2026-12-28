@@ -1,6 +1,6 @@
 {
  "updated": "2026-11-03",
- "method": "research/market-demand.md section 5: qualified 75+ households x share needing AL/MC care / PMA share, less existing and pipeline competitive units. 7-mile primary market area.",
+ "method": "Qualified 75+ households × share needing AL/MC care ÷ PMA share, less existing and pipeline competitive units. 7-mile primary market area.",
  "assumptions": {
   "hhPerPerson75": 0.67,
   "needRate": 0.1,

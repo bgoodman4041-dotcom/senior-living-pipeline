@@ -1,4 +1,4 @@
-import { usdK, longDate } from "@/lib/format";
+import { usdK, money, longDate } from "@/lib/format";
 import { playbook, PLAYBOOK_DATE } from "@/lib/playbook";
 import ContactBook from "./ContactBook";
 
@@ -86,7 +86,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
               <tr key={g.name}><td><b>{g.name}</b><div className="xs muted"><span style={{ color: "#1f4e8c" }}>Go:</span> {g.test}</div><div className="xs muted"><span style={{ color: "#A3282C" }}>Stop:</span> {g.kill}</div></td><td className="num">M{Math.round(g.month)}</td><td className="num">{usdK(g.atRisk)}</td></tr>
             ))}</tbody>
           </table>
-          <div className="xs muted" style={{ marginTop: 8 }}>Cumulative share of the {usdK(p.d.budgetTotal)} pursuit budget spent by each gate. Land is not at risk until Gate 5.</div>
+          <div className="xs muted" style={{ marginTop: 8 }}>Cumulative share of the {money(p.d.budgetTotal)} pursuit budget spent by each gate. Land is not at risk until Gate 5.</div>
         </div>
         <div className="card card-pad">
           <h3>Contract Terms to Protect the Pursuit</h3>
@@ -98,7 +98,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
         <h3>Who to Talk To{p.curated ? "" : " (Roles to Staff)"}</h3>
         {!p.curated && <div className="small muted" style={{ marginBottom: 10 }}>Named contacts are researched for the shortlist. For this site, the roles below map to the town&apos;s offices; pull names from the municipal directory before outreach.</div>}
         <ContactBook contacts={p.contacts} site={site.name} />
-        {p.curated && <div className="xs muted" style={{ marginTop: 10 }}>From official municipal, county and state pages and the public record as of {longDate(PLAYBOOK_DATE)}. Boards reorganize each January; confirm before outreach.</div>}
+        {p.curated && <div className="xs muted" style={{ marginTop: 10 }}>From official municipal, county, and state pages and the public record as of {longDate(PLAYBOOK_DATE)}. Boards reorganize each January; confirm before outreach.</div>}
       </div>
 
       <div className="card card-pad">
@@ -106,8 +106,8 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
         <ol className="step-list">{p.methods.map((m) => <li key={m}>{m}</li>)}</ol>
         <div className="grid g3" style={{ marginTop: 14 }}>
           <div className="mm"><b>Pre-application</b><div className="small muted">Staff first, then a non-binding concept review. Ask staff what the board needs to say yes, and build the submission around that list.</div></div>
-          <div className="mm"><b>Community</b><div className="small muted">Abutters and HOAs before the hearing, an open house with renderings, and a single point of contact. Offer buffers, lighting and delivery-hour commitments early, not as concessions.</div></div>
-          <div className="mm"><b>Hearing team</b><div className="small muted">Land-use counsel, a licensed planner, a traffic engineer, a civil engineer, the architect and the operator. The operator speaks to care, staffing and EMS.</div></div>
+          <div className="mm"><b>Community</b><div className="small muted">Abutters and HOAs before the hearing, an open house with renderings, and a single point of contact. Offer buffers, lighting, and delivery-hour commitments early, not as concessions.</div></div>
+          <div className="mm"><b>Hearing team</b><div className="small muted">Land-use counsel, a licensed planner, a traffic engineer, a civil engineer, the architect, and the operator. The operator speaks to care, staffing, and EMS.</div></div>
         </div>
       </div>
     </div>

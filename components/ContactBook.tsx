@@ -22,8 +22,8 @@ export default function ContactBook({ contacts, site }: { contacts: Contact[]; s
   };
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "flex-start" }}>
-      <div className="chips" role="group" aria-label="Filter contacts" style={{ marginBottom: 12 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "flex-start", marginBottom: 14 }}>
+      <div className="chips" role="group" aria-label="Filter contacts">
         {["All", ...groups].map((x) => (
           <button key={x} className="chip" aria-pressed={g === x} onClick={() => setG(x)}>{x}{x !== "All" ? ` · ${contacts.filter((c) => c.group === x).length}` : ""}</button>
         ))}

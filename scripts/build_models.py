@@ -3,7 +3,7 @@ Build the downloadable Excel pro formas: one workbook per site plus a portfolio 
 
 Layout follows the 106 Court pro forma format: a One Page Summary with sources and
 uses, income, opex, NOIStruct, yield on cost, value, profit and IRRs; supporting tabs for the
-program, a monthly capital deployment schedule and a 10-year hold. Inputs are blue,
+program, a monthly capital deployment schedule, and a 10-year hold. Inputs are blue,
 everything else is a live formula. Logic mirrors lib/underwrite.ts and lib/capital.ts;
 scripts/check_models.py recalculates the workbooks in LibreOffice and reconciles them.
 
@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import textwrap
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -47,9 +48,12 @@ F_BOLD = Font(name=FONT, size=11, bold=True)
 F_HDR = Font(name=FONT, size=11, bold=True, color="FFFFFFFF")
 F_IN = Font(name=FONT, size=11, bold=True, color="FF0070C0")
 F_TITLE = Font(name=FONT, size=16, bold=True, color="FF292929")
-F_NOTE = Font(name=FONT, size=10, italic=True, color="FF555F61")
+F_NOTE = Font(name=FONT, size=10, color="FF555F61")
 MED = Side(style="medium"); THIN = Side(style="thin")
 USD = '"$"\\ #,##0'; USD2 = '"$"#,##0.00'; PCT = "0.00%"; PCT1 = "0.0%"; NUM = "#,##0"; X = '0.00"x"'; SF = '#,##0\\ "sf"'
+MUSD = '"$"#,##0.0,,"M";[Red]-"$"#,##0.0,,"M"'
+# column headings that sit over words stay left with them; headings over numbers go right
+TEXT_HEADS = {"Phase", "Where", "Calculation", "Value", "Basis", "Current value", "Meaning", "State", "Structure"}
 
 
 def num(v, d=None):
@@ -98,7 +102,7 @@ class Sheet:
         ws.print_options.horizontalCentered = True
         ws.page_margins.left = ws.page_margins.right = 0.4
 
-    def put(self, ref, value, fmt=None, font=None, fill=None, bold=False, align=None, wrap=False):
+    def put(self, ref, value, fmt=None, font=None, fill=None, bold=False, align=None, wrap=False, indent=0):
         c = self.ws[ref]
         c.value = value.upper() if font is F_TITLE and isinstance(value, str) else value
         c.font = font or (F_BOLD if bold else F_BASE)
@@ -107,7 +111,7 @@ class Sheet:
         if fill:
             c.fill = fill
         if align or wrap:
-            c.alignment = Alignment(horizontal=align, vertical="top" if wrap else None, wrap_text=wrap)
+            c.alignment = Alignment(horizontal=align, vertical="top" if wrap else None, wrap_text=wrap, indent=indent)
         return c
 
     def inp(self, ref, value, fmt=None, name=None):
@@ -133,11 +137,19 @@ class Sheet:
                 c.fill = HDR_FILL; c.font = F_HDR
         r1.value = text.upper() if isinstance(text, str) else text
 
-    def sub(self, ref_from, ref_to, labels):
+    def sub(self, ref_from, ref_to, labels, wrap=False):
         cells = [c for row in self.ws[f"{ref_from}:{ref_to}"] for c in row]
         for c, t in zip(cells, labels):
             c.value = t; c.font = F_BOLD; c.fill = SUB_FILL
-            c.alignment = Alignment(horizontal="right" if t and labels.index(t) > 0 else None)
+            c.alignment = Alignment(horizontal=None if t in TEXT_HEADS or c is cells[0] else "right", wrap_text=wrap)
+        if wrap:
+            self.ws.row_dimensions[cells[0].row].height = 30
+
+    def tall(self, row, text, width, least=30):
+        """Make a row tall enough for all of a wrapped Arial 11 note this many characters wide, and start every cell in it on the note's first line."""
+        self.ws.row_dimensions[row].height = max(least, 13 * len(textwrap.wrap(text, int(width * 0.97))) + 2)
+        for c in self.ws[row]:
+            c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="top", wrap_text=c.alignment.wrap_text, indent=c.alignment.indent)
 
     def box(self, ref):
         c = self.ws[ref]; c.fill = KEY_FILL; c.border = Border(top=MED, bottom=MED, left=MED, right=MED)
@@ -167,7 +179,7 @@ def build_site(s):
     ws = wb.active; ws.title = "One Page Summary"
     S = Sheet(wb, ws)
     ws.sheet_view.showGridLines = False
-    S.widths({"A": 3, "B": 30, "C": 12, "D": 18, "E": 3, "F": 30, "G": 16, "H": 14, "I": 14, "J": 18, "K": 3, "L": 3, "M": 30, "N": 16, "O": 14, "P": 3, "Q": 26, "R": 16})
+    S.widths({"A": 3, "B": 30, "C": 12, "D": 18, "E": 3, "F": 36, "G": 16, "H": 14, "I": 14, "J": 18, "K": 3, "L": 3, "M": 46, "N": 16, "O": 14, "P": 3, "Q": 26, "R": 16})
 
     S.put("B2", s["name"], font=F_TITLE)
     S.put("B3", f"Great Captain Group Senior Living · {s['municipality']}, {s['county']} County, {s['state']} · {u['prototype_name']} · Site {s['id']}", font=F_BOLD)
@@ -181,12 +193,11 @@ def build_site(s):
         ("Site acres", s["acres"] and num(s["acres"]), NUM + ".0", "SiteAcres", True),
         ("Site work basis (acres)", round(site_acres_basis, 3), "0.0", "SiteWorkAcres", True),
         ("Units", "='Program & Massing'!C11", NUM, "Units", False),
-        ("Total GSF", "='Program & Massing'!G11", SF, "TotalGSF", False),
+        ("Total GSF", "='Program & Massing'!H11", SF, "TotalGSF", False),
         ("GSF / unit", "=TotalGSF/Units", NUM, None, False),
         ("FAR (GSF / site area)", "=TotalGSF/(SiteAcres*43560)", "0.00", None, False),
         ("Drive to Midtown (min)", num(s["drive_min_midtown"]), NUM, None, True),
         ("Verdict", s["verdict"], None, None, False),
-        ("Prototype", u["prototype_name"], None, None, False),
     ]
     for i, (lab, val, fmt, nm, is_in) in enumerate(rows):
         r = 6 + i
@@ -253,8 +264,8 @@ def build_site(s):
     # Project income and NOIStruct
     S.header("B40", "D40", "Project Income (stabilized, today's rents)")
     inc = [
-        ("Gross revenue (rent + care + ancillary)", "='Program & Massing'!K11", "Revenue"),
-        ("Operating expenses (pre-tax)", "=-'Program & Massing'!M11", "OpexNeg"),
+        ("Gross revenue (rent + care + ancillary)", "='Program & Massing'!L11", "Revenue"),
+        ("Operating expenses (pre-tax)", "=-'Program & Massing'!N11", "OpexNeg"),
         ("Replacement reserves", "=-Units*ReservePerUnit", None),
         ("Real estate tax (fully taxed)", "=-Units*TaxPerUnit", "TaxFullNeg"),
         ("NOI, fully taxed", "=SUM(D41:D44)", "NOI_Full"),
@@ -286,7 +297,7 @@ def build_site(s):
     val = [("Yield on cost (as structured)", "=YOC", PCT), ("Yield on cost, fully taxed", "=NOI_Full/TotalCost", PCT),
            ("Exit cap rate", None, PCT), ("Stabilized value, today's NOI", "=NOIStruct/ExitCap", USD),
            ("Profit (today's NOI)", "=D55-TotalCost", USD), ("Profit on cost", "=D56/TotalCost", PCT1),
-           ("Breakeven rent ratio at hurdle", "=(Hurdle*TotalCost-TaxFullNeg*TaxFactor+'Program & Massing'!$N$11)/(Revenue+OpexNeg)", "0.000")]
+           ("Breakeven rent ratio at hurdle", "=(Hurdle*TotalCost-TaxFullNeg*TaxFactor+'Program & Massing'!$O$11)/(Revenue+OpexNeg)", "0.000")]
     for i, (lab, f, fmt) in enumerate(val):
         r = 52 + i
         S.put(f"B{r}", lab)
@@ -381,11 +392,11 @@ def build_site(s):
 
 def build_program(wb, s, u, lines):
     ws = wb.create_sheet("Program & Massing"); S = Sheet(wb, ws); ws.sheet_view.showGridLines = False
-    S.widths({"A": 3, "B": 26, "C": 10, "D": 14, "E": 12, "F": 12, "G": 14, "H": 14, "I": 12, "J": 12, "K": 16, "L": 12, "M": 16, "N": 14})
+    S.widths({"A": 3, "B": 26, "C": 10, "D": 14, "E": 13, "F": 12, "G": 14, "H": 14, "I": 12, "J": 12, "K": 12, "L": 16, "M": 14, "N": 16, "O": 14})
     S.put("B2", "Program & Massing", font=F_TITLE)
-    S.put("B3", "Unit mix, rates and GSF by care level. Monthly rate = base rate x submarket rent index (AL blends the state Medicaid set-aside where one applies).", font=F_NOTE)
-    S.header("B5", "N5", "Unit Mix & Revenue")
-    S.sub("B6", "N6", ["Care level", "Units", "Monthly rate", "Occupancy", "Ancillary", "GSF / unit", "TotalGSF", "Stories", "Footprint", "Wing (ft)", "Revenue", "NOI margin", "Opex (pre-tax)", "Reserves"])
+    S.put("B3", "Unit mix, rates, and GSF by care level. Monthly rate = base rate x submarket rent index (AL blends the state Medicaid set-aside where one applies).", font=F_NOTE)
+    S.header("B5", "O5", "Unit Mix & Revenue")
+    S.sub("B6", "O6", ["Care level", "Units", "Monthly rate", "Occupancy", "Ancillary", "GSF / unit", "Total GSF", "Stories", "Footprint", "Wing (ft)", "Revenue", "NOI margin", "Opex (pre-tax)", "Reserves"])
     stories = {"IL": 4, "AL": 3, "MC": 2, "SNF": 2}
     for i, care in enumerate(["IL", "AL", "MC", "SNF"]):
         r = 7 + i
@@ -399,17 +410,16 @@ def build_program(wb, s, u, lines):
         S.inp(f"G{r}", c["gsf_per_unit"], NUM); S.calc(f"H{r}", f"=C{r}*G{r}", NUM); S.inp(f"I{r}", stories[care], NUM)
         S.calc(f"J{r}", f"=IF(I{r}>0,H{r}/I{r},0)", NUM); S.calc(f"K{r}", f"=J{r}/65", NUM)
         S.calc(f"L{r}", f"=C{r}*D{r}*12*E{r}*(1+F{r})", USD); S.inp(f"M{r}", c["noi_margin_pre_tax"], PCT1)
-        S.calc(f"N{r}", f"=L{r}*(1-M{r})", USD)
-    # totals (row 11). Column letters shift: C units, G gsf total in H... keep summary refs C11/G11/K11/M11/N11
+        S.calc(f"N{r}", f"=L{r}*(1-M{r})", USD); S.calc(f"O{r}", f"=C{r}*ReservePerUnit", USD)
+    # totals, each under its own heading; the One Page Summary reads C11, H11, L11, N11, and O11
     S.put("B11", "Total")
-    S.calc("C11", "=SUM(C7:C10)", NUM); S.calc("G11", "=SUM(H7:H10)", NUM); S.calc("K11", "=SUM(L7:L10)", USD)
-    S.calc("M11", "=SUM(N7:N10)", USD); S.calc("N11", "=C11*ReservePerUnit", USD)
-    S.calc("J11", "=SUM(J7:J10)", NUM)
-    S.total_line("B11", "N11")
-    S.put("B12", "Row 11: C = units, G = total GSF, K = revenue, M = pre-tax opex, N = reserves (linked to the One Page Summary).", font=F_NOTE)
+    for col, fmt in (("C", NUM), ("H", NUM), ("J", NUM), ("L", USD), ("N", USD), ("O", USD)):
+        S.calc(f"{col}11", f"=SUM({col}7:{col}10)", fmt)
+    S.calc("M11", "=IF(L11>0,1-N11/L11,0)", PCT1)
+    S.total_line("B11", "O11")
     S.header("B14", "D14", "Site Fit")
     fit = [("Site area (SF)", "=SiteAcres*43560", NUM), ("Building footprint (SF)", "=J11", NUM), ("Lot coverage", "=J11/D15", PCT1),
-           ("FAR", "=G11/D15", "0.00"), ("Parking spaces (0.5 / unit + staff)", "=ROUND(C11*0.5+20,0)", NUM), ("Surface parking (SF, 320 / space)", "=D19*320", NUM),
+           ("FAR", "=H11/D15", "0.00"), ("Parking spaces (0.5 / unit + staff)", "=ROUND(C11*0.5+20,0)", NUM), ("Surface parking (SF, 320 / space)", "=D19*320", NUM),
            ("Open space", "=MAX(0,1-(D16+D20)/D15)", PCT1)]
     for i, (lab, f, fmt) in enumerate(fit):
         S.put(f"B{15 + i}", lab); S.calc(f"D{15 + i}", f, fmt)
@@ -418,9 +428,9 @@ def build_program(wb, s, u, lines):
 
 def build_capital(wb, s):
     ws = wb.create_sheet("Capital Deployment"); S = Sheet(wb, ws); ws.sheet_view.showGridLines = False
-    S.widths({"A": 3, "B": 34, "C": 16, "D": 16, "E": 16, "F": 14, "G": 14, "H": 16, "I": 14, "J": 16, "K": 16, "L": 16, "M": 16, "N": 16, "O": 16, "P": 16, "Q": 16})
+    S.widths({"A": 3, "B": 34, "C": 17, "D": 16, "E": 16, "F": 24, "G": 20, "H": 16, "I": 16, "J": 16, "K": 16, "L": 16, "M": 16, "N": 16, "O": 16, "P": 16, "Q": 16})
     S.put("B2", "Capital Deployment", font=F_TITLE)
-    S.put("B3", "How each dollar is raised, released and returned. Equity funds first; the senior loan funds after equity is fully in. Capital is released only at the gates below.", font=F_NOTE)
+    S.put("B3", "How each dollar is raised, released, and returned. Equity funds first; the senior loan funds after equity is fully in. Capital is released only at the gates below.", font=F_NOTE)
 
     S.header("B5", "E5", "Sources & Uses Summary")
     su = [("Total capitalization", "=TotalCost"), ("Senior construction loan", "=LoanCommit"), ("Equity commitment", "=EquityCommit"),
@@ -443,8 +453,9 @@ def build_capital(wb, s):
         fmt = PCT if "Yield" in lab else (X if "multiple" in lab else ('"$"0.000' if "NOI per" in lab else (USD if "Loan" in lab else PCT1)))
         S.calc(f"J{r}", f, fmt, nm, bold=nm in ("IRR_U", "IRR_L"))
 
-    S.header("B16", "F16", "Capital Release Gates")
-    S.sub("B17", "F17", ["Gate", "Months", "Released", "% of total", "Release test"])
+    S.header("B16", "G16", "Capital Release Gates")
+    S.sub("B17", "G17", ["Gate", "Months", "Released", "% of total", None, None])
+    S.put("F17", "Release test", bold=True, fill=SUB_FILL, align="left", indent=1)
     gates = [("1. Site control", "0", "=SUMIFS(J33:J129,B33:B129,0)", "LOI inside max land; title, Phase I, survey ordered"),
              ("2. Entitlement & design", '="1-"&(PredevMonths-1)', "=SUMIFS(J33:J129,B33:B129,\">0\",B33:B129,\"<\"&PredevMonths)", "Approvals in hand; CN/ERCN filed; GMP within 3% of budget"),
              ("3. Financial close", "=PredevMonths", "=SUMIFS(J33:J129,B33:B129,PredevMonths)", "Loan committed at or under LTC; operator agreement; equity fully subscribed"),
@@ -452,10 +463,12 @@ def build_capital(wb, s):
              ("5. Lease-up", '=(PredevMonths+BuildMonths)&"-"&MonthsN', "=SUMIFS(J33:J129,B33:B129,\">=\"&(PredevMonths+BuildMonths))", "Deficit reserve released only against monthly variance reports")]
     for i, (g, m, f, t) in enumerate(gates):
         r = 18 + i
-        S.put(f"B{r}", g); S.calc(f"C{r}", m); S.calc(f"D{r}", f, USD); S.calc(f"E{r}", f"=D{r}/TotalCost", PCT1); S.put(f"F{r}", t)
-    S.put("B23", "Total"); S.calc("D23", "=SUM(D18:D22)", USD); S.calc("E23", "=D23/TotalCost", PCT1); S.total_line("B23", "F23")
+        S.put(f"B{r}", g); S.put(f"C{r}", m, align="right"); S.calc(f"D{r}", f, USD); S.calc(f"E{r}", f"=D{r}/TotalCost", PCT1); S.put(f"F{r}", t, align="left", wrap=True, indent=1)
+    S.put("B23", "Total"); S.calc("D23", "=SUM(D18:D22)", USD); S.calc("E23", "=D23/TotalCost", PCT1); S.total_line("B23", "G23")
+    for r in range(17, 24):
+        ws.merge_cells(f"F{r}:G{r}")
 
-    S.header("H16", "Q16", "Cost Controls & Investor Governance")
+    S.header("I16", "Q16", "Cost Controls & Investor Governance")
     ctrl = ["GMP contract with the general contractor; hard-cost contingency of " + f"{A['contingency_pct']:.0%}" + " held by owner, not GC.",
             "Interest reserve and lease-up deficit reserve sized in the budget, so no capital calls for carry or ramp-up.",
             "Lender's construction monitor certifies every draw; 10% retainage until substantial completion.",
@@ -464,17 +477,19 @@ def build_capital(wb, s):
             "Quarterly investor report: budget vs actual, draw log, schedule, lease-up (occupancy, rate, labor %).",
             "Annual audited financials; operator held to an annual budget with incentive fees tied to NOI."]
     for i, t in enumerate(ctrl):
-        S.put(f"H{17 + i}", f"{i + 1}. {t}")
+        S.put(f"I{17 + i}", f"{i + 1}. {t}")
+    for i, gate in enumerate(gates):
+        S.tall(18 + i, gate[3], 43)
 
     # monthly schedule
     S.header("B31", "P31", "Monthly Draw Schedule (equity first, then senior loan)")
-    S.sub("B32", "P32", ["Month", "Phase", "Land", "Soft", "Hard + site + contingency", "FF&E", "Lease-up reserve", "Interest wt", "Total incl. interest", "Equity", "Loan", "Cum. equity", "Cum. loan", "Unlevered CF", "Levered CF"])
+    S.sub("B32", "P32", ["Month", "Phase", "Land", "Soft", "Hard + site + contingency", "FF&E", "Lease-up reserve", "Interest wt", "Total incl. interest", "Equity", "Loan", "Cum. equity", "Cum. loan", "Unlevered CF", "Levered CF"], wrap=True)
     # columns: B month, C phase, D land, E soft, F hard, G ffe, H leaseup, I int wt, J interest?? -> keep mapping below
     first, last = 33, 33 + MAXM
     for k in range(MAXM + 1):
         r = first + k
         m = f"B{r}"
-        ws[m] = k; ws[m].font = F_BASE
+        S.put(m, k, align="left")
         S.calc(f"C{r}", f'=IF({m}<PredevMonths,"Predevelopment",IF({m}<PredevMonths+BuildMonths,"Construction",IF({m}<=MonthsN,"Lease-up","")))')
         S.calc(f"D{r}", f"=IF({m}=0,Land*DepositPct,0)+IF({m}=PredevMonths,Land*(1-DepositPct),0)", USD)
         S.calc(f"E{r}", f"=IF({m}<PredevMonths,Soft*PredevSoftPct/PredevMonths,0)+IF(AND({m}>=PredevMonths,{m}<PredevMonths+BuildMonths),Soft*(1-PredevSoftPct)/BuildMonths,0)", USD)
@@ -499,7 +514,7 @@ def build_capital(wb, s):
     S.total_line(f"B{last + 1}", f"P{last + 1}")
     S.put(f"B{last + 2}", "Check: total draws = total capitalization"); S.calc(f"J{last + 2}", f"=ROUND(J{last + 1}-TotalCost,0)", NUM)
     S.put(f"B{last + 3}", "Interest weight (I) is the cumulative spend after close, a proxy for the loan balance that carries the interest reserve.", font=F_NOTE)
-    ws.freeze_panes = "D33"
+    ws.freeze_panes = "D1"  # months and phases stay in view; freezing the 32 rows above would fill a laptop screen and hide the schedule
 
 
 def build_hold(wb):
@@ -514,9 +529,9 @@ def build_hold(wb):
     S.put("B10", "Year", bold=True)
     for y in range(1, 11):
         S.put(f"{get_column_letter(2 + y)}10", y, bold=True)
-    rows = ["Revenue", "Operating expenses", "Replacement reserves", "Real estate tax (as structured)", "NOIStruct", "Perm debt service", "Free cash flow", "Cash yield on remaining equity", "Cumulative distributions"]
+    rows = ["Revenue", "Operating expenses", "Replacement reserves", "Real estate tax (as structured)", "NOI as structured", "Perm debt service", "Free cash flow", "Cash yield on remaining equity", "Cumulative distributions"]
     for i, lab in enumerate(rows):
-        S.put(f"B{11 + i}", lab, bold=lab in ("NOIStruct", "Free cash flow"))
+        S.put(f"B{11 + i}", lab, bold=lab in ("NOI as structured", "Free cash flow"))
     g = "(1+Trend)^(MonthsN/12)"
     for y in range(1, 11):
         c = get_column_letter(2 + y)
@@ -544,7 +559,7 @@ def build_structuring(wb, s):
     if not r:
         return
     ws = wb.create_sheet("Downside Structuring"); S = Sheet(wb, ws); ws.sheet_view.showGridLines = False
-    S.widths({"A": 3, "B": 34, "C": 12, "D": 13, "E": 14, "F": 13, "G": 14, "H": 15, "I": 14, "J": 12, "K": 70})
+    S.widths({"A": 3, "B": 36, "C": 12, "D": 15, "E": 14, "F": 13, "G": 16, "H": 15, "I": 14, "J": 14, "K": 78})
     S.put("B2", "Downside Structuring", font=F_TITLE)
     x = STRUCTS["_assumptions"]; sh = x["shocks"]
     S.put("B3", f"Combined downside: rents {sh['rent']:+.0%}, hard costs {sh['hard']:+.0%}, exit cap +{sh['exitBps']} bps, lease-up +{sh['leaseupMonths']} months. "
@@ -553,17 +568,18 @@ def build_structuring(wb, s):
     ws.merge_cells("B4:K4"); ws.row_dimensions[4].height = 46
     hdr = ["Structure", "Base YOC", "Base lev. IRR", "Base profit", "Down. YOC", "Down. lev. IRR", "Down. profit", "Equity", "Breakeven?", "Notes"]
     for i, h in enumerate(hdr):
-        c = S.put(f"{chr(66 + i)}6", h, font=F_HDR, fill=HDR_FILL)
+        S.put(f"{chr(66 + i)}6", h, font=F_HDR, fill=HDR_FILL, align="right" if 0 < i < 8 else "center" if i == 8 else None)
     for k, o in enumerate(r["opts"]):
         row = 7 + k; b, d = o["base"], o["down"]
         rec = o["key"] == r["rec"]
         S.put(f"B{row}", o["label"], bold=rec, fill=SUB_FILL if rec else None)
-        for col, v, f in (("C", b["yoc"], "0.00%"), ("D", b["irrL"], "0.0%"), ("E", b["profit"], "$#,##0,,.0\"M\""), ("F", d["yoc"], "0.00%"), ("G", d["irrL"], "0.0%"), ("H", d["profit"], "$#,##0,,.0\"M\";[Red]-$#,##0,,.0\"M\""), ("I", b["equity"], "$#,##0,,.0\"M\"")):
+        for col, v, f in (("C", b["yoc"], "0.00%"), ("D", b["irrL"], "0.0%"), ("E", b["profit"], MUSD), ("F", d["yoc"], "0.00%"), ("G", d["irrL"], "0.0%"), ("H", d["profit"], MUSD), ("I", b["equity"], MUSD)):
             S.put(f"{col}{row}", v if v == v else None, f, bold=rec, fill=SUB_FILL if rec else None)
-        S.put(f"J{row}", "Yes" if o["ok"] else "No", bold=rec, fill=SUB_FILL if rec else None)
-        S.put(f"K{row}", " ".join(t for t in (o["what"], o.get("note") or "") if t), wrap=True)
-        ws.row_dimensions[row].height = 30
-    S.put(f"B{8 + len(r['opts'])}", "Values are computed by the website model (lib/structuring.ts) from the same inputs as this workbook. Change inputs on the Assumptions tabs to re-run the base case; this tab is a static record of the structuring analysis.", font=F_NOTE)
+        S.put(f"J{row}", "Yes" if o["ok"] else "No", bold=rec, fill=SUB_FILL if rec else None, align="center")
+        note = f"{o['what'].rstrip('.')}. {o['note']}" if o.get("note") else o["what"]
+        S.put(f"K{row}", note, wrap=True)
+        S.tall(row, note, 78)
+    S.put(f"B{8 + len(r['opts'])}", "Values come from the website's model and the same inputs as this workbook. Change the blue cells on the One Page Summary to re-run the base case; this tab is a fixed record of the structuring analysis.", font=F_NOTE)
 
 
 def build_notes(wb, s, mk):
@@ -575,15 +591,16 @@ def build_notes(wb, s, mk):
         f"Entitlement: {s.get('entitlement_status', '')}",
         f"Deal route: {s.get('deal_route', '')}. Land: {s.get('land_note', '')}",
         f"Next step: {s.get('next_step', '')}",
-        "Rates, occupancy and margins: model/assumptions.json, calibrated to operator listings and NIC MAP-style benchmarks; indices marked [I] on the website are estimates to replace with NIC MAP and assessor data before LOI.",
+        "Rates, occupancy, and margins are calibrated to operator listings and NIC MAP-style benchmarks; indices marked [I] on the website are estimates to replace with NIC MAP and assessor data before LOI.",
         f"Market basis: {mk.get('basis', '')}",
-        "Hard costs scale a Westchester $/GSF by the county cost index and any site factor. Soft costs, interest and contingency are percentages of hard and site work.",
+        "Hard costs scale a Westchester $/GSF by the county cost index and any site factor. Soft costs, interest, and contingency are percentages of hard and site work.",
         "Capital deployment: equity funds first; the senior loan funds once equity is fully in. Sale at stabilization uses trended NOI at the exit cap less sale costs.",
-        "Screening model, not an appraisal or offer. Confirm parcel, zoning and tax treatment with counsel and the assessor.",
+        "Screening model, not an appraisal or offer. Confirm parcel, zoning, and tax treatment with counsel and the assessor.",
     ]
     for i, t in enumerate(notes):
         S.put(f"B{4 + i}", t, wrap=True)
-        ws.row_dimensions[4 + i].height = 32
+        S.tall(4 + i, t, 120, 32)
+
 
 NAME_DESC = {
     "Units": "Total units", "TotalGSF": "Gross square feet", "SiteAcres": "Site acres", "Revenue": "Stabilized revenue (today's rates)",
@@ -603,7 +620,7 @@ def build_readme(wb, s, struct):
     """First tab: what the model answers, how to use it, how the numbers flow, and a glossary of named cells."""
     ws = wb.create_sheet("Read Me", 0); S = Sheet(wb, ws); ws.sheet_view.showGridLines = False
     wb.active = 0
-    S.widths({"A": 3, "B": 30, "C": 22, "D": 70})
+    S.widths({"A": 3, "B": 34, "C": 24, "D": 85})
     S.put("B2", f"{s['name']} · Pro Forma Model", font=F_TITLE)
     S.put("B3", f"Great Captain Group · Senior living site selection · {s['municipality']}, {s['county']} County, {s['state']} · Site {s['id']}", font=F_NOTE)
     S.header("B5", "D5", "What this model answers")
@@ -614,7 +631,7 @@ def build_readme(wb, s, struct):
         "What do investors earn: unlevered and levered IRR, equity multiple, and the hold case after a permanent take-out? (Capital Deployment, 10 Year Cash Flow)",
     ]
     for i, q in enumerate(qs):
-        S.put(f"B{6 + i}", f"{i + 1}.", bold=True); S.put(f"C{6 + i}", q); ws.merge_cells(f"C{6 + i}:D{6 + i}")
+        S.put(f"B{6 + i}", f"{i + 1}.", bold=True); S.put(f"C{6 + i}", q, wrap=True); ws.merge_cells(f"C{6 + i}:D{6 + i}"); S.tall(6 + i, q, 109, 15)
     r = 11
     S.header(f"B{r}", f"D{r}", "Key results (live: they update when you change an input)"); r += 1
     res = [("Yield on cost (as structured)", "=YOC", PCT), ("Hurdle", "=Hurdle", PCT), ("Total development cost", "=TotalCost", USD),
@@ -628,9 +645,10 @@ def build_readme(wb, s, struct):
     S.header(f"B{r}", f"D{r}", "How to use it"); r += 1
     how = [("Blue cells", "Inputs. Change any of them and every tab recalculates."), ("Black cells", "Formulas. Do not overwrite; trace them with Formulas > Trace Precedents."),
            ("Yellow box", "The key output on each tab."), ("Named cells", "Most formulas use names (e.g. TotalCost, NOIStruct) instead of cell addresses, so they read like sentences. Formulas > Name Manager lists them; the glossary below explains each."),
-           ("Tax structure", f"Modeled as: {struct}. Change it on the One Page Summary (Fully taxed, PILOT, Nonprofit exempt) to see the swing.")]
+           ("Tax structure", ("Modeled as: Fully taxed rental, for reference. This campus is judged on its entrance fees; see the investment committee memo." if struct == "Entrance fee" else f"Modeled as: {struct}.")
+            + " Change the tax structure on the One Page Summary (Fully taxed, PILOT, Nonprofit exempt) to see the swing.")]
     for k, v in how:
-        S.put(f"B{r}", k, bold=True); S.put(f"C{r}", v, wrap=True); ws.merge_cells(f"C{r}:D{r}"); ws.row_dimensions[r].height = 30; r += 1
+        S.put(f"B{r}", k, bold=True); S.put(f"C{r}", v, wrap=True); ws.merge_cells(f"C{r}:D{r}"); S.tall(r, v, 109); r += 1
     r += 1
     S.header(f"B{r}", f"D{r}", "How the numbers flow"); r += 1
     flow = [
@@ -642,11 +660,11 @@ def build_readme(wb, s, struct):
         ("6. Yield and max land", "One Page Summary", "YOC = NOI / total cost. Max land = NOI / hurdle - cost excluding land. Cushion = max land - land basis."),
         ("7. Capital deployment", "Capital Deployment", "Monthly draws: land deposit at site control, soft costs through predevelopment, hard costs on an S-curve. Equity funds first, then the 60% LTC loan."),
         ("8. Returns", "Capital Deployment", "Sale at stabilization: NOI trended at 3% a year / exit cap, less 2% sale cost. IRRs from the monthly cash flows."),
-        ("9. Hold case", "10 Year Cash Flow", "Permanent loan sized at 10% debt yield (max 75% LTV); ten years of cash flow after debt service."),
+        ("9. Hold case", "10 Year Cash Flow", f"Permanent loan sized to a {CAP['perm_min_dscr']:.2f}x debt service coverage ratio (maximum {CAP['perm_ltv']:.0%} LTV); ten years of cash flow after debt service."),
     ] + ([("10. Downside structuring", "Downside Structuring", "Combined downside with and without each structural fix (GMP, PILOT, ground lease, master lease, nonprofit fee development); the recommended structure is the cheapest one that holds breakeven.")] if s["id"] in STRUCTS else [])
     S.sub(f"B{r}", f"D{r}", ["Step", "Where", "Calculation"]); r += 1
     for a_, b_, c_ in flow:
-        S.put(f"B{r}", a_, bold=True); S.put(f"C{r}", b_); S.put(f"D{r}", c_, wrap=True); ws.row_dimensions[r].height = 30; r += 1
+        S.put(f"B{r}", a_, bold=True); S.put(f"C{r}", b_); S.put(f"D{r}", c_, wrap=True); S.tall(r, c_, 85); r += 1
     r += 1
     S.header(f"B{r}", f"D{r}", "Key assumptions"); r += 1
     cl = A["care_levels"]
@@ -658,19 +676,19 @@ def build_readme(wb, s, struct):
            ("Soft costs / contingency", f"{A['soft_cost_pct']:.0%} / {A['contingency_pct']:.0%}", "Of hard and site work"),
            ("Construction loan", f"{A['debt']['ltc']:.0%} LTC at {A['debt']['rate']:.2%}", "Funds after equity is fully in"),
            ("Growth to stabilization", f"{CAP['trend']:.0%} a year", "Rents and expenses"),
-           ("Schedule", f"{CAP['predev']} mo predevelopment, then construction, then lease-up at industry-norm move-ins (AL/MC 2-4 a month, IL 3-6; NIC MAP)", "See Capital Deployment")]
+           ("Schedule", f"{CAP['predev']} mo predevelopment", "Then construction, then lease-up at industry-norm move-ins (AL/MC 2-4 a month, IL 3-6; NIC MAP). See Capital Deployment")]
     S.sub(f"B{r}", f"D{r}", ["Assumption", "Value", "Basis"]); r += 1
     for a_, b_, c_ in ass:
-        S.put(f"B{r}", a_); S.put(f"C{r}", b_, bold=True); S.put(f"D{r}", c_, wrap=True); r += 1
+        S.put(f"B{r}", a_); S.put(f"C{r}", b_, bold=True); S.put(f"D{r}", c_, wrap=True); S.tall(r, c_, 85, 15); r += 1
     r += 1
     S.header(f"B{r}", f"D{r}", "Glossary of named cells"); r += 1
     S.sub(f"B{r}", f"D{r}", ["Name", "Current value", "Meaning"]); r += 1
     for nm, desc in NAME_DESC.items():
         if nm not in wb.defined_names:
             continue
-        S.put(f"B{r}", nm, bold=True); S.calc(f"C{r}", f"={nm}", PCT if nm in ("YOC", "Hurdle", "LoanLTC", "LPShare", "ExitCap", "Trend", "IRR_U", "IRR_L", "TaxFactor") else (NUM if nm in ("Units", "TotalGSF", "MonthsN") else ("0.00" if nm in ("SiteAcres", "CostIndex") else USD))); S.put(f"D{r}", desc); r += 1
+        S.put(f"B{r}", nm, bold=True); S.put(f"C{r}", f"={nm}", PCT if nm in ("YOC", "Hurdle", "LoanLTC", "LPShare", "ExitCap", "Trend", "IRR_U", "IRR_L", "TaxFactor") else (NUM if nm in ("Units", "TotalGSF", "MonthsN") else ("0.00" if nm in ("SiteAcres", "CostIndex") else USD)), align="left"); S.put(f"D{r}", desc); r += 1
     r += 1
-    S.put(f"B{r}", "Screening model, not an appraisal or an offer. Confirm parcel, zoning, tax treatment and operator terms before LOI.", font=F_NOTE)
+    S.put(f"B{r}", "Screening model, not an appraisal or an offer. Confirm parcel, zoning, tax treatment, and operator terms before LOI.", font=F_NOTE)
 
 
 # ---------------- portfolio workbook ----------------
@@ -703,11 +721,11 @@ def build_portfolio():
     short = [s for s in D["sites"] if s["verdict"] in ("Pursue", "Pursue-structured")]
     short.sort(key=lambda s: s["rank"])
     wb = Workbook(); ws = wb.active; ws.title = "Portfolio Summary"; S = Sheet(wb, ws); ws.sheet_view.showGridLines = False
-    S.widths({"A": 3, "B": 40, "C": 12, "D": 14, "E": 10, "F": 16, "G": 16, "H": 12, "I": 16, "J": 16, "K": 16, "L": 16, "M": 12, "N": 12})
+    S.widths({"A": 3, "B": 59, "C": 16, "D": 14, "E": 10, "F": 16, "G": 16, "H": 12, "I": 16, "J": 16, "K": 16, "L": 17, "M": 14, "N": 13})
     S.put("B2", "Great Captain Group Senior Living: Shortlist Portfolio", font=F_TITLE)
     S.put("B3", "One row per shortlisted site; totals and weighted metrics are live formulas. Per-site detail lives in each site workbook (download from its dossier page).", font=F_NOTE)
     S.header("B5", "N5", "Portfolio Sources & Uses and Returns")
-    S.sub("B6", "N6", ["Site", "State", "Structure", "Units", "Total cost", "NOI (as structured)", "YOC", "Senior loan", "Equity", "Land", "At risk pre-entitlement", "Site control (qtr)", "Stabilized (qtr)"])
+    S.sub("B6", "N6", ["Site", "State", "Structure", "Units", "Total cost", "NOI (as structured)", "YOC", "Senior loan", "Equity", "Land", "At risk pre-entitlement", "Site control (qtr)", "Stabilized (qtr)"], wrap=True)
     from_row = 7
     for i, s in enumerate(short):
         r = from_row + i; u = s["uw"]; st = structure_of(s)
@@ -717,7 +735,7 @@ def build_portfolio():
         S.inp(f"E{r}", u["units"], NUM); S.inp(f"F{r}", round(u["total_cost"]), USD); S.inp(f"G{r}", round(noi), USD)
         S.calc(f"H{r}", f"=G{r}/F{r}", PCT); S.calc(f"I{r}", f"=F{r}*$C$22", USD); S.calc(f"J{r}", f"=F{r}-I{r}", USD)
         S.inp(f"K{r}", round(u["land_cost"]), USD); S.inp(f"L{r}", round(sum(p["total"][:p["P"]])), USD)
-        S.inp(f"M{r}", i, NUM); S.calc(f"N{r}", f"=M{r}+ROUNDUP({p['N']}/3,0)", NUM)
+        S.inp(f"M{r}", i + 1, NUM); S.calc(f"N{r}", f"=M{r}+ROUNDDOWN({p['N']}/3,0)", NUM)  # quarters count from 1, as on the website
     last = from_row + len(short) - 1
     t = last + 1
     S.put(f"B{t}", "Shortlist total"); S.calc(f"E{t}", f"=SUM(E{from_row}:E{last})", NUM)
@@ -725,7 +743,7 @@ def build_portfolio():
         S.calc(f"{c}{t}", f"=SUM({c}{from_row}:{c}{last})", USD)
     S.calc(f"H{t}", f"=G{t}/F{t}", PCT); S.total_line(f"B{t}", f"N{t}")
     rental = [i for i, s in enumerate(short) if structure_of(s) != "Entrance fee"]
-    S.put(f"B{t + 1}", "Rental portfolio (excludes entrance-fee campus)")
+    S.put(f"B{t + 1}", "Rental portfolio (excludes entrance-fee campuses)")
     for c, fmt in (("E", NUM), ("F", USD), ("G", USD), ("I", USD), ("J", USD)):
         S.calc(f"{c}{t + 1}", "=" + "+".join(f"{c}{from_row + i}" for i in rental), fmt)
     S.calc(f"H{t + 1}", f"=G{t + 1}/F{t + 1}", PCT); S.total_line(f"B{t + 1}", f"N{t + 1}")
@@ -734,11 +752,11 @@ def build_portfolio():
     S.put("B23", "Exit cap"); S.inp("C23", A["exit_cap"], PCT)
     S.put("B24", "Rental portfolio value at exit cap (today's NOI)"); S.calc("C24", f"=G{t + 1}/C23", USD)
     S.put("B25", "Profit on cost (today's NOI)"); S.calc("C25", f"=C24/F{t + 1}-1", PCT1)
-    S.put("B26", "Closings staggered one per quarter in rank order (input column M). Equity at risk before entitlement stays under 15% of equity per site.", font=F_NOTE)
+    S.put("B26", "Quarters count from 1, the quarter of the first site control. Closings staggered one per quarter in rank order (input column M). Equity at risk before entitlement stays under 15% of equity per site.", font=F_NOTE)
 
     # capital deployment by quarter
     ws2 = wb.create_sheet("Capital Deployment"); S2 = Sheet(wb, ws2); ws2.sheet_view.showGridLines = False
-    S2.widths({"A": 3, "B": 40, **{get_column_letter(c): 13 for c in range(3, 40)}})
+    S2.widths({"A": 3, "B": 40, **{get_column_letter(c): 15 for c in range(3, 40)}})
     S2.put("B2", "Portfolio Capital Deployment by Quarter", font=F_TITLE)
     S2.put("B3", "Each site's monthly draw schedule (equity first, then loan) rolled into quarters and offset by its closing quarter. Values from the site workbooks; totals are live.", font=F_NOTE)
     plans = [(s, plan_static(s)) for s in short]
@@ -746,7 +764,7 @@ def build_portfolio():
     S2.header("B5", f"{get_column_letter(2 + nq)}5", "Equity draws by quarter")
     S2.put("B6", "Quarter", bold=True)
     for q in range(nq):
-        S2.put(f"{get_column_letter(3 + q)}6", f"Q{q + 1}", bold=True)
+        S2.put(f"{get_column_letter(3 + q)}6", f"Q{q + 1}", bold=True, align="right")
     def block(start, key, title):
         S2.header(f"B{start - 1}", f"{get_column_letter(2 + nq)}{start - 1}", title) if start != 7 else None
         for i, (s, p) in enumerate(plans):
@@ -779,9 +797,11 @@ def build_portfolio():
 
     # all 44 sites
     ws3 = wb.create_sheet("All Sites"); S3 = Sheet(wb, ws3); ws3.sheet_view.showGridLines = False
-    S3.widths({"A": 3, "B": 8, "C": 44, "D": 22, "E": 7, "F": 18, "G": 9, "H": 15, "I": 15, "J": 10, "K": 10, "L": 10, "M": 15, "N": 15})
+    S3.widths({"A": 3, "B": 8, "C": 52, "D": 36, "E": 9, "F": 19, "G": 9, "H": 15, "I": 17, "J": 12, "K": 15, "L": 12, "M": 15, "N": 15})
     S3.put("B2", "All Underwritten Sites", font=F_TITLE)
     S3.sub("B4", "N4", ["ID", "Site", "Municipality", "State", "Verdict", "Units", "Total cost", "NOI (full tax)", "YOC full", "YOC PILOT", "YOC NFP", "Max land", "Land"])
+    for c in ws3["B4:N4"][0]:
+        c.alignment = Alignment(horizontal="left")  # the filter arrows cover right-aligned headings
     for i, s in enumerate(sorted(D["sites"], key=lambda x: x["rank"])):
         r = 5 + i; u = s["uw"]
         for c, v, f in (("B", s["id"], None), ("C", s["name"], None), ("D", s["municipality"], None), ("E", s["state"], None), ("F", s["verdict"], None),

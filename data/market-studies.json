@@ -32,7 +32,7 @@
   "NJ-04": {
    "id": "NJ-04",
    "pma_label": "7-mile radius (about 15-20 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
-   "pma_why": "Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
+   "pma_why": "Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
    "towns": [
     {
      "name": "Florham Park",
@@ -479,7 +479,7 @@
   "NJ-10": {
    "id": "NJ-10",
    "pma_label": "7-mile radius (about 15 minutes): Montville, the Route 23 / Route 202 corridor, Wayne and the Caldwells",
-   "pma_why": "Route 287, Route 46 and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
+   "pma_why": "Route 287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
    "towns": [
     {
      "name": "Montville (Towaco, Pine Brook)",
@@ -961,8 +961,8 @@
   },
   "NY-03": {
    "id": "NY-03",
-   "pma_label": "About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining and Briarcliff, Somers and New Castle",
-   "pma_why": "The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
+   "pma_label": "About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, and Briarcliff, Somers, and New Castle",
+   "pma_why": "The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
    "towns": [
     {
      "name": "Cortlandt (incl. Croton-on-Hudson, Buchanan)",
@@ -1254,7 +1254,7 @@
   },
   "CT-02": {
    "id": "CT-02",
-   "pma_label": "About 7-8 miles (15-20 minutes) along Route 8, Route 25 and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport and south Newtown",
+   "pma_label": "About 7-8 miles (15-20 minutes) along Route 8, Route 25, and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport, and south Newtown",
    "pma_why": "Route 25 and Route 111 run straight through the site; Route 8 ties in Shelton and north Bridgeport; the Merritt Parkway brings in Fairfield. Only the north end of Bridgeport and the south end of Newtown are counted.",
    "towns": [
     {
@@ -1585,7 +1585,7 @@
   },
   "NY-01": {
    "id": "NY-01",
-   "pma_label": "About 7 miles (15 minutes) on I-287 and I-95: Rye Brook, Port Chester, Rye, Harrison and Purchase, Mamaroneck, White Plains, North Castle, Scarsdale, Greenwich and west Stamford",
+   "pma_label": "About 7 miles (15 minutes) on I-287 and I-95: Rye Brook, Port Chester, Rye, Harrison, and Purchase, Mamaroneck, White Plains, North Castle, Scarsdale, Greenwich, and west Stamford",
    "pma_why": "The site sits at the I-287 / Hutchinson / King Street junction on the Connecticut line. Greenwich is part of the same market (backcountry Greenwich is minutes away); Long Island Sound is the south edge. Only the western half of Stamford is counted.",
    "towns": [
     {
@@ -1870,7 +1870,7 @@
     }
    ],
    "existing": 1175,
-   "pipeline_counted": 170,
+   "pipeline_counted": 0,
    "contingent": 0,
    "pipeline": [
     {
@@ -1884,10 +1884,10 @@
     },
     {
      "name": "Greenwich Woods (8-30g)",
-     "type": "Assisted housing",
+     "type": "Apartments (51 affordable)",
      "units": 170,
-     "status": "Approved Nov 2025 (replaces a nursing home)",
-     "treat": "counted",
+     "status": "Approved Nov 2025 (replaces a nursing home); not age-restricted",
+     "treat": "not_senior",
      "miles": 2.4,
      "src": "https://patch.com/connecticut/greenwich/plan-demolish-nursing-home-170-unit-assisted-housing-development-okd-greenwich"
     },
@@ -1903,23 +1903,23 @@
    ],
    "base": {
     "demand": 2200,
-    "unmet": 855,
-    "capture": 0.09936677331610036
+    "unmet": 1025,
+    "capture": 0.08289312799768371
    },
    "hi": {
     "demand": 2641,
-    "unmet": 1296,
-    "capture": 0.06561172925648669
+    "unmet": 1466,
+    "capture": 0.05800067949681246
    },
    "low": {
     "demand": 1474,
-    "unmet": 129,
-    "capture": 0.6581165699477972
+    "unmet": 299,
+    "capture": 0.2841322657085643
    },
    "low_hi": {
     "demand": 1769,
-    "unmet": 424,
-    "capture": 0.20047749481873023
+    "unmet": 594,
+    "capture": 0.1431005965941917
    },
    "q75_low": 11056,
    "with_contingent": null,
@@ -1927,38 +1927,38 @@
     "0.08": {
      "base": {
       "demand": 1760,
-      "unmet": 415,
-      "capture": 0.20465487189315706
+      "unmet": 585,
+      "capture": 0.14521638894181077
      },
      "contingent": null
     },
     "0.10": {
      "base": {
       "demand": 2200,
-      "unmet": 855,
-      "capture": 0.09936677331610036
+      "unmet": 1025,
+      "capture": 0.08289312799768371
      },
      "contingent": null
     },
     "0.12": {
      "base": {
       "demand": 2641,
-      "unmet": 1296,
-      "capture": 0.06561172925648669
+      "unmet": 1466,
+      "capture": 0.05800067949681246
      },
      "contingent": null
     },
     "0.14": {
      "base": {
       "demand": 3081,
-      "unmet": 1736,
-      "capture": 0.04897488598361085
+      "unmet": 1906,
+      "capture": 0.04460576178804739
      },
      "contingent": null
     }
    },
-   "penetration": 0.08665025325856936,
-   "penetration_now": 0.08149971372921383,
+   "penetration": 0.07634917419985832,
+   "penetration_now": 0.07119863467050279,
    "occupancy_doh": 0.7480662983425415,
    "il": {
     "units": 126,
@@ -2045,7 +2045,7 @@
    ],
    "local_comps_src": [
     [
-     "Caring.com Rye Brook, White Plains, Stamford and Greenwich listings (listed prices, Nov 2026; not a rate shop)",
+     "Caring.com Rye Brook, White Plains, Stamford, and Greenwich listings (listed prices, Nov 2026; not a rate shop)",
      "https://www.caring.com/senior-living/assisted-living/new-york/rye-brook"
     ]
    ],

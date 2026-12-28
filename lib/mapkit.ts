@@ -35,3 +35,12 @@ export function staticMapUrl(lat: number, lon: number, spanLon: number, w: numbe
   const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map((v) => v.toFixed(6)).join(",");
   return `https://server.arcgisonline.com/ArcGIS/rest/services/${layer}/MapServer/export?bbox=${bbox}&bboxSR=4326&imageSR=3857&size=${w},${h}&format=jpg&f=image`;
 }
+
+/** A map card near the edge would be cut off, because MapLibre does not move the map for it: slide the map just enough. */
+export function keepInView(map: { getContainer: () => HTMLElement; panBy: (by: [number, number], o: { duration: number }) => unknown }, popup: { getElement: () => HTMLElement | undefined }) {
+  const q = popup.getElement()?.getBoundingClientRect(), r = map.getContainer().getBoundingClientRect(), pad = 8;
+  if (!q) return;
+  const over = (lo: number, hi: number) => (lo < pad ? lo - pad : hi < pad ? pad - hi : 0);
+  const dx = over(q.left - r.left, r.right - q.right), dy = over(q.top - r.top, r.bottom - q.bottom);
+  if (dx || dy) map.panBy([dx, dy], { duration: 250 });
+}

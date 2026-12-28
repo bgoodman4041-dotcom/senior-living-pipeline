@@ -96,7 +96,8 @@ export default function Massing3D(p: Props) {
     let last = performance.now();
     const tick = (t: number) => {
       // capped so the model does not lurch round after the tab was hidden
-      mm.setBearing(mm.getBearing() + (Math.min(t - last, 100) / 1000) * 9);
+      // and paused while the camera is on its way somewhere (Plan to 3D, the zoom buttons), which a turn would cancel
+      if (!mm.isEasing()) mm.setBearing(mm.getBearing() + (Math.min(t - last, 100) / 1000) * 9);
       last = t; spin.current = requestAnimationFrame(tick);
     };
     spin.current = requestAnimationFrame(tick);
@@ -200,7 +201,7 @@ export default function Massing3D(p: Props) {
             <tbody>{s.wings.map((w) => <tr key={w.care}><td><span style={{ display: "inline-block", width: 10, height: 10, background: CARE_STYLE[w.care]?.color, marginRight: 8, borderRadius: 2 }} />{w.care}</td><td className="num">{w.stories}</td><td className="num">{k(w.sf)}</td><td className="num">{k(w.lengthFt)} ft</td></tr>)}</tbody>
           </table></div>
           <p className="xs muted" style={{ marginTop: 10, marginBottom: 0 }}>
-            Generated from the underwritten unit mix: double-loaded 65-ft wings around {s.blocks > 1 ? `${s.blocks} courtyards` : "a courtyard"}, IL at 4 stories, AL at 3, MC at 2, surface parking at ~320 SF per space. The rendered view adds a stone base, floor-by-floor glazing, hipped slate roofs on the residential wings (about 15 ft from eave to ridge), balconies on independent living, a flat memory-care roof with rooftop units, a porte-cochère, striped parking and landscaped courtyards as a conceptual character study. Use the guided tour for a walk-through. It shows scale, height and coverage against the site. It is not a site plan; setbacks, grading and access come with the civil and zoning work.
+            Generated from the underwritten unit mix: double-loaded 65-ft wings around {s.blocks > 1 ? `${s.blocks} courtyards` : "a courtyard"}, IL at 4 stories, AL at 3, MC at 2, surface parking at ~320 SF per space. The rendered view adds a stone base, floor-by-floor glazing, hipped slate roofs on the residential wings (about 15 ft from eave to ridge), balconies on independent living, a flat memory-care roof with rooftop units, a porte-cochère, striped parking, and landscaped courtyards as a conceptual character study. Use the guided tour for a walk-through. It shows scale, height, and coverage against the site. It is not a site plan; setbacks, grading, and access come with the civil and zoning work.
           </p>
         </div>
       </div>

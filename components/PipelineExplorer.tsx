@@ -54,7 +54,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
     r.approval >= +minApproval &&
     r.yoc[tax] >= +minYoc / 100 &&
     r.drive <= (+maxDrive || 150) &&
-    (!q || `${r.name} ${r.municipality} ${r.county}`.toLowerCase().includes(q.toLowerCase()))
+    `${r.name} ${r.municipality} ${r.county}`.toLowerCase().includes(q.trim().toLowerCase())
   ), [rows, state, county, verdicts, track, minApproval, minYoc, maxDrive, tax, q]);
 
   const sorted = useMemo(() => {
@@ -162,8 +162,8 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
 
       <div className="section-head" style={{ marginTop: 34 }}>
         <div><h2 className="rule-title">Ranked Pipeline</h2>
-          <p>Every underwritten site, ranked by verdict then composite score. YOC, max land and cushion follow the tax-structure toggle. Click a row for the full dossier.</p></div>
-        <button className="btn" onClick={exportCsv}>Export {filtered.length} sites to CSV</button>
+          <p>Every underwritten site, ranked by verdict then composite score. YOC, max land, and cushion follow the tax-structure toggle. Click a row for the full dossier.</p></div>
+        <button className="btn" onClick={exportCsv}>Export {filtered.length} {filtered.length === 1 ? "site" : "sites"} to CSV</button>
       </div>
       <div className="card hide-sm">
         <div className="table-wrap">
@@ -206,6 +206,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
       </div>
       <div className="only-sm">
         <div className="mcards">
+          {!sorted.length && <p className="muted" style={{ padding: "18px 0", textAlign: "center" }}>No sites match these filters.</p>}
           {sorted.map((r) => (
             <a key={r.id} href={`/sites/${r.id}`} className="card mcard" style={{ color: "var(--ink)" }}>
               <div className="top">

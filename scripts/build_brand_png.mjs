@@ -36,13 +36,13 @@ await page.setContent(`<!doctype html><html><head><style>
   .sub{margin-top:16px;font-size:24px;color:${MIST}}
   .band{position:absolute;left:0;right:0;bottom:0;height:96px;border-top:1px solid ${BRASS};display:flex;align-items:center;justify-content:space-between;padding:0 80px;background:rgba(5,7,11,.85)}
   .states{font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:#E9E7E2}
-  .tag{font-size:19px;font-style:italic;letter-spacing:.04em;color:${BRASS_SOFT}}
+  .tag{font-size:19px;letter-spacing:.04em;color:${BRASS_SOFT}}
 </style></head><body>
   <div class="main">
     <img class="logo" src="${MARK_W}" alt="">
-    <div class="eyebrow">Senior living platform</div>
-    <h1>Senior living site selection</h1>
-    <div class="sub">Underwritten sites, markets and capital plans across the New York region</div>
+    <div class="eyebrow">Senior Living Platform</div>
+    <h1>Senior Living Site Selection</h1>
+    <div class="sub">Underwritten sites, markets, and capital plans across the New York region</div>
   </div>
   <div class="band"><div class="states">New York · New Jersey · Connecticut</div><div class="tag">Built to Stand. Built to Guide.</div></div>
 </body></html>`, { waitUntil: "load" });

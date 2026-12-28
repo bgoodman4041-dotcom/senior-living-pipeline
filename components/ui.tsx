@@ -1,4 +1,5 @@
 import { VERDICT_COLOR, type Verdict } from "@/lib/data";
+import { MARK } from "@/lib/format";
 
 export function VerdictChip({ v, hold }: { v: Verdict; hold?: boolean }) {
   return (
@@ -37,18 +38,16 @@ export function SectionHead({ n, title, sub, id }: { n?: string; title: string; 
   );
 }
 
-/** Render research text with its Verified / Inferred marker as a badge. */
+/** Render research text with each Verified / Inferred mark as a badge after the statement it belongs to. */
 export function Evidence({ text }: { text?: string }) {
-  if (!text || !String(text).trim()) return <span className="muted">Not yet verified</span>;
-  const t = String(text).trim();
-  const m = t.match(/^(.*?)\s*[\(\[]\s*(V|I|V\/I|Verified|Inferred)\b([^\)\]]*)[\)\]]\s*$/);
-  if (!m) return <>{t}</>;
-  const verified = m[2] === "V" || m[2] === "Verified";
-  const extra = m[3].replace(/^[,\s-]+/, "").trim();
-  return (
-    <>
-      {m[1]}{extra ? ` (${extra})` : ""}{" "}
-      {verified ? <span className="tag" title="Verified from a cited source">Verified</span> : <I tip="Inferred by analyst; verify before LOI" />}
-    </>
-  );
+  const t = String(text ?? "").trim();
+  if (!t) return <span className="muted">Not yet verified</span>;
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  for (const m of t.matchAll(MARK)) {
+    out.push(t.slice(at, m.index), m[1].trim() && ` (${m[1].trim()})`, " ",
+      /^\s*[([]V(?!\/)/.test(m[0]) ? <span key={m.index} className="tag" title="Verified from a cited source">Verified</span> : <I key={m.index} tip="Inferred by analyst; verify before LOI" />);
+    at = m.index! + m[0].length;
+  }
+  return <>{out}{t.slice(at)}</>;
 }

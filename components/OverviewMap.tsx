@@ -4,7 +4,7 @@ import type { Map as MLMap, Marker } from "maplibre-gl";
 import { useNear } from "@/lib/useNear";
 import { baseStyle, setBasemap } from "@/lib/mapstyle";
 import { circle } from "@/lib/geo";
-import { keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
+import { keepInView, keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
 import MapState from "@/components/MapState";
 
 export interface MapSite {
@@ -97,6 +97,7 @@ export default function OverviewMap({ sites, legend, yocLabel }: { sites: MapSit
         <div class="pop-grid"><span>Verdict</span><b>${s.verdict}</b><span>${yocLabel}</span><b>${(s.yoc * 100).toFixed(2)}%</b><span>Units</span><b>${s.units}</b></div>
         <a href="/sites/${s.id}" style="font-weight:600;font-size:12.5px">Open site dossier →</a>`;
       const pop = new ml.Popup({ offset: 16, closeButton: false, maxWidth: "280px" }).setHTML(html);
+      pop.on("open", () => keepInView(m, pop));
       const mk = new ml.Marker({ element: d }).setLngLat([s.lon, s.lat]).setPopup(pop).addTo(m);
       markers.current.push(mk);
     }

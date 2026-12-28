@@ -123,7 +123,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
 
       <div className="card card-pad">
         <div className="label" style={{ marginBottom: 4 }}>Exit cap sensitivity{ef ? " · rental basis" : ""}</div>
-        <p className="xs muted" style={{ marginTop: 0 }}>Base case {pct(a.exit_cap)} matches CBRE&apos;s H2 2026 Class A assisted living cap; Northeast AL/MC has traded 6.75–7.25%. Yield on cost and max land do not depend on the exit cap; value, profit and IRR do.</p>
+        <p className="xs muted" style={{ marginTop: 0 }}>Base case {pct(a.exit_cap)} matches CBRE&apos;s H2 2026 Class A assisted living cap; Northeast AL/MC has traded 6.75–7.25%. Yield on cost and max land do not depend on the exit cap; value, profit, and IRR do. Values here use net operating income grown to the sale date, so they are higher than the pro forma value above, which uses today&apos;s income.</p>
         <div className="table-wrap"><table className="t">
           <thead><tr><th>Exit cap</th><th className="num">Value at stabilization</th><th className="num">Profit on cost</th><th className="num">Unlevered IRR</th><th className="num">Levered IRR</th><th className="num">Equity multiple</th></tr></thead>
           <tbody>{[0.0625, 0.065, 0.0675, 0.07].map((c) => { const q = capitalPlan(site, { ...a, exit_cap: c }); const base = Math.abs(c - a.exit_cap) < 1e-9; return (
@@ -158,7 +158,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
         <div className="card card-pad">
           <h3>Downside Protection and Reporting</h3>
           <ul className="list-clean small">
-            <li><b>Land cushion</b> {usdM(p.landCushion, 1)}: max land at {pct(a.hurdle_yoc, 1)} is {usdM(p.maxLand, 1)} against a {usdM(u.land_cost, 1)} basis.</li>
+            <li><b>Land cushion</b> {usdM(p.landCushion, 1)}: max land at {pct(a.hurdle_yoc, 1)} is {usdM(p.maxLand, 1)} against a land basis of {usdM(u.land_cost, 1)}.</li>
             <li><b>Stress:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
             <li><b>Take-out:</b> HUD 232/223(f) perm of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV); {p.perm.cashOut >= 0 ? <>returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, so the hold case needs that much more equity at refinance.</>}</li>
             <li><b>Investors get</b> a quarterly report (budget vs actual, draw log, schedule, occupancy, rate, labor %) and annual audited financials.</li>

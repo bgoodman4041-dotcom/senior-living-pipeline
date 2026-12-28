@@ -4,10 +4,10 @@ import type { Map as MLMap } from "maplibre-gl";
 import { useNear } from "@/lib/useNear";
 import { baseStyle, setBasemap, usingMapbox } from "@/lib/mapstyle";
 import { circle, pointInGeom, geomAcres, geomCentroid, haversineMi, bboxOf } from "@/lib/geo";
-import { keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
+import { keepInView, keepPageScroll, quietMapErrors, staticMapUrl } from "@/lib/mapkit";
 import MapState from "@/components/MapState";
 import { CATS, CAT_COLOR, fetchImageryDate, fetchOverlay, fetchPois, fetchParcels, parcelSourceFor, readField, type Cat, type Poi } from "@/lib/live";
-import { dates } from "@/lib/format";
+import { dates, longDate } from "@/lib/format";
 
 interface Props { id: string; name: string; lat: number; lon: number; state: string; county: string; acres: number; verdictColor: string; pinBasis?: string; pinAddress?: string; hasSnapshot?: boolean }
 type Load<T> = { status: "idle" | "loading" | "ok" | "error" | "na"; data?: T; msg?: string };
@@ -95,6 +95,7 @@ export default function SiteMap(p: Props) {
           popup.current?.remove(); // one at a time
           popup.current = new ml.Popup({ offset: 10, closeButton: false }).setLngLat(f.geometry.coordinates)
             .setHTML(`<div class="label" style="color:${CAT_COLOR[pr.cat as Cat]}">${esc(pr.kind)}</div><h4>${esc(pr.name)}</h4><div class="small muted">${fmtMi(+pr.mi)} from site (straight line)</div>`).addTo(m);
+          keepInView(m, popup.current);
         });
         m.on("click", "parcels-fill", (e: any) => {
           if (m.queryRenderedFeatures(e.point, { layers: ["pois"] }).length) return;
@@ -110,6 +111,7 @@ export default function SiteMap(p: Props) {
             : `<div class="label" style="color:#0d7d69">NWI wetland</div><h4>${esc(f.properties.WETLAND_TYPE)}</h4><div class="xs muted">${esc(f.properties.ATTRIBUTE || "")}</div>`).join("");
           popup.current?.remove(); // one at a time
           popup.current = new ml.Popup({ offset: 6, closeButton: false }).setLngLat(e.lngLat).setHTML(lines + '<div class="xs muted">Screening only; confirm by survey and delineation.</div>').addTo(m);
+          keepInView(m, popup.current);
         });
         ["pois", "parcels-fill"].forEach((l) => {
           m.on("mouseenter", l, () => (m.getCanvas().style.cursor = "pointer"));
@@ -168,15 +170,16 @@ export default function SiteMap(p: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
-  // amenities
+  // nearby places: the site ships its own copy, so it loads with the page and a printout or a browser without maps shows real counts
+  const wantPlaces = near || !!p.hasSnapshot;
   useEffect(() => {
-    if (!ready) return;
+    if (!wantPlaces) return;
     setPois({ status: "loading" });
     fetchPois(p.id, p.lat, p.lon, { snapshot: p.hasSnapshot })
       .then((d) => setPois({ status: "ok", data: d }))
       .catch((e) => setPois({ status: "error", msg: String(e?.message || e) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
+  }, [wantPlaces]);
 
   useEffect(() => {
     const src = map.current?.getSource("pois") as any;
@@ -205,6 +208,7 @@ export default function SiteMap(p: Props) {
   };
 
   const list = pois.data?.pois || [];
+  const counted = (v: string | number) => (pois.status === "ok" ? v : pois.status === "error" ? "—" : "…"); // never a zero that only means "not loaded"
   const byCat = (c: Cat) => list.filter((x) => x.cat === c && x.mi <= (CATS.find((k) => k.key === c)!.radiusMi));
   const nearest = (c: Cat, f?: (x: Poi) => boolean) => list.find((x) => x.cat === c && (!f || f(x)));
   const rail = nearest("transit", (x) => !x.bus);
@@ -261,7 +265,7 @@ export default function SiteMap(p: Props) {
           </div>
         </div>
         <div className="xs muted" style={{ marginTop: 8 }}>
-          Pin: {p.pinAddress ? <b>{p.pinAddress}</b> : "research coordinate"} ({p.pinBasis || "approximate"}). The parcel shown is the one under the pin; on campuses and carve-outs the pad may sit on an adjacent lot. Click any parcel line to inspect it, and confirm block/lot against the tax map before LOI. The envelope circle shows the {p.acres}-acre program footprint for scale only. Nearby places{pois.data ? `: ${pois.data.source}, as of ${pois.data.fetchedAt.slice(0, 10)}` : " load from Mapbox Search when configured, otherwise Esri and OpenStreetMap"}.
+          Pin: {p.pinAddress ? <b>{p.pinAddress}</b> : "research coordinate"} ({p.pinBasis || "approximate"}). The parcel shown is the one under the pin; on campuses and carve-outs the pad may sit on an adjacent lot. Click any parcel line to inspect it, and confirm block/lot against the tax map before LOI. The envelope circle shows the {p.acres}-acre program footprint for scale only. {pois.data && `Nearby places: ${pois.data.source.replace(/ via .*/, "")}, as of ${longDate(pois.data.fetchedAt.slice(0, 10))}.`}
         </div>
       </div>
 
@@ -296,7 +300,7 @@ export default function SiteMap(p: Props) {
             {score.map((s) => (
               <div key={s.k} className="score-cell">
                 <span className="xs muted">{s.k}</span>
-                <span className="v">{pois.status === "loading" ? "…" : s.v}</span>
+                <span className="v">{counted(s.v)}</span>
                 <span className="xs muted" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={s.s}>{s.s || " "}</span>
               </div>
             ))}
@@ -317,7 +321,7 @@ export default function SiteMap(p: Props) {
                     <span>{c.label}</span>
                   </label>
                   <button className="status-chip" onClick={() => setOpenCat(isOpen ? null : c.key)} aria-expanded={isOpen}>
-                    {pois.status === "loading" ? "…" : items.length} within {c.radiusMi} mi {isOpen ? "▴" : "▾"}
+                    {counted(items.length)} within {c.radiusMi} mi {isOpen ? "▴" : "▾"}
                   </button>
                 </div>
                 {isOpen && (

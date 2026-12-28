@@ -80,12 +80,12 @@ export default function HomeStory() {
           <div className="section-head"><div>
             <div className="eyebrow">What we learned from RiverSpring</div>
             <h2>Four Ideas from Riverdale, and How Each One Travels</h2>
-            <p>RiverSpring's 32-acre campus on the Hudson brings housing, assisted living, memory care, rehabilitation and nursing care together. Some of that can be carried to a suburban site by a developer, and some belongs with a mission-driven partner.</p>
+            <p>RiverSpring's 32-acre campus on the Hudson brings housing, assisted living, memory care, rehabilitation, and nursing care together. Some of that can be carried to a suburban site by a developer, and some belongs with a mission-driven partner.</p>
           </div><a className="btn" href="/model">The model in full →</a></div>
           <div className="grid g4">
             {[
               ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside approved age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care complete a continuum next door."],
-              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG buys and owns its pads fee simple, inside approved master plans, and holds them for the long term."],
+              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside approved master plans. Each pro forma shows both a sale once the building fills and a long-term hold."],
               ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
               ["Clinical partnership", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus.", "Each operator agreement would name a clinical and referral partner, as Hauser does with NewYork-Presbyterian."],
             ].map(([t, rs, us]) => (
@@ -104,7 +104,7 @@ export default function HomeStory() {
           <div className="section-head"><div>
             <div className="eyebrow">Where a partner fits</div>
             <h2>Three Roles for a Mission-Driven Operator</h2>
-            <p>Great Captain Group brings land, approvals, construction at a guaranteed maximum price, and capital. A partner brings care, licensing and the trust of families. These are the places where the numbers say a partner changes the outcome.</p>
+            <p>Great Captain Group brings land, approvals, construction at a guaranteed maximum price, and capital. A partner brings care, licensing, and the trust of families. These are the places where the numbers say a partner changes the outcome.</p>
           </div></div>
           <div className="grid g3">
             <div className="card role">
@@ -138,7 +138,7 @@ export default function HomeStory() {
             <div className="card role">
               <div className="role-n">3</div>
               <h3>Clinical and Memory Care Partner</h3>
-              <p className="small">For communities a commercial operator runs, a nonprofit with deep clinical programs can provide memory care design and programming, rehabilitation and referral pathways, and elder-justice and family support.</p>
+              <p className="small">For communities a commercial operator runs, a nonprofit with deep clinical programs can provide memory care design and programming, rehabilitation, and referral pathways, and elder-justice and family support.</p>
               <ul className="small list-clean role-list">
                 <li>{int(byCare.MC || 0)} memory care apartments on the active shortlist</li>
                 <li>Referral relationships with nearby hospitals, built site by site</li>
