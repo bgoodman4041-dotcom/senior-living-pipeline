@@ -49,6 +49,7 @@ ws["B3"].font = Font(name="Arial", size=9)
 hdr = ["Div.", "Scope", "Includes", "Share", "Model budget", "$/GSF", "GC price", "Variance", "GC notes / exclusions"]
 for i, h in enumerate(hdr):
     c = ws.cell(row=5, column=2 + i, value=h); c.font = H; c.fill = HF
+    if i > 2: c.alignment = Alignment(horizontal="right") if i < 8 else Alignment(horizontal="left", indent=1)  # headings over their numbers
 r = 6
 ws["L2"] = "Building hard cost"; ws["M2"] = u["hard"]; ws["M2"].number_format = "$#,##0"; ws["M2"].font = IN
 ws["L3"] = "GSF"; ws["M3"] = u["gsf"]; ws["M3"].number_format = "#,##0"; ws["M3"].font = IN
@@ -75,7 +76,7 @@ for d, scope, inc, v in extra:
     ws.cell(row=r, column=2, value=d); ws.cell(row=r, column=3, value=scope).font = B; ws.cell(row=r, column=4, value=inc)
     ws.cell(row=r, column=6, value=v).number_format = "$#,##0"; ws.cell(row=r, column=8).number_format = "$#,##0"
     ws.cell(row=r, column=9, value=f'=IF(H{r}="","",H{r}-F{r})').number_format = "$#,##0;[Red]-$#,##0"; r += 1
-ws.cell(row=r, column=3, value="Construction contract incl. site work and contingency").font = B
+ws.cell(row=r, column=3, value="Total hard cost incl. site work and contingency").font = B
 ws.cell(row=r, column=6, value=f"=F{first + len(DIVS)}+F{r - 2}+F{r - 1}").number_format = "$#,##0"; ws.cell(row=r, column=6).font = B
 r += 2
 notes = ["Pricing basis: GMP at financial close, open book, 10% retainage; owner keeps the contingency shown.",

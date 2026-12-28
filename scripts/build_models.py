@@ -197,7 +197,7 @@ def build_site(s):
         ("GSF / unit", "=TotalGSF/Units", NUM, None, False),
         ("FAR (GSF / site area)", "=TotalGSF/(SiteAcres*43560)", "0.00", None, False),
         ("Drive to Midtown (min)", num(s["drive_min_midtown"]), NUM, None, True),
-        ("Verdict", s["verdict"], None, None, False),
+        ("Verdict", s["verdict"] + hold_note(s), None, None, False),
     ]
     for i, (lab, val, fmt, nm, is_in) in enumerate(rows):
         r = 6 + i
@@ -436,7 +436,7 @@ def build_capital(wb, s):
     su = [("Total capitalization", "=TotalCost"), ("Senior construction loan", "=LoanCommit"), ("Equity commitment", "=EquityCommit"),
           ("  LP equity", "=EquityCommit*LPShare"), ("  GP / GCG co-invest", "=EquityCommit*(1-LPShare)"),
           ("Capital at risk before entitlement", "=PredevTotal"), ("  as % of equity", "=PredevTotal/EquityCommit"),
-          ("Peak equity month", "=MATCH(EquityCommit-1,M33:M129,1)-1"), ("Months to stabilization", "=MonthsN")]
+          ("Peak equity month", "=MATCH(EquityCommit-1,M33:M129,1)"), ("Months to stabilization", "=MonthsN")]
     for i, (lab, f) in enumerate(su):
         r = 6 + i
         S.put(f"B{r}", lab); S.calc(f"D{r}", f, PCT1 if "%" in lab else (NUM if "month" in lab.lower() else USD))
@@ -456,8 +456,8 @@ def build_capital(wb, s):
     S.header("B16", "G16", "Capital Release Gates")
     S.sub("B17", "G17", ["Gate", "Months", "Released", "% of total", None, None])
     S.put("F17", "Release test", bold=True, fill=SUB_FILL, align="left", indent=1)
-    gates = [("1. Site control", "0", "=SUMIFS(J33:J129,B33:B129,0)", "LOI inside max land; title, Phase I, survey ordered"),
-             ("2. Entitlement & design", '="1-"&(PredevMonths-1)', "=SUMIFS(J33:J129,B33:B129,\">0\",B33:B129,\"<\"&PredevMonths)", "Approvals in hand; CN/ERCN filed; GMP within 3% of budget"),
+    gates = [("1. Site control", "0", "=Land*DepositPct", "LOI inside max land; title, Phase I, survey ordered"),
+             ("2. Entitlement & design", '="1-"&(PredevMonths-1)', "=PredevTotal-D18", "Approvals in hand; CN/ERCN filed; GMP within 3% of budget"),
              ("3. Financial close", "=PredevMonths", "=SUMIFS(J33:J129,B33:B129,PredevMonths)", "Loan committed at or under LTC; operator agreement; equity fully subscribed"),
              ("4. Construction", '=(PredevMonths+1)&"-"&(PredevMonths+BuildMonths-1)', "=SUMIFS(J33:J129,B33:B129,\">\"&PredevMonths,B33:B129,\"<\"&(PredevMonths+BuildMonths))", "Monthly draws certified by lender's construction monitor; 10% retainage"),
              ("5. Lease-up", '=(PredevMonths+BuildMonths)&"-"&MonthsN', "=SUMIFS(J33:J129,B33:B129,\">=\"&(PredevMonths+BuildMonths))", "Deficit reserve released only against monthly variance reports")]
@@ -551,6 +551,11 @@ def build_hold(wb):
 
 STRUCT_PATH = ROOT / "data" / "structuring.json"
 STRUCTS = json.loads(STRUCT_PATH.read_text()) if STRUCT_PATH.exists() else {}
+
+
+def hold_note(s):
+    """The website marks a shortlist site that is on hold; the workbooks use the same words."""
+    return " · on hold" if STRUCTS.get(s["id"], {}).get("hold") else ""
 
 
 def build_structuring(wb, s):
@@ -731,7 +736,7 @@ def build_portfolio():
         r = from_row + i; u = s["uw"]; st = structure_of(s)
         noi = u["noi"] + (u["taxes"] * (1 - A["tax_structures"]["pilot"]) if st == "PILOT" else 0)
         p = plan_static(s)
-        S.put(f"B{r}", f"{s['id']}  {s['name']}"); S.put(f"C{r}", s["state"]); S.put(f"D{r}", st)
+        S.put(f"B{r}", f"{s['id']}  {s['name']}{hold_note(s)}"); S.put(f"C{r}", s["state"]); S.put(f"D{r}", st)
         S.inp(f"E{r}", u["units"], NUM); S.inp(f"F{r}", round(u["total_cost"]), USD); S.inp(f"G{r}", round(noi), USD)
         S.calc(f"H{r}", f"=G{r}/F{r}", PCT); S.calc(f"I{r}", f"=F{r}*$C$22", USD); S.calc(f"J{r}", f"=F{r}-I{r}", USD)
         S.inp(f"K{r}", round(u["land_cost"]), USD); S.inp(f"L{r}", round(sum(p["total"][:p["P"]])), USD)
@@ -804,7 +809,7 @@ def build_portfolio():
         c.alignment = Alignment(horizontal="left")  # the filter arrows cover right-aligned headings
     for i, s in enumerate(sorted(D["sites"], key=lambda x: x["rank"])):
         r = 5 + i; u = s["uw"]
-        for c, v, f in (("B", s["id"], None), ("C", s["name"], None), ("D", s["municipality"], None), ("E", s["state"], None), ("F", s["verdict"], None),
+        for c, v, f in (("B", s["id"], None), ("C", s["name"], None), ("D", s["municipality"], None), ("E", s["state"], None), ("F", s["verdict"] + hold_note(s), None),
                         ("G", u["units"], NUM), ("H", round(u["total_cost"]), USD), ("I", round(u["noi"]), USD)):
             S3.put(f"{c}{r}", v, f)
         S3.calc(f"J{r}", f"=I{r}/H{r}", PCT)
