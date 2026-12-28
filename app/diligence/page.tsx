@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "LP diligence", description: "The que
 type Ctl = { owner: string; status: string; path: string; assessed?: string; src: [string, string][] };
 type Rdv = { status: string; text: string; src: [string, string][] };
 
-const Src = ({ s }: { s: [string, string][] }) => <>{s.map((x, i) => <span key={x[1]}>{i ? "; " : ""}<a href={x[1]} target="_blank" rel="noopener">{x[0]}</a></span>)}</>;
+const Src = ({ s }: { s: [string, string][] }) => <>{s.map((x, i) => <span key={x[0]}>{i ? "; " : ""}{x[1] ? <a href={x[1]} target="_blank" rel="noopener">{x[0]}</a> : x[0]}</span>)}</>;
 
 export default function Diligence() {
   const control = ev.control as unknown as Record<string, Ctl>;
