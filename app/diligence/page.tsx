@@ -33,7 +33,7 @@ export default function Diligence() {
     ["Are the rents real?", "Partly closed", "Public comp set for every shortlist market. Florham Park and Whippany are supported on one-bedrooms, not studios (operators' prices, Dec 24, 2026); Montville matches the Morris set but its own market lists far lower (see its market study); Cortlandt was cut to about 3% above the Class A median; Trumbull was cut and now sits about 20% above it; Poughkeepsie was cut 14% and dropped to Pass.", "#rents"],
     ["Is the cost realistic?", "Partly closed", "Six public NJ/NY cost comps. Comps show about 969 SF a unit (Benchmark East Brunswick, the Cortlandt site plan); the model was raised from 828 to about 900 SF a unit on the AL/MC mix (AL 950, MC 800), adding about 8% to all-in cost. A Florham Park GC budget is ready to price.", "#costs"],
     ["Do you control the land?", "Partly closed", "Great Captain Group (GCG) develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. Owner of record, deal status, and an acquisition path for each site. No site is under contract, LOI, or option yet.", "#control"],
-    ["Is the NJ PILOT real?", "Partly closed", "Florham Park is designated (Res. 20-94). Whippany's approval is for a non-senior plan. Nothing found for Montville.", "#redevelopment"],
+    ["Is the NJ PILOT real?", "Partly closed", "Florham Park (Ord. 26-03, March 11, 2026) and Montville (Ord. 2026-19, June 23, 2026) have adopted redevelopment plans, so a PILOT is legally possible at both. AL/MC needs a plan amendment at Montville and likely at Florham Park, and no PILOT was found for either. Whippany's approval is for a non-senior plan.", "#redevelopment"],
     ["What if it goes wrong?", "Closed", "Every site carries each shock alone and combined, plus the structure that keeps it at breakeven and how much cushion is left.", "#cushion"],
     ["What do LPs actually net?", "Partly closed", `Illustrative waterfall: ${pct(WF.pref, 0)} preferred return, then ${Math.round(WF.lpSplit * 100)}/${Math.round((1 - WF.lpSplit) * 100)}. GCG to set final terms.`, "#waterfall"],
     ["Who operates it?", "Needs GCG", "Lead operator per site, with draft outreach letters and term-sheet outlines (internal). None signed.", "#operators"],
@@ -46,7 +46,7 @@ export default function Diligence() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">LP diligence</div><h1 className="page-h1">The Questions an LP Will Ask, Answered with Evidence</h1>
-          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)}. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
+          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)} and the Florham Park and Montville redevelopment records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
         </div></div>
 
         <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t stack">
@@ -98,7 +98,7 @@ export default function Diligence() {
               <td data-th="Cushion, % of cost" className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
               <td data-th="What would raise it" className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit >= r.rec.down.profit + 50_000 ? `${best.label}: ${usdM(best.down.profit, 1)} downside profit. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis or a rate-shop-confirmed rent premium are the remaining levers."}</td></tr>))}</tbody>
         </table></div></div>
-        <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. Its redevelopment designation makes a PILOT available, which is the cheapest way to widen it.</p>
+        <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. The redevelopment plan adopted March 11, 2026 makes a PILOT possible, which is the cheapest way to widen it.</p>
 
         <h2 id="waterfall" className="anchor as-h3">6 · What LPs Net</h2>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
@@ -111,7 +111,7 @@ export default function Diligence() {
         <p className="small" style={{ marginBottom: 24 }}>Illustrative terms: LP {pct(WF.lpShare, 0)} / GP {pct(1 - WF.lpShare, 0)} of equity, pari passu; {pct(WF.pref, 0)} compounding preferred return; then {Math.round(WF.lpSplit * 100)}% LP / {Math.round((1 - WF.lpSplit) * 100)}% GP. Base case, sale at stabilization. GCG sets the final terms.</p>
 
         <h2 id="operators" className="anchor as-h3">7 · Operators</h2>
-        <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for Engel Burman, Benchmark / National Development, Sunrise, and LCS are prepared for GCG (internal, not published). None is signed.</p>
+        <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for B2K Development (formerly Engel Burman), Benchmark / National Development, Sunrise, and LCS are prepared for GCG (internal, not published). None is signed.</p>
 
         <h2 id="pipeline" className="anchor as-h3">8 · What Sits Behind the Anchor Deal</h2>
         <p className="small">{dates(ev.rescreen._note)}</p>
@@ -144,7 +144,7 @@ export default function Diligence() {
           <li><b>NIC MAP pull or third-party market study</b> to confirm GCG&apos;s internal studies, starting with Florham Park: property-level occupancy, rents, and pipeline. <span className="muted">GCG: buy or commission.</span></li>
           <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <span className="muted">GCG: send the budget outline.</span></li>
           <li><b>Site control:</b> LOI, then a fee-simple purchase contract or option, with Garden Homes (Florham Park) and Diversified (Montville). <span className="muted">GCG.</span></li>
-          <li><b>PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. <span className="muted">GCG or land-use counsel.</span></li>
+          <li><b>Plan amendments and PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. First, get the adopted Florham Park plan from the Borough Clerk and read its permitted uses. <span className="muted">GCG or land-use counsel.</span></li>
           <li><b>Operator LOIs:</b> letters are drafted. <span className="muted">GCG: send.</span></li>
           <li><b>Fund terms:</b> pref, promote, fees, and GP commitment. <span className="muted">GCG.</span></li>
           <li><b>Partner calls:</b> Woodmont (Parsippany approval) and Peapack Senior Living (CN in hand) as JV, equity, or GC targets. <span className="muted">GCG.</span></li>

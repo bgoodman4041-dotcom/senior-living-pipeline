@@ -69,7 +69,7 @@ export default function Anchor() {
 
   const gantt: [string, number, number, string][] = [
     ["Exclusive LOI with Garden Homes", 0, 3, "ctl"],
-    ["Operator LOI (Engel Burman lead)", 1, 4, "ctl"],
+    ["Operator LOI (B2K Development, The Bristal, lead)", 1, 4, "ctl"],
     ["Redevelopment plan amended to add the AL/MC pad", 1, 7, "ent"],
     ["Expedited CN for AL beds (10% Medicaid commitment)", 2, 8, "ent"],
     ["Site plan approval, Planning Board", 4, P, "ent"],
@@ -85,18 +85,19 @@ export default function Anchor() {
   const span = N + 2;
 
   const pilot: [string, string, string][] = [
-    ["1", "Area in need of redevelopment", "Done. Borough Resolution 20-94 covers the ASCO site."],
-    ["2", "Redevelopment plan", "The ASCO / 50 Hanover Road plan is in draft. Ask the Borough to permit AL/MC on a 4–5 acre pad inside it before adoption; the Planning Board reviews for consistency with the master plan, then Council adopts by ordinance."],
-    ["3", "Designated redeveloper", "Council names GCG redeveloper for the pad and signs a redevelopment agreement: program, schedule, design standards, and the 10% Medicaid AL commitment."],
-    ["4", "Financial agreement (N.J.S.A. 40A:20)", "The project entity applies for a long-term tax exemption. Council approves the financial agreement by ordinance. The annual service charge is a percentage of gross revenue or of project cost, stepping up over a term of up to 30 years from completion; 5% goes to Morris County."],
-    ["5", "Underwriting rule", `Model the PILOT at ${pct(a.tax_structures.pilot, 0)} of full taxes (about $${int(Math.round(taxSave / 1000))}K a year saved). Close fully taxed (${pct(u.yoc)} YOC, which already clears) and treat the PILOT as upside until the ordinance passes.`],
+    ["1", "Area in need of redevelopment", "Borough Resolution 20-94, adopted July 16, 2020, covers the ASCO site."],
+    ["2", "Redevelopment plan", "Council adopted the 50 Hanover Road plan on March 11, 2026 (Ordinance 26-03, 6-0). It is tied to 62 affordable homes in the Borough's fair share plan. The ordinance does not mention AL/MC or attach the plan, so get the plan from the Borough Clerk and read its permitted uses before any LOI."],
+    ["3", "Plan amendment for the pad", "If the plan does not already permit AL/MC, Garden Homes and GCG ask Council to amend it for a 4–5 acre pad, keeping the 62 affordable homes whole. The Planning Board reviews the change against the master plan, then Council votes on an ordinance (N.J.S.A. 40A:12A-7)."],
+    ["4", "Designated redeveloper", "Council names GCG redeveloper for the pad and signs a redevelopment agreement: program, schedule, design standards, and the 10% Medicaid AL commitment."],
+    ["5", "Financial agreement (N.J.S.A. 40A:20)", "The project entity applies for a long-term tax exemption. Council approves the financial agreement by ordinance. The annual service charge is a percentage of gross revenue or of project cost, stepping up over a term of up to 30 years from completion; 5% goes to Morris County."],
+    ["6", "Underwriting rule", `Model the PILOT at ${pct(a.tax_structures.pilot, 0)} of full taxes (about $${int(Math.round(taxSave / 1000))}K a year saved). Close fully taxed (${pct(u.yoc)} YOC, which already clears) and treat the PILOT as upside until the ordinance passes.`],
   ];
 
   const risks: [string, "High" | "Med" | "Low", "High" | "Med" | "Low", string, string][] = [
-    ["Absorption: Arbor Terrace's 100 AL beds approved in the same borough", "High", "High", `The project needs about ${pct(abBase.capture, 0)} of unmet demand in the 7-mile market (lenders like 10–15%), or ${pct(abWood.capture, 0)} if Woodmont's approved, unbuilt 80 AL/MC units in Parsippany are built. This is the weakest point in the deal. Mitigants: NIC MAP pull before LOI, partner on Woodmont rather than compete with it, 9 months of pre-leasing (not credited in the model), and a lease-up reserve sized to ${u.leaseup_months} months.`, "GCG / operator"],
+    ["Absorption: Arbor Terrace's 92 AL/MC beds approved in the same borough", "High", "High", `The project needs about ${pct(abBase.capture, 0)} of unmet demand in the 7-mile market (lenders like 10–15%), or ${pct(abWood.capture, 0)} if Woodmont's approved, unbuilt 80 AL/MC units in Parsippany are built. This is the weakest point in the deal. Mitigants: NIC MAP pull before LOI, partner on Woodmont rather than compete with it, 9 months of pre-leasing (not credited in the model), and a lease-up reserve sized to ${u.leaseup_months} months.`, "GCG / operator"],
     ["Rents below the Class A comp range", "Med", "High", `Model AL rent $${int((ev.rents as any)[ID].model)} a month is about 15% above the Class A one-bedroom median ($9,400) and 33% above the studio median ($8,100), so it depends on the unit mix. Breakeven at ${pct(u.breakeven_rent_ratio, 0)} of modeled rent. Operator rate shop before LOI.`, "Operator"],
     ["Hard-cost overrun", "Med", "High", `Model hard cost is $${int(Math.round(u.hard / u.gsf))}/SF, in Weitz's national mid-level AL range ($280–356) and below its high-level range ($363–452), before any New York-area premium. For a Class A building that is the most aggressive input after rents. Hard cost can rise about ${pct(hcRoom, 0)} before YOC falls to ${pct(HURDLE, 1)}. GMP at financial close; combined downside with a GMP still returns ${usdM(gmp.down.profit, 1)}. CSI budget outline is ready for KBE or IMC to price.`, "GCG construction"],
-    ["Redevelopment plan adopted without the AL/MC pad", "Med", "High", "Make the pad a condition of the Garden Homes LOI; brief the Borough planner before the draft plan goes to the Planning Board. Arbor Terrace shows the Borough has approved AL.", "GCG / land-use counsel"],
+    ["Council does not amend the adopted redevelopment plan for the AL/MC pad", "Med", "High", "The plan adopted March 11, 2026 is built around 305 homes. Read its permitted uses first, make the amendment a condition of the Garden Homes LOI, keep the 62 affordable homes whole, and brief the mayor and the Borough planner before filing. The Zoning Board approved Arbor Terrace's 92 AL/MC beds in April 2025, but only after the applicant sued.", "GCG / land-use counsel"],
     ["PILOT not granted", "Med", "Low", `The deal clears ${pct(HURDLE, 1)} fully taxed; a PILOT is upside (YOC ${pct(u.yoc_by_tax_structure.pilot)}), not a condition.`, "Land-use counsel"],
     ["CN delay or Medicaid condition", "Low", "Med", "Expedited CN track for AL; the 10% Medicaid occupancy within 3 years is already in the underwriting.", "GCG / operator"],
     ["Land price above max land", "Low", "High", `Land is underwritten at ${usdM(u.land_cost, 1)} (county comp per unit) against a max land of ${usdM(u.max_land, 1)}. Garden Homes' recorded basis is about $${int(Math.round(33.43e6 / 55 / 1000))}K–$${int(Math.round(45.81e6 / 55 / 1000))}K an acre, or ${usdM(33.43e6 / 55 * Number(s.acres), 1)}–${usdM(45.81e6 / 55 * Number(s.acres), 1)} for ${s.acres} acres pro rata, so the model's land price leaves room for Garden Homes' profit. Fix the price in the LOI.`, "GCG"],
@@ -109,8 +110,8 @@ export default function Anchor() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">Anchor deal · {s.id}</div><h1 className="page-h1">Florham Park: 114-Unit AL/MC Pad at the Former ASCO HQ</h1>
-          <p>{ctl.owner.split(" (")[0]} owns the 55-acre site. Great Captain Group (GCG) plans to buy a {s.acres}-acre pad fee simple, subdivided from the site, and own it outright; no contract or LOI yet. This is the only active shortlist site that clears {pct(HURDLE, 1)} fully taxed, and its redevelopment designation makes a PILOT available on top.</p>
-          <p><b>Who it serves.</b> {lines.map((l) => `${l.units} ${l.care === "AL" ? "assisted living" : l.care === "MC" ? "memory care" : l.care} apartments`).join(" and ")}, about {Math.round((lines.find((l) => l.care === "AL")?.units || 0) * 0.1)} of the assisted living apartments held for Medicaid residents under New Jersey&apos;s certificate-of-need condition, next door to Garden Homes&apos; 305 age-restricted homes, so residents there can add care without leaving the community.</p>
+          <p>{ctl.owner.split(" (")[0]} owns the 55-acre site. Great Captain Group (GCG) plans to buy a {s.acres}-acre pad fee simple, subdivided from the site, and own it outright; no contract or LOI yet. This is the only active shortlist site that clears {pct(HURDLE, 1)} fully taxed. The Borough adopted the site&apos;s redevelopment plan on March 11, 2026, which makes a PILOT possible on top, but the pad likely needs a plan amendment first.</p>
+          <p><b>Who it serves.</b> {lines.map((l) => `${l.units} ${l.care === "AL" ? "assisted living" : l.care === "MC" ? "memory care" : l.care} apartments`).join(" and ")}, about {Math.round((lines.find((l) => l.care === "AL")?.units || 0) * 0.1)} of the assisted living apartments held for Medicaid residents under New Jersey&apos;s certificate-of-need condition, next door to the 305 homes, mostly age-restricted, that Garden Homes plans, so residents there can add care without leaving the community.</p>
         </div></div>
 
         <div className="card grid g4" style={{ marginBottom: 14 }}>
@@ -121,7 +122,7 @@ export default function Anchor() {
         </div>
         <p className="small" style={{ marginBottom: 24 }}><a className="btn" href={`/memo/${ID}`}>IC memo</a> <a className="btn" href={`/sites/${ID}`}>Full dossier and 3D</a> <a className="btn" href="/models/GCG-NJ-04-GC-budget.xlsx" download>GC budget (.xlsx)</a> <a className="btn" href={`/models/GCG-${ID}-proforma.xlsx`} download>Pro forma (.xlsx)</a></p>
 
-        <div className="callout" style={{ marginBottom: 24 }}><b>Where an LP will push.</b> (1) Absorption: about {pct(abBase.capture, 0)} capture of unmet demand, {pct(abWood.capture, 0)} if Woodmont builds, against a 10–15% lender norm; a NIC MAP pull decides it. (2) Rents and hard cost are public-comp checks, not a rate shop or a GC number. (3) No site control yet. (4) The thin {usdM(gmp.down.profit, 1)} GMP-only downside cushion widens to {usdM(gp.down.profit, 1)} only once the PILOT ordinance passes. Each has a gate below; nothing past pursuit cost is spent until they clear.</div>
+        <div className="callout" style={{ marginBottom: 24 }}><b>Where an LP will push.</b> (1) Absorption: about {pct(abBase.capture, 0)} capture of unmet demand, {pct(abWood.capture, 0)} if Woodmont builds, against a 10–15% lender norm; a NIC MAP pull decides it. (2) Rents and hard cost are public-comp checks, not a rate shop or a GC number. (3) No site control yet, and the adopted redevelopment plan likely has to be amended for AL/MC. (4) The thin {usdM(gmp.down.profit, 1)} GMP-only downside cushion widens to {usdM(gp.down.profit, 1)} only once the PILOT ordinance passes. Each has a gate below; nothing past pursuit cost is spent until they clear.</div>
 
         <h2 className="anchor as-h3" id="test-fit">1 · Test Fit</h2>
         <div className="card" style={{ marginBottom: 18, position: "relative", height: 340, background: "linear-gradient(#e9e7e2, #f4f1ea)", overflow: "hidden" }}>
@@ -143,7 +144,7 @@ export default function Anchor() {
               <tr><td>Open space</td><td className="num">{pct(ms.openSpacePct, 0)} of the pad</td></tr>
               <tr><td>Utilities</td><td className="num">Public water and sewer</td></tr>
             </tbody></table></div>
-            <p className="xs muted card-pad" style={{ margin: 0 }}>The pad sits inside Garden Homes&apos; 305-unit age-restricted community, so AL and MC give its buyers a continuum of care on the same campus. Setbacks, grading, and access come with the civil and zoning work.</p></div>
+            <p className="xs muted card-pad" style={{ margin: 0 }}>The pad sits inside the 305-home, mostly age-restricted community that Garden Homes plans, so AL and MC give its residents a continuum of care on the same campus. Setbacks, grading, and access come with the civil and zoning work, within the adopted plan&apos;s limits.</p></div>
         </div>
 
         <h2 className="anchor as-h3" id="sources-uses">2 · Sources and Uses</h2>
@@ -188,7 +189,7 @@ export default function Anchor() {
         <p className="small">{rdv.text}</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>#</th><th>Step</th><th>What happens</th></tr></thead>
-          <tbody>{pilot.map(([n, t, d]) => <tr key={n}><td>{n}</td><td style={{ minWidth: 150 }}><b>{t}</b>{n === "1" && <> <span className="ic-chip ic-go">Done</span></>}</td><td data-th="What happens" className="small">{d}</td></tr>)}</tbody>
+          <tbody>{pilot.map(([n, t, d]) => <tr key={n}><td>{n}</td><td style={{ minWidth: 150 }}><b>{t}</b>{Number(n) <= 2 && <> <span className="ic-chip ic-go">Done</span></>}</td><td data-th="What happens" className="small">{d}</td></tr>)}</tbody>
         </table></div></div>
 
         <h2 className="anchor as-h3" id="risks">5 · Risk Register</h2>
@@ -200,7 +201,7 @@ export default function Anchor() {
         <h2 className="anchor as-h3" id="gates">6 · Gates Before GCG Commits More Capital</h2>
         <div className="card card-pad"><ol className="small" style={{ margin: 0, paddingLeft: 18 }}>
           <li><b>LOI gate:</b> NIC MAP pull confirms rents and occupancy; operator rate shop; Garden Homes exclusive LOI at a fixed land price at or below {usdM(u.max_land, 1)}.</li>
-          <li><b>Approval gate:</b> redevelopment plan adopted with the pad; CN granted; site plan approved. About {usdM(ft.atRiskPreEntitlement, 2)} is spent before this gate.</li>
+          <li><b>Approval gate:</b> redevelopment plan amended to permit the pad (unless it already does); CN granted; site plan approved. About {usdM(ft.atRiskPreEntitlement, 2)} is spent before this gate.</li>
           <li><b>Close gate:</b> GMP from KBE or IMC within the budget; construction loan term sheet at {pct(ft.loanCommit / ft.uses.total, 0)} LTC or lower; operator management agreement signed.</li>
         </ol></div>
       </div>

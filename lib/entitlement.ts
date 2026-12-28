@@ -42,8 +42,8 @@ function boards(s: any, path: Path): Board[] {
   const village = /^Village/.test(muni);
   if (s.state === "NJ") {
     const b: Board[] = [];
-    if (path === "rezone" || path === "redev" || (path === "amend" && !byZoningBoard(s, path))) b.push({ body: "Governing body (council / committee)", role: path === "redev" ? "Adopts or amends the redevelopment plan (N.J.S.A. 40A:12A-7), designates the redeveloper, approves any PILOT financial agreement" : "Adopts the zoning ordinance or plan amendment after Planning Board consistency review (N.J.S.A. 40:55D-26)" });
-    if (byZoningBoard(s, path)) b.push({ body: "Zoning Board of Adjustment", role: `${path === "amend" ? "Amends the d(1) use variance" : "d(1) use variance"} with positive and negative criteria (N.J.S.A. 40:55D-70d), and hears the site plan with it (40:55D-76)`, vote: "5 of 7 members" });
+    if (path === "rezone" || path === "redev" || path === "amend") b.push({ body: "Governing body (council / committee)", role: path === "redev" || REDEV_PLAN.has(s.id) ? "Adopts or amends the redevelopment plan (N.J.S.A. 40A:12A-7), designates the redeveloper, approves any PILOT financial agreement" : "Adopts the zoning ordinance or plan amendment after Planning Board consistency review (N.J.S.A. 40:55D-26)" });
+    if (path === "variance") b.push({ body: "Zoning Board of Adjustment", role: "d(1) use variance with positive and negative criteria (N.J.S.A. 40:55D-70d), and hears the site plan with it (40:55D-76)", vote: "5 of 7 members" });
     b.push({ body: "Planning Board", role: "Preliminary and final major site plan, conditional use findings, subdivision (N.J.S.A. 40:55D-46 to 50); 95-day clock after completeness" });
     b.push({ body: `${s.county} County Planning Board`, role: "Site plan review for county-road access and drainage (N.J.S.A. 40:27-6.6)" });
     b.push({ body: "NJDEP", role: "Freshwater wetlands LOI / permits, flood hazard area, stormwater (N.J.A.C. 7:8), sewer extension (TWA); Highlands applicability where relevant" });
@@ -120,8 +120,8 @@ export const screeningFor = (id: string): Screening | null => ((screening as any
 
 /** Towns named in the Highlands Water Protection and Planning Act (N.J.S.A. 13:20-7) that hold one of our sites. */
 export const inHighlands = (s: any) => s.state === "NJ" && /^(Peapack-Gladstone|Roxbury|Hanover|Mendham|Montville)\b/.test(s.municipality);
-/** A use variance is granted, and later amended, by the Zoning Board of Adjustment. Brookside (NJ-10) was approved that way. */
-const byZoningBoard = (s: any, path: Path) => s.state === "NJ" && (path === "variance" || s.id === "NJ-10");
+/** Sites under an adopted redevelopment plan (Florham Park Ord. 26-03, Montville Ord. 2026-19): the governing body amends the plan, not the Zoning Board. */
+const REDEV_PLAN = new Set(["NJ-04", "NJ-10"]);
 
 const isErr = (x: any) => x && typeof x === "object" && "err" in x;
 const list = (x: any) => (Array.isArray(x) ? x : []);

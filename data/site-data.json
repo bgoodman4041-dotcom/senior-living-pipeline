@@ -609,10 +609,10 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Garden Homes owns 55 acres planned for 305 age-restricted homes; pad carve-out",
+   "land_note": "Garden Homes owns 55 acres planned for 305 homes, mostly age-restricted; pad carve-out",
    "deal_route": "Fee-simple pad purchase from Garden Homes to add AL/MC",
-   "entitlement_status": "305 age-restricted homes tied to the fourth-round fair share plan; AL needs an amendment and CN",
-   "approval_case": "Town relies on this site for affordable compliance; Arbor Terrace, a 100-bed AL, approved 2024",
+   "entitlement_status": "Redevelopment plan for 305 homes adopted March 11, 2026 (Ord. 26-03); AL/MC likely needs a plan amendment, plus a CN",
+   "approval_case": "Town relies on this site for affordable compliance; its Zoning Board approved Arbor Terrace's 92 AL/MC beds in April 2025",
    "opposition_risk": "Low-Medium",
    "next_step": "Pitch Garden Homes",
    "uw": {
@@ -699,13 +699,16 @@
     "sources": [
      "https://re-nj.com/former-asco-headquarters-site-in-florham-park-sold-slated-to-become-senior-housing/",
      "https://njbiz.com/garden-homes-florham-park-55-acre-305-units/",
-     "https://nj.gov/health/healthfacilities/documents/CN/2024/ercn-arbor-terrance-florham-park-05212024.pdf"
+     "https://nj.gov/health/healthfacilities/documents/CN/2024/ercn-arbor-terrance-florham-park-05212024.pdf",
+     "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/106/media/246287.pdf",
+     "https://www.florhamparknj.gov/media/Planning/2026-02-09%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan%20(Adopted).pdf",
+     "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/106/minutes/9044.pdf"
     ],
-    "zoning": "Not stated; tied to the fourth-round fair share plan adopted June 23, 2025 (V)",
-    "senior_use_path": "305 age-restricted apartments planned (61 affordable); AL/MC would need a JV and an amendment (I)",
+    "zoning": "50 Hanover Road Redevelopment Plan, adopted March 11, 2026 (Ord. 26-03) and tied to the fair share plan amended February 9, 2026 (V)",
+    "senior_use_path": "305 homes planned, mostly age-restricted, at least 62 affordable; the ordinance and fair share plan do not mention AL/MC on this site, so the pad likely needs a plan amendment (I)",
     "prior_use": "Corporate headquarters, vacant (V)",
     "sewer_water": "Public (I)",
-    "approval_evidence": "Arbor Terrace, a 100-bed AL, received its expedited CN in 2024 in the same borough; an age-restricted project is in the fair share plan (V)"
+    "approval_evidence": "Arbor Terrace, elsewhere in the borough, holds a State CN for 100 beds (May 21, 2024) and won Zoning Board approval for 92 AL/MC beds 6-1 on April 2, 2025, after a 2024 vote fell short and the applicant sued (V)"
    },
    "diligence": [
     {
@@ -1248,10 +1251,10 @@
    "est_land_value": "",
    "land_note": "Owned by Diversified Properties; approved for 266 age-restricted homes",
    "deal_route": "Fee-simple pad purchase from Diversified Properties to add AL/MC",
-   "entitlement_status": "Approved for 266 age-restricted homes; AL needs an amendment and CN",
-   "approval_case": "Town approved age-restricted housing; in the Highlands Region",
+   "entitlement_status": "Redevelopment plan adopted June 23, 2026 (Ord. 2026-19) permits only the 266 age-restricted homes; AL/MC needs a plan amendment and CN",
+   "approval_case": "Zoning Board approved the age-restricted homes 5-2 in 2023 and the Township Committee contested it; in the Highlands Region",
    "opposition_risk": "Medium",
-   "next_step": "Pitch Diversified",
+   "next_step": "Have counsel read the 2026 settlement, then pitch Diversified",
    "uw": {
     "prototype": "C",
     "prototype_name": "AL/MC infill",
@@ -1334,13 +1337,17 @@
    "rank": 4,
    "research": {
     "sources": [
-     "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/"
+     "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/",
+     "https://www.montvillenj.org/DocumentCenter/View/14514/Ordinance-2026-19",
+     "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_10132026-1588",
+     "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_02102026-1510",
+     "https://www.montvillenj.org/DocumentCenter/View/13492/Resolution-2025-294"
     ],
-    "zoning": "Fully approved for 266 age-restricted homes (V)",
-    "senior_use_path": "AL/MC added through a JV (I)",
+    "zoning": "Route 202 Redevelopment Plan, adopted June 23, 2026 (Ord. 2026-19): adult community housing only, up to 266 units; other principal uses are prohibited (V)",
+    "senior_use_path": "AL/MC is not a permitted use; it needs a plan amendment by the Township Committee, and room under the 2026 settlement, which allows only age-restricted units and no added density (I)",
     "prior_use": "Includes the historic Benjamin Lawrence Tavern (V)",
     "sewer_water": "Unknown",
-    "approval_evidence": "Fully approved (V)"
+    "approval_evidence": "Zoning Board approved the 266 homes 5-2 on October 4, 2023; the Township Committee sued and lost on June 30, 2025, then authorized a settlement on February 10, 2026; the owner, DP Brookside LLC, was named redeveloper on October 13, 2026 (V)"
    },
    "diligence": [
     {

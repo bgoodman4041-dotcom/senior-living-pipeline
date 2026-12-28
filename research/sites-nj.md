@@ -95,12 +95,12 @@ Ranked by fit with the prototype and by approval likelihood. Status types:
 
 **NJ-04. Former ASCO HQ, 50 Hanover Rd at Vreeland Rd (Florham Park, Morris)**
 - **Site:** 55 ac former Emerson/ASCO HQ, vacant [V]. Sold Oct 2025 to **Garden Homes** by the Northern Trust (trustee, Emerson Charitable Trust). Price undisclosed [V].
-- **Plan:** 305 age-restricted multifamily units, including 61 affordable, tied to the borough's 4th-round plan adopted 2025-06-23 [V]. No AL/MC component is announced [V].
-- **Local precedent:** Arbor Terrace Florham Park, 100-bed AL, ERCN 2024 [V].
+- **Plan:** The Borough adopted the 50 Hanover Road Redevelopment Plan on 2026-03-11 (Ord. 26-03) [V]: 305 homes, mostly age-restricted, at least 62 affordable, of which no more than 49 may be age-restricted, per the fair share plan adopted 2026-02-09 [V]. Neither document mentions AL/MC on this site [V]; the plan text itself has not been read, so expect a plan amendment for the pad [I].
+- **Local precedent:** Arbor Terrace Florham Park, elsewhere in the borough: State CN for 100 beds, 2024-05-21; Zoning Board approval for 92 AL/MC beds, 6-1, 2025-04-02 (BOA 23-6), after a 2024 vote fell short and the applicant sued [V].
 - **Pitch:** A JV with Garden Homes to add a licensed AL/MC (and possibly SNF) building, turning the plan into a continuum campus [I].
 - **Highlands:** Not in the Highlands Region [I].
 - **Drive:** about 45 min [I].
-- Sources: https://re-nj.com/former-asco-headquarters-site-in-florham-park-sold-slated-to-become-senior-housing/ ; https://njbiz.com/garden-homes-florham-park-55-acre-305-units/ ; Arbor Terrace CN above
+- Sources: https://re-nj.com/former-asco-headquarters-site-in-florham-park-sold-slated-to-become-senior-housing/ ; https://njbiz.com/garden-homes-florham-park-55-acre-305-units/ ; https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/106/media/246287.pdf ; https://www.florhamparknj.gov/media/Planning/2026-02-09%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan%20(Adopted).pdf ; https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/106/minutes/9044.pdf ; Arbor Terrace CN above
 
 **NJ-05. Thrive at Roxbury: Hillside Ave, Succasunna (Roxbury Twp, Morris)**
 - **Site and program:** 9 ac, approved for **175 IL/AL/MC units** [V]. Listed as "Thrive Senior Living Community, Hillside Ave, 175 units (revised)" in the county's 2024 review [V].
@@ -147,12 +147,14 @@ Ranked by fit with the prototype and by approval likelihood. Status types:
 - Source: https://patch.com/new-jersey/mendham-chester/housing-development-proposed-mendham-convent
 
 **NJ-10. Brookside at Montville, near I-287 and Route 202 (Montville Twp, Morris)**
-- **Site:** 30 ac **fully approved for 266 age-restricted residences**, with about 15 ac deed-restricted conservation [V].
+- **Site:** 30 ac **approved for 266 age-restricted residences**, with about 15 ac deed-restricted conservation [V].
+- **Redevelopment plan:** designated 2026-05-12 (Res. 2026-212); Route 202 Redevelopment Plan adopted 2026-06-23 (Ord. 2026-19), age-restricted homes only, up to 266; owner DP Brookside LLC named redeveloper 2026-10-13 (Res. 2026-375) [V]. AL/MC needs a plan amendment by the Township Committee [V].
+- **History:** Zoning Board approved 5-2 on 2023-10-04; the Township Committee sued and lost on 2025-06-30, then authorized a settlement on 2026-02-10 (Res. 2026-100): age-restricted units only, no added density [V].
 - **Owner:** Diversified Properties, closed March 2026 [V].
 - **Pitch:** JV to add an AL/MC component [I].
 - **Highlands:** Region [I].
 - **Drive:** about 45 min [I].
-- Source: https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/
+- Sources: https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/ ; https://www.montvillenj.org/DocumentCenter/View/14514/Ordinance-2026-19 ; https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_02102026-1510 ; https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_10132026-1588 ; https://www.montvillenj.org/DocumentCenter/View/13492/Resolution-2025-294
 
 **NJ-11. 731 Pascack Rd (Paramus, Bergen)**
 - **Site:** 9.877 ac former family farm and garden center [V].
@@ -213,7 +215,7 @@ Ranked by fit with the prototype and by approval likelihood. Status types:
 | Peapack-Gladstone (Somerset) | Master plan amendment for 55+ rentals plus AL at the Pfizer campus | [V] aol/NorthJersey 2024 |
 | Hanover Twp (Morris) | OB-RL3 office zone permits nursing homes and hospitals | [V] njbiz 2019 |
 | Harrington Park (Bergen) | OALSR (assisted living) zone; Allegro built; Medicaid beds counted in the 4th round | [V] HEFSP Feb 2026 |
-| Florham Park (Morris) | 4th-round plan relies on a 305-unit age-restricted project | [V] njbiz 2025 |
+| Florham Park (Morris) | 4th-round plan relies on a 305-home, mostly age-restricted project; redevelopment plan adopted 3/2026 | [V] Ord. 26-03 |
 | Plainsboro (Middlesex) | ARC age-restricted district in the redevelopment plan (Icon Riverwalk, 260 age-restricted rentals) | [V] https://www.plainsboronj.com/DocumentCenter/View/16430/Ordinance-for-Amendment-to-Amended-Redevelopment-Plan |
 | Roxbury Twp (Morris) | Approved 175-unit Thrive; second AL application in 2024 | [V] |
 | Montvale (Bergen) | Thrive at Montvale ERCN (Sept 2026) plus the new 180-bed SNF | [V] DOH list; Hoodline |
@@ -229,13 +231,13 @@ Ranked by fit with the prototype and by approval likelihood. Status types:
 | Benchmark at Cedar Grove | Cedar Grove | 138 IL/AL/MC on 5.5 ac | Benchmark, Claremont, March Dev. | Under construction, opens 2027; ERCN 1/2025 | Patch; DOH |
 | Benchmark, 566 Ryders Ln | East Brunswick | 87 units / 100 beds AL/MC | Benchmark + National Development | Construction started 2026, opens 2028 | jerseydigs |
 | Benchmark Scotch Plains | Scotch Plains | 86 AL/MC on 4.6 ac | Benchmark + National Development | Broke ground 1/2025 | ROI-NJ |
-| Arbor Terrace Florham Park | Florham Park | 100 AL beds | Arbor Co. | ERCN 5/2024 | DOH |
+| Arbor Terrace Florham Park | Florham Park | 92 AL/MC beds (CN for 100) | Arbor Co. | ERCN 5/2024; Zoning Board 4/2025 | DOH; Borough |
 | Brightview East Brunswick | East Brunswick | n/a | Brightview | ERCN 9/2025 | DOH |
 | Hurstmont Estate Residences | n/a (Harding Twp? unverified) | n/a | n/a | ERCN 5/2025 | DOH |
 | Van-Dyk's Senior Residence | Hawthorne | n/a | Van-Dyk | ERCN 1/2026 | DOH |
 | Montvale Post Acute | Montvale | 180 SNF beds | Tryko / Marquis | Under construction, 2027 | Hoodline |
-| Garden Homes ASCO site | Florham Park | 305 age-restricted | Garden Homes | Acquired 10/2025 | re-nj |
-| Brookside at Montville | Montville | 266 age-restricted | Diversified Properties | Approved; closed 3/2026 | ROI-NJ |
+| Garden Homes ASCO site | Florham Park | 305, mostly age-restricted | Garden Homes | Acquired 10/2025; plan adopted 3/2026 | re-nj; Ord. 26-03 |
+| Brookside at Montville | Montville | 266 age-restricted | Diversified Properties | Approved; closed 3/2026; plan adopted 6/2026 | ROI-NJ; Ord. 2026-19 |
 | 731 Pascack Rd | Paramus | 162 age-restricted | n/a (buyer unnamed) | Approved; sold $9.25M 1/2026 | re-nj |
 | Wayne Hamburg Tpk | Wayne | 285 55+ | March Associates | **Denied** 7/2025; builder's-remedy suit | cgajlaw/NorthJersey |
 

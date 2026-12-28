@@ -102,7 +102,7 @@ export function playbook(s: any, a: any) {
   const loi = loiTerms(s, d, plan, owner);
   return {
     d, like, likeBand, reasons, contacts, curated: !!cur, pathNote: cur?.path_note || null, likelihoodNote: cur?.likelihood_note || null,
-    methods, framing, steps: plan, gates, loi, totalMonths: Math.max(...plan.map((x) => x.end)), sources: cur?.sources || [],
+    methods, framing, steps: plan, gates, loi, totalMonths: Math.max(...plan.map((x) => x.end)), sources: cur?.sources || [], asOf: cur?.researched_at || PLAYBOOK_DATE,
   };
 }
 

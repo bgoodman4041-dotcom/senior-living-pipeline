@@ -434,7 +434,7 @@
   "NJ-10": {
    "owner": "Diversified Properties (Nicholas Minoia, managing member)",
    "status": "Closed title Mar 2026; fully approved for 266 age-restricted homes on 30 acres, about 15 acres deed-restricted conservation.",
-   "path": "Fee-simple pad purchase for an AL/MC building as a later phase; option tied to a site-plan amendment and a PILOT.",
+   "path": "Fee-simple pad purchase for an AL/MC building as a later phase; option tied to a redevelopment-plan amendment and a PILOT.",
    "src": [
     [
      "ROI-NJ, Mar 9 2026",
@@ -503,15 +503,19 @@
  "redevelopment": {
   "NJ-04": {
    "status": "Designated",
-   "text": "The Borough declared the ASCO site an Area in Need of Redevelopment (Resolution 20-94) and a draft ASCO/50 Hanover Road Redevelopment Plan is pending adoption; the amended Fair Share Plan lists both in its appendix. Garden Homes' plan is 305 age-restricted homes, 61 of them affordable (NJBIZ). A long-term tax exemption (PILOT) under N.J.S.A. 40A:20 is legally available once the plan is adopted.",
+   "text": "The Borough declared the ASCO site an Area in Need of Redevelopment in 2020 (Resolution 20-94) and adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ordinance 26-03, by a 6-0 vote). The amended Fair Share Plan calls for at least 305 homes there, at least 62 of them affordable. Neither document mentions AL/MC on this site, and the posted ordinance does not attach the plan, so get it from the Borough Clerk, read its permitted uses, and expect an amendment for the pad. A long-term tax exemption (PILOT) under N.J.S.A. 40A:20 is now legally possible; it needs a redeveloper agreement and its own ordinance, and none was found in the Council's 2026 records.",
    "src": [
     [
-     "Florham Park Amended Housing Element and Fair Share Plan, Jan 2026",
-     "https://www.florhamparknj.gov/media/Public%20Notices/2026/2026-01-25%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan.pdf"
+     "Florham Park Ordinance 26-03, adopted Mar 11 2026",
+     "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/106/media/246287.pdf"
     ],
     [
-     "NJBIZ, Oct 29 2025",
-     "https://njbiz.com/garden-homes-florham-park-55-acre-305-units"
+     "Borough Council minutes, Mar 11 2026",
+     "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/106/minutes/d9eba1fc8c964ea69f8036410a40904d.pdf"
+    ],
+    [
+     "Florham Park Amended Housing Element and Fair Share Plan, adopted Feb 9 2026",
+     "https://www.florhamparknj.gov/media/Planning/2026-02-09%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan%20(Adopted).pdf"
     ]
    ]
   },
@@ -530,9 +534,25 @@
    ]
   },
   "NJ-10": {
-   "status": "Not found",
-   "text": "No redevelopment designation found for Brookside. Montville has granted 30-year PILOTs before (AvalonBay on the GI Salvage site, Mill Creek on the former Bayer site), but through affordable-housing settlements. A PILOT for an AL pad would need a new designation or agreement.",
+   "status": "Designated; no AL/MC",
+   "text": "The Township designated Brookside in May 2026 (Resolution 2026-212), adopted the Route 202 Redevelopment Plan on June 23, 2026 (Ordinance 2026-19), and named the owner, DP Brookside LLC, redeveloper on October 13, 2026 (Resolution 2026-375). The plan permits age-restricted homes only, up to 266, so an AL/MC pad needs a plan amendment by the Township Committee; the settlement it authorized on February 10, 2026 also allows no added density. A PILOT is now legally possible but needs its own ordinance, and none was found for Brookside. Montville has granted 30-year PILOTs before (AvalonBay on the GI Salvage site, Mill Creek on the former Bayer site) through affordable-housing settlements.",
    "src": [
+    [
+     "Montville Ordinance 2026-19 with the Route 202 Redevelopment Plan",
+     "https://www.montvillenj.org/DocumentCenter/View/14514/Ordinance-2026-19"
+    ],
+    [
+     "Township Committee minutes, Feb 10 2026",
+     "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_02102026-1510"
+    ],
+    [
+     "Jun 23 2026",
+     "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_06232026-1557"
+    ],
+    [
+     "Oct 13 2026",
+     "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_10132026-1588"
+    ],
     [
      "Montville PILOT agreements",
      "https://web.archive.org/web/20250514143131/https://morristownminute.town.news/g/morristown-nj/n/171252/montville-township-clarifies-pilot-agreements-avalon-bay-and-mill-creek"

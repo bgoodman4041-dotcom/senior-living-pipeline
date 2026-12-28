@@ -84,7 +84,7 @@ export default function HomeStory() {
           </div><a className="btn" href="/model">The model in full →</a></div>
           <div className="grid g4">
             {[
-              ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside approved age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care complete a continuum next door."],
+              ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside planned, mostly age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care would complete a continuum next door."],
               ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside approved master plans. Each pro forma shows both a sale once the building fills and a long-term hold."],
               ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
               ["Clinical partnership", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus.", "Each operator agreement would name a clinical and referral partner, as Hauser does with NewYork-Presbyterian."],
@@ -110,7 +110,7 @@ export default function HomeStory() {
             <div className="card role">
               <div className="role-n">1</div>
               <h3>Operator and Co-Owner of AL / Memory Care</h3>
-              <p className="small">Florham Park and Montville: two {fp.uw.units}-apartment buildings in Morris County, each inside an approved age-restricted community (305 and 266 homes).</p>
+              <p className="small">Florham Park and Montville: two {fp.uw.units}-apartment buildings in Morris County, each inside a planned, mostly age-restricted community (305 and 266 homes).</p>
               <table className="kv small"><tbody>
                 <tr><td>Florham Park · capital</td><td className="num">{usdM(cpFP.uses.total, 1)}</td></tr>
                 <tr><td>Yield on cost, fully taxed</td><td className="num">{pct(fp.uw.yoc)}</td></tr>
