@@ -754,3 +754,7 @@ main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibre
 /* contrast themes: a menu link keeps the link colour while its address is held aside */
 a[data-quiet] { cursor: pointer; }
 @media (forced-colors: active) { a[data-quiet] { color: LinkText !important; } }
+/* pressing never marks a picture, a menu, or a button as if it were text, drags a ghost of it, or zooms on a quick second tap (owner, Dec 28) */
+img, button, summary, .btn, .topbar, header, .subnav { -webkit-user-select: none; user-select: none; }
+a, button, button.th-sort, summary, label, .topbar, header, .subnav { touch-action: manipulation; }
+img { -webkit-user-drag: none; }
