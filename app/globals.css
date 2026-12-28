@@ -254,7 +254,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .need-bar .big { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 25px; font-weight: 500; color: var(--brand-navy); line-height: 1.15; margin-top: 4px; }
 .need-bar .cap { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 @media (max-width: 900px) { .need-bar { grid-template-columns: repeat(2, 1fr); } .need-bar > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--rule); } .need-bar > div:nth-child(2), .need-bar > div:nth-child(4), .need-bar > div:nth-child(6) { border-left: 0; } .need-bar > div:nth-child(n+2):nth-child(-n+5) { border-bottom: 1px solid var(--rule); } }
-.subnav { position: sticky; top: 80px; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.subnav { position: sticky; top: 76px; /* flush with the header: any gap shows slivers of text sliding past */ z-index: 40; background: var(--surface); border-bottom: 1px solid var(--rule); }
 .subnav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; position: relative; }
 .subnav .wrap::-webkit-scrollbar { display: none; }
 .subnav a { scroll-margin-inline: 60px; padding: 13px 12px; font-family: var(--serif); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; font-weight: 600; }
@@ -758,6 +758,13 @@ a:hover { color: var(--gcg-navy); }
 .shortcard:hover::after, .news-card:hover::after, .feature-card:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 4px; }
 /* tabbing backwards never leaves the focused control hidden under the sticky bars */
 main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibregl-map *) { scroll-margin-top: 140px; }
+/* a phone held sideways, or any very short window: the header scrolls away with the page and only the section bar stays */
+@media (max-height: 480px) {
+  .header { position: relative; }
+  .subnav { top: 0; }
+  .map-sticky { top: 60px; }
+  .anchor, [id], main :is(a, button, input, select, summary, [tabindex]):not(.subnav *, .maplibregl-map *) { scroll-margin-top: 60px; }
+}
 /* the sort arrow sits in the cell's own padding, so sorting does not push the columns sideways */
 .th-sort .arr { position: absolute; margin-left: 1px; font-size: 8px; letter-spacing: 0; }
 /* high-contrast mode drops background colors: keep the pressed state, the color keys, the pins, and the logo readable */
