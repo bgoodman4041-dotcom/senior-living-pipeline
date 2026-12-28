@@ -52,11 +52,11 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
     findings: [
       "Cortlandt itself has no Class A AL. The model's $9,680 is about 3% above the Class A median ($9,415), which comes from Briarcliff and Thornwood, 10–13 miles south.",
       "Weighted 65+ household income is about $97,000; Peekskill ($64,000) and Croton ($74,000) pull it down, Yorktown, Briarcliff, and Chappaqua lift it.",
-      "Benchmark at Mount Pleasant (114 units, opened November 2025) is the live comp: 46 residents seven months in. Benchmark is also the operator VS Construction has named for this site.",
+      "Benchmark at Mount Pleasant (114 units, opened November 2025) is the live comp: 46 residents seven months in. Benchmark was also the named operator for this site until July 2026, when the applicant told the town that Sunrise had replaced it.",
       "Certified beds overstate operating units (semi-private rooms, wings held offline), so true unit occupancy is higher than 72%. A NIC MAP pull would settle it; NIC MAP is not available to GCG today.",
     ],
     absorb: "The model's 29 months (about 3.5 a month) is at the norm. Benchmark Mount Pleasant's first seven months (about 6.5 a month gross) show a new Class A building can lease faster than older stock, but its absorption comes partly from this market.",
-    next: ["Stay in the partner or fee role (capital or GC to VS Construction and Benchmark) rather than sponsor.", "Ask Benchmark for Mount Pleasant's lease-up curve and rate card.", "Track the Planning Board hearing on the MOD site plan."],
+    next: ["Stay in the partner or fee role (capital or GC to VS Construction and Sunrise) rather than sponsor.", "Ask Benchmark for Mount Pleasant's lease-up curve and rate card.", "Confirm the Planning Board's December 1, 2026 vote on the assisted living site plan."],
   },
   "CT-02": {
     status: "Supported for a life-plan campus", tone: "go",
@@ -65,10 +65,10 @@ const READ: Record<string, { status: string; tone: "go" | "warn" | "bad" | "info
       "Class A one-bedrooms start at a median of $8,100 (Sturges Ridge $11,560, Sunrise of Fairfield $8,100, Benchmark at Split Rock $7,450). The model's $9,680 is about 20% above that median, the top of the 15–20% premium CBRE says new product needs. Studios start at $5,930–6,500, so the unit mix matters.",
       "Memory care studios start at $12,000 (Sunrise of Fairfield, care extra), $10,495 (Sturges Ridge), and $8,515 (Benchmark at Split Rock). The model's $13,200 is about 26% above the middle one, so it holds only as an all-in rate with care included.",
       "65+ incomes vary widely: Easton ($202,000) and Southport ($133,000) at the top, north Bridgeport ($60,000) and south Stratford ($54,000) at the bottom. An entrance-fee campus draws on home equity, so median home values matter more than income here.",
-      "No approved-but-unbuilt AL/MC pad was found in the market. The approved Rivers Edge program at this site is the only pipeline item; its approval validity still needs to be confirmed.",
+      "No approved-but-unbuilt AL/MC pad was found in the market. The approved Rivers Edge program at this site is the only pipeline item; its five-year limit ran to about October 1, 2026, and no extension was found, so its validity still needs to be confirmed.",
     ],
     absorb: "As an entrance-fee campus the test is presales, not monthly move-ins: 70% of IL units reserved with deposits before construction. The 24-month rental lease-up in the model (about 4 IL and 3.5 AL/MC a month) applies only if the campus is run as a rental, which does not clear the hurdle.",
-    next: ["Confirm with Trumbull P&Z that the 4-1 approval is still valid.", "Get unit counts for the 11 competitors from CT DPH (elicense lookup) or a NIC MAP / CBRE study.", "Test presale depth with a nonprofit sponsor's priority-list campaign."],
+    next: ["Confirm with Trumbull P&Z that the 4-1 approval, effective October 1, 2021, is still valid.", "Get unit counts for the 11 competitors from CT DPH (elicense lookup) or a NIC MAP / CBRE study.", "Test presale depth with a nonprofit sponsor's priority-list campaign."],
   },
   "NY-01": {
     status: "Demand supported; rent and Erickson are the risks", tone: "warn",

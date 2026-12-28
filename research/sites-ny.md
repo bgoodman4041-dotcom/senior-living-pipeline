@@ -18,12 +18,13 @@ These are the next diligence steps (see the end).
 
 ### NY-01: 900 King Street, Rye Brook (Westchester), 17.3 ac. Approved but unbuilt
 - **Entitlement [V]:** The village rezoned the site and approved the site plan for an age-restricted campus of 231 units: 126 IL, 85 AL and 20 townhomes, 14 of them affordable. The zoning petition was filed June 2017 and approval took about 5 years. The plan was cut from 269 units.
-- **Status [V]:** The village project page reads "Awaiting Construction". The owner is Rye King Associates LLC / 900 King Street Owner LLC (George Comfort & Sons). The site is a largely vacant office building with parking.
+- **Status [V]:** The village project page reads "Awaiting Construction". The Planning Board approved a second amended site plan on May 14, 2026 and on November 12, 2026 extended the wetland and steep-slope permits to September 8, 2027 (Resolution PB 26-007); Sunrise was still contract vendee then. The owner is Rye King Associates LLC / 900 King Street Owner LLC (George Comfort & Sons). The site is a largely vacant office building with parking.
 - **Price:** not public. Utilities: municipal [I]. Drive: about 45 minutes [I].
 - **Approval climate [V]:** Rye Brook has now accepted Erickson's 834-unit senior PUD for review (see comps). Opposition risk is medium-low because the site is already entitled.
 - **Why it matters:** This is the closest thing to a shovel-ready IL/AL/MC campus that fits the 150-220 unit prototype. The approach is to buy the entitlement from the owner or JV with it.
 - **Sources:**
   - https://ryebrookny.gov/900-king-street
+  - https://ryebrook.civicweb.net/document/202968/
   - https://westfaironline.com/145622/groundbreaking-expected-for-rye-brook-senior-project
   - https://westfaironline.com/94495/senior-housing-planned-for-rye-brook-office-building-campus/
 
@@ -42,7 +43,8 @@ These are the next diligence steps (see the end).
 - **NY-03 Evergreen Manor, 2003 Crompond Rd [V]:**
   - About 28 ac (17 + 11), with municipal sewer and water.
   - VS Construction (Santucci) proposes 100-120 AL/MC units, 99 townhomes and commercial space.
-  - The Planning Board hearing was adjourned to June 2, 2026 over stormwater, fire access and a retaining wall. DOT traffic work must be done before final approval.
+  - The Planning Board closed the hearing on July 7, 2026 and asked staff to prepare an approval resolution. The application was listed for a resolution on December 1, 2026; no minutes were posted as of December 28, 2026, so the vote is not confirmed ([minutes](https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2007_07_2026.pdf), [agenda](https://www.townofcortlandtny.gov/uppages/12_01_2026%20PB%20Agenda%20Packet_Redacted%20-%20part%201%20of%202%282%29.pdf)). DOT traffic work must be done before final approval.
+  - Operator: Sunrise, named July 7, 2026 in place of Benchmark.
   - Approach: JV, or buy the AL pad.
 - **NY-04 Gyrodyne Cortlandt Medical Park [V]:**
   - 14 ac, of which 9.79 are developable. It holds 31,420 sf of medical office space.
@@ -74,10 +76,12 @@ These are the next diligence steps (see the end).
   - https://patch.com/new-york/riverhead/board-divided-over-assisted-living-proposal
 
 ### NY-07: Former Woodmere Club, northern 34 ac (Town of Hempstead, Nassau)
-- **Application [V]:** Developers Weiss and Gerszberg cut a plan for about 300 houses down to over-55 luxury condos. The Hempstead Town Board has held a hearing but scheduled no vote.
+- **Application [V]:** Developers Weiss and Gerszberg cut a plan for about 300 houses down to over-55 condos. The Hempstead Town Board rezoned the club to the CA Residence District on December 9, 2025 (Resolution 1096-2025) as part of a settlement, and Cedarhurst approved the 155-unit condominium subdivision on December 7, 2026. AL/MC is not in that plan.
 - **Climate [V]:** The Woodsburgh mayor supports the senior plan, but some residents remain opposed. Hempstead took about 9 years to entitle Sunrise's 84-unit AL in Oceanside, which closed in 2026.
 - **Approach:** JV to add AL/MC to the program. Drive: about 50 minutes [I].
 - **Sources:**
+  - https://hempsteadny.gov/AgendaCenter/ViewFile/Minutes/_12092025-261
+  - https://www.cedarhurst.gov/wp-content/uploads/2026/12/Special-Board-Meeting-December-7-2026.pdf
   - https://www.yahoo.com/news/controversial-push-develop-former-tony-195217653.html
   - https://www.lee-associates.com/new-york/2026/07/09/sunrise-senior-living-oceanside-land-acquisition/
 
@@ -157,7 +161,7 @@ These are the next diligence steps (see the end).
 | Municipality | Tool | Recent senior approvals / activity |
 |---|---|---|
 | Town of Mount Pleasant (Westchester) | "Service Enriched Senior Housing" floating zone (8+ ac, frontage on state/county road, OB or residential districts), adopted 2021 [V] | Brightview Valhalla, 170 units: floating zone approved 3/2021 [V] |
-| Town of Cortlandt (Westchester) | Medical Oriented District: AL, IL, SNF encouraged, 2023 [V] | Evergreen Manor 100-120 AL (VS Construction), in PB review 2026 [V] |
+| Town of Cortlandt (Westchester) | Medical Oriented District: AL, IL, SNF encouraged, 2023 [V] | Evergreen Manor 100-120 AL (VS Construction), PB hearing closed July 2026 [V] |
 | Village of Rye Brook (Westchester) | Site-specific rezoning / PUD amendments [V] | 900 King St, 231 units (Rye King Assoc./George Comfort), approved; Erickson 834 units in review [V] |
 | City of Rye (Westchester) | Planning Commission site plan [V] | Osborn expansion, neg dec 7/2026 [V] |
 | Town of North Castle (Armonk) | Office conversion [V] | 113 Weber Farm Rd, 44 55+ rentals (2026) [V] |

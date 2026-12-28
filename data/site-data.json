@@ -1024,10 +1024,10 @@
    "est_land_value": "7700000",
    "land_note": "Owner paid about $3.4M (2018); entitled value estimated at about $40k a unit for 193 units",
    "deal_route": "Buy or JV with Senior Living Development (De Pecol)",
-   "entitlement_status": "Zone change and site plan approved 4-1: 193 IL/AL/MC in the converted office + 147 active adult",
+   "entitlement_status": "Zone change and site plan approved 4-1, effective October 1, 2021: 193 IL/AL/MC in the converted office + 147 active adult. State law gives five years to finish the work (about October 1, 2026) unless extended; no extension was found",
    "approval_case": "Town decided the use after a three-year process, including an appeal; adaptive reuse",
    "opposition_risk": "Low (verify approval validity)",
-   "next_step": "Call De Pecol: price, approval status, JV terms",
+   "next_step": "Get the town's written confirmation that the 2021 approval still stands; then call De Pecol on price and JV terms",
    "uw": {
     "prototype": "B*",
     "prototype_name": "Site program (Rental IL/AL/MC community scale)",
@@ -1125,12 +1125,14 @@
    "research": {
     "sources": [
      "https://nerej.com/340-unit-senior-housing-campus-approved-in-trumbull",
+     "https://trumbull-ct.gov/DocumentCenter/View/5370",
+     "https://www.trumbull-ct.gov/m/newsflash/home/detail/3193",
      "https://seniorhousingnews.com/2023/04/19/former-united-healthcare-offices-slated-for-senior-living-redevelopment/",
      "https://westfaironline.com/?p=140739",
      "https://patch.com/connecticut/trumbull/senior-living-complex-expected-trumbull"
     ],
-    "zoning": "Rezoned for senior housing (zone change approved; district name not confirmed)",
-    "senior_use_path": "Entitled: zone change and site plan approved 4-1 after a three-year process, including an appeal and wetlands approval (Verified)",
+    "zoning": "Rezoned from light industry to Assisted Living Facility Zone (Industrial) and Multi-Family Overlay Zone, effective October 1, 2021 (File 21-15) (Verified)",
+    "senior_use_path": "Entitled: zone change, special permit, and site plan approved 4-1 on September 22, 2021 after a three-year process, including an appeal and wetlands approval (Verified). No extension of the five-year limit was found",
     "prior_use": "Corporate office headquarters (vacant since 2015) (Verified)",
     "sewer_water": "Likely public sewer and water on the Route 111 corridor; not confirmed (Inferred)",
     "approval_evidence": "Town already granted a zone change and site plan for exactly this use (Verified)"
@@ -1449,10 +1451,10 @@
    "est_land_value": "",
    "land_note": "Controlled by VS Construction; the AL pad is about 6 of 28 acres",
    "deal_route": "Buy the AL pad, or JV with VS Construction",
-   "entitlement_status": "In Planning Board review; hearing adjourned to June 2026 (stormwater, fire access); NYSDOT work required (as of June 2026; Planning Board minutes since then not yet checked)",
+   "entitlement_status": "Planning Board closed the hearing on July 7, 2026 and asked staff to prepare an approval resolution. The application was listed for a resolution on December 1, 2026; the vote is not confirmed (no minutes posted as of December 28, 2026). NYSDOT work required",
    "approval_case": "Town Board created the MOD unanimously (2023) to encourage AL, IL, and SNF across from NYP Hudson Valley Hospital; it grew out of the Envision Cortlandt plan",
    "opposition_risk": "Low-Medium (technical, not use)",
-   "next_step": "Get the Planning Board outcome; approach VS Construction",
+   "next_step": "Confirm the December 1, 2026 Planning Board vote and whether Sunrise has signed; approach VS Construction",
    "uw": {
     "prototype": "C*",
     "prototype_name": "Site program (AL/MC infill scale)",
@@ -1538,7 +1540,9 @@
      "https://www.townofcortlandtny.gov/documents/mod/evergreen_eaf_project_narrative_revised.pdf",
      "https://www.theexaminernews.com/?p=75353172",
      "https://peekskillherald.com/24305/news/coming-soon-to-cortlandt-a-big-box-store-assisted-living-and-plenty-more",
-     "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2005_05_2026.pdf"
+     "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2005_05_2026.pdf",
+     "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2007_07_2026.pdf",
+     "https://www.townofcortlandtny.gov/uppages/12_01_2026%20PB%20Agenda%20Packet_Redacted%20-%20part%201%20of%202(2).pdf"
     ],
     "zoning": "Medical Oriented District (MOD, created 2023): AL, IL, and SNF encouraged; MOD Campus Designation requested [Verified]",
     "senior_use_path": "MOD site plan: 100-120 AL/MC units, 99 townhomes, and commercial space [Verified]",
@@ -1657,10 +1661,10 @@
    "est_land_value": "15800000",
    "land_note": "Estimated at about $75k per entitled IL/AL unit (comps: Paramus 55+ apartments at $57k a unit, Oceanside AL at $89k a unit)",
    "deal_route": "Buy the entitlement, or JV with the owner (George Comfort & Sons)",
-   "entitlement_status": "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; the village page reads 'Awaiting Construction' [Verified]. Sunrise Senior Living became contract vendee, with approvals extended to Sept. 15, 2025 (Westfair, Jan. 2, 2025) [Verified]. A press report says the Planning Board approved an amended site plan on May 14, 2026; the current expiry date and whether Sunrise closed are not confirmed",
+   "entitlement_status": "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; the village page reads 'Awaiting Construction' [Verified]. The Planning Board approved a second amended site plan on May 14, 2026, and on November 12, 2026 extended the wetland and steep-slope permits to September 8, 2027 (Resolution PB 26-007) [Verified]. Sunrise Senior Living was still contract vendee then; its closing and the site plan's own expiry date are not confirmed",
    "approval_case": "Already entitled after a process of about five years; the village is now reviewing Erickson's 834-unit senior PUD, so senior use is accepted",
    "opposition_risk": "Low",
-   "next_step": "Confirm with the Village of Rye Brook when the approvals now expire and whether Sunrise closed; then call the owner on JV or sale appetite",
+   "next_step": "Confirm with the Village of Rye Brook when the site plan approval expires and whether Sunrise closed; then call the owner on JV or sale appetite",
    "uw": {
     "prototype": "B*",
     "prototype_name": "Site program (Rental IL/AL/MC community scale)",
@@ -1751,6 +1755,7 @@
    "research": {
     "sources": [
      "https://ryebrookny.gov/900-king-street",
+     "https://ryebrook.civicweb.net/document/202968/",
      "https://westfaironline.com/?p=188939",
      "https://westfaironline.com/145622/groundbreaking-expected-for-rye-brook-senior-project",
      "https://westfaironline.com/94495/senior-housing-planned-for-rye-brook-office-building-campus/"
@@ -2082,12 +2087,12 @@
    "cost_factor": "",
    "asking_price": "",
    "est_land_value": "",
-   "land_note": "Owners propose over-55 condos on 34 acres; an AL/MC pad would be a JV carve-out",
+   "land_note": "Owners plan 155 over-55 condos on about 34 acres; an AL/MC pad would be a JV carve-out",
    "deal_route": "JV with the owners to add licensed AL/MC to the 55+ plan",
-   "entitlement_status": "Hearing held; no vote scheduled",
-   "approval_case": "Woodsburgh mayor supports the senior plan, but Hempstead took about nine years to entitle Sunrise Oceanside (84 AL)",
+   "entitlement_status": "Rezoned for 55+ housing by the Town Board on December 9, 2025, as part of a settlement with the owners; Cedarhurst approved the 155-unit condominium subdivision on December 7, 2026. AL/MC is not part of the plan",
+   "approval_case": "Town Board rezoned the club unanimously in December 2025 after years of dispute; Hempstead also took about nine years to entitle Sunrise Oceanside (84 AL)",
    "opposition_risk": "Medium-High",
-   "next_step": "Approach Weiss/Gerszberg about AL/MC pad",
+   "next_step": "Approach Weiss/Gerszberg about an AL/MC pad; ask counsel whether the CA district allows it",
    "uw": {
     "prototype": "C",
     "prototype_name": "AL/MC infill",
@@ -2170,11 +2175,15 @@
    "rank": 8,
    "research": {
     "sources": [
+     "https://hempsteadny.gov/AgendaCenter/ViewFile/Minutes/_12092025-261",
+     "https://www.cedarhurst.gov/wp-content/uploads/2026/12/Special-Board-Meeting-December-7-2026.pdf",
+     "https://nassaucountyny.gov/DocumentCenter/View/53672/Agenda-71626",
+     "https://www.liherald.com/fivetowns/stories/hempstead-settlement-woodmere-club-senior-apartments-2025,219266",
      "https://www.yahoo.com/news/controversial-push-develop-former-tony-195217653.html",
      "https://www.lee-associates.com/new-york/2026/07/09/sunrise-senior-living-oceanside-land-acquisition/"
     ],
-    "zoning": "Rezoning requested for over-55 luxury condos [Verified]",
-    "senior_use_path": "Rezoning by the Town Board; about 160 units cited by a resident [Verified]",
+    "zoning": "CA Residence District, rezoned from the Coastal Conservation District by the Town Board on December 9, 2025 (Resolution 1096-2025) [Verified]",
+    "senior_use_path": "155 age-restricted condominiums in two buildings; height variances requested in 2026 [Verified]. An AL/MC pad would need a change to that plan [Inferred]",
     "prior_use": "Country club and golf course",
     "sewer_water": "Municipal (Inferred - Nassau)",
     "approval_evidence": "Woodsburgh mayor called the senior plan the 'most appropriate option' [Verified]; Hempstead took about nine years to entitle Sunrise Oceanside, an 84-unit AL [Verified]"

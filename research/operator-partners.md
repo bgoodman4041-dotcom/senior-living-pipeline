@@ -6,9 +6,9 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 
 ## 1. Bottom line
 
-1. **Lead rental AL/MC partner: Benchmark Senior Living with National Development.** They have the deepest footprint in our geography (68 Northeast communities, 21 in CT, 9 in Fairfield County), an active development JV doing exactly our product (80–90 unit AL/MC on suburban pads in NJ and NY), and Benchmark is **already the named operator on our Cortlandt site** (Evergreen Manor, Feb 2026 Planning Board).
+1. **Lead rental AL/MC partner: Benchmark Senior Living with National Development.** They have the deepest footprint in our geography (68 Northeast communities, 21 in CT, 9 in Fairfield County), an active development JV doing exactly our product (80–90 unit AL/MC on suburban pads in NJ and NY), and it is building now. **Correction, December 28, 2026:** Benchmark is no longer the operator at our Cortlandt site (Evergreen Manor); the applicant told the Planning Board on July 7, 2026 that Sunrise is replacing it.
 2. **NJ pads inside age-restricted master plans: Engel Burman (The Bristal).** Their "look-alike CCRC" (age-restricted IL plus an adjacent AL/MC building) is the same configuration as Florham Park and Montville. They run 23 Bristal communities across Long Island, Westchester, Manhattan and North Jersey at mid-90s occupancy, backed by Harrison Street.
-3. **Luxury Westchester and Rye Brook: Sunrise.** BDT & MSD Partners is buying a majority stake (about $1B, announced Oct 6, 2026). Sunrise has a 50+ community, roughly $7.5B pipeline, plans 6–7 starts next year, and names Tarrytown NY as a target. It is already the contract vendee at 900 King Street, Rye Brook.
+3. **Luxury Westchester and Rye Brook: Sunrise.** BDT & MSD Partners is buying a majority stake (about $1B, announced Oct 6, 2026). Sunrise has a 50+ community, roughly $7.5B pipeline, plans 6–7 starts next year, and names Tarrytown NY as a target. It is already the contract vendee at 900 King Street, Rye Brook, and since July 2026 the named operator at Cortlandt (NY-03).
 4. **Nonprofit and entrance-fee track: LCS as developer-manager, with a local nonprofit sponsor.** LCS built Broadview at Purchase College, the closest template we have to RiverSpring for a for-profit partner. For Rye Brook, the natural sponsor to approach is **The Osborn** in Rye (inferred): a nonprofit CCRC on 55.8 acres next door, whose own on-campus expansion stalled on neighbor opposition.
 5. **Two red flags for the NJ shortlist.** Arbor Terrace Florham Park (80 AL/MC units, Braemar and GEM Realty JV) announced construction on Oct 13, 2026, opening late 2027, in the same submarket as our Florham Park and Whippany pads. Both pads need absorption re-underwritten before we pitch anyone.
 
@@ -50,7 +50,7 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 | **Whippany** (NJ-06, 85 Whippany Rd, JMF) | 114 u AL/MC pad | **Benchmark/ND**: the Scotch Plains template (86 u AL/MC, NJ) | Sunrise | Same Arbor overlap; Brightview Randolph nearby **(inferred: same primary market)**. Pick Florham Park or Whippany, not both, unless demand supports two |
 | **Montville** (NJ-10, Brookside, Diversified) | AL/MC pad next to 266 age-restricted | **Engel Burman** | Juniper | Erickson's Cedar Crest (Pompton Plains) and Brightview Wayne pull from the same 75+ base |
 | **Poughkeepsie** (NY-10, Hudson Heritage, EFG/Saber) | AL/MC pad in an approved master plan | **Benchmark/ND** **(inferred: middle-market rents fit their suburban format)** | Juniper or a regional middle-market operator | Thinner operator bench in Dutchess. Ask EFG/Saber who they have already talked to |
-| **Cortlandt** (NY-03, Evergreen Manor, VS Construction) | AL/MC near NYP Hudson Valley Hospital | **Benchmark is already in**: VS's attorney told the Planning Board (Feb 3, 2026) Benchmark wants a 100-unit, 118-bed AL | — | GCG's angle is capital or GC alongside VS and Benchmark, not a separate operator. For our own MOD deal, use NY-04 (Gyrodyne medical park) and pitch Sunrise or Brightview |
+| **Cortlandt** (NY-03, Evergreen Manor, VS Construction) | AL/MC near NYP Hudson Valley Hospital | **Sunrise** (named July 7, 2026): VS's attorney told the Planning Board that Benchmark had left and Sunrise is replacing it with the same concept (100 units, 118 beds); they were still working to get Sunrise on board completely | — | GCG's angle is capital or GC alongside VS and Sunrise, not a separate operator. For our own MOD deal, use NY-04 (Gyrodyne medical park) and pitch Brightview |
 | **Trumbull** (CT-02, former Oxford Health HQ) | 193 IL/AL/MC conversion + 147 active adult | **Epoch** (CT memory-care growth) for the MC component | Benchmark (21 CT communities) | Owner Mark De Pecol also runs KindCare and said in 2023 he would "sell it or joint-venture with an operator." Bridges by Epoch already operates in Trumbull |
 | **Rye Brook** (NY-01, 900 King St) | 126 IL / 85 AL / 20 townhomes (approved) | **Sunrise**, the contract vendee: offer GCG as GC or fee developer | **LCS + The Osborn** (nonprofit entrance-fee route) | For-profit the deal loses about $7.9M; nonprofit-sponsored it makes about $26M with a $6.7M GCG fee (see QA notes). Either way GCG's money is in fees and construction, not ownership |
 
@@ -70,9 +70,9 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 
 ## 5. Next steps (suggested order)
 
-1. **Benchmark / National Development:** pitch Whippany and Poughkeepsie as a two-site program; ask about their stance on Cortlandt and whether GCG can come in as capital or GC.
+1. **Benchmark / National Development:** pitch Whippany and Poughkeepsie as a two-site program. They left Cortlandt by July 2026.
 2. **Engel Burman:** pitch Florham Park and Montville as look-alike CCRC pads with the age-restricted builders already approved.
-3. **Sunrise:** open a conversation on Rye Brook (GC or fee-development role) and their Westchester pipeline, given the new BDT & MSD capital.
+3. **Sunrise:** open a conversation on Rye Brook (GC or fee-development role), Cortlandt (GCG as capital or GC), and their Westchester pipeline, given the new BDT & MSD capital.
 4. **LCS + The Osborn:** test appetite for a nonprofit entrance-fee version of Rye Brook, as the fallback if Sunrise doesn't close.
 5. **Epoch:** memory-care component at Trumbull.
 6. Before any LOI in Morris County, re-run absorption with Arbor Terrace Florham Park in the supply set.
@@ -91,6 +91,7 @@ Prepared 2026-11-03 for Ben. Companion to `operator-benchmarks.md` and `riverspr
 - [JLL: $41.1M construction loan for Benchmark at East Islip (Jul 2026)](https://www.jll.com/en-us/newsroom/long-island-senior-living-community-gets-construction-loan)
 - [Multi-Housing News: Benchmark and National Development buy Newtown CT community](https://www.multihousingnews.com/benchmark-national-development-snap-up-connecticut-senior-housing/)
 - [Town of Cortlandt Planning Board minutes, Feb 3, 2026 (Benchmark at Evergreen)](https://www.townofcortlandtny.gov/uppages/2_3_2026%20Minutes.pdf)
+- [Town of Cortlandt Planning Board minutes, Jul 7, 2026, pp. 24-36 (Benchmark out, Sunrise in, hearing closed)](https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2007_07_2026.pdf)
 - [The Examiner: Planning discussion begins for project in Cortlandt MOD (2023)](https://www.theexaminernews.com/?p=75353172)
 - [Senior Housing News: Engel Burman eyes new markets for "look-alike CCRC" model](https://seniorhousingnews.com/?p=32020)
 - [Westfair: The Bristal, 23 communities incl. Westchester and North NJ](https://westfaironline.com/wag/assisted-living-for-those-who-need-it-or-just-want-it/)
