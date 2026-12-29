@@ -31,6 +31,9 @@ export function scenarios(s: any, markets: any[], a: any): Scenario[] | null {
 
 /** Shown under a downside table when the slower lease-up earns more in dollars than the base case, which looks like a mistake without a reason. */
 export const leaseupNote = (rows: Scenario[]) => {
-  const p = (k: string) => rows.find((r) => r.key === k)!.profit;
-  return p("lease") > p("base") ? `A slower lease-up can show slightly more profit because income grows ${Math.round(CAP.trend * 100)}% a year to the later sale; the IRR shows the cost.` : "";
+  const p = (k: string) => rows.find((r) => r.key === k)!.profit, g = Math.round(CAP.trend * 100);
+  if (p("lease") <= p("base")) return "";
+  return p("base") > 0
+    ? `A slower lease-up can show slightly more profit because income grows ${g}% a year to the later sale; the IRR shows the cost.`
+    : `A slower lease-up can show a slightly smaller loss and a less negative IRR because income grows ${g}% a year to the later sale and the loss is spread over a longer hold; it does not make the deal better.`;
 };

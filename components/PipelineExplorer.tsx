@@ -151,7 +151,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
           </div></div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, alignItems: "center", marginBottom: 8 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 10, alignItems: "center", marginBottom: 8 }}>
         <span className="label">Color pins by</span>
         <div className="seg" role="group" aria-label="Color pins by">
           <button aria-pressed={colorBy === "verdict"} onClick={() => setColorBy("verdict")}>Verdict</button>

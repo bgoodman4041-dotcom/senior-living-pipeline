@@ -8,7 +8,7 @@ export const usdM = (x: number | null | undefined, dp = 1) =>
 export const usdK = (x: number | null | undefined) =>
   x === null || x === undefined || !Number.isFinite(x) ? "—" : `${x < 0 ? "−" : ""}$${Math.round(Math.abs(x) / 1000).toLocaleString("en-US")}k`;
 /** Pursuit budgets: "$900k", "$1.05M". */
-export const money = (v: number) => (v >= 999_500 ? `$${+(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1000)}k`);
+export const money = (v: number) => (v >= 999_500 ? `$${Math.round(v / 1e4) / 100}M` : `$${Math.round(v / 1000)}k`);
 export const usd = (x: number | null | undefined) =>
   x === null || x === undefined || !Number.isFinite(x) ? "—" : `${x < 0 ? "−" : ""}$${Math.round(Math.abs(x)).toLocaleString("en-US")}`;
 export const int = (x: number | string | null | undefined) => {

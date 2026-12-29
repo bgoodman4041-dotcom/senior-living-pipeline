@@ -301,7 +301,7 @@ export default function SiteMap(p: Props) {
               <div key={s.k} className="score-cell">
                 <span className="xs muted">{s.k}</span>
                 <span className="v">{counted(s.v)}</span>
-                <span className="xs muted" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={s.s}>{s.s || " "}</span>
+                <span className="xs muted">{s.s || " "}</span>
               </div>
             ))}
           </div>
@@ -328,7 +328,7 @@ export default function SiteMap(p: Props) {
                   <div className="amen-list" style={{ padding: "4px 0 8px 26px" }}>
                     {items.slice(0, 40).map((x) => (
                       <div key={x.id} className="amen-item" onClick={() => flyTo(x)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flyTo(x); } }}>
-                        <span>{x.name}<span className="muted"> · {x.kind}</span></span><span className="tnum muted">{fmtMi(x.mi)}</span>
+                        <span>{x.name}<span className="muted"> · {x.kind}</span></span><span className="tnum muted nowrap">{fmtMi(x.mi)}</span>
                       </div>
                     ))}
                     {pois.status === "ok" && !items.length && <div className="xs muted">None found within {c.radiusMi} mi.</div>}

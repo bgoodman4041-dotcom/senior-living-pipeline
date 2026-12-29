@@ -173,12 +173,12 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
       <div className="wrap">
         {/* 1 Verdict detail + 2 Snapshot */}
         <section className="section">
-          <SectionHead id="snapshot" n={N()} title="Verdict and snapshot" sub="The three owner tests, scored 0–100, with the composite weighting from the model." />
+          <SectionHead id="snapshot" n={N()} title="Verdict and Snapshot" sub="The three owner tests, scored 0–100, with the composite weighting from the model." />
           <div className="grid g-side">
             <div className="card card-pad">
               <div className="grid g2" style={{ gap: 18 }}>
                 {[
-                  { k: "Town approval", v: s.scores.approval, w: a.score_weights.approval, d: s.entitlement_status },
+                  { k: "Town approval", v: s.scores.approval, w: a.score_weights.approval, d: s.entitlement_status === "None" ? "No approval or application on record" : s.entitlement_status },
                   { k: "Rent support", v: s.scores.rent_support, w: a.score_weights.rent_support, d: breakevenLine(s) },
                   { k: "Need", v: s.scores.need, w: a.score_weights.need, d: m ? `County unmet-demand ratio ${m.unmet_demand_ratio}` : "" },
                   { k: "Yield", v: s.scores.yield, w: a.score_weights.yield, d: `${bps(u.yoc - HURDLE)} vs ${pct(HURDLE, 1)} floor, fully taxed` },
@@ -212,24 +212,24 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="location" n={N()} title="Site and surroundings" sub="Satellite view with the tax parcel under the pin, the program footprint to scale, and the hospitals, transit, retail, and competing senior communities around it." />
+          <SectionHead id="location" n={N()} title="Site and Surroundings" sub="Satellite view with the tax parcel under the pin, the program footprint to scale, and the hospitals, transit, retail, and competing senior communities around it." />
           <SiteMap id={s.id} name={s.name} lat={Number(s.lat)} lon={Number(s.lon)} state={s.state} county={s.county} acres={Number(s.acres)} pinBasis={(s as any).pin_basis} pinAddress={(s as any).pin_address} hasSnapshot={existsSync(path.join(process.cwd(), "public", "places", `${s.id}.json`))} verdictColor={VERDICT_COLOR[s.verdict as keyof typeof VERDICT_COLOR]} />
         </section>
 
         <section className="section">
-          <SectionHead id="massing" n={N()} title="Concept massing in 3D" sub={`What the underwritten ${u.units}-unit program looks like on the ground: drag to orbit, right-drag or Ctrl-drag to tilt, hover a wing for its use.`} />
+          <SectionHead id="massing" n={N()} title="Concept Massing in 3D" sub={`What the underwritten ${u.units}-unit program looks like on the ground: drag to orbit, right-drag or Ctrl-drag to tilt, hover a wing for its use.`} />
           <Massing3D name={s.name} lat={Number(s.lat)} lon={Number(s.lon)} acres={Number(s.acres)} units={u.units} parking={parking}
             lines={mix.map((l) => ({ care: l.care, units: l.units }))}
             gsfPerUnit={Object.fromEntries(Object.entries<any>(a.care_levels).map(([k, v]) => [k, v.gsf_per_unit]))} />
         </section>
 
         <section className="section">
-          <SectionHead id="entitlement" n={N()} title="Entitlement and town approval" sub="Approval path, boards, environmental screening from official GIS, utilities, traffic, licensing, a risk score, and the pursuit budget and schedule." />
+          <SectionHead id="entitlement" n={N()} title="Entitlement and Town Approval" sub="Approval path, boards, environmental screening from official GIS, utilities, traffic, licensing, a risk score, and the pursuit budget and schedule." />
           <EntitlementDossier site={s} a={a} evidence={
             <table className="kv"><tbody>
               <tr><td>Current zoning</td><td><Evidence text={r.zoning} /></td></tr>
               <tr><td>Senior-use path</td><td><Evidence text={r.senior_use_path} /></td></tr>
-              <tr><td>Entitlement status</td><td><NV v={s.entitlement_status} /></td></tr>
+              <tr><td>Entitlement status</td><td><NV v={s.entitlement_status === "None" ? "No approval or application on record" : s.entitlement_status} /></td></tr>
               <tr><td>Approval case</td><td><NV v={s.approval_case} /></td></tr>
               <tr><td>Precedent</td><td><Evidence text={r.approval_evidence} /></td></tr>
               <tr><td>Opposition risk</td><td><NV v={s.opposition_risk} /></td></tr>
@@ -241,12 +241,12 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="playbook" n={N()} title="Approval playbook" sub="How likely the town is to approve, the step-by-step path, who to talk to, and how to run the approval." />
+          <SectionHead id="playbook" n={N()} title="Approval Playbook" sub="How likely the town is to approve, the step-by-step path, who to talk to, and how to run the approval." />
           <ApprovalPlaybook site={s} a={a} />
         </section>
 
         <section className="section">
-          <SectionHead id="market" n={N()} title="Market, rent support, and need" sub={breakevenLine(s)} />
+          <SectionHead id="market" n={N()} title="Market, Rent Support, and Need" sub={breakevenLine(s)} />
           {hasAbs && <div id="absorption" className="anchor" style={{ marginBottom: 18 }}><Absorption id={s.id} units={u.units} /></div>}
           {rentEvidence(s.id) && <div id="rent-comps" className="anchor" style={{ marginBottom: 18 }}><RentComps id={s.id} /></div>}
           <div className="grid g3">
@@ -281,7 +281,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontFamily: "var(--serif)", fontSize: 34, fontWeight: 600 }}>{s.scores.need}</span><span className="muted">/ 100</span></div>
               <Bar value={s.scores.need} />
               <p className="small muted" style={{ marginTop: 10 }}>Need = 25 × unmet-demand ratio + 25, where the ratio is income- and age-qualified demand less existing and pipeline supply, per proposed unit. {m?.basis && <>Basis: {m.basis}</>}</p>
-              <h4 style={{ marginTop: 14 }}>Benchmark communities</h4>
+              <h4 style={{ marginTop: 14 }}>Benchmark Communities</h4>
               <ul className="list-clean small">
                 {(stateComps.length ? stateComps : comps.slice(0, 3)).slice(0, 4).map((c) => (
                   <li key={c.name}>{c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : <span>{c.name}</span>}<div className="xs muted">{[c.town, c.type, c.units && `${c.units} units`, c.pricing].filter(Boolean).join(" · ")}</div></li>
@@ -327,7 +327,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="proforma" n={N()} title="Development budget and returns" />
+          <SectionHead id="proforma" n={N()} title="Development Budget and Returns" />
           <div className="grid g-side">
             <div className="card card-pad">
               <div className="label" style={{ marginBottom: 8 }}>All-in cost {usdM(u.total_cost)} · {usdK(u.total_cost / u.units)}/unit</div>
@@ -364,7 +364,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="tax" n={N()} title="Tax structure" sub={`The swing factor in this region. ${STATE_NAME[s.state]} tool: ${reg.tax_tool || "Not yet verified"}. PILOT models ${pct(a.tax_structures.pilot, 0)} of full taxes; nonprofit-exempt models ${pct(a.tax_structures.nonprofit_exempt, 0)}.`} />
+          <SectionHead id="tax" n={N()} title="Tax Structure" sub={`The swing factor in this region. ${STATE_NAME[s.state]} tool: ${reg.tax_tool || "Not yet verified"}. PILOT models ${pct(a.tax_structures.pilot, 0)} of full taxes; nonprofit-exempt models ${pct(a.tax_structures.nonprofit_exempt, 0)}.`} />
           <div className="grid g2">
             <div className="card card-pad">
               <Hbar max={0.12} hurdle={HURDLE} target={TARGET} items={[
@@ -386,7 +386,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="stress" n={N()} title="Stress tests" sub="Fully taxed, against the floor. Rent stress cuts revenue 10% with opex as a margin; cost stress lifts cost ex-land 10%." />
+          <SectionHead id="stress" n={N()} title="Stress Tests" sub="Fully taxed, against the floor. Rent stress cuts revenue 10% with opex as a margin; cost stress lifts cost ex-land 10%." />
           <div className="card card-pad">
             <Hbar max={0.12} hurdle={HURDLE} items={[
               { label: "Base case", v: u.yoc },
@@ -399,7 +399,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
 
         {ef && (
           <section className="section">
-            <SectionHead id="fees" n={N()} title="Entrance-fee test" sub="How River's Edge and Broadview pencil: the IL is judged on first-generation fee coverage, not on stabilized YOC." />
+            <SectionHead id="fees" n={N()} title="Entrance-Fee Test" sub="How River's Edge and Broadview pencil: the IL is judged on first-generation fee coverage, not on stabilized YOC." />
             <div className="grid g4">
               <div className="card kpi"><div className="label">Average fee</div><div className="v">{usdK(ef.avg_fee)}</div><div className="s">{pct(a.entrance_fee.fee_to_home_value, 0)} of submarket home value</div></div>
               <div className="card kpi"><div className="label">Fee pool</div><div className="v">{usdM(ef.fee_pool)}</div><div className="s">{ilUnits} IL × {pct(a.entrance_fee.presale_occupancy, 0)} presold</div></div>
@@ -410,12 +410,12 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         )}
 
         <section className="section">
-          <SectionHead id="whatif" n={N()} title="What-if" sub="Move the inputs that decide this deal. YOC and max land recompute live with the underwriting model." />
+          <SectionHead id="whatif" n={N()} title="What-If" sub="Move the inputs that decide this deal. YOC and max land recompute live with the underwriting model." />
           <div className="card card-pad"><WhatIf site={s} markets={markets} a={assumptions} /></div>
         </section>
 
         <section className="section">
-          <SectionHead id="capital" n={N()} title="Capital deployment" sub={<>How the capital is raised, released, and returned: sources and uses, the draw schedule, the gates that release each tranche, cost controls, and returns per dollar. <a href={`/models/GCG-${s.id}-proforma.xlsx`} download>Download the Excel model</a>.</>} />
+          <SectionHead id="capital" n={N()} title="Capital Deployment" sub={<>How the capital is raised, released, and returned: sources and uses, the draw schedule, the gates that release each tranche, cost controls, and returns per dollar. <a href={`/models/GCG-${s.id}-proforma.xlsx`} download>Download the Excel model</a>.</>} />
           <CapitalDeployment site={s} a={assumptions} />
           <div id="downside" style={{ marginTop: 18 }}><Downside site={s} markets={markets} a={assumptions} /></div>
           <div id="structuring" style={{ marginTop: 18 }}><Structuring site={s} markets={markets} a={assumptions} /></div>
@@ -431,13 +431,13 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="model" n={N()} title="Excel model" sub="Download the working pro forma behind this page and follow every number from rent to IRR." />
+          <SectionHead id="model" n={N()} title="Excel Model" sub="Download the working pro forma behind this page and follow every number from rent to IRR." />
           <ModelDownload site={s} cp={cp} />
         </section>
 
         {fit && (
           <section className="section">
-            <SectionHead id="operators" n={N()} title="Operator partners" sub={<>Who to bring to this site and why. <a href="/operators">All operator research</a>.</>} />
+            <SectionHead id="operators" n={N()} title="Operator Partners" sub={<>Who to bring to this site and why. <a href="/operators">All operator research</a>.</>} />
             <div className="grid g2">
               <div className="card card-pad">
                 <div className="label">First call</div>
@@ -462,7 +462,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         )}
 
         <section className="section">
-          <SectionHead id="builder" n={N()} title="General contractor" sub="Who should build it, on the evidence of comparable senior living projects in the region, and where GCG should self-perform." />
+          <SectionHead id="builder" n={N()} title="General Contractor" sub="Who should build it, on the evidence of comparable senior living projects in the region, and where GCG should self-perform." />
           <div className="grid g-side">
             <div className="card card-pad">
               <div className="label">Recommended GC</div>
@@ -498,7 +498,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         </section>
 
         <section className="section">
-          <SectionHead id="diligence" n={N()} title="Diligence checklist" />
+          <SectionHead id="diligence" n={N()} title="Diligence Checklist" />
           <div className="card card-pad"><Diligence id={s.id} items={s.diligence} /></div>
         </section>
 

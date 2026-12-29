@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import icFlags from "@/data/ic-flags.json";
 import ops from "@/data/operators.json";
+import researched from "@/data/playbook.json";
 import { onHold, shortlist, siteById, markets, assumptions, meta, HURDLE } from "@/lib/data";
 import { capitalPlan, CAP } from "@/lib/capital";
 import { scenarios, leaseupNote } from "@/lib/scenarios";
@@ -57,7 +58,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
       <article className="memo-page">
         <header className="memo-head">
           <GcgLogo h={46} stacked />
-          <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Investment committee memo · Confidential</div><div className="xs">{longDate(meta.as_of)} · Site {s.id} · Rank {s.rank}</div></div>
+          <div style={{ textAlign: "right" }}><div className="memo-eyebrow">Investment committee memo · Confidential</div><div className="xs">{longDate(meta.as_of)}{(researched.sites as any)[s.id]?.researched_at ? `, approvals checked ${longDate((researched.sites as any)[s.id].researched_at)}` : ""} · Site {s.id} · Rank {s.rank}</div></div>
         </header>
         <h1>{s.name}</h1>
         <div className="memo-sub">{s.municipality}, {s.county} County, {s.state} · {u.units} units ({mix}) · {s.acres} acres · {s.drive_min_midtown} min to Midtown</div>
@@ -68,7 +69,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
           {ef ? <>
             <div><span>Entrance-fee coverage of IL cost</span><b>{Math.round(u.entrance_fee.coverage * 100)}%</b></div>
             <div><span>Nonprofit sponsor · lev. IRR</span><b>{pct(ef.nonprofit.irrL, 1)} · {mult(ef.nonprofit.em)}</b></div>
-            <div><span>Profit · nonprofit / for-profit</span><b>{usdM(ef.nonprofit.profit, 1)} / {usdM(ef.taxable.profit, 1)}</b></div>
+            <div><span>Profit · nonprofit / for-profit</span><b><span className="nowrap">{usdM(ef.nonprofit.profit, 1)}</span> / <span className="nowrap">{usdM(ef.taxable.profit, 1)}</span></b></div>
           </> : <>
           <div><span>Yield on cost · {cp.struct.toLowerCase()}</span><b>{pct(cp.yoc)}</b></div>
           <div><span>Levered IRR · LP net</span><b>{pct(cp.irrLevered, 1)} · {wf ? pct(wf.lpIrr, 1) : "n/m"}</b></div>
