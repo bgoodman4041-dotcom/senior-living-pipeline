@@ -67,7 +67,7 @@ DILIGENCE = [
 
 REGULATORY = {
     "NY": {"rental_il": "Local zoning (special permit / floating zone typical)",
-           "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9-18 months",
+           "al_mc": "ALR / EALR / SNALR license; no bed-need test; ~9–18 months",
            "snf": "New beds presumed unneeded below 97% county occupancy (10 NYCRR 709.3); buy or contract",
            "ccrc": "Article 46 Certificate of Authority before 10% deposits; nonprofit norm",
            "tax_tool": "County IDA PILOT + sales-tax exemption"},

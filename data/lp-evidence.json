@@ -2,7 +2,7 @@
  "as_of": "2026-11-03",
  "rents_read": "2026-12-24",
  "rents": {
-  "_note": "Listed starting prices for assisted living (base rent before level-of-care fees, which typically add $1,000-3,500 a month). Pulled from public directory listings on 2026-11-03; operators confirm on a rate shop. Model rate is the private-pay AL base rent the underwriting uses.",
+  "_note": "Listed starting prices for assisted living (base rent before level-of-care fees, which typically add $1,000–3,500 a month). Pulled from public directory listings on 2026-11-03; operators confirm on a rate shop. Model rate is the private-pay AL base rent the underwriting uses.",
   "NJ-04": {
    "area": "Florham Park, Madison, Livingston, Summit, Mountain Lakes (Morris / Essex)",
    "comps": [
@@ -63,7 +63,7 @@
    ],
    "classA_median": 9400,
    "model": 10780,
-   "verdict": "Supported only if the building is mostly one-bedrooms. The model's $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15-20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix and rate shop before LOI.",
+   "verdict": "Supported only if the building is mostly one-bedrooms. The model's $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix and rate shop before LOI.",
    "src": [
     [
      "Sunrise of Summit",
@@ -112,7 +112,7 @@
   "NJ-10": {
    "same_as": "NJ-04",
    "model": 9680,
-   "verdict": "3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville's own market, where listings run mostly $4,500-6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
+   "verdict": "3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville's own market, where listings run mostly $4,500–6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
   },
   "NY-03": {
    "area": "Northern and central Westchester",
@@ -291,7 +291,7 @@
    ],
    "classA_median": 8100,
    "model": 9680,
-   "verdict": "At the top of the range. The model's $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15-20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The campus works only as an entrance-fee life plan, not as a rental.",
+   "verdict": "At the top of the range. The model's $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15–20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The campus works only as an entrance-fee life plan, not as a rental.",
    "src": [
     [
      "Sturges Ridge",
@@ -386,12 +386,12 @@
   "psf": [
    [
     "Weitz / ASHA, AL hard cost, mid-level",
-    "$280-356/SF",
+    "$280–356/SF",
     "national, Feb 2026"
    ],
    [
     "Weitz / ASHA, AL hard cost, high-level",
-    "$363-452/SF",
+    "$363–452/SF",
     "national, Feb 2026"
    ],
    [
@@ -401,7 +401,7 @@
    ]
   ],
   "psf_src": "https://seniorhousingnews.com/2026/02/03/assisted-living-construction-costs-rise-in-2026-independent-living-costs-remain-flat/",
-  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342-360/SF hard cost sits at or just above the top of Weitz's national mid-level AL range ($280-356) and below its high-level range ($363-452), before any New York-area premium; the +10% downside case takes it to about $376-396, the bottom of the high-level range, so a GC estimate is the remaining test (GCG to commission)."
+  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342–360/SF hard cost sits at or just above the top of Weitz's national mid-level AL range ($280–356) and below its high-level range ($363–452), before any New York-area premium; the +10% downside case takes it to about $376–396, the bottom of the high-level range, so a GC estimate is the remaining test (GCG to commission)."
  },
  "control": {
   "NJ-04": {

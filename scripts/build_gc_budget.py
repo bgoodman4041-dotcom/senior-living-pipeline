@@ -82,7 +82,7 @@ r += 2
 notes = ["Pricing basis: GMP at financial close, open book, 10% retainage; owner keeps the contingency shown.",
          "Program: AL 950 GSF/unit and MC 800 GSF/unit gross (comp: Benchmark East Brunswick 969 SF/unit; Cortlandt Evergreen Manor 96,850 SF / 100 units).",
          "Excluded from this budget: land, FF&E, soft costs, construction interest, lease-up reserve (see the site pro forma).",
-         "Benchmarks: Weitz/ASHA AL hard cost $280-356/SF mid-level and $363-452/SF high-level (national, Feb 2026)."]
+         "Benchmarks: Weitz/ASHA AL hard cost $280–356/SF mid-level and $363–452/SF high-level (national, Feb 2026)."]
 for t in notes:
     ws.cell(row=r, column=2, value=t).font = Font(name="Arial", size=9); r += 1
 for col, w in {"A": 2, "B": 8, "C": 42, "D": 71, "E": 9, "F": 15, "G": 9, "H": 14, "I": 13, "J": 30, "K": 3, "L": 19, "M": 14}.items():

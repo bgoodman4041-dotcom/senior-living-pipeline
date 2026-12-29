@@ -31,7 +31,7 @@
  "studies": {
   "NJ-04": {
    "id": "NJ-04",
-   "pma_label": "7-mile radius (about 15-20 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
+   "pma_label": "7-mile radius (about 15\u201320 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
    "pma_why": "Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
    "towns": [
     {
@@ -436,7 +436,7 @@
      "name": "Arbor Terrace Florham Park",
      "type": "AL/MC",
      "units": 80,
-     "status": "100-bed ERCN May 2024; construction from Oct 2026",
+     "status": "100-bed ERCN May 2024; construction financed Oct 2026",
      "treat": "counted",
      "miles": 1.2,
      "src": "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"
@@ -916,7 +916,7 @@
      "name": "Arbor Terrace Florham Park",
      "type": "AL/MC",
      "units": 80,
-     "status": "ERCN 2024; construction from Oct 2026",
+     "status": "ERCN 2024; construction financed Oct 2026",
      "treat": "secondary",
      "miles": 8.8,
      "src": "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"
@@ -1078,7 +1078,7 @@
   },
   "NY-03": {
    "id": "NY-03",
-   "pma_label": "About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
+   "pma_label": "About 8 miles east of the Hudson (15\u201320 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
    "pma_why": "The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
    "towns": [
     {
@@ -1374,7 +1374,7 @@
   },
   "CT-02": {
    "id": "CT-02",
-   "pma_label": "About 7-8 miles (15-20 minutes) along Route 8, Route 25, and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport, and south Newtown",
+   "pma_label": "About 7\u20138 miles (15\u201320 minutes) along Route 8, Route 25, and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport, and south Newtown",
    "pma_why": "Route 25 and Route 111 run straight through the site; Route 8 ties in Shelton and north Bridgeport; the Merritt Parkway brings in Fairfield. Only the north end of Bridgeport and the south end of Newtown are counted.",
    "towns": [
     {

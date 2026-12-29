@@ -64,7 +64,7 @@ STUDIES = {}
 
 STUDIES["NJ-04"] = dict(
     site=(40.79302, -74.37645),
-    pma_label="7-mile radius (about 15-20 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
+    pma_label="7-mile radius (about 15–20 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
     pma_why="Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
     tract=dict(pop75=28680, share75k=0.619, src="ACS 2024 5-year, census tracts within 7 miles (B01001, B19037), data/absorption.json"),
     towns=[
@@ -105,7 +105,7 @@ STUDIES["NJ-04"] = dict(
     not_counted_half=[("Brighton Gardens of West Orange", 132), ("Brookdale West Orange", 116), ("The Chelsea at West Orange", 100), ("Green Hill, West Orange", 88), ("The Cliffs at Eagle Rock, West Orange", 85), ("Arden Courts at West Orange", 56),
                       ("Beverwyck House of Merry Heart, Parsippany", 24)],  # towns counted at half, within 7 miles of the site
     pipeline=[
-        ("Arbor Terrace Florham Park", "AL/MC", 80, "100-bed ERCN May 2024; construction from Oct 2026", "counted", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
+        ("Arbor Terrace Florham Park", "AL/MC", 80, "100-bed ERCN May 2024; construction financed Oct 2026", "counted", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022 (52 AL + 28 MC + 70 IL); nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
         ("Benchmark at Cedar Grove", "IL/AL/MC", 138, "Under construction since June 2025; opens 2027", "secondary", (40.852, -74.229), "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-to-open-retirement-community-in-cedar-grove-nj/"),
         ("Peapack Senior Living, 400 Essex Blvd", "AL/MC", 96, "Expedited CN July 10, 2026 (115 beds, 32 dementia); $57.2M", "secondary", (40.715, -74.657), "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"),
@@ -150,7 +150,7 @@ STUDIES["NJ-10"] = dict(
     pipeline=[
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022; nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
         ("Benchmark at Cedar Grove", "IL/AL/MC", 138, "Under construction since June 2025; opens 2027. Counted at its estimated AL/MC share", "counted_part", (40.852, -74.229), "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-to-open-retirement-community-in-cedar-grove-nj/"),
-        ("Arbor Terrace Florham Park", "AL/MC", 80, "ERCN 2024; construction from Oct 2026", "secondary", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
+        ("Arbor Terrace Florham Park", "AL/MC", 80, "ERCN 2024; construction financed Oct 2026", "secondary", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
         ("Peapack Senior Living", "AL/MC", 96, "Expedited CN July 2026", "secondary", (40.715, -74.657), "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"),
     ],
     cedar_grove_almc=90,
@@ -172,7 +172,7 @@ STUDIES["NJ-10"] = dict(
 
 STUDIES["NY-03"] = dict(
     site=(41.29025, -73.88823),
-    pma_label="About 8 miles east of the Hudson (15-20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
+    pma_label="About 8 miles east of the Hudson (15–20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
     pma_why="The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
     towns=[
         ("Cortlandt (incl. Croton-on-Hudson, Buchanan)", "Westchester NY", 43470, 1, ["10567", "10520"]),
@@ -208,7 +208,7 @@ STUDIES["NY-03"] = dict(
 
 STUDIES["CT-02"] = dict(
     site=(41.29026, -73.23345),
-    pma_label="About 7-8 miles (15-20 minutes) along Route 8, Route 25, and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport, and south Newtown",
+    pma_label="About 7–8 miles (15–20 minutes) along Route 8, Route 25, and the Merritt: Trumbull, Monroe, Easton, Shelton, Fairfield, Stratford, north Bridgeport, and south Newtown",
     pma_why="Route 25 and Route 111 run straight through the site; Route 8 ties in Shelton and north Bridgeport; the Merritt Parkway brings in Fairfield. Only the north end of Bridgeport and the south end of Newtown are counted.",
     towns=[
         ("Trumbull", "Fairfield CT", 36827, 1, ["06611"]), ("Monroe", "Fairfield CT", 18825, 1, ["06468"]),

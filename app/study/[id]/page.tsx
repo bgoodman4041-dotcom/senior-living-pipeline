@@ -189,7 +189,7 @@ export default async function MarketStudy({ params }: { params: Promise<{ id: st
           <p className="memo-note xs">IL supply: {m.il_supply.map((x: any) => `${x.name} ${int(x.units)}${x.basis === "I" ? " (est.)" : ""}`).join("; ")}. Lenders look for IL capture under 15–20%.</p>
         </div>}
 
-        <div className="memo-keep">
+        <div>
         <h2>{m.il ? "7" : "6"} · Rent Comparables</h2>
         <div className="memo-scroll"><table className="memo-t full"><thead><tr><th>Community</th><th>Town</th><th className="num">Listed AL from</th><th>Note</th></tr></thead>
           <tbody><tr className="tot"><td>This site (model, private-pay AL)</td><td>—</td><td className="num">${int(rentModel)}</td><td className="xs">{classAMed ? `${pct(rentModel / classAMed - 1, 0)} vs Class A median` : ""}</td></tr>

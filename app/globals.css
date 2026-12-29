@@ -497,7 +497,8 @@ button.chip[aria-pressed="true"]{background:var(--brand-navy);border-color:var(-
 .memo{background:#F3F1EC;padding:20px 16px 48px}
 .memo-bar{max-width:816px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .memo-page{max-width:816px;margin:0 auto;background:#fff;padding:44px 52px;box-shadow:0 2px 14px rgba(0,0,0,.08);font-size:12.5px;line-height:1.5;color:#1d2224}
-.memo-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F1D33;box-shadow:0 3px 0 -2px #B08D3F;padding-bottom:10px;margin-bottom:16px}
+.memo-head{display:flex;justify-content:space-between;align-items:center;gap:28px;border-bottom:2px solid #0F1D33;box-shadow:0 3px 0 -2px #B08D3F;padding-bottom:10px;margin-bottom:16px}
+.memo-head .gcg-logo{flex:none}
 .memo-eyebrow{font-family:var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#0F1D33}
 .memo h1{font-size:24px;margin:0 0 2px}
 .memo h2{font-family:var(--serif);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#0F1D33;margin:16px 0 6px;border-bottom:1px solid #e3e3e3;padding-bottom:3px}
