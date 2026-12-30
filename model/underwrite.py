@@ -209,8 +209,9 @@ def gates(site: dict, uw: dict, sc: dict, a: dict) -> list[str]:
     """Hard kills. An empty list means the site survives to a verdict."""
     g = a["gates"]
     out = []
-    if (num(site.get("drive_min_midtown"), 0) or 0) > g["max_drive_min"].get(site["state"], 120):
-        out.append("Outside drive band")
+    limit = g["max_drive_min"].get(site["state"], 120)
+    if (num(site.get("drive_min_midtown"), 0) or 0) > limit:
+        out.append(f"Outside the {limit}-minute drive band")
     if (num(site.get("acres"), 0) or 0) < g["min_acres"]:
         out.append("Undersized")
     if sc["approval"] < g["min_approval_score"]:

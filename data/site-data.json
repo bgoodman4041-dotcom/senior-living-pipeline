@@ -1254,7 +1254,7 @@
    "entitlement_status": "Redevelopment plan adopted June 23, 2026 (Ord. 2026-19) permits only the 266 age-restricted homes; AL/MC needs a plan amendment and a certificate of need (CN)",
    "approval_case": "The Zoning Board approved the age-restricted homes 5-2 in 2023, and the Township Committee contested the approval. The site is in the Highlands Region",
    "opposition_risk": "Medium",
-   "next_step": "Have counsel read the 2026 settlement, then pitch Diversified",
+   "next_step": "Have counsel read the 2026 settlement (Resolution 2026-100), then pitch Diversified",
    "uw": {
     "prototype": "C",
     "prototype_name": "AL/MC infill",
@@ -6496,7 +6496,7 @@
      "https://ricktannenbaum.substack.com/p/plans-advance-for-senior-housing",
      "https://rcbizjournal.com/2025/05/18/real-estate-roundup-residential-projects-advance-at-new-york-country-club-and-blue-rill-day-camp-rent-stabilization-argued-at-ny-court-of-appeals-lynmark-rehabs-suffern-crowne-plaza/"
     ],
-    "zoning": "R-35/RR-50; eligible for RSH (Specialized Housing Residential) floating zone by Village Board special permit [Verified]",
+    "zoning": "R-35/RR-50; eligible for the RSH floating zone (specialized housing for senior citizens) by Village Board special permit [Verified]",
     "senior_use_path": "Special permit and variances; 105 senior duplex units proposed [Verified]",
     "prior_use": "Day camp",
     "sewer_water": "Unknown; partly in the 100-year flood zone [Verified]",
@@ -9763,10 +9763,10 @@
     "total": 27.2
    },
    "kills": [
-    "Outside drive band"
+    "Outside the 120-minute drive band"
    ],
    "verdict": "Pass",
-   "verdict_reason": "Outside drive band",
+   "verdict_reason": "Outside the 120-minute drive band",
    "rank": 43,
    "research": {
     "sources": [
