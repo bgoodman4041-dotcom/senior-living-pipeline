@@ -508,7 +508,7 @@
  "comps": [
   {
    "name": "River’s Edge (RiverSpring)",
-   "town": "Riverdale, Bronx NY",
+   "town": "Riverdale, Bronx, NY",
    "type": "Entrance-fee CCRC (IL)",
    "units": 260,
    "pricing": "$2.1M avg entrance fee, $9,200/mo",
@@ -517,7 +517,7 @@
   },
   {
    "name": "Broadview at Purchase College (LCS)",
-   "town": "Purchase NY",
+   "town": "Purchase, NY",
    "type": "Institutional ground-lease CCRC",
    "units": 220,
    "pricing": "n/d",
@@ -526,7 +526,7 @@
   },
   {
    "name": "Benchmark at Mount Pleasant",
-   "town": "Thornwood NY",
+   "town": "Thornwood, NY",
    "type": "Rental AL/MC",
    "units": 114,
    "pricing": "from $7,605 studio, $9,275 one-bedroom (operator, Dec 24, 2026)",
@@ -535,7 +535,7 @@
   },
   {
    "name": "Erickson at Arrowwood",
-   "town": "Rye Brook NY",
+   "town": "Rye Brook, NY",
    "type": "Large CCRC",
    "units": 834,
    "pricing": "n/d",
@@ -544,7 +544,7 @@
   },
   {
    "name": "CopperWood (Pfizer campus)",
-   "town": "Peapack-Gladstone NJ",
+   "town": "Peapack-Gladstone, NJ",
    "type": "IL/AL/MC",
    "units": 225,
    "pricing": "n/d",
@@ -553,7 +553,7 @@
   },
   {
    "name": "Sunrise of Scarsdale",
-   "town": "Scarsdale NY",
+   "town": "Scarsdale, NY",
    "type": "Rental AL",
    "units": null,
    "pricing": "from $11,100 studio, $12,900 one-bedroom; care extra (operator, Dec 24, 2026)",
@@ -562,7 +562,7 @@
   },
   {
    "name": "Sturges Ridge",
-   "town": "Fairfield CT",
+   "town": "Fairfield, CT",
    "type": "Rental AL",
    "units": null,
    "pricing": "from $11,560 one-bedroom (operator, Dec 24, 2026)",
@@ -571,7 +571,7 @@
   },
   {
    "name": "The Delaney at The Green",
-   "town": "Florham Park NJ",
+   "town": "Florham Park, NJ",
    "type": "Rental AL",
    "units": null,
    "pricing": "operator does not publish its price (Dec 24, 2026)",
@@ -580,7 +580,7 @@
   },
   {
    "name": "Paramus 731 Pascack Rd (land trade)",
-   "town": "Paramus NJ",
+   "town": "Paramus, NJ",
    "type": "Land comp",
    "units": 162,
    "pricing": "$9.25M ($57K per approved 55+ unit)",
@@ -611,7 +611,7 @@
    "est_land_value": "",
    "land_note": "Garden Homes owns 55 acres planned for 305 homes, mostly age-restricted; the pad would be carved out of that land",
    "deal_route": "Fee-simple pad purchase from Garden Homes to add AL/MC",
-   "entitlement_status": "Redevelopment plan for 305 homes adopted March 11, 2026 (Ord. 26-03); AL/MC likely needs a plan amendment, plus a CN",
+   "entitlement_status": "Redevelopment plan for 305 homes adopted March 11, 2026 (Ord. 26-03); AL/MC likely needs a plan amendment, plus a certificate of need (CN)",
    "approval_case": "The town relies on this site for affordable housing compliance; its Zoning Board approved Arbor Terrace’s 92 AL/MC beds in April 2025",
    "opposition_risk": "Low-Medium",
    "next_step": "Pitch Garden Homes",
@@ -1251,7 +1251,7 @@
    "est_land_value": "",
    "land_note": "Owned by Diversified Properties; approved for 266 age-restricted homes",
    "deal_route": "Fee-simple pad purchase from Diversified Properties to add AL/MC",
-   "entitlement_status": "Redevelopment plan adopted June 23, 2026 (Ord. 2026-19) permits only the 266 age-restricted homes; AL/MC needs a plan amendment and CN",
+   "entitlement_status": "Redevelopment plan adopted June 23, 2026 (Ord. 2026-19) permits only the 266 age-restricted homes; AL/MC needs a plan amendment and a certificate of need (CN)",
    "approval_case": "The Zoning Board approved the age-restricted homes 5-2 in 2023, and the Township Committee contested the approval. The site is in the Highlands Region",
    "opposition_risk": "Medium",
    "next_step": "Have counsel read the 2026 settlement, then pitch Diversified",
