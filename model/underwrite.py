@@ -228,14 +228,14 @@ def verdict(uw: dict, sc: dict, kills: list[str], a: dict) -> tuple[str, str]:
     approvable = sc["approval"] >= 55
     if uw["yoc"] >= h and uw["land_cushion"] is not None and uw["land_cushion"] >= 0:
         return ("Pursue", "Clears 6.5% fully taxed at the land basis") if approvable else \
-               ("Watch", "Clears 6.5% but entitlement risk is high")
+               ("Watch", "Clears 6.5%, but entitlement risk is high")
     if ys["pilot"] >= h:
         return ("Pursue-structured", "Clears 6.5% only with a PILOT / tax abatement") if approvable else \
-               ("Watch", "Needs PILOT and entitlement risk is high")
+               ("Watch", "Needs a PILOT, and entitlement risk is high")
     ef = uw.get("entrance_fee")
     if ef and ef["viable"] and approvable:
         return ("Pursue-structured",
-                f"Rental misses; works as entrance-fee life plan (fees cover {ef['coverage']:.0%} of IL cost)")
+                f"Rental misses; works as an entrance-fee life plan campus (fees cover {ef['coverage']:.0%} of IL cost)")
     if ys["nonprofit_exempt"] >= h and approvable:
         return "Watch", "Clears only under nonprofit (RiverSpring-style) tax treatment"
     if ys["pilot"] >= h - near and approvable:

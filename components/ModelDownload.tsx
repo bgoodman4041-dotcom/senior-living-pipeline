@@ -11,7 +11,7 @@ const TABS: [string, string][] = [
   ["10 Year Cash Flow", "Lease-up, stabilized operations, the HUD 232-style take-out, and the hold case."],
   ["Sources & Notes", "Where every input comes from, with the market and research citations."],
 ];
-const DOWNSIDE: [string, string] = ["Downside Structuring", "The combined downside with and without each structural fix, and the one that holds breakeven."];
+const DOWNSIDE: [string, string] = ["Downside Structuring", "The combined downside with and without each structural fix, and the one that stays at or above breakeven."];
 const FLOW = ["Program and unit mix", "Rents by care level", "Revenue less operating costs", "Real estate tax by structure", "NOI", "Hard, site, soft, and carry costs", "Total development cost", "Yield on cost and max land", "Draws, take-out, and IRR"];
 
 export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
@@ -53,7 +53,7 @@ export default function ModelDownload({ site, cp }: { site: any; cp: any }) {
           <table className="kv small"><tbody>{keys.map(([k, v]) => <tr key={k}><td>{k}</td><td className="tnum"><b>{v}</b></td></tr>)}</tbody></table>
           <div className="label" style={{ margin: "16px 0 8px" }}>How the numbers flow</div>
           <div className="flow">{FLOW.map((f, i) => <span key={f}><i>{i + 1}</i>{f}</span>)}</div>
-          <p className="xs muted" style={{ marginTop: 12 }}>The workbook ties to this page to the dollar: all 45 models are recalculated and reconciled against the site underwriting before each release.</p>
+          <p className="xs muted" style={{ marginTop: 12 }}>The workbook ties to this page to the dollar: all 44 site models and the portfolio workbook are recalculated and reconciled against the site underwriting before each release.</p>
         </div>
       </div>
     </div>

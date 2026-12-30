@@ -16,7 +16,7 @@ export default function WhatIf({ site, markets, a }: { site: any; markets: any[]
     { k: "hardCostPsf", label: "Hard cost $/SF (before county index)", min: 260, max: 480, step: 5, fmt: (v: number) => `$${v}`, help: "Base $" + a.hard_cost_psf + "/SF" },
     { k: "taxPerUnit", label: "Property tax per unit / yr", min: 0, max: 22000, step: 250, fmt: (v: number) => usd(v), help: "Fully taxed case" },
     { k: "landCost", label: "Land price", min: 0, max: Math.round(landMax / 1e5) * 1e5, step: 100000, fmt: (v: number) => usdM(v), help: "Total, all-in" },
-    { k: "occupancyDelta", label: "Stabilized occupancy vs model", min: -0.1, max: 0.04, step: 0.005, fmt: (v: number) => `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)} pts`, help: "Applied to every care level" },
+    { k: "occupancyDelta", label: "Stabilized occupancy vs. model", min: -0.1, max: 0.04, step: 0.005, fmt: (v: number) => `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)} pts`, help: "Applied to every care level" },
   ] as const;
   const tile = (label: string, v: string, delta?: string, good?: boolean) => (
     <div className="score-cell">
@@ -25,7 +25,7 @@ export default function WhatIf({ site, markets, a }: { site: any; markets: any[]
       <span className="xs muted">{delta || " "}</span>
     </div>
   );
-  const dB = (x: number, y: number) => `${x - y >= 0 ? "+" : "−"}${Math.abs(Math.round((x - y) * 10000))} bps vs base`;
+  const dB = (x: number, y: number) => `${x - y >= 0 ? "+" : "−"}${Math.abs(Math.round((x - y) * 10000))} bps vs. base`;
   return (
     <div className="grid g2" style={{ alignItems: "start" }}>
       <div className="grid" style={{ gap: 16 }}>

@@ -35,16 +35,16 @@ export function pilotPath(s: any): { available: boolean; note: string } {
   const tool = String(s.regulatory?.tax_tool || "");
   // site evidence (data/lp-evidence.json "redevelopment"), checked 2026-11-03; NJ-04 and NJ-10 on 2026-12-28
   const NJ: Record<string, string> = {
-    "NJ-04": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "NJ-04": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "NJ-06": "The site's redevelopment approval (Ord. 2-2025) is for JMF's non-senior plan; an AL PILOT would need an amendment.",
-    "NJ-10": "Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
+    "NJ-10": "Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
   };
   if (NJ[s.id]) return { available: true, note: NJ[s.id] };
   if (structureOf(s) === "PILOT") return { available: true, note: "Already in the base case; close only on a signed term sheet." };
   if (s.state === "NJ") return { available: true, note: "Needs a redevelopment-area designation for a long-term tax exemption (N.J.S.A. 40A:20). Not yet confirmed with the township." };
   if (/NYC/.test(String(s.municipality))) return { available: true, note: "Through the New York City Industrial Development Agency (NYCIDA); needs an application and a public hearing." };
   if (s.state === "NY") return { available: true, note: "Through the county IDA; needs an IDA application and a public hearing." };
-  return { available: /12-65b|PILOT|abat/i.test(tool), note: tool || "Local fixed assessment agreement." };
+  return { available: /12-65b|PILOT|abat/i.test(tool), note: tool ? `Through a ${tool}.` : "Local fixed assessment agreement." };
 }
 
 export const recLabel = (r: { rec: { label: string; key: string }; baseStruct?: string; nothing?: boolean }, hold = false) => {
@@ -88,7 +88,7 @@ export function structuring(s: any, markets: any[], a: any): { opts: Opt[]; rec:
     const down = toCase(run(s, ud, a, "Fully taxed", p + x), run(s, ud, a, "Fully taxed", p + x, STRUCT.lowLtc));
     const opNoiDown = baseStruct === "PILOT" ? uDraw.noi + uDraw.taxes * (1 - a.tax_structures.pilot) : uDraw.noi;
     const coverage = opNoiDown / fixedRent;
-    opts.push({ key: "gmp_lease", label: "GMP + operator master lease", what: `Triple-net lease to the operator at ${Math.round(STRUCT.leaseRentShare * 100)}% of base NOI from delivery; sold at a cap ${Math.round(p * 10000)} bps wider`, base, down, ok: down.profit >= 0 && coverage >= STRUCT.minCoverage, sponsorProfitDown: down.profit, coverage, available: true,
+    opts.push({ key: "gmp_lease", label: "GMP + operator master lease", what: `Triple-net lease to the operator at ${Math.round(STRUCT.leaseRentShare * 100)}% of base NOI from delivery; sold at a cap rate ${Math.round(p * 10000)} bps higher`, base, down, ok: down.profit >= 0 && coverage >= STRUCT.minCoverage, sponsorProfitDown: down.profit, coverage, available: true,
       note: `Operator rent coverage in the downside: ${coverage.toFixed(2)}x${coverage < STRUCT.minCoverage ? ", below 1.0x, so the lease itself is at risk" : ""}.` });
   }
   // nonprofit fee development: a tax-exempt sponsor owns it; GCG earns the development fee and builds it
@@ -104,13 +104,16 @@ export function structuring(s: any, markets: any[], a: any): { opts: Opt[]; rec:
   return { opts, rec, baseStruct, nothing };
 }
 
+/** "GMP contract" takes an article in a sentence; the combined labels ("GMP + PILOT") do not. */
+const named = (o: Opt, article: string) => (o.key === "gmp" ? `${article} ${o.label}` : o.label);
+
 /** Plain-English verdict for the recommended structure. */
 export function structVerdict(r: NonNullable<ReturnType<typeof structuring>>, site: any, hold = false): string {
-  if (hold) return `On hold for absorption: do not pursue now. If a NIC MAP pull or the Arbor Terrace lease-up shows the demand is there, the contingency structure is ${r.rec.label}, which ${r.rec.ok ? "would hold breakeven in the combined downside" : "still would not hold breakeven"}.`;
+  if (hold) return `The site is on hold because of absorption risk; do not pursue it now. If a NIC MAP pull or the Arbor Terrace lease-up shows enough demand, the contingency structure is ${named(r.rec, "a")}, which ${r.rec.ok ? "would break even in the combined downside" : "still would not break even in the combined downside"}.`;
   const o = r.rec, d = o.down;
   const m = (v: number) => `$${(Math.abs(v) / 1e6).toFixed(1)}M`;
   if (r.nothing) return `Nothing keeps this site at breakeven, even fee development: the nonprofit sponsor would lose ${m(d.profit)} in the downside. Take it only as GC, or pass.`;
-  if (o.key === "fee") return `No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps ${m(d.profit)} of profit even in the downside, and GCG earns about ${m(o.sponsorProfitDown)} of fees with no ownership equity.`;
+  if (o.key === "fee") return `No structure in which GCG owns the project breaks even in the combined downside. The project works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps ${m(d.profit)} of profit even in the downside, and GCG earns about ${m(o.sponsorProfitDown)} of fees with no ownership equity.`;
   const cond = o.availability && o.key.includes("pilot") ? ` Condition: ${o.availability}` : r.baseStruct === "PILOT" ? ` Condition: ${pilotPath(site).note}` : "";
-  return `${o.label}${r.baseStruct === "PILOT" ? ", on top of the PILOT already in the base case," : ""} holds breakeven: the combined downside still returns ${m(d.profit)} of profit (${(d.yoc * 100).toFixed(2)}% YOC, ${(d.irrL * 100).toFixed(1)}% levered IRR).${cond}`;
+  return `${named(o, "A")}${r.baseStruct === "PILOT" ? ", on top of the PILOT already in the base case," : ""} keeps the deal above breakeven: the combined downside still returns ${m(d.profit)} of profit (${(d.yoc * 100).toFixed(2)}% YOC, ${(d.irrL * 100).toFixed(1)}% levered IRR).${cond}`;
 }

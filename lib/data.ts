@@ -44,8 +44,8 @@ export function trackOf(s: any): "Rental AL/MC" | "Continuum" {
 export function breakevenLine(s: any): string {
   const b = s.uw.breakeven_rent_ratio;
   if (b === null || b === undefined) return "Not yet verified";
-  if (b < 1) return `Rents could fall ${Math.round((1 - b) * 100)}% from the modeled level and the deal would still hit ${(HURDLE * 100).toFixed(1)}% fully taxed.`;
-  return `Rents would need to rise ${Math.round((b - 1) * 100)}% above the modeled level to reach ${(HURDLE * 100).toFixed(1)}% fully taxed.`;
+  if (b < 1) return `Rents could fall ${Math.round((1 - b) * 100)}% from the modeled level and the deal would still reach a ${(HURDLE * 100).toFixed(1)}% yield on cost, fully taxed.`;
+  return `Rents would need to rise ${Math.round((b - 1) * 100)}% above the modeled level for the deal to reach a ${(HURDLE * 100).toFixed(1)}% yield on cost, fully taxed.`;
 }
 
 /** Esri World Imagery still for a site (no key). */

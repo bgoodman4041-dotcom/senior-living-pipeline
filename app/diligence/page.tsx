@@ -30,14 +30,14 @@ export default function Diligence() {
     return { s, r, p, w, best };
   });
   const score: [string, "Closed" | "Partly closed" | "Needs GCG", string, string][] = [
-    ["Are the rents real?", "Partly closed", "Public comp set for every shortlist market. Florham Park and Whippany are supported on one-bedrooms, not studios (operators' prices, Dec 24, 2026); Montville matches the Morris set but its own market lists far lower (see its market study); Cortlandt was cut to about 3% above the Class A median; Trumbull was cut and now sits about 20% above it; Poughkeepsie was cut 14% and dropped to Pass.", "#rents"],
+    ["Are the rents real?", "Partly closed", "Public comp set for every shortlist market. Florham Park and Whippany are supported on one-bedrooms, not studios (operators' prices, Dec 24, 2026); Montville matches the Morris set, but listed rents in its own market are far lower (see its market study); Cortlandt was cut to about 3% above the Class A median; Trumbull was cut and now sits about 20% above it; Poughkeepsie was cut 14% and dropped to Pass.", "#rents"],
     ["Is the cost realistic?", "Partly closed", "Six public NJ/NY cost comps. Comps show about 969 SF a unit (Benchmark East Brunswick, the Cortlandt site plan); the model was raised from 828 to about 900 SF a unit on the AL/MC mix (AL 950, MC 800), adding about 8% to all-in cost. A Florham Park GC budget is ready to price.", "#costs"],
-    ["Do you control the land?", "Partly closed", "Great Captain Group (GCG) develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. Owner of record, deal status, and an acquisition path for each site. No site is under contract, LOI, or option yet.", "#control"],
+    ["Do you control the land?", "Partly closed", "Great Captain Group (GCG) develops the land, which it plans to buy and own outright in fee simple. These are acquisitions, not ground leases or JVs. This section gives the owner of record, deal status, and an acquisition path for each site. No site is under contract, LOI, or option yet.", "#control"],
     ["Is the NJ PILOT real?", "Partly closed", "Florham Park (Ord. 26-03, March 11, 2026) and Montville (Ord. 2026-19, June 23, 2026) have adopted redevelopment plans, so a PILOT is legally possible at both. AL/MC needs a plan amendment at Montville and likely at Florham Park, and no PILOT was found for either. Whippany's approval is for a non-senior plan.", "#redevelopment"],
-    ["What if it goes wrong?", "Closed", "Every site carries each shock alone and combined, plus the structure that keeps it at breakeven and how much cushion is left.", "#cushion"],
+    ["What if it goes wrong?", "Closed", "Every rental site is tested against each shock, alone and combined, and shown with the structure that keeps it at breakeven and the cushion that is left.", "#cushion"],
     ["What do LPs actually net?", "Partly closed", `Illustrative waterfall: ${pct(WF.pref, 0)} preferred return, then ${Math.round(WF.lpSplit * 100)}/${Math.round((1 - WF.lpSplit) * 100)}. GCG to set final terms.`, "#waterfall"],
-    ["Who operates it?", "Needs GCG", "Lead operator per site, with draft outreach letters and term-sheet outlines (internal). None signed.", "#operators"],
-    ["Is there a pipeline behind Florham Park?", "Partly closed", "Every other site re-run on the tougher assumptions: none clears with acceptable approval odds. Two new Morris and Somerset pads with approvals in hand (Woodmont Parsippany, Peapack) are partner targets.", "#pipeline"],
+    ["Who operates it?", "Needs GCG", "A lead operator is named for each site, with draft outreach letters and term-sheet outlines (internal). None is signed.", "#operators"],
+    ["Is there a pipeline behind Florham Park?", "Partly closed", "Every other site was re-run on the tougher assumptions, and none clears with acceptable approval odds. Two new Morris and Somerset pads with approvals in hand (Woodmont Parsippany, Peapack) are partner targets.", "#pipeline"],
     ["Is there a market study?", "Partly closed", "GCG internal market studies for all five active shortlist sites (PMA, 75+ demand, supply, pipeline, capture, rents, and absorption), as PDFs below. They are internal, not third-party: a NIC MAP pull or a commissioned study confirms them before LOI.", "#market-studies"],
   ];
   const tone = { "Closed": "go", "Partly closed": "warn", "Needs GCG": "bad" } as const;
@@ -46,7 +46,7 @@ export default function Diligence() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">LP diligence</div><h1 className="page-h1">The Questions an LP Will Ask, Answered with Evidence</h1>
-          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)}, and the Florham Park, Montville, Cortlandt, Rye Brook, and Trumbull town records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked Needs GCG need GCG action rather than more research.</p>
+          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)}, and the Florham Park, Montville, Cortlandt, Rye Brook, and Trumbull town records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked &quot;Needs GCG&quot; call for action by GCG rather than more research.</p>
         </div></div>
 
         <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t stack">
@@ -74,7 +74,7 @@ export default function Diligence() {
         <p className="small" style={{ marginBottom: 24 }}><a className="btn" href="/models/GCG-NJ-04-GC-budget.xlsx" download>Florham Park GC budget outline (.xlsx)</a> CSI-division budget from the model, with blank columns for a GC to price.</p>
 
         <h2 id="control" className="anchor as-h3">3 · Site Control</h2>
-        <p className="small" style={{ marginTop: 0 }}>GCG develops the land and plans to buy and own it fee simple, outright: acquisitions, not ground leases or JVs. The model carries land as a purchase price at closing, and max land is the most GCG can pay and still clear the floor. No site is under contract, LOI, or option yet.</p>
+        <p className="small" style={{ marginTop: 0 }}>GCG develops the land, which it plans to buy and own outright in fee simple. These are acquisitions, not ground leases or JVs. The model carries land as a purchase price at closing, and max land is the most GCG can pay and still clear the floor. No site is under contract, LOI, or option yet.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
           <thead><tr><th>Site</th><th>Owner of record</th><th>Status</th><th>Acquisition path</th></tr></thead>
           <tbody>{Object.entries(control).map(([id, c]) => { const s = sites.find((x) => x.id === id)!; return (
@@ -96,9 +96,9 @@ export default function Diligence() {
               <td data-th="Structure" className="small">{r ? recLabel(r, onHold(s)) : "Entrance-fee campus"}</td>
               <td data-th="Downside profit" className="num">{r ? usdM(r.rec.sponsorProfitDown, 1) : "n/m"}{r?.rec.key === "fee" && <div className="xs muted">GCG fee</div>}</td>
               <td data-th="Cushion, % of cost" className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
-              <td data-th="What would raise it" className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit >= r.rec.down.profit + 50_000 ? `${best.label}: ${usdM(best.down.profit, 2)} downside profit, against ${usdM(r.rec.down.profit, 2)} as recommended. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis or a rate-shop-confirmed rent premium are the remaining levers."}</td></tr>))}</tbody>
+              <td data-th="What would raise it" className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; it needs a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit >= r.rec.down.profit + 50_000 ? `${best.label}: ${usdM(best.down.profit, 2)} downside profit, against ${usdM(r.rec.down.profit, 2)} as recommended. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis and a rent premium confirmed by a rate shop are the remaining levers."}</td></tr>))}</tbody>
         </table></div></div>
-        <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. The redevelopment plan adopted March 11, 2026 makes a PILOT possible, which is the cheapest way to widen it.</p>
+        <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. The redevelopment plan adopted March 11, 2026, makes a PILOT possible, which is the cheapest way to widen it.</p>
 
         <h2 id="waterfall" className="anchor as-h3">6 · What LPs Net</h2>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
@@ -111,7 +111,7 @@ export default function Diligence() {
         <p className="small" style={{ marginBottom: 24 }}>Illustrative terms: LP {pct(WF.lpShare, 0)} / GP {pct(1 - WF.lpShare, 0)} of equity, pari passu; {pct(WF.pref, 0)} compounding preferred return; then {Math.round(WF.lpSplit * 100)}% LP / {Math.round((1 - WF.lpSplit) * 100)}% GP. Base case, sale at stabilization. GCG sets the final terms.</p>
 
         <h2 id="operators" className="anchor as-h3">7 · Operators</h2>
-        <p className="small" style={{ marginBottom: 24 }}>Lead operator per site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for B2K Development (formerly Engel Burman), Benchmark / National Development, Sunrise, and LCS are prepared for GCG (internal, not published). None is signed.</p>
+        <p className="small" style={{ marginBottom: 24 }}>The lead operator for each site is on the <a href="/operators">Operators</a> page. Draft outreach letters and term-sheet outlines for B2K Development (formerly Engel Burman), Benchmark / National Development, Sunrise, and LCS are prepared for GCG (internal, not published). None is signed.</p>
 
         <h2 id="pipeline" className="anchor as-h3">8 · What Sits Behind the Anchor Deal</h2>
         <p className="small">{dates(ev.rescreen._note)}</p>

@@ -456,8 +456,8 @@ def build_capital(wb, s):
     S.header("B16", "G16", "Capital Release Gates")
     S.sub("B17", "G17", ["Gate", "Months", "Released", "% of total", None, None])
     S.put("F17", "Release test", bold=True, fill=SUB_FILL, align="left", indent=1)
-    gates = [("1. Site control", "0", "=Land*DepositPct", "LOI inside max land; title, Phase I, survey ordered"),
-             ("2. Entitlement & design", '="1-"&(PredevMonths-1)', "=PredevTotal-D18", "Approvals in hand; CN/ERCN filed; GMP within 3% of budget"),
+    gates = [("1. Site control", "0", "=Land*DepositPct", "LOI inside max land; title, Phase I, and survey ordered"),
+             ("2. Entitlement & design", '="1-"&(PredevMonths-1)', "=PredevTotal-D18", "Approvals in hand; CN or expedited CN filed; GMP within 3% of budget"),
              ("3. Financial close", "=PredevMonths", "=SUMIFS(J33:J129,B33:B129,PredevMonths)", "Loan committed at or under LTC; operator agreement; equity fully subscribed"),
              ("4. Construction", '=(PredevMonths+1)&"-"&(PredevMonths+BuildMonths-1)', "=SUMIFS(J33:J129,B33:B129,\">\"&PredevMonths,B33:B129,\"<\"&(PredevMonths+BuildMonths))", "Monthly draws certified by lender's construction monitor; 10% retainage"),
              ("5. Lease-up", '=(PredevMonths+BuildMonths)&"-"&MonthsN', "=SUMIFS(J33:J129,B33:B129,\">=\"&(PredevMonths+BuildMonths))", "Deficit reserve released only against monthly variance reports")]
@@ -470,11 +470,11 @@ def build_capital(wb, s):
 
     S.header("I16", "Q16", "Cost Controls & Investor Governance")
     ctrl = ["GMP contract with the general contractor; hard-cost contingency of " + f"{A['contingency_pct']:.0%}" + " held by owner, not GC.",
-            "Interest reserve and lease-up deficit reserve sized in the budget, so no capital calls for carry or ramp-up.",
+            "Interest reserve and lease-up deficit reserve are sized in the budget; no capital calls are planned for carry or ramp-up.",
             "Lender's construction monitor certifies every draw; 10% retainage until substantial completion.",
             f"Change orders above ${CAP['co_threshold']:,} need investment-committee approval; contingency use reported monthly.",
             "GP completion and cost-overrun guarantee through certificate of occupancy.",
-            "Quarterly investor report: budget vs actual, draw log, schedule, lease-up (occupancy, rate, labor %).",
+            "Quarterly investor report: budget vs. actual, draw log, schedule, lease-up (occupancy, rate, and labor %).",
             "Annual audited financials; operator held to an annual budget with incentive fees tied to NOI."]
     for i, t in enumerate(ctrl):
         S.put(f"I{17 + i}", f"{i + 1}. {t}")
@@ -568,7 +568,7 @@ def build_structuring(wb, s):
     S.put("B2", "Downside Structuring", font=F_TITLE)
     x = STRUCTS["_assumptions"]; sh = x["shocks"]
     S.put("B3", f"Combined downside: rents {sh['rent']:+.0%}, hard costs {sh['hard']:+.0%}, exit cap +{sh['exitBps']} bps, lease-up +{sh['leaseupMonths']} months. "
-               f"GMP leaves the owner {x['gmpOwnerShare']:.0%} of a hard-cost overrun; ground rent {x['groundRentYield']:.0%} of land; master lease at {x['leaseRentShare']:.0%} of base NOI, sold {x['leaseCapPremium']*1e4:.0f} bps wider.", font=F_NOTE)
+               f"GMP leaves the owner {x['gmpOwnerShare']:.0%} of a hard-cost overrun; ground rent {x['groundRentYield']:.0%} of land; master lease at {x['leaseRentShare']:.0%} of base NOI, sold at a cap rate {x['leaseCapPremium']*1e4:.0f} bps higher.", font=F_NOTE)
     S.put("B4", f"{r['lead']}. {r['verdict']}", bold=True, wrap=True)
     ws.merge_cells("B4:K4"); ws.row_dimensions[4].height = 46
     hdr = ["Structure", "Base YOC", "Base lev. IRR", "Base profit", "Down. YOC", "Down. lev. IRR", "Down. profit", "Equity", "Breakeven?", "Notes"]
@@ -666,7 +666,7 @@ def build_readme(wb, s, struct):
         ("7. Capital deployment", "Capital Deployment", "Monthly draws: land deposit at site control, soft costs through predevelopment, hard costs on an S-curve. Equity funds first, then the 60% LTC loan."),
         ("8. Returns", "Capital Deployment", "Sale at stabilization: NOI trended at 3% a year / exit cap, less 2% sale cost. IRRs from the monthly cash flows."),
         ("9. Hold case", "10 Year Cash Flow", f"Permanent loan sized to a {CAP['perm_min_dscr']:.2f}x debt service coverage ratio (maximum {CAP['perm_ltv']:.0%} LTV); ten years of cash flow after debt service."),
-    ] + ([("10. Downside structuring", "Downside Structuring", "Combined downside with and without each structural fix (GMP, PILOT, ground lease, master lease, nonprofit fee development); the recommended structure is the cheapest one that holds breakeven.")] if s["id"] in STRUCTS else [])
+    ] + ([("10. Downside structuring", "Downside Structuring", "Combined downside with and without each structural fix (GMP, PILOT, ground lease, master lease, nonprofit fee development); the recommended structure is the cheapest one that stays at or above breakeven.")] if s["id"] in STRUCTS else [])
     S.sub(f"B{r}", f"D{r}", ["Step", "Where", "Calculation"]); r += 1
     for a_, b_, c_ in flow:
         S.put(f"B{r}", a_, bold=True); S.put(f"C{r}", b_); S.put(f"D{r}", c_, wrap=True); S.tall(r, c_, 85); r += 1
@@ -677,7 +677,7 @@ def build_readme(wb, s, struct):
            ("Exit cap rate", f"{A['exit_cap']:.2%}", "Class A AL/MC trades, CBRE / NIC MAP range; sensitize on the One Page Summary"),
            ("Occupancy (IL / AL / MC)", f"{cl['IL']['stabilized_occupancy']:.0%} / {cl['AL']['stabilized_occupancy']:.0%} / {cl['MC']['stabilized_occupancy']:.0%}", "Stabilized, NIC MAP-style benchmarks"),
            ("Pre-tax NOI margin (IL / AL / MC)", f"{cl['IL']['noi_margin_pre_tax']:.0%} / {cl['AL']['noi_margin_pre_tax']:.0%} / {cl['MC']['noi_margin_pre_tax']:.0%}", "Operator benchmarks, before real estate tax"),
-           ("Hard cost (Westchester base)", f"${A['hard_cost_psf']}/GSF", "Scaled by county cost index; CBRE 2Q26 cost data"),
+           ("Hard cost (Westchester base)", f"${A['hard_cost_psf']}/GSF", "Scaled by county cost index; CBRE Q2 2026 cost data"),
            ("Soft costs / contingency", f"{A['soft_cost_pct']:.0%} / {A['contingency_pct']:.0%}", "Of hard and site work"),
            ("Construction loan", f"{A['debt']['ltc']:.0%} LTC at {A['debt']['rate']:.2%}", "Funds after equity is fully in"),
            ("Growth to stabilization", f"{CAP['trend']:.0%} a year", "Rents and expenses"),

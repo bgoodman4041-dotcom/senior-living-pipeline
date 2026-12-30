@@ -5,7 +5,7 @@ import { readDoc, section, numbered, Inline, parseTable } from "@/lib/md";
 import { CAP, permRate } from "@/lib/capital";
 import { GCG } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Methodology", description: "Gates, approval rubric, rent-support and need scoring, max-land and breakeven formulas, verdict rules and data gaps." };
+export const metadata: Metadata = { title: "Methodology", description: "Gates, approval rubric, rent-support and need scoring, max-land and breakeven formulas, verdict rules, and data gaps." };
 
 const F = ({ children }: { children: React.ReactNode }) => (
   <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 13, background: "#f3f1ea", border: "1px solid var(--rule)", borderRadius: 5, padding: "10px 12px", margin: "8px 0 12px", overflowX: "auto" }}>{children}</div>
@@ -19,7 +19,7 @@ export default function Method() {
     ["Sale costs", pct(CAP.saleCostPct, 0), "[I]"],
     ["Equity split", `LP ${pct(CAP.lpShare, 0)} / GP ${pct(1 - CAP.lpShare, 0)}`, "[I] typical programmatic JV"],
     ["Permanent take-out", `HUD 232/223(f): ${pct(CAP.permNoteRate, 2)} note rate + ${pct(CAP.permMip, 2)} annual MIP = ${pct(permRate(), 2)} all-in, ${CAP.permAmortYears}-yr amortization; loan is the lesser of ${CAP.permMinDscr.toFixed(2)}x DSCR and ${pct(CAP.permMaxLtv, 0)} LTV; ${pct(CAP.permUpfrontMip, 0)} upfront MIP out of proceeds`, "Conservative case, Dec 2026: HUD 232 market rates 5.99–6.59% plus up to 65 bps MIP (clscre.com, Dec 2026); 1.45x minimum DSCR for assisted living and 80% max LTV (HUD 232/223(f) program terms, Regions Bank)"],
-    ["Entrance-fee IL monthly fee", `${pct(CAP.efMonthlyPct, 0)} of the rental IL rate`, "[I] life-plan contracts"],
+    ["Entrance-fee IL monthly fee", `${pct(CAP.efMonthlyPct, 0)} of the rental IL rate`, "[I] life plan contracts"],
   ];
   const gaps = numbered(section(readDoc("research/market-demand.md"), "9. Next steps"));
   const w = a.score_weights;
@@ -28,7 +28,7 @@ export default function Method() {
       <section className="hero"><div className="wrap">
         <div className="eyebrow">Methodology</div>
         <h1>How Every Site Is Screened, Scored, and Priced</h1>
-        <p className="lede">One model, applied identically to every site: hard gates, a pro forma off the local rent index, the maximum land price at the hurdle, then a verdict.</p>
+        <p className="lede">One model, applied identically to every site: hard gates, a pro forma built on the local rent index, the maximum land price at the hurdle, then a verdict.</p>
       </div></section>
       <div className="wrap">
         <section className="section"><h2 className="sr-only">The Screening Model, Step by Step</h2><div className="grid g2">
@@ -50,7 +50,7 @@ export default function Method() {
           </div>
           <div className="card card-pad prose">
             <h3>3. Pro Forma</h3>
-            <p>Rents are Westchester base rates × the submarket rent index, checked against public Class A comps for every shortlist market (see <a href="/diligence#rents">LP diligence</a>); building size is {a.care_levels.AL.gsf_per_unit} gross SF a unit for AL and {a.care_levels.MC.gsf_per_unit} for MC, calibrated to public NJ/NY comps; hard costs are ${a.hard_cost_psf}/SF × the county cost index. Opex is a margin on revenue by care level; property tax is added per unit because it varies widely by county.</p>
+            <p>Rents are Westchester base rates × the submarket rent index, checked against public Class A comps for every shortlist market (see <a href="/diligence#rents">LP diligence</a>). Building size is {a.care_levels.AL.gsf_per_unit} gross SF a unit for AL and {a.care_levels.MC.gsf_per_unit} for MC, calibrated to public NJ/NY comps. Hard costs are ${a.hard_cost_psf}/SF × the county cost index. Opex is set by an operating margin on revenue for each care level; property tax is added per unit because it varies widely by county.</p>
             <F>YOC = stabilized NOI ÷ all-in cost (incl. land)</F>
             <F>Max land = NOI ÷ {pct(HURDLE, 1)} − cost ex-land</F>
             <F>Land cushion = max land − land basis (ask → estimate → county comp per unit)</F>
@@ -63,7 +63,7 @@ export default function Method() {
         <section className="section"><div className="grid g2">
           <div className="card card-pad prose">
             <h3>5. Scores</h3>
-            <p><b>Rent support</b> = 0.6 × proven + 0.4 × capacity. Proven = 60 − (breakeven − 1.0) × 200; capacity blends home value against $650k and 65+ income against $90k.</p>
+            <p><b>Rent support</b> = 0.6 × proven + 0.4 × capacity. Proven = 60 − (breakeven − 1.0) × 200; capacity blends home value against $650K and 65+ income against $90K.</p>
             <p><b>Need</b> = 25 × unmet-demand ratio + 25 (unmet income- and age-qualified demand per proposed unit).</p>
             <p><b>Yield</b> = 50 + (YOC − {pct(HURDLE, 1)}) × 2000, so ±25 bps moves 5 points.</p>
             <p><b>Composite</b> = approval {pct(w.approval, 0)} · rent support {pct(w.rent_support, 0)} · need {pct(w.need, 0)} · yield {pct(w.yield, 0)}.</p>
@@ -73,7 +73,7 @@ export default function Method() {
             <ol>
               <li><b>Pass</b> if any gate fails.</li>
               <li><b>Pursue</b> if fully taxed YOC ≥ {pct(HURDLE, 1)} with a non-negative land cushion and approval ≥ 55.</li>
-              <li><b>Pursue-structured</b> if PILOT YOC ≥ {pct(HURDLE, 1)}, or an IL-led campus whose entrance fees cover ≥ {pct(a.entrance_fee.min_coverage, 0)} of IL cost, with approval ≥ 55.</li>
+              <li><b>Pursue-structured</b> if PILOT YOC ≥ {pct(HURDLE, 1)}, or if the site is an IL-led campus whose entrance fees cover ≥ {pct(a.entrance_fee.min_coverage, 0)} of IL cost, and in either case approval is ≥ 55.</li>
               <li><b>Watch</b> if it clears but approval is under 55, clears only nonprofit-exempt, or is within {a.near_miss_bps} bps with a PILOT.</li>
               <li><b>Pass</b> otherwise.</li>
             </ol>

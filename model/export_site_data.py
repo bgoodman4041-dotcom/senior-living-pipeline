@@ -73,7 +73,7 @@ REGULATORY = {
            "tax_tool": "County IDA PILOT + sales-tax exemption"},
     "NJ": {"rental_il": "Local zoning / redevelopment plan",
            "al_mc": "Expedited CN (~12 months) + 10% Medicaid occupancy within 3 yrs, held permanently",
-           "snf": "General bed call cancelled (86.6% vs 90% target); buy existing beds",
+           "snf": "General bed call cancelled (86.6% vs. 90% target); buy existing beds",
            "ccrc": "DCA registration and disclosure",
            "tax_tool": "Redevelopment-area long-term PILOT"},
     "CT": {"rental_il": "Local zoning (P&Z special permit / text amendment)",
@@ -109,7 +109,7 @@ COMPS = [
      "pricing": "operator does not publish its price (Dec 24, 2026)", "status": "Operating",
      "url": "https://delaneyatthegreen.com/residences/"},
     {"name": "Paramus 731 Pascack Rd (land trade)", "town": "Paramus NJ", "type": "Land comp", "units": 162,
-     "pricing": "$9.25M ($57k per approved 55+ unit)", "status": "Sold Jan 2026",
+     "pricing": "$9.25M ($57K per approved 55+ unit)", "status": "Sold Jan 2026",
      "url": "https://re-nj.com/paramus-tract-slated-for-162-unit-luxury-senior-housing-project-sells-for-9-25-million/"},
 ]
 

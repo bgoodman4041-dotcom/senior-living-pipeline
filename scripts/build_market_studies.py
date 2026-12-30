@@ -19,7 +19,7 @@ PMA_SHARE = 0.75          # share of AL/MC move-ins from the PMA
 IL_PROPENSITY, IL_PROPENSITY_HI = 0.10, 0.125
 IL_PMA_SHARE = 0.65
 SIGMA = 1.10              # lognormal spread of 65+ household income, calibrated so Florham Park's ZIP medians
-                          # reproduce its tract-level ACS share at $75k+ (61.9%, data/absorption.json)
+                          # reproduce its tract-level ACS share at $75K+ (61.9%, data/absorption.json)
 
 # County 75+ share of total population (ACS 2019-23 75+ from research/county_markets.csv / 2020 Census totals)
 COUNTY75 = {
@@ -64,8 +64,8 @@ STUDIES = {}
 
 STUDIES["NJ-04"] = dict(
     site=(40.79302, -74.37645),
-    pma_label="7-mile radius (about 15–20 minutes), the Morris 'golden triangle' plus West Essex and the Summit corridor",
-    pma_why="Matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
+    pma_label="7-mile radius (about 15–20 minutes) that takes in the Morris 'golden triangle', West Essex, and the Summit corridor",
+    pma_why="It matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
     tract=dict(pop75=28680, share75k=0.619, src="ACS 2024 5-year, census tracts within 7 miles (B01001, B19037), data/absorption.json"),
     towns=[
         ("Florham Park", "Morris NJ", 12585, 1, ["07932"]), ("Madison", "Morris NJ", 16937, 1, ["07940"]),
@@ -105,7 +105,7 @@ STUDIES["NJ-04"] = dict(
     not_counted_half=[("Brighton Gardens of West Orange", 132), ("Brookdale West Orange", 116), ("The Chelsea at West Orange", 100), ("Green Hill, West Orange", 88), ("The Cliffs at Eagle Rock, West Orange", 85), ("Arden Courts at West Orange", 56),
                       ("Beverwyck House of Merry Heart, Parsippany", 24)],  # towns counted at half, within 7 miles of the site
     pipeline=[
-        ("Arbor Terrace Florham Park", "AL/MC", 80, "100-bed ERCN May 2024; construction financed Oct 2026", "counted", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
+        ("Arbor Terrace Florham Park", "AL/MC", 80, "Expedited certificate of need (CN), 100 beds, May 2024; construction financed Oct 2026", "counted", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022 (52 AL + 28 MC + 70 IL); nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
         ("Benchmark at Cedar Grove", "IL/AL/MC", 138, "Under construction since June 2025; opens 2027", "secondary", (40.852, -74.229), "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-to-open-retirement-community-in-cedar-grove-nj/"),
         ("Peapack Senior Living, 400 Essex Blvd", "AL/MC", 96, "Expedited CN July 10, 2026 (115 beds, 32 dementia); $57.2M", "secondary", (40.715, -74.657), "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"),
@@ -116,8 +116,8 @@ STUDIES["NJ-04"] = dict(
 
 STUDIES["NJ-10"] = dict(
     site=(40.91, -74.36),
-    pma_label="7-mile radius (about 15 minutes): Montville, the Route 23 / Route 202 corridor, Wayne and the Caldwells",
-    pma_why="Route 287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
+    pma_label="7-mile radius (about 15 minutes): Montville, the Route 23 / Route 202 corridor, Wayne, and the Caldwells",
+    pma_why="I-287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
     towns=[
         ("Montville (Towaco, Pine Brook)", "Morris NJ", 22450, 1, ["07045", "07082", "07058"]),
         ("Lincoln Park", "Morris NJ", 10915, 1, ["07035"]), ("Pequannock (Pompton Plains)", "Morris NJ", 15571, 1, ["07444"]),
@@ -150,7 +150,7 @@ STUDIES["NJ-10"] = dict(
     pipeline=[
         ("Woodmont Senior Living, 79 Interpace Pkwy, Parsippany", "AL/MC (of 150 total)", 80, "Site plan approved Oct 2022; nothing built or financed since", "contingent", (40.861, -74.414), "https://parsippanyfocus.com/?p=108979"),
         ("Benchmark at Cedar Grove", "IL/AL/MC", 138, "Under construction since June 2025; opens 2027. Counted at its estimated AL/MC share", "counted_part", (40.852, -74.229), "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-to-open-retirement-community-in-cedar-grove-nj/"),
-        ("Arbor Terrace Florham Park", "AL/MC", 80, "ERCN 2024; construction financed Oct 2026", "secondary", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
+        ("Arbor Terrace Florham Park", "AL/MC", 80, "Expedited certificate of need (CN) 2024; construction financed Oct 2026", "secondary", (40.786, -74.398), "https://www.newswire.com/news/construction-set-to-begin-on-arbor-terrace-florham-park-senior-living-community"),
         ("Peapack Senior Living", "AL/MC", 96, "Expedited CN July 2026", "secondary", (40.715, -74.657), "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"),
     ],
     cedar_grove_almc=90,
@@ -165,15 +165,15 @@ STUDIES["NJ-10"] = dict(
         ("CareOne at Wayne", "Wayne", 4562, "Older"),
         ("CareOne at Parsippany", "Parsippany", 4200, "Older"),
     ],
-    local_comps_src=[("Caring.com Wayne, Montville, Parsippany listings (listed prices, Nov 2026; not a rate shop)", "https://www.caring.com/senior-living/assisted-living/new-jersey/wayne")],
+    local_comps_src=[("Caring.com Wayne, Montville, Parsippany listings (listed prices, Nov 2026)", "https://www.caring.com/senior-living/assisted-living/new-jersey/wayne")],
     rent_key="NJ-10",
     product="almc",
 )
 
 STUDIES["NY-03"] = dict(
     site=(41.29025, -73.88823),
-    pma_label="About 8 miles east of the Hudson (15–20 minutes): Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
-    pma_why="The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would be about 120,000 people and too thin to judge.",
+    pma_label="About 8 miles (15–20 minutes) from the site, on the east side of the Hudson only: Cortlandt, Peekskill, Yorktown, Putnam Valley, Ossining, Briarcliff, Somers, and New Castle",
+    pma_why="The Hudson is a hard edge: Rockland across the Bear Mountain Bridge is excluded. The site sits on Route 202/35 across from NYP Hudson Valley Hospital, the medical anchor for northern Westchester, and the Taconic and Route 9 pull in Ossining, Briarcliff, and New Castle. A strict 7-mile ring would hold about 120,000 people, too few to judge.",
     towns=[
         ("Cortlandt (incl. Croton-on-Hudson, Buchanan)", "Westchester NY", 43470, 1, ["10567", "10520"]),
         ("Peekskill", "Westchester NY", 25431, 1, ["10566"]),
@@ -197,8 +197,8 @@ STUDIES["NY-03"] = dict(
         ("Artis Senior Living of Somers", "Somers", "MC (ALR)", 72, "V", 2022, 66, 72),
         ("The Springvale Inn", "Croton-on-Hudson", "EHP/ALR", 125, "V", 2003, 66, 125),
     ],
-    excluded=[("The Sentinel of Mohegan Lake", "188 ALP (Medicaid) beds, 180 residents: a Medicaid product, not competitive with private pay"),
-              ("Yorktown ALR, ALP beds", "45 Medicaid ALP beds of its 85")],
+    excluded=[("The Sentinel of Mohegan Lake", "188 beds in the Assisted Living Program, or ALP; 180 residents"),
+              ("Yorktown ALR, ALP beds", "45 of its 85 beds")],
     pipeline=[
         ("Benchmark at Mount Pleasant (Thornwood)", "ALR/MC", 114, "Opened Nov 20, 2025; 46 residents at 2026 Q2", "secondary", (41.117, -73.775), "https://westfaironline.com/apartments/benchmark-senior-facility-opens-in-thornwood"),
     ],
@@ -284,7 +284,7 @@ STUDIES["NY-01"] = dict(
     pipeline=[
         ("Erickson senior PUD, Rye Brook", "CCRC (IL-led)", 834, "Application under review; positive declaration under SEQRA Aug 2026", "contingent", None, "https://ryebrookny.gov/900-king-street"),
         ("Greenwich Woods (8-30g)", "Apartments (51 affordable)", 170, "Approved Nov 2025 (replaces a nursing home); not age-restricted", "not_senior", (41.03, -73.63), "https://patch.com/connecticut/greenwich/plan-demolish-nursing-home-170-unit-assisted-housing-development-okd-greenwich"),
-        ("900 King Street (this site)", "IL/AL + townhomes", 211, "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; Sunrise is contract vendee", "subject", (41.03312, -73.67591), "https://ryebrookny.gov/900-king-street"),
+        ("900 King Street (this site)", "IL/AL + townhomes", 211, "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; Sunrise is the contract vendee", "subject", (41.03312, -73.67591), "https://ryebrookny.gov/900-king-street"),
     ],
     local_comps=[
         ("Sunrise of Scarsdale", "Scarsdale", 12900, "Class A; formerly The Ambassador; one-bedroom, operator's page, Dec 24, 2026 (studio $11,100)"),
@@ -298,7 +298,7 @@ STUDIES["NY-01"] = dict(
         ("The Bristal at Armonk", "Armonk", 5800, "Starting price"),
         ("The Kensington", "White Plains", 4400, "Starting price"),
     ],
-    local_comps_src=[("Caring.com Rye Brook, White Plains, Stamford, and Greenwich listings (listed prices, Nov 2026; not a rate shop)", "https://www.caring.com/senior-living/assisted-living/new-york/rye-brook")],
+    local_comps_src=[("Caring.com Rye Brook, White Plains, Stamford, and Greenwich listings (listed prices, Nov 2026)", "https://www.caring.com/senior-living/assisted-living/new-york/rye-brook")],
     rent_key="NY-01",
     product="campus",
 )

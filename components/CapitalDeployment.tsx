@@ -78,8 +78,8 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           </tbody></table></div>
           <div className={`callout${p.efCase.taxable.profit < 0 ? " warn" : ""}`} style={{ marginTop: 12 }}>
             {p.efCase.taxable.profit < 0
-              ? <>As a for-profit owner this campus does not return its cost even with entrance fees. It works the way River&apos;s Edge and Broadview did: a nonprofit sponsor owns it tax-exempt, and GCG earns the {usdM(u.entrance_fee.developer_fee, 1)} development fee ({pct(a.entrance_fee.developer_fee_pct, 1)} of cost) with limited capital at risk.</>
-              : <>Entrance fees retire most of the construction loan, so the equity is back early. A nonprofit sponsor structure adds about {pct(p.efCase.nonprofit.irrL - p.efCase.taxable.irrL, 1)} of levered IRR; GCG&apos;s development fee would be {usdM(u.entrance_fee.developer_fee, 1)}.</>}
+              ? <>Under a for-profit owner, this campus does not return its cost even with entrance fees. It works the way the River&apos;s Edge (Riverdale, Bronx) and Broadview (Purchase, NY) campuses did: a nonprofit sponsor owns it tax-exempt, and GCG earns the {usdM(u.entrance_fee.developer_fee, 1)} development fee ({pct(a.entrance_fee.developer_fee_pct, 1)} of cost) with limited capital at risk.</>
+              : <>Entrance fees retire most of the construction loan, so the equity is back early. A nonprofit sponsor structure adds about {((p.efCase.nonprofit.irrL - p.efCase.taxable.irrL) * 100).toFixed(1)} percentage points of levered IRR; GCG&apos;s development fee would be {usdM(u.entrance_fee.developer_fee, 1)}.</>}
           </div>
         </div>
       )}
@@ -150,7 +150,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           <h3>Cost Controls</h3>
           <ul className="list-clean small">
             <li><b>GMP contract</b> with the general contractor; the {pct(a.contingency_pct, 0)} hard-cost contingency ({usdM(p.uses.contingency, 2)}) is held by the owner, not the GC.</li>
-            <li><b>Carry and ramp-up are pre-funded:</b> {usdM(p.uses.interest, 2)} interest reserve and {usdM(p.uses.leaseup, 2)} operating deficit reserve, so no capital calls.</li>
+            <li><b>Carry and ramp-up are pre-funded:</b> a {usdM(p.uses.interest, 2)} interest reserve and a {usdM(p.uses.leaseup, 2)} operating deficit reserve cover them, and no capital calls are planned.</li>
             <li><b>Draws certified</b> monthly by the lender&apos;s construction monitor, with {pct(CAP.retainagePct, 0)} retainage to substantial completion.</li>
             <li><b>Change orders</b> above ${CAP.coRepThreshold.toLocaleString("en-US")} need investment-committee approval.</li>
             <li><b>GP completion and cost-overrun guarantee</b> through certificate of occupancy.</li>
@@ -161,8 +161,8 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           <ul className="list-clean small">
             <li><b>Land cushion</b> <span className="nowrap">{usdM(maxLand - u.land_cost, 1)}</span>: max land at {pct(a.hurdle_yoc, 1)}, {p.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is <span className="nowrap">{usdM(maxLand, 1)}</span> against a land basis of {usdM(u.land_cost, 1)}.</li>
             <li><b>Stress, fully taxed:</b> rents −10% {pct(u.stress.yoc_rent_down_10)}, costs +10% {pct(u.stress.yoc_cost_up_10)}, both {pct(u.stress.yoc_both)} YOC.</li>
-            <li><b>Take-out:</b> HUD 232/223(f) perm of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV); {p.perm.cashOut >= 0 ? <>returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, so the hold case needs that much more equity at refinance.</>}</li>
-            <li><b>Investors get</b> a quarterly report (budget vs actual, draw log, schedule, occupancy, rate, labor %) and annual audited financials.</li>
+            <li><b>Take-out:</b> a HUD 232/223(f) permanent loan of {usdM(p.perm.loan, 1)} at {pct(permRate(), 2)} all-in (rate plus mortgage insurance premium, MIP), sized to {mult(CAP.permMinDscr)} DSCR ({pct(p.perm.ltv, 0)} LTV). {p.perm.cashOut >= 0 ? <>It returns {usdM(p.perm.cashOut, 1)} of equity at refinance after the 1% upfront MIP.</> : <>It falls {usdM(-p.perm.cashOut, 1)} short of the construction loan, and the hold case needs that much more equity at refinance.</>}</li>
+            <li><b>Investors get</b> a quarterly report (budget vs. actual, draw log, schedule, occupancy, rate, and labor %) and annual audited financials.</li>
           </ul>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { readDoc, parseTable, Inline } from "@/lib/md";
 import { int } from "@/lib/format";
 import { NOT_AFFILIATED } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "The Model", description: "What RiverSpring Living's Riverdale campus teaches, what a developer can carry to suburban sites, the prototypes, the regulatory matrix and the underwriting assumptions." };
+export const metadata: Metadata = { title: "The Model", description: "What RiverSpring Living's Riverdale campus teaches, what a developer can carry to suburban sites, the prototypes, the regulatory matrix, and the underwriting assumptions." };
 
 const S = {
   ziegler: ["Ziegler, Feb 2026", "https://www.ziegler.com/media/n2apxp4y/ziegler-press-release_riversedge_final_022726.pdf"] as [string, string],
@@ -63,7 +63,7 @@ export default function Model() {
           <thead><tr><th>Element</th><th>At RiverSpring</th><th>In this pipeline</th><th>Who carries it</th></tr></thead>
           <tbody>{LEVERS.map((r) => <tr key={r[0]}><td style={{ minWidth: 150 }}><b>{r[0]}</b></td><td data-th="At RiverSpring" className="small">{r[1]}</td><td data-th="In this pipeline" className="small">{r[2]}</td><td data-th="Who carries it" className="small">{r[3]}</td></tr>)}</tbody>
         </table></div></div>
-        <div className="callout" style={{ marginTop: 16 }}><b>Bottom line.</b> Assisted living and memory care pads clear the floor as rentals in the strongest submarket. Independent-living campuses work as life plan communities only when a nonprofit owns them, which is where a partner like RiverSpring changes the outcome. See <a href="/#partner">where a partner fits</a>.</div>
+        <div className="callout" style={{ marginTop: 16 }}><b>Bottom line.</b> Assisted living and memory care pads clear the floor as rentals in the strongest submarket. Independent living campuses work as life plan communities only when a nonprofit owns them, which is where a partner like RiverSpring changes the outcome. See <a href="/#partner">where a partner fits</a>.</div>
       </div></section>
 
       <section className="section"><div className="wrap">

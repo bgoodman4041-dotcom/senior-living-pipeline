@@ -48,7 +48,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
   const risks: [string, string][] = [
     ["Entitlement", `${pb.d.pathLabel}; approval odds ${pb.like}% (${pb.likeBand}). ${clean(s.entitlement_status)}.`],
     ["Lease-up", `${u.leaseup_months} months to stabilization at industry-norm net move-ins (2–4 a month for AL/MC, 3–6 for IL; NIC MAP).${sc ? " The downside case adds 6 months." : ""}`],
-    ["Rents", rentEvidence(s.id) ? `${rentEvidence(s.id)!.verdict} A NIC MAP pull and a rate shop confirm before LOI.` : `Rents run at ${tw.rent_index.toFixed(2)}x the base rate card, a calibrated estimate. A NIC MAP pull and a rate shop of the competitive set come before LOI.`],
+    ["Rents", rentEvidence(s.id) ? `${rentEvidence(s.id)!.verdict} A NIC MAP pull and a rate shop must confirm the rent before LOI.` : `Rents run at ${tw.rent_index.toFixed(2)}x the base rate card, a calibrated estimate. A NIC MAP pull and a rate shop of the competitive set come before LOI.`],
     ...(ab?.v ? [["Absorption", `${ab.v.status}. ${ab.v.text}`] as [string, string]] : []),
     ["Taxes", cp.struct === "PILOT" ? `The return depends on a PILOT (fully taxed YOC ${pct(u.yoc)}). Close only on a signed term sheet.` : `Underwritten fully taxed at $${int(Math.round(tw.tax_per_unit))} a unit; an assessor letter confirms it before LOI.`],
   ];
@@ -81,9 +81,9 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
         <ul>
           <li><b>Approvability.</b> {clean(s.approval_case)}. Opposition risk is {String(s.opposition_risk).toLowerCase()}.</li>
           <li><b>Deal route.</b> {clean(s.deal_route)}. {clean(s.land_note)}.</li>
-          <li><b>Need and rents.</b> Need {s.scores.need}, rent support {s.scores.rent_support}, and approval {s.scores.approval} on a 100-point scale.{ab ? ` About ${int(Math.round(ab.q))} age- and income-qualified households 75+ in the 7-mile market.` : ""}</li>
-          {ef ? <li><b>Returns.</b> Judged as an entrance-fee life plan, not a rental: first-generation fees cover {Math.round(u.entrance_fee.coverage * 100)}% of IL cost against a 70% screen. Owned tax-exempt by a nonprofit sponsor it makes {usdM(ef.nonprofit.profit, 1)}; GCG&apos;s development fee is about {usdM(u.entrance_fee.developer_fee, 1)}, plus the GC contract.</li> :
-          <li><b>Returns.</b> {pct(cp.yoc)} yield on cost against a {pct(HURDLE, 1)} floor. Value at a {pct(a.exit_cap)} exit cap is {usdM(cp.value, 1)} on trended NOI of {usdM(cp.noiTrended, 2)}. Max land at the floor, {cp.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is {usdM(cp.struct === "PILOT" ? u.max_land_by_tax_structure.pilot : u.max_land, 1)} against a land basis of {usdM(u.land_cost, 1)}. LP net IRR after an 8% pref and 80/20 split: {wf ? pct(wf.lpIrr, 1) : "n/m"}.</li>}
+          <li><b>Need and rents.</b> The site scores {s.scores.need} for need, {s.scores.rent_support} for rent support, and {s.scores.approval} for approval on a 100-point scale.{ab ? ` The 7-mile market has about ${int(Math.round(ab.q))} age- and income-qualified households 75+.` : ""}</li>
+          {ef ? <li><b>Returns.</b> The project is judged as an entrance-fee life plan campus, not a rental: first-generation entrance fees cover {Math.round(u.entrance_fee.coverage * 100)}% of IL cost against a 70% screen. Owned tax-exempt by a nonprofit sponsor, it makes {usdM(ef.nonprofit.profit, 1)}; GCG&apos;s development fee is about {usdM(u.entrance_fee.developer_fee, 1)}, plus the GC contract.</li> :
+          <li><b>Returns.</b> {pct(cp.yoc)} yield on cost against a {pct(HURDLE, 1)} floor. Value at a {pct(a.exit_cap)} exit cap is {usdM(cp.value, 1)} on trended NOI of {usdM(cp.noiTrended, 2)}. The most the project could pay for land and still meet the {pct(HURDLE, 1)} floor, {cp.struct === "PILOT" ? "with the PILOT" : "fully taxed"}, is {usdM(cp.struct === "PILOT" ? u.max_land_by_tax_structure.pilot : u.max_land, 1)}, against a land basis of {usdM(u.land_cost, 1)}. LP net IRR after an 8% pref and 80/20 split: {wf ? pct(wf.lpIrr, 1) : "n/m"}.</li>}
         </ul>
         <div className="memo-cols">
           <div>
@@ -103,7 +103,7 @@ export default async function Memo({ params }: { params: Promise<{ id: string }>
               <tr><td>Lease-up to stabilization</td><td className="num">{cp.L} mo</td></tr>
               <tr className="tot"><td>Site control to sale</td><td className="num">{cp.N} mo</td></tr>
             </tbody></table></div>
-            {pb.totalMonths > cp.P && <p className="memo-note xs">Fast case. The town playbook allows about {Math.round(pb.totalMonths)} months from LOI to permits; a longer path moves the sale out.</p>}
+            {pb.totalMonths > cp.P && <p className="memo-note xs">Fast case. The town playbook allows about {Math.round(pb.totalMonths)} months from LOI to permits; a longer path delays the sale.</p>}
             <h2>Team</h2>
             <div className="memo-scroll"><table className="memo-t"><tbody>
               <tr><td>Operator, first call</td><td>{fit?.first ?? "To be selected"}</td></tr>

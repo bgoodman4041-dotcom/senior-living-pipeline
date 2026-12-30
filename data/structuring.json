@@ -19,7 +19,7 @@
   "hold": false,
   "lead": "Recommended: GMP contract",
   "nothing": false,
-  "verdict": "GMP contract holds breakeven: the combined downside still returns $1.2M of profit (6.20% YOC, 1.1% levered IRR).",
+  "verdict": "A GMP contract keeps the deal above breakeven: the combined downside still returns $1.2M of profit (6.20% YOC, 1.1% levered IRR).",
   "opts": [
    {
     "key": "none",
@@ -74,10 +74,10 @@
    {
     "key": "gmp_pilot",
     "label": "GMP + PILOT",
-    "what": "PILOT at 50% of full taxes. Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "what": "PILOT at 50% of full taxes. Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "ok": true,
     "note": null,
-    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "coverage": null,
     "base": {
      "yoc": 0.08019239532000312,
@@ -127,7 +127,7 @@
     "what": "Both of the above",
     "ok": true,
     "note": null,
-    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "coverage": null,
     "base": {
      "yoc": 0.08222250996244673,
@@ -149,7 +149,7 @@
    {
     "key": "gmp_lease",
     "label": "GMP + operator master lease",
-    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap 50 bps wider",
+    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap rate 50 bps higher",
     "ok": false,
     "note": "Operator rent coverage in the downside: 1.04x.",
     "availability": null,
@@ -203,7 +203,7 @@
   "hold": true,
   "lead": "On hold · contingency: GMP + PILOT",
   "nothing": false,
-  "verdict": "On hold for absorption: do not pursue now. If a NIC MAP pull or the Arbor Terrace lease-up shows the demand is there, the contingency structure is GMP + PILOT, which would hold breakeven in the combined downside.",
+  "verdict": "The site is on hold because of absorption risk; do not pursue it now. If a NIC MAP pull or the Arbor Terrace lease-up shows enough demand, the contingency structure is GMP + PILOT, which would break even in the combined downside.",
   "opts": [
    {
     "key": "none",
@@ -333,7 +333,7 @@
    {
     "key": "gmp_lease",
     "label": "GMP + operator master lease",
-    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap 50 bps wider",
+    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap rate 50 bps higher",
     "ok": false,
     "note": "Operator rent coverage in the downside: 1.03x.",
     "availability": null,
@@ -387,7 +387,7 @@
   "hold": false,
   "lead": "Recommended: GMP contract + PILOT",
   "nothing": false,
-  "verdict": "GMP contract, on top of the PILOT already in the base case, holds breakeven: the combined downside still returns $1.8M of profit (6.25% YOC, 1.5% levered IRR). Condition: Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a 40A:20 PILOT is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
+  "verdict": "A GMP contract, on top of the PILOT already in the base case, keeps the deal above breakeven: the combined downside still returns $1.8M of profit (6.25% YOC, 1.5% levered IRR). Condition: Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
   "opts": [
    {
     "key": "none",
@@ -467,7 +467,7 @@
    {
     "key": "gmp_lease",
     "label": "GMP + operator master lease",
-    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap 50 bps wider",
+    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap rate 50 bps higher",
     "ok": false,
     "note": "Operator rent coverage in the downside: 1.05x.",
     "availability": null,
@@ -521,7 +521,7 @@
   "hold": false,
   "lead": "Recommended: Fee development for a nonprofit",
   "nothing": false,
-  "verdict": "No ownership structure holds breakeven. It works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps $3.6M of profit even in the downside, and GCG earns about $2.9M of fees with no ownership equity.",
+  "verdict": "No structure in which GCG owns the project breaks even in the combined downside. The project works only as fee development: a nonprofit sponsor owns it tax-exempt and keeps $3.6M of profit even in the downside, and GCG earns about $2.9M of fees with no ownership equity.",
   "opts": [
    {
     "key": "none",
@@ -601,7 +601,7 @@
    {
     "key": "gmp_lease",
     "label": "GMP + operator master lease",
-    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap 50 bps wider",
+    "what": "Triple-net lease to the operator at 85% of base NOI from delivery; sold at a cap rate 50 bps higher",
     "ok": false,
     "note": "Operator rent coverage in the downside: 1.04x.",
     "availability": null,

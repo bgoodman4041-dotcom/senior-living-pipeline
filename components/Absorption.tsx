@@ -23,7 +23,7 @@ export default function Absorption({ id, units }: { id: string; units: number })
   const rows: [string, string, string][] = [
     ["75+ population, 7-mile PMA", int(r.s.pop75), "ACS 2024 5-year, tract level"],
     ["75+ households (est.)", int(r.hh), `${ab.assumptions.hhPerPerson75} households per person [I]`],
-    ["Income-qualified (household income ≥ $75k)", int(r.q), `${pct(r.s.share75k, 0)} of 65+ householders, before home equity`],
+    ["Income-qualified (household income ≥ $75K)", int(r.q), `${pct(r.s.share75k, 0)} of 65+ householders, before home equity`],
     ["Existing competitive AL/MC units", int(r.existing), "9 on the county list, 2 from the state or operator, 4 estimated [I]"],
     ["Pipeline", int(r.pipe), "Arbor Terrace Florham Park"],
     ["AL/MC demand at 10% need (12%)", `${int(base.demand)} (${int(hi.demand)})`, "÷ 75% PMA share"],

@@ -45,7 +45,7 @@ export default function Home() {
           <div className="section-head"><div>
             <div className="eyebrow">How the pipeline was built</div>
             <h2>{funnel.sourced} Sites Sourced, {funnel.shortlist} Worth Pursuing</h2>
-            <p>We sourced {funnel.sourced} sites within two hours of Midtown in New York and New Jersey, and two and a half hours in Connecticut, and underwrote {funnel.underwritten} of them with a full pro forma under three tax structures. Most did not survive: the reasons are shown for each one.</p>
+            <p>We sourced {funnel.sourced} sites. The search covers New York and New Jersey within two hours of Midtown, and Connecticut within two and a half. We underwrote {funnel.underwritten} of them with a full pro forma under three tax structures. Most did not survive, and the reasons are shown for each one.</p>
           </div></div>
           <div className="funnel funnel-light">
             <div><div className="n">{funnel.sourced}</div><div className="t">Sourced</div><div className="d">NY ≤2 hr · NJ ≤2 hr · CT ≤2.5 hr</div></div>
@@ -65,14 +65,14 @@ export default function Home() {
         <div className="wrap">
           <div className="grid g4">
             <div className="card kpi"><div className="label">Shortlist</div><div className="v">{shortlist.length} sites</div><div className="s">{shortlist.filter((s) => s.verdict === "Pursue").length} Pursue ({shortlist.filter(onHold).length} on hold) · {shortlist.filter((s) => s.verdict === "Pursue-structured").length} Pursue-structured</div></div>
-            <div className="card kpi"><div className="label">Shortlisted units</div><div className="v">{int(shortUnits)}</div><div className="s">{usdM(shortCost, 0)} all-in cost, including Whippany on hold</div></div>
+            <div className="card kpi"><div className="label">Shortlisted units</div><div className="v">{int(shortUnits)}</div><div className="s">{usdM(shortCost, 0)} all-in cost, including Whippany (Hanover Twp), on hold</div></div>
             <div className="card kpi"><div className="label">Weighted YOC · active Pursue</div><div className="v">{pct(wYoc)}</div><div className="s">Fully taxed, cost-weighted; {Math.round((wYoc - HURDLE) * 10000)} bps over floor</div></div>
             <div className="card kpi"><div className="label">Land headroom · active Pursue</div><div className="v">{usdM(headroom)}</div><div className="s">Sum of max land at {pct(HURDLE, 1)} less land basis</div></div>
           </div>
 
           <div className="grid g3" style={{ marginTop: 18 }}>
             <div className="callout brand"><b>What clears.</b> Rental AL/MC pads of ~{protoC} units inside planned communities clear {pct(HURDLE, 1)} fully taxed only in the Florham Park submarket, on comp-checked rents, comp-sized buildings, and industry-norm lease-up. Montville and northern Westchester need a PILOT; Dutchess rents do not support new Class A product. See the <a href="/anchor">Florham Park anchor deal</a> and the <a href="/diligence">LP diligence</a> evidence.</div>
-            <div className="callout brand"><b>What needs structure.</b> IL-led campuses miss as rentals everywhere. They work only with entrance fees, a nonprofit sponsor, a PILOT, or ground-leased land: the RiverSpring structure.</div>
+            <div className="callout brand"><b>What needs structure.</b> IL-led campuses miss the floor as rentals everywhere. They work only with entrance fees, a nonprofit sponsor, a PILOT, or ground-leased land: the RiverSpring structure.</div>
             <div className="callout brand"><b>Where the risk sits.</b> Calibrated rent, tax, and land indices drive the spread. NIC MAP pulls, rate shops, and assessor letters on the shortlist come before any LOI.</div>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Capital summary</div><h2>The Shortlist as a Portfolio</h2>
-              <p>Stabilized, fully taxed unless the verdict depends on a PILOT, in which case NOI, value, and DSCR reflect it. Debt at {pct(assumptions.debt.ltc, 0)} LTC; value at a {pct(assumptions.exit_cap)} exit cap. Entrance-fee campuses are judged on fee coverage and presales, not on rental metrics (n/m), and sit outside the portfolio total, as does Whippany while it is on hold.</p></div>
+              <p>Figures are stabilized and fully taxed unless the verdict depends on a PILOT, in which case NOI, value, and DSCR reflect it. Debt is {pct(assumptions.debt.ltc, 0)} LTC, and value uses a {pct(assumptions.exit_cap)} exit cap. Entrance-fee campuses are judged on fee coverage and presales, not on rental metrics (n/m), and sit outside the portfolio total, as does Whippany (Hanover Twp) while it is on hold.</p></div>
           </div>
           <div className="card"><div className="table-wrap"><table className="t">
             <thead><tr><th>#</th><th>Site</th><th>Structure</th><th className="num">Units</th><th className="num">Total cost</th><th className="num">Cost / unit</th><th className="num">NOI</th><th className="num">YOC</th><th className="num">Value @ exit</th><th className="num">Profit on cost</th><th className="num">Equity</th><th className="num">DSCR</th></tr></thead>
@@ -92,7 +92,7 @@ export default function Home() {
                   <td className="num">{s.rank}</td>
                   <td style={{ minWidth: 200 }}><a href={`/sites/${s.id}`} className="site-name">{s.name}</a><div className="xs muted">{s.municipality}, {s.state}</div></td>
                   <td>{ef ? <span className="tag">Entrance fee · {Math.round(s.uw.entrance_fee.coverage * 100)}% coverage</span> : struct}{onHold(s) && <div className="xs" style={{ color: "#7e2023", fontWeight: 600 }}>On hold: absorption</div>}</td>
-                  <td className="num">{s.uw.units}</td><td className="num">{usdM(s.uw.total_cost)}</td><td className="num">${Math.round(s.uw.total_cost / s.uw.units / 1000)}k</td>
+                  <td className="num">{s.uw.units}</td><td className="num">{usdM(s.uw.total_cost)}</td><td className="num">${Math.round(s.uw.total_cost / s.uw.units / 1000)}K</td>
                   <td className="num">{ef ? <span className="muted">n/m</span> : usdM(noi, 2)}</td>
                   <td className="num" style={{ fontWeight: 700, color: !ef && y >= HURDLE ? "var(--pursue)" : "var(--ink-2)" }}>{ef ? <span className="muted">n/m</span> : pct(y)}</td>
                   <td className="num">{ef ? <span className="muted">n/m</span> : usdM(val)}</td>
@@ -108,7 +108,7 @@ export default function Home() {
                 return (
                   <tr style={{ background: "var(--surface-2)" }}>
                     <td /><td><b>Active rental portfolio ({R.length} sites)</b><div className="xs muted">Excludes the on-hold site</div></td><td className="small muted">As structured</td><td className="num"><b>{int(units)}</b></td>
-                    <td className="num"><b>{usdM(cost)}</b></td><td className="num"><b>${Math.round(cost / units / 1000)}k</b></td><td className="num"><b>{usdM(noi, 2)}</b></td>
+                    <td className="num"><b>{usdM(cost)}</b></td><td className="num"><b>${Math.round(cost / units / 1000)}K</b></td><td className="num"><b>{usdM(noi, 2)}</b></td>
                     <td className="num"><b>{pct(noi / cost)}</b></td><td className="num"><b>{usdM(val)}</b></td><td className="num"><b>{pct(val / cost - 1, 1)}</b></td>
                     <td className="num"><b>{usdM(eq)}</b></td><td />
                   </tr>
@@ -226,7 +226,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Full pipeline</div><h2>All {sites.length} Underwritten Sites</h2>
-              <p>Filter by geography, verdict, track, and thresholds. The tax toggle reprices every site under fully taxed, PILOT ({pct(assumptions.tax_structures.pilot, 0)} of taxes) or nonprofit-exempt ({pct(assumptions.tax_structures.nonprofit_exempt, 0)}) treatment.</p></div>
+              <p>Filter by geography, verdict, track, and thresholds. The tax toggle reprices every site under fully taxed, PILOT ({pct(assumptions.tax_structures.pilot, 0)} of taxes), or nonprofit-exempt ({pct(assumptions.tax_structures.nonprofit_exempt, 0)}) treatment.</p></div>
           </div>
           <PipelineExplorer rows={rows} hurdle={HURDLE} target={TARGET} />
         </div>

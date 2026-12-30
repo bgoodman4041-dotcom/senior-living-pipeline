@@ -16,21 +16,21 @@
 
 | Metric | Value | Period | Source |
 |---|---|---|---|
-| Occupancy, NIC MAP Primary + Secondary markets (99 metros) | **90.1%**, highest since late 2007 | 2Q26 | [V] https://www.nicmap.com/blog/senior-housing-construction-trends/ |
-| Occupancy, 31 Primary Markets | 89.9% as first reported, 89.8% as restated in October (1Q26: 89.5%) | 2Q26 | [V] https://www.nicmap.com/news/occupancy-in-senior-housing-climbs-as-half-of-primary-markets-top-90/ |
-| Majority-IL occupancy / Majority-AL occupancy | 91.5% / 88.6% (AL projected to pass 90% in early to mid 2027) | 2Q26 | [V] nicmap.com construction-trends blog |
-| Metros above 90% / above 92% | 57 of 99 / 23 | 2Q26 | [V] same |
-| Units under construction (99 metros) | **<24,000**, lowest since mid-2012 | 2Q26 | [V] same |
-| Units under construction (31 primary markets) | <16,000; inventory growth only **0.4% YoY** | 2Q26 | [V] nicmap.com occupancy-climbs release |
-| Construction starts, 31 primary markets | Down 77% from recent peak (JLL) | 4Q25 | [V] https://www.jll.com/en-us/newsroom/seniors-housing-investment-reaches-decade-high-of-24-billion |
-| Delivery pace vs. need | About 10,445 units/yr, roughly 10% of the >100,000 units/yr needed to hold 90% through the late 2030s | 3Q26 | [V] https://irei.com/news/senior-housing-occupancy-nears-record-high-as-majority-of-markets-surpass-90/ |
-| National occupancy, 3Q26 | Above 90%; majority of markets above 90% | 3Q26 | [V] irei.com (NIC release Oct 2, 2026) |
-| Same-store asking-rent growth | **4.3% YoY** (AL 4.4%, IL 4.2%); pre-pandemic trend was 3.0 to 3.5% | 3Q25 | [V] https://www.nicmap.com/blog/senior-housing-five-key-trends-to-watch-in-2026/ |
+| Occupancy, NIC MAP Primary + Secondary markets (99 metros) | **90.1%**, highest since late 2007 | Q2 2026 | [V] https://www.nicmap.com/blog/senior-housing-construction-trends/ |
+| Occupancy, 31 Primary Markets | 89.9% as first reported, 89.8% as restated in October (Q1 2026: 89.5%) | Q2 2026 | [V] https://www.nicmap.com/news/occupancy-in-senior-housing-climbs-as-half-of-primary-markets-top-90/ |
+| Majority-IL occupancy / Majority-AL occupancy | 91.5% / 88.6% (AL projected to pass 90% in early to mid 2027) | Q2 2026 | [V] nicmap.com construction-trends blog |
+| Metros above 90% / above 92% | 57 of 99 / 23 | Q2 2026 | [V] same |
+| Units under construction (99 metros) | **<24,000**, lowest since mid-2012 | Q2 2026 | [V] same |
+| Units under construction (31 primary markets) | <16,000; inventory growth only **0.4% YoY** | Q2 2026 | [V] nicmap.com occupancy-climbs release |
+| Construction starts, 31 primary markets | Down 77% from recent peak (JLL) | Q4 2025 | [V] https://www.jll.com/en-us/newsroom/seniors-housing-investment-reaches-decade-high-of-24-billion |
+| Delivery pace vs. need | About 10,445 units/yr, roughly 10% of the >100,000 units/yr needed to hold 90% through the late 2030s | Q3 2026 | [V] https://irei.com/news/senior-housing-occupancy-nears-record-high-as-majority-of-markets-surpass-90/ |
+| National occupancy, Q3 2026 | Above 90%; majority of markets above 90% | Q3 2026 | [V] irei.com (NIC release Oct 2, 2026) |
+| Same-store asking-rent growth | **4.3% YoY** (AL 4.4%, IL 4.2%); pre-pandemic trend was 3.0 to 3.5% | Q3 2025 | [V] https://www.nicmap.com/blog/senior-housing-five-key-trends-to-watch-in-2026/ |
 | Forward rent growth | CBRE forecasts >5%/yr over the next 36 months; 82% of investors expect 3 to 7% | H1 2026 | [V] https://www.cbre.com/insights/reports/us-senior-housing-and-care-investor-survey-h1-2026 |
 | Long-run supply gap | About $800B at the current pace; >$1T of investment needed by 2041 | 2025 | [V] nicmap.com five-trends blog |
-| Share of 140 markets with nothing under construction | Nearly 60% (about one-third three years earlier) | 3Q25 | [V] same |
+| Share of 140 markets with nothing under construction | Nearly 60% (about one-third three years earlier) | Q3 2025 | [V] same |
 
-**NY metro.** NIC MAP reports the New York metro at **at least 91% occupancy, with effectively no new supply in the pipeline**. The same source places Boston, Baltimore and Philadelphia in that group (Boston 93.6% in 1Q26). [V-2] https://www.mmcginvest.com/post/u-s-senior-housing-market-report-2026-outlook-occupancy-cap-rates-and-forecasts-through-2031. Separately, New York was the **#1 metro for senior housing transactions in 2025**: $766M across 13 properties at **$311,525/unit**, for the first three quarters. [V] https://www.nicmap.com/news/nic-map-releases-top-markets-for-senior-housing-transactions-of-2025/
+**NY metro.** NIC MAP reports the New York metro at **at least 91% occupancy, with effectively no new supply in the pipeline**. The same source places Boston, Baltimore and Philadelphia in that group (Boston 93.6% in Q1 2026). [V-2] https://www.mmcginvest.com/post/u-s-senior-housing-market-report-2026-outlook-occupancy-cap-rates-and-forecasts-through-2031. Separately, New York was the **#1 metro for senior housing transactions in 2025**: $766M across 13 properties at **$311,525/unit**, for the first three quarters. [V] https://www.nicmap.com/news/nic-map-releases-top-markets-for-senior-housing-transactions-of-2025/
 
 The NIC MAP metro view does not cover the Bridgeport-Stamford, New Haven, Hartford, Trenton or Poughkeepsie/Kingston markets publicly. They have to be bought.
 
@@ -57,7 +57,7 @@ The 2025 metro tables were not reachable. Older 2024 metro numbers republished o
 | **Fairfield Co., CT** (…/connecticut/fairfield-county) | Meadow Ridge (Redding, CCRC) $12,850; Sturges Ridge (Fairfield) $12,550; Maplewood at Southport $9,475; Benchmark Ridgefield Crossings $8,900; Maplewood Darien $8,550; Sunrise Fairfield $8,451; Atria Darien $8,295; Sunrise Wilton $8,238; Benchmark Stamford $7,225; Atria Stamford $5,845 |
 | **Morris Co., NJ** (…/new-jersey/morris-county) | The Delaney at The Green (Florham Park) $10,800; Sunrise Mountain Lakes $9,971; Sunrise Madison $9,333; Sunrise Randolph $8,755; Brookdale Florham Park $7,165; Juniper Village Chatham $7,135; Sunrise Morris Plains $6,840 |
 | **Bergen Co., NJ** (…/new-jersey/bergen-county) | Sunrise Edgewater $9,029; Sunrise Franklin Lakes $8,907; The Pointe at Teaneck $8,650; Brighton Gardens Saddle River $7,357; Sunrise Cresskill $5,810; Sunrise Woodcliff Lake $5,654 |
-| **Essex Co., NJ** (…/new-jersey/essex-county) | Little Senior Residence (Montclair) $11,250; Sunrise Livingston $9,971; Sunrise West Essex $8,238; CaringWay/Green Hill (W. Orange) $7,200; Benchmark Roseland $6,900 |
+| **Essex Co., NJ** (…/new-jersey/essex-county) | Little Senior Residence (Montclair) $11,250; Sunrise Livingston $9,971; Sunrise West Essex $8,238; CaringWay/Green Hill (W. Orange) $7,200; Benchmark at Roseland $6,900 |
 | **Somerset Co., NJ** | Sunrise Bridgewater $9,394; The Delaney of Bridgewater $8,700; Brookdale Hillsborough $8,625; Mira Vie Warren $5,965 |
 | **Monmouth Co., NJ** | Sunrise Shrewsbury $9,424; Millennium Memory Care (Holmdel/Ocean/Matawan) $9,600; Sunrise Wall $8,330; Sunrise Marlboro $7,600; Sunrise Lincroft $7,418 |
 | **Nassau Co., NY** | Sunrise East Meadow $9,090; Orchard Estate Woodbury $9,050; Atria Tanglewood $8,995; Sunrise Plainview $8,755; Sunrise Glen Cove $7,995; Atria Great Neck $6,145 to $6,578 |
@@ -67,17 +67,17 @@ The 2025 metro tables were not reachable. Older 2024 metro numbers republished o
 | **New Haven Co., CT** | Village at Mariner's Point $8,900; Coachman Square Woodbridge $8,745; Benchmark Hamden $8,595; Carriage Green Milford $7,985 |
 | **Mercer Co., NJ** | Brookdale Hillsborough $7,840; Maplewood at Princeton $6,750; most others $4,500 to $6,500 |
 
-**Market averages for reference:** $5,479/mo (JLL, 4Q25, all-type average) [V-2]. The priciest NIC primary markets have median IL rents of about $3,000 to $3,500 [V-2, NIC via Haven]. In the NY region, IL rents for new Class A product are typically $6,000 to $9,000/mo [I]. Verify IL rents with a rate shop.
+**Market averages for reference:** $5,479/mo (JLL, Q4 2025, all-type average) [V-2]. The priciest NIC primary markets have median IL rents of about $3,000 to $3,500 [V-2, NIC via Haven]. In the NY region, IL rents for new Class A product are typically $6,000 to $9,000/mo [I]. Verify IL rents with a rate shop.
 
 **Takeaway.** Base AL rents of $9,000 to $12,500 are already achieved in a few specific pockets: Scarsdale/central Westchester, Darien/Fairfield/Westport/Redding, the Morris "golden triangle", Livingston/Montclair, Bridgewater and the Two River area of Monmouth. Those are the only places where a 6.5% YOC is realistic on new construction (see section 4).
 
 ## 3. Capital markets, margins and construction cost
 
-- **Development cost (CBRE, 2Q26):** a national average of **$388,830 per revenue unit**, or $364/SF, up 23.6% since 2023. Hard cost is 72.5% ($262.75/SF), soft 16.2%, site 8.1% ($16,000 to $36,600/unit), FF&E $11,900/unit. **Average return on cost is 8.1%, down from 8.2%.** [V] https://www.cbre.com/insights/briefs/2026-senior-housing-development-costs
+- **Development cost (CBRE, Q2 2026):** a national average of **$388,830 per revenue unit**, or $364/SF, up 23.6% since 2023. Hard cost is 72.5% ($262.75/SF), soft 16.2%, site 8.1% ($16,000 to $36,600/unit), FF&E $11,900/unit. **Average return on cost is 8.1%, down from 8.2%.** [V] https://www.cbre.com/insights/briefs/2026-senior-housing-development-costs
 - **NY metro cost: $475,000 to $600,000/unit all-in**, and higher with structured parking or podium construction [I]. This applies NYC-area cost indices of roughly 1.25 to 1.4x the national average, plus land at $50,000 to $100,000+/unit in Westchester, Fairfield and Bergen. A Welltower working figure of "roughly $450,000 per unit in core markets" is cited by MMCG [V-2].
 - **Cap rates, CBRE H1 2026:** Class A AL in core markets **6.5%** (down 28 bps in six months); IL, AL, MC, active adult and SNF all compressed 11 to 20 bps. [V] cbre.com investor survey. **CBRE H2 2025:** IL Class A core about 6.1%, non-core 6.8%; AL non-core 7.2%; free-standing MC 9.5 to 9.6%; SNF 12.0 to 12.3%. [V-2, CBRE via MMCG]
 - **Rent required for new development:** CBRE says new development needs rents **15 to 20% above current market** in core markets. [V-2]
-- **NOI margins:** REIT operating portfolios average above 25% (mid-2025), the highest since 2018 [V, NIC]. Welltower same-store is 27.7% (1Q26) [V-2]. Typical stabilized margins are IL 38 to 45%, AL 28 to 35%, MC 25 to 32%, and a CCRC/LPC with SNF 15 to 25% [I].
+- **NOI margins:** REIT operating portfolios average above 25% (mid-2025), the highest since 2018 [V, NIC]. Welltower same-store is 27.7% (Q1 2026) [V-2]. Typical stabilized margins are IL 38 to 45%, AL 28 to 35%, MC 25 to 32%, and a CCRC/LPC with SNF 15 to 25% [I].
 - **Spread:** a 6.5% YOC against Class A exit caps of 6.1 to 6.5% gives a thin development spread of 0 to 40 bps in core NY metro. **Develop only where you can hit 7%+ untrended, or reach 6.5% with a land basis below market** (a church, hospital or nonprofit partnership, or a RiverSpring-style affiliated campus).
 
 ## 4. YOC sanity check: what rent does 6.5% need?
@@ -188,24 +188,24 @@ Supply-gap calls are [I] until a NIC MAP or rate-shop pull confirms competitive 
 | # | Submarket (towns) | Why |
 |---|---|---|
 | 1 | **Central/North Westchester: New Castle (Chappaqua), Bedford, Mount Kisco, Pleasantville, Yorktown, Briarcliff** | 65+ income $97,000 to $163,000; county 75+ base 78k; Club at Briarcliff $9,555 and Benchmark Mt Pleasant $9,810 set the ceiling; 40 to 55 min to Midtown; much of the stock is older Atria product ($6,700 to $8,400). Closest analog to RiverSpring's Riverdale demographic. |
-| 2 | **Scarsdale / Greenburgh / Ardsley / Hartsdale / Edgemont** | Scarsdale 65+ top-coded at $250,001+, Ardsley $156,860, Greenburgh $96,827; Sunrise of Scarsdale starts at $12,900 for a one-bedroom ($11,100 studio). Land is scarce and expensive, so target redevelopment of institutional sites (churches, office parks). |
-| 3 | **Greenwich / Stamford / Darien / New Canaan** | Greenwich 65+ $134,990; Western CT planning region home value $652,900; Atria and Maplewood Darien at $8,300 to $8,550; **no CON for AL in CT**; 45 to 60 min to Midtown. |
-| 4 | **Westport / Fairfield / Wilton / Weston / Redding / Ridgefield** | Westport $130,833, Fairfield $103,653, Ridgefield $105,725; Sturges Ridge $11,560 (one-bedroom) and Meadow Ridge $12,850 (directory) prove the top of market; 65 to 85 min. |
-| 5 | **Morris "golden triangle": Morristown, Morris Twp, Madison, Chatham, Florham Park, Harding, Mendham** | 65+ income $92,000 to $211,000; one-bedrooms at Sunrise Madison $9,400, Mountain Lakes $8,100; county 75+ 39.8k; 45 to 60 min. NJ AL CN is expedited review. |
-| 6 | **North Shore Nassau: Manhasset, Great Neck, Port Washington, Roslyn, Flower Hill** | North Hempstead 65+ $112,010 (Manhasset ZIP $162,031); Nassau's 75+ base of 107k is the deepest affluent base in the band; existing Great Neck Atrias at only $6,100 to $6,600 point to aged product and a Class A gap; 40 to 50 min. |
-| 7 | **Central Nassau / Garden City / Jericho / Woodbury / Syosset / Plainview** | Garden City $114,375; Orchard Estate Woodbury $9,050, Sunrise Plainview $8,755; 81.9% owner rate and $684,700 values give strong equity qualification. |
-| 8 | **Huntington / Dix Hills / Cold Spring Harbor / Smithtown (NW Suffolk)** | Huntington Town $107,063 (11743 ZIP $133,914); Sunrise Huntington $9,029, Dix Hills $8,086; Suffolk's 75+ base of 113k is the largest suburban one; 60 to 75 min. |
-| 9 | **NW Bergen: Ridgewood, Saddle River, Franklin Lakes, Wyckoff, Ho-Ho-Kus, Allendale** | Ridgewood 65+ $160,181; Sunrise Franklin Lakes $8,907; Bergen 75+ 73.9k; 35 to 45 min. A mid-$5,000s Sunrise cluster elsewhere in Bergen means pricing must be justified by product. |
-| 10 | **West Essex + Summit corridor: Livingston, Millburn/Short Hills, Montclair, Summit, New Providence, Berkeley Heights** | Livingston $132,875, Berkeley Heights $122,712, Summit $91,932; Sunrise Livingston $9,400 (one-bedroom), Montclair $11,250 (directory); 30 to 45 min. |
-| 11 | **Somerset Hills: Bernards (Basking Ridge), Bedminster, Bridgewater, Far Hills, Warren, plus Hunterdon's Readington** | Somerset and Hunterdon 65+ about $92,000, county median household income above $140,000, 74 to 85% owner rates; Sunrise Bridgewater $9,394, Delaney $8,700; 55 to 65 min. Land is cheaper than in Bergen or Westchester, which helps YOC. |
-| 12 | **Two River Monmouth: Rumson, Fair Haven, Holmdel, Middletown, Red Bank, Shrewsbury** | Monmouth 65+ $82,095 (Middletown $83,028, higher in Rumson and Holmdel [I]); $606,100 values; Sunrise Shrewsbury $9,424; 48k aged 75+; 60 to 75 min. |
+| 2 | **Scarsdale / Greenburgh / Ardsley / Hartsdale / Edgemont** | 65+ income: Scarsdale $250,001+ (the Census reporting cap), Ardsley $156,860, Greenburgh $96,827; Sunrise of Scarsdale starts at $12,900 for a one-bedroom ($11,100 studio). Land is scarce and expensive, so target redevelopment of institutional sites (churches, office parks). |
+| 3 | **Greenwich / Stamford / Darien / New Canaan** | Greenwich 65+ income $134,990; Western CT planning region home value $652,900; Atria and Maplewood Darien at $8,300 to $8,550; **no certificate of need (CON) for AL in CT**; 45 to 60 min to Midtown. |
+| 4 | **Westport / Fairfield / Wilton / Weston / Redding / Ridgefield** | 65+ income: Westport $130,833, Fairfield $103,653, Ridgefield $105,725; Sturges Ridge $11,560 (one-bedroom) and Meadow Ridge $12,850 (directory) prove the top of the market; 65 to 85 min. |
+| 5 | **Morris "golden triangle": Morristown, Morris Twp, Madison, Chatham, Florham Park, Harding, Mendham** | 65+ income $92,000 to $211,000; one-bedrooms at Sunrise Madison $9,400, Mountain Lakes $8,100; county 75+ 39.8k; 45 to 60 min. New Jersey reviews the AL certificate of need (CN) on an expedited track. |
+| 6 | **North Shore Nassau: Manhasset, Great Neck, Port Washington, Roslyn, Flower Hill** | North Hempstead 65+ income $112,010 (Manhasset ZIP $162,031); Nassau's 75+ base of 107k is the deepest affluent base in the band; existing Great Neck Atrias at only $6,100 to $6,600 point to aged product and a Class A gap; 40 to 50 min. |
+| 7 | **Central Nassau / Garden City / Jericho / Woodbury / Syosset / Plainview** | Garden City 65+ income $114,375; Orchard Estate Woodbury $9,050, Sunrise Plainview $8,755; 81.9% homeownership rate and $684,700 values give strong equity qualification. |
+| 8 | **Huntington / Dix Hills / Cold Spring Harbor / Smithtown (NW Suffolk)** | Huntington Town 65+ income $107,063 (11743 ZIP $133,914); Sunrise Huntington $9,029, Dix Hills $8,086; Suffolk's 75+ base of 113k is the largest suburban one; 60 to 75 min. |
+| 9 | **NW Bergen: Ridgewood, Saddle River, Franklin Lakes, Wyckoff, Ho-Ho-Kus, Allendale** | Ridgewood 65+ income $160,181; Sunrise Franklin Lakes $8,907; Bergen 75+ base 73.9k; 35 to 45 min. A mid-$5,000s Sunrise cluster elsewhere in Bergen means pricing must be justified by product. |
+| 10 | **West Essex + Summit corridor: Livingston, Millburn/Short Hills, Montclair, Summit, New Providence, Berkeley Heights** | 65+ income: Livingston $132,875, Berkeley Heights $122,712, Summit $91,932; Sunrise Livingston $9,400 (one-bedroom), Montclair $11,250 (directory); 30 to 45 min. |
+| 11 | **Somerset Hills: Bernards (Basking Ridge), Bedminster, Bridgewater, Far Hills, Warren, plus Hunterdon's Readington** | Somerset and Hunterdon 65+ income about $92,000, county median household income above $140,000, 74 to 85% homeownership rates; Sunrise Bridgewater $9,394, Delaney $8,700; 55 to 65 min. Land is cheaper than in Bergen or Westchester, which helps YOC. |
+| 12 | **Two River Monmouth: Rumson, Fair Haven, Holmdel, Middletown, Red Bank, Shrewsbury** | Monmouth 65+ income $82,095 (Middletown $83,028, higher in Rumson and Holmdel [I]); $606,100 values; Sunrise Shrewsbury $9,424; 48k aged 75+; 60 to 75 min. |
 
 **Watch list**
-- **Princeton / West Windsor / Hopewell / Montgomery:** 65+ income $110,000 to $169,000, but listed Mercer AL rents are only $4,500 to $7,800. Rent upside is unproven and the site is 80 min out.
-- **Clarkstown / New City (Rockland):** $96,750, but Sunrise New City is at $7,296.
-- **Madison / Guilford, CT shoreline:** $104,719 and about 2 hr out.
+- **Princeton / West Windsor / Hopewell / Montgomery:** 65+ income $110,000 to $169,000, but listed Mercer AL rents are only $4,500 to $7,800. Rent upside is unproven, and the area is 80 min out.
+- **Clarkstown / New City (Rockland):** 65+ income $96,750, but Sunrise New City is at $7,296.
+- **Madison / Guilford, CT shoreline:** 65+ income $104,719 and about 2 hr out.
 - **West Hartford / Avon / Farmington:** River Ridge at Avon is $8,745, but the drive is over 2 hr and Capitol planning region 65+ income is $66,388.
-- **Northern Putnam / Carmel:** high owner rate (83.8%) but a small base (7.3k aged 75+).
+- **Northern Putnam / Carmel:** high homeownership rate (83.8%) but a small base (7.3k aged 75+).
 - **Dutchess and Ulster** fail the rent test today. Pursue them only with very low land cost or an affordable or Assisted Living Program structure.
 
 **Avoid for a 6.5% YOC private-pay program:** the Bronx, Brooklyn and Hudson medians, unless there is a RiverSpring-style nonprofit, mission or Medicaid strategy. Also Sullivan, Greene, Columbia, Windham, Ocean (Class A) and Camden.

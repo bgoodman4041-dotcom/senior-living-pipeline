@@ -42,11 +42,11 @@ function boards(s: any, path: Path): Board[] {
   const village = /^Village/.test(muni);
   if (s.state === "NJ") {
     const b: Board[] = [];
-    if (path === "rezone" || path === "redev" || path === "amend") b.push({ body: "Governing body (council / committee)", role: path === "redev" || REDEV_PLAN.has(s.id) ? "Adopts or amends the redevelopment plan (N.J.S.A. 40A:12A-7), designates the redeveloper, approves any PILOT financial agreement" : "Adopts the zoning ordinance or plan amendment after Planning Board consistency review (N.J.S.A. 40:55D-26)" });
+    if (path === "rezone" || path === "redev" || path === "amend") b.push({ body: "Governing body (council / committee)", role: path === "redev" || REDEV_PLAN.has(s.id) ? "Adopts or amends the redevelopment plan (N.J.S.A. 40A:12A-7), designates the redeveloper, and approves any PILOT financial agreement" : "Adopts the zoning ordinance or plan amendment after Planning Board consistency review (N.J.S.A. 40:55D-26)" });
     if (path === "variance") b.push({ body: "Zoning Board of Adjustment", role: "d(1) use variance with positive and negative criteria (N.J.S.A. 40:55D-70d), and hears the site plan with it (40:55D-76)", vote: "5 of 7 members" });
-    b.push({ body: "Planning Board", role: "Preliminary and final major site plan, conditional use findings, subdivision (N.J.S.A. 40:55D-46 to 50); 95-day clock after completeness" });
+    b.push({ body: "Planning Board", role: "Preliminary and final major site plan, conditional use findings, and subdivision (N.J.S.A. 40:55D-46 to 50); 95-day clock after completeness" });
     b.push({ body: `${s.county} County Planning Board`, role: "Site plan review for county-road access and drainage (N.J.S.A. 40:27-6.6)" });
-    b.push({ body: "NJDEP", role: "Freshwater wetlands LOI / permits, flood hazard area, stormwater (N.J.A.C. 7:8), sewer extension (TWA); Highlands applicability where relevant" });
+    b.push({ body: "NJDEP", role: "Freshwater wetlands letter of interpretation / permits, flood hazard area, stormwater (N.J.A.C. 7:8), and sewer extension (Treatment Works Approval, TWA); Highlands applicability where relevant" });
     if (/Montgomery|Hopewell|Princeton/i.test(muni)) b.push({ body: "Delaware & Raritan Canal Commission", role: "Review Zone stormwater and corridor approval" });
     b.push({ body: "NJ Department of Health", role: "Expedited certificate of need for AL beds, then licensure (N.J.A.C. 8:33, 8:36)" });
     return b;
@@ -72,7 +72,7 @@ function boards(s: any, path: Path): Board[] {
   }
   // CT
   const b: Board[] = [];
-  b.push({ body: "Inland Wetlands & Watercourses Agency", role: "Wetlands / upland-review-area permit; must decide before the zoning commission acts (CGS 8-3(g), 22a-42a)" });
+  b.push({ body: "Inland Wetlands & Watercourses Agency", role: "Wetlands / upland-review-area permit; the wetlands agency must decide before the zoning commission acts (CGS 8-3(g), 22a-42a)" });
   b.push({ body: /West Hartford/.test(muni) ? "Town Council (zoning authority)" : /Stamford/.test(muni) ? "Zoning Board / Planning Board" : "Planning & Zoning Commission", role: path === "rezone" || path === "unknown" ? "Text or map amendment (CGS 8-3) with plan-of-conservation-and-development consistency, then special permit and site plan" : "Special permit and site plan (CGS 8-2, 8-3c), public hearing" });
   b.push({ body: "Zoning Board of Appeals", role: "Variances (CGS 8-6)" });
   b.push({ body: "Water Pollution Control Authority", role: "Sewer capacity allocation and connection approval" });
@@ -101,8 +101,8 @@ function licensing(s: any): Item[] {
     if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Expedited certificate of need (N.J.A.C. 8:33-5.1), about 12 months, run in parallel with site plan. 10% of AL residents on Medicaid within three years, held permanently (N.J.S.A. 26:2H-12.16). Memory care licensed as AL with a dementia program.", flag: "watch" });
     if (has("IL")) out.push({ k: "Independent living", v: "No health license for rental IL. A CCRC with entrance fees registers with DCA under the Continuing Care Retirement Community Regulation and Financial Disclosure Act.", flag: "ok" });
   } else if (s.state === "NY") {
-    if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Adult home or enriched housing license plus ALR, EALR (aging in place) and SNALR (memory care) certifications from DOH; no public-need test for private-pay ALR. Allow 9–18 months; file at schematic design.", flag: "watch" });
-    if (has("IL")) out.push({ k: "Independent living", v: "Rental IL needs no DOH license. Entrance-fee life-plan communities need an Article 46 Certificate of Authority before collecting more than 10% deposits.", flag: "ok" });
+    if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Adult home or enriched housing license plus ALR, EALR (aging in place), and SNALR (memory care) certifications from DOH; no public-need test for private-pay ALR. Allow 9–18 months; file at schematic design.", flag: "watch" });
+    if (has("IL")) out.push({ k: "Independent living", v: "Rental IL needs no DOH license. Entrance-fee life plan communities need an Article 46 Certificate of Authority before collecting deposits of more than 10%.", flag: "ok" });
   } else {
     if (has("AL") || has("MC")) out.push({ k: "AL / MC", v: "Managed residential community registration plus an assisted living services agency license from DPH; no certificate of need for AL (CGS 19a-638(b)). Memory care needs a dementia special care unit disclosure.", flag: "ok" });
     if (has("IL")) out.push({ k: "Independent living", v: "No license for rental IL. A CCRC with entrance fees registers with DSS (CGS 17b-520 et seq.).", flag: "ok" });
@@ -150,12 +150,12 @@ function environmental(s: any, sc: Screening | null): Item[] {
   out.push({ k: "EPA-listed sites", v: npl || bf || rc || tri ? [npl && `${count(npl, "Superfund site", "Superfund sites")} within 1 mi${names(e.npl_1mi)}`, bf && `${count(bf, "brownfield", "brownfields")} within ½ mi${names(e.brownfield_half_mi)}`, rc && `${count(rc, "RCRA hazardous-waste handler", "RCRA hazardous-waste handlers")} within 650 ft${names(e.rcra_adjacent)}`, tri && `${count(tri, "toxic-release facility", "toxic-release facilities")} within ½ mi`].filter(Boolean).join("; ") + ". Phase I to assess vapor and groundwater pathways." : "No Superfund within 1 mi, brownfield or toxic-release facility within ½ mi, or RCRA handler adjacent.", flag: npl ? "risk" : bf || rc ? "watch" : "ok", src: "EPA EMEF" });
   if (sc.nj) {
     const j = sc.nj;
-    out.push({ k: "NJ known contaminated sites", v: list(j.kcs_on_site).length ? `On or at the site area: ${list(j.kcs_on_site).map((t: string) => t.replace(" / ", ", NJDEP no. ")).join("; ")}. LSRP file review required.` : isErr(j.kcs_quarter_mi) ? "NJDEP service did not respond" : `${j.kcs_quarter_mi || 0} within ¼ mi; none at the site area.`, flag: list(j.kcs_on_site).length ? "risk" : j.kcs_quarter_mi > 0 ? "watch" : "ok", src: "NJDEP KCSL" });
+    out.push({ k: "NJ known contaminated sites", v: list(j.kcs_on_site).length ? `On or at the site area: ${list(j.kcs_on_site).map((t: string) => t.replace(" / ", ", NJDEP no. ")).join("; ")}. A Licensed Site Remediation Professional (LSRP) file review is required.` : isErr(j.kcs_quarter_mi) ? "NJDEP service did not respond" : `${j.kcs_quarter_mi || 0} within ¼ mi; none at the site area.`, flag: list(j.kcs_on_site).length ? "risk" : j.kcs_quarter_mi > 0 ? "watch" : "ok", src: "NJDEP KCSL" });
     if (j.cafra === true) out.push({ k: "CAFRA", v: "Inside the CAFRA zone: Coastal Zone Management rules and a CAFRA permit apply.", flag: "watch", src: "NJDEP" });
-    if (list(j.historic).length) out.push({ k: "Historic resources", v: `Listed, eligible, or identified resources at the site area: ${list(j.historic).map(resource).join("; ")}. SHPO consultation if any state or federal nexus.`, flag: "watch", src: "NJDEP HPO" });
+    if (list(j.historic).length) out.push({ k: "Historic resources", v: `Listed, eligible, or identified resources at the site area: ${list(j.historic).map(resource).join("; ")}. Consult the State Historic Preservation Office (SHPO) if there is any state or federal involvement.`, flag: "watch", src: "NJDEP HPO" });
     if (j.overburdened_community === true) out.push({ k: "Environmental justice", v: "Inside an overburdened community under the NJ EJ Law; residential use is not a covered facility, but expect community-engagement scrutiny.", flag: "watch", src: "NJDEP" });
   }
-  if (inHighlands(s)) out.push({ k: "NJ Highlands", v: "The town is in the Highlands Region: preservation-area major development needs a Highlands Preservation Area Approval; planning area follows the conformed municipal plan.", flag: "watch" });
+  if (inHighlands(s)) out.push({ k: "NJ Highlands", v: "The town is in the Highlands Region: major development in the preservation area needs a Highlands Preservation Area Approval; development in the planning area follows the conformed municipal plan.", flag: "watch" });
   if (/Westchester|Putnam/.test(s.county) && s.state === "NY") out.push({ k: "NYC watershed", v: "Check whether the site drains to the Croton or Kensico basins; DEP Watershed Rules govern stormwater and sewage.", flag: "watch" });
   if (r.prior_use) out.push({ k: "Prior use", v: r.prior_use, flag: /industrial|gas|manufactur|landfill|dump/i.test(r.prior_use) ? "risk" : "ok" });
   return out;
@@ -168,7 +168,7 @@ function utilities(s: any, sc: Screening | null): Item[] {
   const out: Item[] = [{ k: "Sewer and water (research)", v: sw, flag: verified ? "ok" : /septic|STP|constraint|no sewer/i.test(sw) ? "risk" : "watch" }];
   if (sc?.nj) {
     const j = sc.nj;
-    out.push({ k: "NJ sewer service area", v: j.in_sewer_service_area === true ? `Inside a mapped sewer service area: ${list(j.sewer_service_area).join("; ") || "named area"}. Confirm treatment-plant capacity and a TWA if extending.` : j.in_sewer_service_area === false ? "Outside mapped sewer service areas: a Water Quality Management Plan amendment or on-site treatment would be needed." : "Sewer service area lookup did not respond.", flag: j.in_sewer_service_area === true ? "ok" : j.in_sewer_service_area === false ? "risk" : "watch", src: "NJDEP WQMP" });
+    out.push({ k: "NJ sewer service area", v: j.in_sewer_service_area === true ? `Inside a mapped sewer service area: ${list(j.sewer_service_area).join("; ") || "named area"}. Confirm treatment-plant capacity, and a Treatment Works Approval (TWA) if the sewer is extended.` : j.in_sewer_service_area === false ? "Outside mapped sewer service areas: a Water Quality Management Plan amendment or on-site treatment would be needed." : "Sewer service area lookup did not respond.", flag: j.in_sewer_service_area === true ? "ok" : j.in_sewer_service_area === false ? "risk" : "watch", src: "NJDEP WQMP" });
   }
   return out;
 }

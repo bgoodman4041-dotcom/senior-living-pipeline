@@ -34,6 +34,6 @@ export const leaseupNote = (rows: Scenario[]) => {
   const p = (k: string) => rows.find((r) => r.key === k)!.profit, g = Math.round(CAP.trend * 100);
   if (p("lease") <= p("base")) return "";
   return p("base") > 0
-    ? `A slower lease-up can show slightly more profit because income grows ${g}% a year to the later sale; the IRR shows the cost.`
-    : `A slower lease-up can show a slightly smaller loss and a less negative IRR because income grows ${g}% a year to the later sale and the loss is spread over a longer hold; it does not make the deal better.`;
+    ? `A slower lease-up can show slightly more profit because income grows ${g}% a year until the later sale; the cost of the delay shows in the IRR.`
+    : `A slower lease-up can show a slightly smaller loss and a less negative IRR because income grows ${g}% a year until the later sale and the loss is spread over a longer hold; it does not make the deal better.`;
 };

@@ -4,7 +4,7 @@ import { I } from "@/components/ui";
 import { usd, usdK, int } from "@/lib/format";
 import { readDoc, section, parseTable, Inline, bullets } from "@/lib/md";
 
-export const metadata: Metadata = { title: "Markets", description: "County demand, rent and cost indices behind the underwriting, and the top 12 senior living submarkets." };
+export const metadata: Metadata = { title: "Markets", description: "County demand, rent, and cost indices behind the underwriting, and the top 12 senior living submarkets." };
 
 export default function Markets() {
   const md = readDoc("research/market-demand.md");
@@ -24,7 +24,7 @@ export default function Markets() {
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="section-head"><div><h2 className="rule-title">Demand Backdrop</h2><p>Occupancy at a cycle high, the construction pipeline near a 14-year low.</p></div></div>
+        <div className="section-head"><div><h2 className="rule-title">Demand Backdrop</h2><p>Occupancy is at a cycle high, and the construction pipeline is near a 14-year low.</p></div></div>
         <div className="card"><div className="table-wrap"><table className="t">
           <thead><tr><th>Metric</th><th>Value</th><th>Period</th><th className="hide-sm">Source</th></tr></thead>
           <tbody>{macro.map((r) => <tr key={r[0]}><td><Inline text={r[0]} /></td><td style={{ minWidth: 160 }}><Inline text={r[1]} /></td><td>{r[2]}</td><td className="xs hide-sm" style={{ wordBreak: "break-all" }}><Inline text={r[3] || ""} /></td></tr>)}</tbody>

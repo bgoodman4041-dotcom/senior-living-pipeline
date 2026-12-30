@@ -63,7 +63,7 @@
    ],
    "classA_median": 9400,
    "model": 10780,
-   "verdict": "Supported only if the building is mostly one-bedrooms. The model's $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix and rate shop before LOI.",
+   "verdict": "Supported only if the building is mostly one-bedrooms. The model's $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix before LOI.",
    "src": [
     [
      "Sunrise of Summit",
@@ -112,7 +112,7 @@
   "NJ-10": {
    "same_as": "NJ-04",
    "model": 9680,
-   "verdict": "3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville's own market, where listings run mostly $4,500–6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
+   "verdict": "The model rent is 3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville's own market, where listings run mostly $4,500–6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
   },
   "NY-03": {
    "area": "Northern and central Westchester",
@@ -172,14 +172,14 @@
     ]
    ],
    "model": 9680,
-   "verdict": "Recalibrated from $9,900 to $9,680, about 3% above the Class A median ($9,415). Cortlandt itself has no Class A product; the rate assumes a new building prices slightly above Benchmark at Mount Pleasant ($9,275).",
+   "verdict": "The model rent was recalibrated from $9,900 to $9,680, about 3% above the Class A median ($9,415). Cortlandt itself has no Class A product; the rate assumes a new building prices slightly above Benchmark at Mount Pleasant ($9,275).",
    "src": [
     [
      "Benchmark at Mount Pleasant",
      "https://www.benchmarkseniorliving.com/senior-living/ny/thornwood/benchmark-at-mount-pleasant/"
     ],
     [
-     "Caring.com Yorktown Heights listings (listed monthly prices, Nov 2026; not a rate shop)",
+     "Caring.com Yorktown Heights listings (listed monthly prices, Nov 2026)",
      "https://www.caring.com/senior-living/assisted-living/new-york/yorktown-heights"
     ],
     [
@@ -187,7 +187,7 @@
      "https://www.aplaceformom.com/assisted-living/new-york/westchester-county"
     ],
     [
-     "Caring.com Mohegan Lake / Cortlandt Manor (listed monthly prices, Nov 2026; not a rate shop)",
+     "Caring.com Mohegan Lake / Cortlandt Manor (listed monthly prices, Nov 2026)",
      "https://www.caring.com/senior-living/assisted-living/new-york/mohegan-lake"
     ]
    ]
@@ -234,7 +234,7 @@
    "verdict": "Not supported at the old $7,920: no Dutchess listing is above $6,000. Recalibrated to $6,820 (30% over the area average, generous for a first Class A building). At that rate Poughkeepsie falls below 6.5% under every structure and drops to Pass.",
    "src": [
     [
-     "Caring.com Poughkeepsie (listed monthly prices, Nov 2026; not a rate shop)",
+     "Caring.com Poughkeepsie (listed monthly prices, Nov 2026)",
      "https://www.caring.com/senior-living/assisted-living/new-york/poughkeepsie"
     ],
     [
@@ -291,7 +291,7 @@
    ],
    "classA_median": 8100,
    "model": 9680,
-   "verdict": "At the top of the range. The model's $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15–20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The campus works only as an entrance-fee life plan, not as a rental.",
+   "verdict": "At the top of the range. The model's $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15–20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The project works only as an entrance-fee life plan campus, not as a rental.",
    "src": [
     [
      "Sturges Ridge",
@@ -334,7 +334,7 @@
     "CN total project cost $57.18M",
     595625,
     null,
-    "NJ DOH ERCN, Jul 10 2026",
+    "NJ DOH expedited CN, Jul 10, 2026",
     "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"
    ],
    [
@@ -343,7 +343,7 @@
     "$41.1M construction loan",
     456667,
     null,
-    "JLL via REBusiness, Oct 1 2026",
+    "JLL via REBusiness, Oct 1, 2026",
     "https://rebusinessonline.com/jll-arranges-41-1m-construction-loan-for-long-island-seniors-housing-project/"
    ],
    [
@@ -352,7 +352,7 @@
     "$35.1M construction loan",
     403448,
     969,
-    "JLL, Jun 16 2026",
+    "JLL, Jun 16, 2026",
     "https://www.jll.com/en-us/newsroom/construction-loan-for-east-brunswick-senior-living-community"
    ],
    [
@@ -361,7 +361,7 @@
     "Site plan application",
     null,
     969,
-    "Cortlandt Planning Board, Feb 3 2026",
+    "Cortlandt Planning Board, Feb 3, 2026",
     "https://www.townofcortlandtny.gov/uppages/2_3_2026%20Minutes.pdf"
    ],
    [
@@ -370,7 +370,7 @@
     "CN total project cost $27.47M",
     327000,
     null,
-    "NJ DOH CN, Sep 9 2025",
+    "NJ DOH CN, Sep 9, 2025",
     "https://web.archive.org/web/20250928025503/https://www.nj.gov/health/bc/documents/shpb/cn/cn-brightview-east-brunswick-09092025.pdf"
    ],
    [
@@ -379,7 +379,7 @@
     "CN total project cost $22.12M",
     null,
     null,
-    "NJ DOH ERCN, May 21 2024",
+    "NJ DOH expedited CN, May 21, 2024",
     "https://nj.gov/health/healthfacilities/documents/CN/2024/ercn-arbor-terrance-florham-park-05212024.pdf"
    ]
   ],
@@ -396,22 +396,22 @@
    ],
    [
     "CBRE, average development cost",
-    "$388K-389K/unit",
-    "national, 2023-26"
+    "$388K–389K/unit",
+    "national, 2023–26"
    ]
   ],
   "psf_src": "https://seniorhousingnews.com/2026/02/03/assisted-living-construction-costs-rise-in-2026-independent-living-costs-remain-flat/",
-  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342–360/SF hard cost sits at or just above the top of Weitz's national mid-level AL range ($280–356) and below its high-level range ($363–452), before any New York-area premium; the +10% downside case takes it to about $376–396, the bottom of the high-level range, so a GC estimate is the remaining test (GCG to commission)."
+  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342–360/SF hard cost sits near or just above the top of Weitz's national mid-level AL range ($280–356) and below its high-level range ($363–452), before any New York-area premium. The +10% downside case takes it to about $376–396, near the bottom of the high-level range. A GC estimate is the remaining test (GCG to commission)."
  },
  "control": {
   "NJ-04": {
    "owner": "Garden Homes (bought from the Northern Trust Co., trustee of the Emerson Charitable Trust)",
    "status": "Closed Sept 2025; deed shows $33.43M (a second record shows $45.81M, so confirm with the county). Block 303, Lots 5 and 12.",
    "assessed": "2026 assessment per public records aggregator; confirm with the Florham Park assessor",
-   "path": "Fee-simple purchase of a 4-5 acre AL/MC pad subdivided from Garden Homes' site: a 90-day exclusive LOI at a fixed land price inside our max land, conditioned on a redevelopment-plan amendment and the AL CN.",
+   "path": "Fee-simple purchase of a 4–5-acre AL/MC pad subdivided from Garden Homes' site: a 90-day exclusive LOI at a fixed land price inside our max land, conditioned on a redevelopment-plan amendment and the AL CN.",
    "src": [
     [
-     "NJBIZ, Oct 29 2025",
+     "NJBIZ, Oct 29, 2025",
      "https://njbiz.com/garden-homes-florham-park-55-acre-305-units"
     ],
     [
@@ -437,7 +437,7 @@
    "path": "Fee-simple pad purchase for an AL/MC building as a later phase; option tied to a redevelopment-plan amendment and a PILOT.",
    "src": [
     [
-     "ROI-NJ, Mar 9 2026",
+     "ROI-NJ, Mar 9, 2026",
      "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/"
     ]
    ]
@@ -448,15 +448,15 @@
    "path": "GCG as capital partner or GC alongside VS and Sunrise, not as owner-developer.",
    "src": [
     [
-     "Cortlandt Planning Board minutes, Feb 3 2026",
+     "Cortlandt Planning Board minutes, Feb 3, 2026",
      "https://www.townofcortlandtny.gov/uppages/2_3_2026%20Minutes.pdf"
     ],
     [
-     "Minutes, Jul 7 2026",
+     "Minutes, Jul 7, 2026",
      "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2007_07_2026.pdf"
     ],
     [
-     "Agenda, Dec 1 2026",
+     "Agenda, Dec 1, 2026",
      "https://www.townofcortlandtny.gov/uppages/12_01_2026%20PB%20Agenda%20Packet_Redacted%20-%20part%201%20of%202(2).pdf"
     ]
    ]
@@ -471,7 +471,7 @@
      "https://nerej.com/340-unit-senior-housing-campus-approved-in-trumbull"
     ],
     [
-     "Trumbull P&Z notice of decision, Sep 22 2021",
+     "Trumbull P&Z notice of decision, Sep 22, 2021",
      "https://trumbull-ct.gov/DocumentCenter/View/5370"
     ],
     [
@@ -482,7 +482,7 @@
   },
   "NY-01": {
    "owner": "900 King Street Owner, LLC",
-   "status": "Village lists it as 'Awaiting Construction'; Sunrise was still contract vendee on November 12, 2026.",
+   "status": "The Village lists it as \"Awaiting Construction\"; Sunrise was still the contract vendee on November 12, 2026.",
    "path": "GC or fee developer to Sunrise or a nonprofit sponsor; not an ownership play.",
    "src": [
     [
@@ -490,7 +490,7 @@
      "https://ryebrookny.gov/900-king-street"
     ],
     [
-     "Planning Board packet, Nov 12 2026",
+     "Planning Board packet, Nov 12, 2026",
      "https://ryebrook.civicweb.net/document/202968/"
     ],
     [
@@ -506,15 +506,15 @@
    "text": "The Borough declared the ASCO site an Area in Need of Redevelopment in 2020 (Resolution 20-94) and adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ordinance 26-03, by a 6-0 vote). The amended Fair Share Plan calls for at least 305 homes there, at least 62 of them affordable. Neither document mentions AL/MC on this site, and the posted ordinance does not attach the plan, so get it from the Borough Clerk, read its permitted uses, and expect an amendment for the pad. A long-term tax exemption (PILOT) under N.J.S.A. 40A:20 is now legally possible; it needs a redeveloper agreement and its own ordinance, and none was found in the Council's 2026 records.",
    "src": [
     [
-     "Florham Park Ordinance 26-03, adopted Mar 11 2026",
+     "Florham Park Ordinance 26-03, adopted Mar 11, 2026",
      "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/106/media/246287.pdf"
     ],
     [
-     "Borough Council minutes, Mar 11 2026",
+     "Borough Council minutes, Mar 11, 2026",
      "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/106/minutes/d9eba1fc8c964ea69f8036410a40904d.pdf"
     ],
     [
-     "Florham Park Amended Housing Element and Fair Share Plan, adopted Feb 9 2026",
+     "Florham Park Amended Housing Element and Fair Share Plan, adopted Feb 9, 2026",
      "https://www.florhamparknj.gov/media/Planning/2026-02-09%20-%20Florham%20Park%20-%20Amended%20Housing%20Element%20and%20Fair%20Share%20Plan%20(Adopted).pdf"
     ]
    ]
@@ -535,22 +535,22 @@
   },
   "NJ-10": {
    "status": "Designated; no AL/MC",
-   "text": "The Township designated Brookside in May 2026 (Resolution 2026-212), adopted the Route 202 Redevelopment Plan on June 23, 2026 (Ordinance 2026-19), and named the owner, DP Brookside LLC, redeveloper on October 13, 2026 (Resolution 2026-375). The plan permits age-restricted homes only, up to 266, so an AL/MC pad needs a plan amendment by the Township Committee; the settlement it authorized on February 10, 2026 also allows no added density. A PILOT is now legally possible but needs its own ordinance, and none was found for Brookside. Montville has granted 30-year PILOTs before (AvalonBay on the GI Salvage site, Mill Creek on the former Bayer site) through affordable-housing settlements.",
+   "text": "The Township designated Brookside in May 2026 (Resolution 2026-212), adopted the Route 202 Redevelopment Plan on June 23, 2026 (Ordinance 2026-19), and named the owner, DP Brookside LLC, redeveloper on October 13, 2026 (Resolution 2026-375). The plan permits age-restricted homes only, up to 266, so an AL/MC pad needs a plan amendment by the Township Committee; the settlement it authorized on February 10, 2026, also allows no added density. A PILOT is now legally possible but needs its own ordinance, and none was found for Brookside. Montville has granted 30-year PILOTs before (AvalonBay on the GI Salvage site, Mill Creek on the former Bayer site) through affordable-housing settlements.",
    "src": [
     [
      "Montville Ordinance 2026-19 with the Route 202 Redevelopment Plan",
      "https://www.montvillenj.org/DocumentCenter/View/14514/Ordinance-2026-19"
     ],
     [
-     "Township Committee minutes, Feb 10 2026",
+     "Township Committee minutes, Feb 10, 2026",
      "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_02102026-1510"
     ],
     [
-     "Jun 23 2026",
+     "Jun 23, 2026",
      "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_06232026-1557"
     ],
     [
-     "Oct 13 2026",
+     "Oct 13, 2026",
      "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_10132026-1588"
     ],
     [
@@ -561,7 +561,7 @@
   }
  },
  "rescreen": {
-  "_note": "Every non-shortlist site re-run on the evidence-based assumptions (norm lease-up, AL 950 / MC 800 SF a unit, comp-checked rents) on 2026-11-03. None clears with acceptable entitlement risk; the three closest stay on Watch.",
+  "_note": "Every non-shortlist site was re-run on the evidence-based assumptions (industry-norm lease-up, AL 950 / MC 800 SF a unit, comp-checked rents) on 2026-11-03. None clears with acceptable entitlement risk; the three closest stay on Watch.",
   "rows": [
    [
     "CT-09",
@@ -581,15 +581,15 @@
   ]
  },
  "candidates": {
-  "_note": "New AL/MC pads in the geography found in NJ DOH certificate-of-need letters and planning-board records, checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG's way in is as capital, JV partner, GC, or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
+  "_note": "These are new AL/MC pads in our geography, found in NJ DOH certificate-of-need letters and planning-board records checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG's way in is as capital, JV partner, GC, or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
   "rows": [
    {
     "name": "Woodmont Senior Living, 79 Interpace Pkwy",
     "place": "Parsippany-Troy Hills, Morris County, NJ",
     "program": "150 units: 70 IL / 52 AL / 28 MC, three stories",
     "status": "Site plan approved unanimously in October 2022 under Ord. 2022-19 (continuum-of-care conditional use in the ROL zone). No construction or financing reported since.",
-    "fit": "Strongest fit on rents: same Morris County pocket, about 5 miles from Florham Park. A four-year-old approval with nothing built suggests the sponsor needs capital or a partner. It also sits inside Florham Park's 7-mile market: its 80 AL/MC units are not in the absorption count because nothing is built, but if they go ahead Florham Park's capture gets harder. Control it or partner on it rather than compete with it.",
-    "route": "Call Woodmont: JV equity, buy the approved site, or GC. Confirm the approval is still valid and whether a CN was filed for the AL beds.",
+    "fit": "Strongest fit on rents: same Morris County pocket, about 5 miles from Florham Park. A four-year-old approval with nothing built suggests the sponsor needs capital or a partner. It also sits inside Florham Park's 7-mile market: its 80 AL/MC units are not in the absorption count because nothing is built, but if they go ahead, Florham Park's capture gets harder. Control it or partner on it rather than compete with it.",
+    "route": "Call Woodmont about JV equity, a purchase of the approved site, or a GC role. Confirm the approval is still valid and whether a CN was filed for the AL beds.",
     "tone": "go",
     "src": [
      [
@@ -603,12 +603,12 @@
     "place": "Peapack-Gladstone, Somerset County, NJ",
     "program": "96 units / 115 AL beds, 32 of them secured dementia; $57.2M project cost",
     "status": "Expedited CN granted July 10, 2026, valid to July 2031. Applicant is a local entity (Peapack Senior Living, Inc.).",
-    "fit": "Good fit: a high-income Somerset Hills market and a CN already in hand. About $596K a unit, close to GCG's $547K pad.",
+    "fit": "Good fit: a high-income Somerset Hills market and a CN already in hand. About $596K a unit, close to the $547K a unit on GCG's pad.",
     "route": "Offer construction (GMP) and preferred or co-GP equity. A local sponsor with a fresh CN is the likeliest to need both.",
     "tone": "go",
     "src": [
      [
-      "NJ DOH ERCN letter, July 2026",
+      "NJ DOH expedited CN letter, July 2026",
       "https://www.nj.gov/health/healthfacilities/documents/CN/2026/ercn-peapack-senior-living.pdf"
      ]
     ]
@@ -632,7 +632,7 @@
   "screened_out": "Also screened and set aside: The Chelsea at Greenburgh (715 Dobbs Ferry Rd, built 2020); Brightview Joy Farm, Paramus (already in the pipeline as NJ-11); Sunrise at 99 White Plains Rd, Tarrytown (85 units, under construction since November 2025); Maplewood at 2 Morgan Dr, Mount Kisco (built). No approved-but-unbuilt AL/MC pad was found in Fairfield County. Searches covered NJ DOH certificate-of-need letters for 2024–2026 and Westchester and Fairfield planning and trade press.",
   "screened_src": [
    [
-    "NJ DOH Brightview Joy Farm ERCN, Jan 2024",
+    "NJ DOH Brightview Joy Farm expedited CN, Jan 2024",
     "https://www.nj.gov/health/healthfacilities/documents/CN/2024/CNLetter-34531-BrightviewJoyFarmALFERCN%202023-04322-0201.pdf"
    ],
    [

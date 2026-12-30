@@ -6,9 +6,9 @@ export const bps = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(
 export const usdM = (x: number | null | undefined, dp = 1) =>
   x === null || x === undefined || !Number.isFinite(x) ? "—" : `${x < 0 ? "−" : ""}$${(Math.abs(x) / 1e6).toFixed(dp)}M`;
 export const usdK = (x: number | null | undefined) =>
-  x === null || x === undefined || !Number.isFinite(x) ? "—" : `${x < 0 ? "−" : ""}$${Math.round(Math.abs(x) / 1000).toLocaleString("en-US")}k`;
-/** Pursuit budgets: "$900k", "$1.05M". */
-export const money = (v: number) => (v >= 999_500 ? `$${Math.round(v / 1e4) / 100}M` : `$${Math.round(v / 1000)}k`);
+  x === null || x === undefined || !Number.isFinite(x) ? "—" : `${x < 0 ? "−" : ""}$${Math.round(Math.abs(x) / 1000).toLocaleString("en-US")}K`;
+/** Pursuit budgets: "$900K", "$1.05M". */
+export const money = (v: number) => (v >= 999_500 ? `$${Math.round(v / 1e4) / 100}M` : `$${Math.round(v / 1000)}K`);
 export const usd = (x: number | null | undefined) =>
   x === null || x === undefined || !Number.isFinite(x) ? "—" : `${x < 0 ? "−" : ""}$${Math.round(Math.abs(x)).toLocaleString("en-US")}`;
 export const int = (x: number | string | null | undefined) => {

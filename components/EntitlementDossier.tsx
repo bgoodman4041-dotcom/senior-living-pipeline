@@ -90,7 +90,7 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
         </div>
       </div>
       <div className="xs muted">
-        Screening {dateStr ? `run ${dateStr}` : "pending"} against official GIS: FEMA National Flood Hazard Layer, USFWS National Wetlands Inventory, EPA EMEF (Superfund, brownfields, RCRA, TRI){site.state === "NJ" ? ", NJDEP (known contaminated sites, sewer service areas, redevelopment areas, CAFRA, historic properties, overburdened communities)" : site.state === "NY" ? ", NYSDEC informational freshwater wetland mapping" : ""}. It screens the pin and a circle of the site acreage around it{site.pin_basis && /Approximate/i.test(site.pin_basis) ? " (pin approximate for this site)" : ""}; it is not a Phase I, a wetlands delineation, or a zoning opinion.
+        Screening {dateStr ? `run ${dateStr}` : "pending"} against official GIS: FEMA National Flood Hazard Layer, USFWS National Wetlands Inventory, EPA EMEF (Superfund, brownfields, RCRA, TRI){site.state === "NJ" ? ", NJDEP (known contaminated sites, sewer service areas, redevelopment areas, CAFRA, historic properties, overburdened communities)" : site.state === "NY" ? ", NYSDEC informational freshwater wetland mapping" : ""}. It screens the pin and a surrounding circle equal in area to the site{site.pin_basis && /Approximate/i.test(site.pin_basis) ? " (pin approximate for this site)" : ""}; it is not a Phase I, a wetlands delineation, or a zoning opinion.
       </div>
     </div>
   );

@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <GcgLogo h={56} dark stacked className="footer-logo" />
               <div style={{ marginTop: 8, maxWidth: 520 }}>
                 Senior living site selection in New York, New Jersey, and Connecticut, inspired by the RiverSpring model. {NOT_AFFILIATED}{" "}
-                Underwriting figures are model outputs for screening, not appraisals or offers. Indices marked
+                Underwriting figures are model outputs for screening, not appraisals or offers. Indices marked{" "}
                 <span className="badge-i">I</span> are calibrated estimates to be replaced with NIC MAP and assessor data before LOI. Not an offer or investment advice; see the <a href="/method#disclaimer" style={{ color: "inherit", textDecoration: "underline" }}>important notice</a>.
               </div>
             </div>

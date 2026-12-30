@@ -5,7 +5,7 @@ import { VerdictChip } from "@/components/ui";
 import { sites, shortlist, meta, onHold } from "@/lib/data";
 import { pct, longDate } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Data room", description: "Document index: IC memos, Excel pro formas for every site, the portfolio workbook, underwriting basis and market research." };
+export const metadata: Metadata = { title: "Data room", description: "Document index: IC memos, Excel pro formas for every site, the portfolio workbook, underwriting basis, and market research." };
 
 const size = (rel: string) => {
   try { const b = fs.statSync(path.join(process.cwd(), "public", rel)).size; return b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`; } catch { return null; }

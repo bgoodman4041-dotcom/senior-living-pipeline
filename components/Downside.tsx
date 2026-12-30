@@ -16,7 +16,7 @@ export default function Downside({ site, markets, a }: { site: any; markets: any
         <div className="label">Downside cases · {site.municipality}</div>
         <p className="small" style={{ margin: "6px 0 0" }}>
           Combined downside (rents −{Math.round(-SHOCKS.rent * 100)}%, hard costs +{Math.round(SHOCKS.hard * 100)}%, exit cap +{SHOCKS.exitBps} bps, lease-up +{SHOCKS.leaseupMonths} months):
-          {" "}<b>{pct(all.yoc)} YOC and {Number.isFinite(all.irrL) ? `${pct(all.irrL, 1)} levered IRR` : "no meaningful levered IRR"}</b>, {holds ? "still above" : "below"} the {pct(a.hurdle_yoc, 1)} floor{all.profit < 0 ? <>, and a sale at stabilization would lose <b>{usdM(-all.profit, 1)}</b></> : <>, with {usdM(all.profit, 1)} profit at stabilization</>}.
+          {" "}<b>{pct(all.yoc)} YOC</b>, {holds ? "still above" : "below"} the {pct(a.hurdle_yoc, 1)} floor, and <b>{Number.isFinite(all.irrL) ? `${pct(all.irrL, 1)} levered IRR` : "no meaningful levered IRR"}</b>. A sale at stabilization would {all.profit < 0 ? <>lose <b>{usdM(-all.profit, 1)}</b></> : <>still make {usdM(all.profit, 1)} of profit</>}.
         </p>
       </div>
       <div className="table-wrap"><table className="t">
@@ -33,7 +33,7 @@ export default function Downside({ site, markets, a }: { site: any; markets: any
             <td className="num">{usdM(r.equity, 1)}</td>
           </tr>))}</tbody>
       </table></div>
-      <div className="xs muted card-pad" style={{ paddingTop: 8 }}>Each shock re-runs the full pro forma and capital plan: lower rents cut NOI and the lease-up reserve; higher hard costs carry through soft costs, contingency, and interest; a longer lease-up adds reserve and pushes the sale out. Exit cap moves value only. {leaseupNote(rows)}</div>
+      <div className="xs muted card-pad" style={{ paddingTop: 8 }}>Each shock re-runs the full pro forma and capital plan: lower rents cut NOI and the lease-up reserve; higher hard costs carry through soft costs, contingency, and interest; a longer lease-up adds reserve and delays the sale. Exit cap moves value only. {leaseupNote(rows)}</div>
     </div>
   );
 }

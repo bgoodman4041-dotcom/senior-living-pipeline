@@ -95,20 +95,20 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
   const stateComps = comps.filter((c) => c.town.includes(` ${s.state}`) || c.town.endsWith(s.state));
 
   const risks: { t: string; d: string }[] = [];
-  if (s.opposition_risk) risks.push({ t: `Opposition: ${s.opposition_risk}`, d: s.approval_case || "" });
+  if (s.opposition_risk) risks.push({ t: `Opposition: ${s.opposition_risk}`, d: s.approval_case ? `${s.approval_case}.` : "" });
   if (u.breakeven_rent_ratio > 0.95) risks.push({ t: "Thin rent cushion", d: breakevenLine(s) });
-  if (!/Verified|\(V\)/.test(r.sewer_water || "")) risks.push({ t: "Utilities unverified", d: `Sewer and water: ${unmarked(r.sewer_water) || "not yet verified"}. Will-serve letters needed.` });
-  if (s.state === "NJ") risks.push({ t: "NJ Medicaid set-aside", d: "Expedited CN requires 10% of AL beds at Medicaid within 3 years, held permanently; already priced into AL rates." });
+  if (!/Verified|\(V\)/.test(r.sewer_water || "")) risks.push({ t: "Utilities unverified", d: `Sewer and water: ${unmarked(r.sewer_water) || "not yet verified"}. Will-serve letters are needed.` });
+  if (s.state === "NJ") risks.push({ t: "NJ Medicaid set-aside", d: "The expedited certificate of need (CN) requires 10% of AL residents to be on Medicaid within 3 years, held permanently. This is already priced into AL rates." });
   if (inHighlands(s)) risks.push({ t: "NJ Highlands", d: "The town is in the Highlands Region; Highlands Act review may limit disturbance and septic density." });
   // read from this site's own record, not its source links; Simsbury's appeal is over the McLean campus, a separate property
   if (s.id === "NJ-12") risks.push({ t: "Active litigation", d: "The Zoning Board denied the project and a builder's remedy suit is pending; nothing is approved until it settles." });
   else if (s.id !== "CT-05" && /litigation|appeal|lawsuit/i.test(`${s.entitlement_status} ${s.approval_case}`)) risks.push({ t: "Litigation history", d: "Prior appeal or litigation noted in the record; confirm it is resolved and the approval vested." });
   if (u.land_cost_basis === "market comp/unit") risks.push({ t: "Land basis is a market comp", d: "No ask or estimate on file; the land cost is the county comp per unit. Price discovery is the first diligence step." });
-  if (s.kills?.length) risks.push({ t: "Gate failure", d: s.kills.join("; ") });
+  if (s.kills?.length) risks.push({ t: "Gate failure", d: `${s.kills.join("; ")}.` });
   const programRisks = [
     "Calibrated rent, tax, and land indices [I]: confirm with NIC MAP, rate shops, and an assessor letter.",
     `Lease-up pace: ${u.leaseup_months} months to stabilization at industry-norm move-ins (AL/MC 2.5–3.5, IL 4–5 a month); the operating deficit is funded in the budget. A slower fill erodes equity returns and adds reserve.`,
-    `Exit-cap spread: Class A AL trades near ${pct(a.exit_cap)} (CBRE H2 2026) and our Northeast research range is 6.75–7.25% [I]; the development spread depends on clearing the ${pct(TARGET, 1)} target.`,
+    `Exit-cap spread: Class A AL trades near ${pct(a.exit_cap)} (CBRE H2 2026) and our Northeast research range is 6.75–7.25% [I]; the development spread depends on clearing the ${pct(TARGET, 1)} yield-on-cost target.`,
     "Labor and agency cost in AL/MC operations; margin assumptions are operator-dependent.",
   ];
 
@@ -146,7 +146,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div className="cap">Next step: <b>{s.next_step}</b></div>
             </div>
             <div><div className="label">YOC · taxed</div><div className={`big ${u.yoc >= HURDLE ? "good" : "bad"}`}>{pct(u.yoc)}</div><div className="cap">PILOT {pct(u.yoc_by_tax_structure.pilot)}</div></div>
-            <div><div className="label">Max land @ {pct(HURDLE, 1)}</div><div className="big">{usdM(u.max_land)}</div><div className="cap">vs {usdM(u.land_cost)} basis</div></div>
+            <div><div className="label">Max land @ {pct(HURDLE, 1)}</div><div className="big">{usdM(u.max_land)}</div><div className="cap">vs. {usdM(u.land_cost)} basis</div></div>
             <div><div className="label">Composite</div><div className="big">{s.scores.total}</div><div className="cap">A {s.scores.approval} · R {s.scores.rent_support} · N {s.scores.need} · Y {s.scores.yield}</div></div>
             <div><div className="label">Program</div><div className="big">{u.units} units</div><div className="cap">{u.prototype_name}</div></div>
           </div>
@@ -181,7 +181,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                   { k: "Town approval", v: s.scores.approval, w: a.score_weights.approval, d: s.entitlement_status === "None" ? "No approval or application on record" : s.entitlement_status },
                   { k: "Rent support", v: s.scores.rent_support, w: a.score_weights.rent_support, d: breakevenLine(s) },
                   { k: "Need", v: s.scores.need, w: a.score_weights.need, d: m ? `County unmet-demand ratio ${m.unmet_demand_ratio}` : "" },
-                  { k: "Yield", v: s.scores.yield, w: a.score_weights.yield, d: `${bps(u.yoc - HURDLE)} vs ${pct(HURDLE, 1)} floor, fully taxed` },
+                  { k: "Yield", v: s.scores.yield, w: a.score_weights.yield, d: `${bps(u.yoc - HURDLE)} vs. ${pct(HURDLE, 1)} floor, fully taxed` },
                 ].map((g) => (
                   <div key={g.k} className="gauge">
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
@@ -193,7 +193,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                   </div>
                 ))}
               </div>
-              {s.kills?.length > 0 && <div className="callout" style={{ marginTop: 16 }}><b>Gate failures:</b> {s.kills.join("; ")}</div>}
+              {s.kills?.length > 0 && <div className="callout" style={{ marginTop: 16 }}><b>Gate failures:</b> {s.kills.join("; ")}.</div>}
             </div>
             <div className="card card-pad">
               <table className="kv"><tbody>
@@ -399,12 +399,12 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
 
         {ef && (
           <section className="section">
-            <SectionHead id="fees" n={N()} title="Entrance-Fee Test" sub="How River's Edge and Broadview pencil: the IL is judged on first-generation fee coverage, not on stabilized YOC." />
+            <SectionHead id="fees" n={N()} title="Entrance-Fee Test" sub="How the River's Edge (Riverdale, Bronx) and Broadview (Purchase, NY) campuses pencil: the IL is judged on first-generation fee coverage, not on stabilized YOC." />
             <div className="grid g4">
               <div className="card kpi"><div className="label">Average fee</div><div className="v">{usdK(ef.avg_fee)}</div><div className="s">{pct(a.entrance_fee.fee_to_home_value, 0)} of submarket home value</div></div>
               <div className="card kpi"><div className="label">Fee pool</div><div className="v">{usdM(ef.fee_pool)}</div><div className="s">{ilUnits} IL × {pct(a.entrance_fee.presale_occupancy, 0)} presold</div></div>
               <div className="card kpi"><div className="label">IL cost</div><div className="v">{usdM(ef.il_cost)}</div><div className="s">IL share of all-in cost by GSF</div></div>
-              <div className="card kpi"><div className="label">Coverage</div><div className="v" style={{ color: ef.viable ? "var(--pursue)" : "var(--danger)" }}>{Math.round(ef.coverage * 100)}%</div><div className="s">{ef.viable ? "Viable" : "Below"} vs {pct(a.entrance_fee.min_coverage, 0)} minimum · developer fee {usdM(ef.developer_fee)}</div></div>
+              <div className="card kpi"><div className="label">Coverage</div><div className="v" style={{ color: ef.viable ? "var(--pursue)" : "var(--danger)" }}>{Math.round(ef.coverage * 100)}%</div><div className="s">{ef.viable ? "Viable" : "Below"} vs. {pct(a.entrance_fee.min_coverage, 0)} minimum · developer fee {usdM(ef.developer_fee)}</div></div>
             </div>
           </section>
         )}
@@ -425,7 +425,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <li><b>Stabilized sale to REIT or operator</b> at {pct(a.exit_cap)} cap: {usdM(cp.noi / a.exit_cap)} on today&apos;s NOI{pilot && ", with the PILOT"}, {pct(cp.noi / a.exit_cap / u.total_cost - 1, 1)} profit on cost.</li>
               <li><b>HUD 232 refinance</b> after stabilization; long-term, non-recourse take-out of the construction loan.</li>
               <li><b>Hold with operator</b> under a management agreement; DSCR {mult(cp.noi / u.annual_debt_service)} on construction-loan terms.</li>
-              {ef && <li><b>Entrance-fee life plan</b>: first-generation fees retire temporary debt; nonprofit sponsor plus fee developer is the financeable form.</li>}
+              {ef && <li><b>Entrance-fee life plan campus</b>: first-generation fees retire temporary debt; a nonprofit sponsor plus a fee developer is the financeable form.</li>}
             </ul>
           </div>
         </section>

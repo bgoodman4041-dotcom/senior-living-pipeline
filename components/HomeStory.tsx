@@ -57,7 +57,7 @@ export default function HomeStory() {
                 <div><span>Yield on cost, fully taxed</span><b>{pct(fp.uw.yoc)}</b></div>
                 <div><span>Downside profit, with a GMP</span><b>{gmp.down.profit >= 0 ? "+" : "−"}{usdM(Math.abs(gmp.down.profit), 1)}</b></div>
               </div>
-              <div className="xs feature-next"><b>Before an LOI:</b> a market study, since the project needs at least {pct(abFP.run(ab.assumptions.needRate, fp.uw.units).capture, 0)} of unmet demand, and a land deal with Garden Homes.</div>
+              <div className="xs feature-next"><b>Before an LOI:</b> a market study, because the project must capture at least {pct(abFP.run(ab.assumptions.needRate, fp.uw.units).capture, 0)} of unmet demand, and a land deal with Garden Homes.</div>
             </div>
           </a>
         </div>
@@ -86,7 +86,7 @@ export default function HomeStory() {
             {[
               ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside planned, mostly age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care would complete a continuum next door."],
               ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside planned communities whose redevelopment plans still have to allow AL/MC. Each pro forma shows both a sale once the building fills and a long-term hold."],
-              ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
+              ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds, and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
               ["Clinical partnership", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus.", "Each operator agreement would name a clinical and referral partner, as Hauser does with NewYork-Presbyterian."],
             ].map(([t, rs, us]) => (
               <div key={t} className="card card-pad lesson">
@@ -123,7 +123,7 @@ export default function HomeStory() {
             <div className="card role role-hi">
               <div className="role-n">2</div>
               <h3>Nonprofit Sponsor of a Life Plan Community</h3>
-              <p className="small">Two approved campuses miss as rentals and work as entrance-fee life plan communities. Tax-exempt ownership, the River&apos;s Edge structure, is what makes Rye Brook work and roughly triples Trumbull&apos;s result.</p>
+              <p className="small">Two approved campuses miss the {pct(HURDLE, 1)} floor as rentals but work as entrance-fee life plan communities. Tax-exempt ownership, the River&apos;s Edge structure, is what makes Rye Brook work and roughly triples Trumbull&apos;s result.</p>
               <table className="kv small"><tbody>
                 <tr><td>Rye Brook, NY · {rb.uw.units} apartments</td><td className="num">{Math.round(rb.uw.entrance_fee.coverage * 100)}% fee coverage</td></tr>
                 <tr><td>&nbsp;&nbsp;Profit if nonprofit-owned</td><td className="num">{usdM(cpRB.efCase!.nonprofit.profit, 1)}</td></tr>

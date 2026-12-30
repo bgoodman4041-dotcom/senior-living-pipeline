@@ -132,11 +132,11 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
         <div className="card">
           <div className="card-pad" style={{ paddingBottom: 6 }}>
             <h3>Portfolio Downside, and How We Structure Around It</h3>
-            <p className="small" style={{ marginBottom: 0 }}>Every active rental site with rents −10%, hard costs +10%, exit cap +50 bps and lease-up +6 months, all at once.{held.length ? ` Excludes ${held.map((r) => r.s.municipality).join(", ")} (on hold).` : ""}</p>
+            <p className="small" style={{ marginBottom: 0 }}>Every active rental site with rents −10%, hard costs +10%, exit cap +50 bps, and lease-up +6 months, all at once.{held.length ? ` Excludes sites on hold: ${held.map((r) => `${r.s.name} (${r.s.municipality})`).join(", ")}.` : ""}</p>
           </div>
           <div className="grid g2" style={{ padding: "8px 24px 4px", gap: 18 }}>
             <div className="kpi" style={{ padding: 0 }}><div className="label">As underwritten · levered IRR</div><div className="v" style={{ color: dIrr < 0 ? "#7e2023" : undefined }}>{pct(dIrr, 1)}</div>
-              <div className="s">{dProfit >= 0 ? `${usdM(dProfit, 1)} portfolio profit` : `${usdM(-dProfit, 1)} portfolio loss`} vs. {pct(bIrr, 1)} base for the same sites. {dHold.length ? `Still profitable: ${dHold.join(", ")}.` : "No site stays profitable."}</div></div>
+              <div className="s">{dProfit >= 0 ? `${usdM(dProfit, 1)} portfolio profit` : `${usdM(-dProfit, 1)} portfolio loss`} vs. a {pct(bIrr, 1)} base-case levered IRR for the same sites. {dHold.length ? `Still profitable: ${dHold.join(", ")}.` : "No site stays profitable."}</div></div>
             <div className="kpi" style={{ padding: 0 }}><div className="label">With recommended structures · levered IRR</div><div className="v" style={{ color: sIrr < 0 ? "#7e2023" : "#1f4e8c" }}>{pct(sIrr, 1)}</div>
               <div className="s">{sProfit >= 0 ? `${usdM(sProfit, 1)} to GCG and its investors` : `${usdM(-sProfit, 1)} loss`} on {usdM(sEq, 0)} of equity, fees included. {sBreak === st.length ? "Every active site at or above breakeven." : `${st.length - sBreak} site(s) still below breakeven.`}</div></div>
           </div>

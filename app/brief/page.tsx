@@ -52,7 +52,7 @@ export default function Brief() {
               <div><span>Medicaid AL (NJ CN)</span><b>~{Math.round(((fp.uw.lines as any[]).find((l) => l.care === "AL")?.units || 0) * 0.1)} apts</b></div>
               <div><span>Market capture needed</span><b>{pct(cap, 0)}+</b></div>
             </div>
-            <p className="memo-note">The open question is demand: at least {pct(cap, 0)} of unmet demand against a 10–15% lender norm, with more licensed supply still to count. A market study comes before any LOI.</p>
+            <p className="memo-note">The open question is demand: the project must capture at least {pct(cap, 0)} of unmet demand, against a 10–15% lender norm, and more licensed supply is still to be counted. A market study comes before any LOI.</p>
           </div>
         </div>
 
@@ -88,7 +88,7 @@ export default function Brief() {
             <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span style={{ whiteSpace: "nowrap" }}>{GCG.phone}</span> · {GCG.email}</p>
           </div>
         </div>
-        <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. Owned-rental floor {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span></div>
+        <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. The floor for owned rentals is a {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span></div>
       </article>
     </div>
   );

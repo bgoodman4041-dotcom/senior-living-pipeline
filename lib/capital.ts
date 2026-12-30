@@ -94,8 +94,8 @@ export function capitalPlan(s: any, a: any, structOverride?: Struct) {
   // gates: what is at risk before each approval
   const sumTo = (end: number) => months.filter((x) => x.m < end).reduce((a2, x) => a2 + x.total, 0);
   const gates = [
-    { gate: "1. Site control", when: "Month 0", released: u.land_cost * CAP.depositPct, test: "LOI inside max land; title, environmental Phase I, survey ordered" },
-    { gate: "2. Entitlement and design", when: `Months 1–${P - 1}`, released: sumTo(P) - u.land_cost * CAP.depositPct, test: "Site plan / special permit approved; CN or ERCN filed; GMP within 3% of budget" },
+    { gate: "1. Site control", when: "Month 0", released: u.land_cost * CAP.depositPct, test: "LOI inside max land; title, environmental Phase I, and survey ordered" },
+    { gate: "2. Entitlement and design", when: `Months 1–${P - 1}`, released: sumTo(P) - u.land_cost * CAP.depositPct, test: "Site plan / special permit approved; CN or expedited CN filed; GMP within 3% of budget" },
     { gate: "3. Financial close", when: `Month ${P}`, released: months[P].total + 0, test: "Loan committed at ≤60% LTC; operator agreement signed; equity fully subscribed" },
     { gate: "4. Construction", when: `Months ${P + 1}–${P + B - 1}`, released: months.filter((x) => x.m > P && x.m < P + B).reduce((a2, x) => a2 + x.total, 0), test: "Monthly draws certified by the lender's construction monitor; 10% retainage" },
     { gate: "5. Lease-up", when: `Months ${P + B}–${N}`, released: months.filter((x) => x.m >= P + B).reduce((a2, x) => a2 + x.total, 0), test: "Operating deficit reserve released only against monthly variance reports" },
