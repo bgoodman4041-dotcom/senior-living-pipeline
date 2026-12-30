@@ -262,7 +262,7 @@ def build_site(s):
     S.put("F38", "Total cost ex land"); S.calc("J38", "=TotalCost-Land", USD, "CostExLand")
 
     # Project income and NOIStruct
-    S.header("B40", "D40", "Project Income (stabilized, today's rents)")
+    S.header("B40", "D40", "Project Income (stabilized, today’s rents)")
     inc = [
         ("Gross revenue (rent + care + ancillary)", "='Program & Massing'!L11", "Revenue"),
         ("Operating expenses (pre-tax)", "=-'Program & Massing'!N11", "OpexNeg"),
@@ -295,8 +295,8 @@ def build_site(s):
     # Value and returns
     S.header("B51", "D51", "Value & Profit")
     val = [("Yield on cost (as structured)", "=YOC", PCT), ("Yield on cost, fully taxed", "=NOI_Full/TotalCost", PCT),
-           ("Exit cap rate", None, PCT), ("Stabilized value, today's NOI", "=NOIStruct/ExitCap", USD),
-           ("Profit (today's NOI)", "=D55-TotalCost", USD), ("Profit on cost", "=D56/TotalCost", PCT1),
+           ("Exit cap rate", None, PCT), ("Stabilized value, today’s NOI", "=NOIStruct/ExitCap", USD),
+           ("Profit (today’s NOI)", "=D55-TotalCost", USD), ("Profit on cost", "=D56/TotalCost", PCT1),
            ("Breakeven rent ratio at hurdle", "=(Hurdle*TotalCost-TaxFullNeg*TaxFactor+'Program & Massing'!$O$11)/(Revenue+OpexNeg)", "0.000")]
     for i, (lab, f, fmt) in enumerate(val):
         r = 52 + i
@@ -345,7 +345,7 @@ def build_site(s):
     # Supplemental: loan test + schedule (right column, as in 106 Court)
     S.header("M5", "N5", "Supplemental: Construction Loan Test")
     lt = [("Loan commitment", "=LoanCommit", USD), ("Rate", A["debt"]["rate"], PCT), ("Amortization (years)", A["debt"]["amort_years"], NUM),
-          ("Annual debt service (fully drawn)", "=-PMT(N7/12,N8*12,LoanCommit)*12", USD), ("DSCR on today's NOI", "=NOIStruct/N9", X), ("Debt yield", "=NOIStruct/LoanCommit", PCT1)]
+          ("Annual debt service (fully drawn)", "=-PMT(N7/12,N8*12,LoanCommit)*12", USD), ("DSCR on today’s NOI", "=NOIStruct/N9", X), ("Debt yield", "=NOIStruct/LoanCommit", PCT1)]
     for i, (lab, v, fmt) in enumerate(lt):
         r = 6 + i
         S.put(f"M{r}", lab)
@@ -442,7 +442,7 @@ def build_capital(wb, s):
         S.put(f"B{r}", lab); S.calc(f"D{r}", f, PCT1 if "%" in lab else (NUM if "month" in lab.lower() else USD))
 
     S.header("G5", "J5", "Returns per Dollar Deployed")
-    rr = [("Yield on cost (today's NOI)", "=YOC", PCT), ("Yield on cost (trended)", "=NOITrended/TotalCost", PCT),
+    rr = [("Yield on cost (today’s NOI)", "=YOC", PCT), ("Yield on cost (trended)", "=NOITrended/TotalCost", PCT),
           ("Unlevered IRR", "=IFERROR((1+IRR(O33:O129,0.01))^12-1,IFERROR((1+IRR(O33:O129,-0.03))^12-1,\"n/m\"))", PCT1), ("Levered IRR", "=IFERROR((1+IRR(P33:P129,0.01))^12-1,IFERROR((1+IRR(P33:P129,-0.03))^12-1,\"n/m\"))", PCT1),
           ("Equity multiple", "=(NetSale-LoanAtSale)/EquityCommit", X), ("Profit on cost (net sale)", "=(NetSale-TotalCost)/TotalCost", PCT1),
           ("NOI per $1 of equity", "=NOITrended/EquityCommit", '"$"0.000'), ("Loan balance at sale", "=INDEX(N33:N129,MonthsN+1)", USD)]
@@ -459,7 +459,7 @@ def build_capital(wb, s):
     gates = [("1. Site control", "0", "=Land*DepositPct", "LOI inside max land; title, Phase I, and survey ordered"),
              ("2. Entitlement & design", '="1-"&(PredevMonths-1)', "=PredevTotal-D18", "Approvals in hand; CN or expedited CN filed; GMP within 3% of budget"),
              ("3. Financial close", "=PredevMonths", "=SUMIFS(J33:J129,B33:B129,PredevMonths)", "Loan committed at or under LTC; operator agreement; equity fully subscribed"),
-             ("4. Construction", '=(PredevMonths+1)&"-"&(PredevMonths+BuildMonths-1)', "=SUMIFS(J33:J129,B33:B129,\">\"&PredevMonths,B33:B129,\"<\"&(PredevMonths+BuildMonths))", "Monthly draws certified by lender's construction monitor; 10% retainage"),
+             ("4. Construction", '=(PredevMonths+1)&"-"&(PredevMonths+BuildMonths-1)', "=SUMIFS(J33:J129,B33:B129,\">\"&PredevMonths,B33:B129,\"<\"&(PredevMonths+BuildMonths))", "Monthly draws certified by lender’s construction monitor; 10% retainage"),
              ("5. Lease-up", '=(PredevMonths+BuildMonths)&"-"&MonthsN', "=SUMIFS(J33:J129,B33:B129,\">=\"&(PredevMonths+BuildMonths))", "Deficit reserve released only against monthly variance reports")]
     for i, (g, m, f, t) in enumerate(gates):
         r = 18 + i
@@ -471,7 +471,7 @@ def build_capital(wb, s):
     S.header("I16", "Q16", "Cost Controls & Investor Governance")
     ctrl = ["GMP contract with the general contractor; hard-cost contingency of " + f"{A['contingency_pct']:.0%}" + " held by owner, not GC.",
             "Interest reserve and lease-up deficit reserve are sized in the budget; no capital calls are planned for carry or ramp-up.",
-            "Lender's construction monitor certifies every draw; 10% retainage until substantial completion.",
+            "Lender’s construction monitor certifies every draw; 10% retainage until substantial completion.",
             f"Change orders above ${CAP['co_threshold']:,} need investment-committee approval; contingency use reported monthly.",
             "GP completion and cost-overrun guarantee through certificate of occupancy.",
             "Quarterly investor report: budget vs. actual, draw log, schedule, lease-up (occupancy, rate, and labor %).",
@@ -584,7 +584,7 @@ def build_structuring(wb, s):
         note = f"{o['what'].rstrip('.')}. {o['note']}" if o.get("note") else o["what"]
         S.put(f"K{row}", note, wrap=True)
         S.tall(row, note, 78)
-    S.put(f"B{8 + len(r['opts'])}", "Values come from the website's model and the same inputs as this workbook. Change the blue cells on the One Page Summary to re-run the base case; this tab is a fixed record of the structuring analysis.", font=F_NOTE)
+    S.put(f"B{8 + len(r['opts'])}", "Values come from the website’s model and the same inputs as this workbook. Change the blue cells on the One Page Summary to re-run the base case; this tab is a fixed record of the structuring analysis.", font=F_NOTE)
 
 
 def build_notes(wb, s, mk):
@@ -608,7 +608,7 @@ def build_notes(wb, s, mk):
 
 
 NAME_DESC = {
-    "Units": "Total units", "TotalGSF": "Gross square feet", "SiteAcres": "Site acres", "Revenue": "Stabilized revenue (today's rates)",
+    "Units": "Total units", "TotalGSF": "Gross square feet", "SiteAcres": "Site acres", "Revenue": "Stabilized revenue (today’s rates)",
     "OpexNeg": "Operating expenses before tax (negative)", "TaxFullNeg": "Real estate tax, fully taxed (negative)", "TaxFactor": "Share of full tax paid under the structure",
     "NOI_Full": "NOI, fully taxed", "NOIStruct": "NOI as structured", "Hard": "Hard cost", "HardPSF": "Hard cost $/GSF (Westchester base)", "CostIndex": "County cost index x site factor",
     "SiteWork": "Site work", "FFEBudget": "FF&E", "Soft": "Soft costs", "Carry": "Construction interest", "Leaseup": "Lease-up / operating deficit reserve",
@@ -630,7 +630,7 @@ def build_readme(wb, s, struct):
     S.put("B3", f"Great Captain Group · Senior living site selection · {s['municipality']}, {s['county']} County, {s['state']} · Site {s['id']}", font=F_NOTE)
     S.header("B5", "D5", "What this model answers")
     qs = [
-        "Does the project clear a 6.5% yield on cost at today's rents and the land basis? (One Page Summary)",
+        "Does the project clear a 6.5% yield on cost at today’s rents and the land basis? (One Page Summary)",
         "What is the most we can pay for the land? (Max land at hurdle, One Page Summary)",
         "How much capital is needed, when is it drawn, and what is at risk before approvals? (Capital Deployment)",
         "What do investors earn: unlevered and levered IRR, equity multiple, and the hold case after a permanent take-out? (Capital Deployment, 10 Year Cash Flow)",
@@ -755,15 +755,15 @@ def build_portfolio():
     S.put("B21", "Assumptions", bold=True)
     S.put("B22", "Senior loan (LTC)"); S.inp("C22", A["debt"]["ltc"], PCT1)
     S.put("B23", "Exit cap"); S.inp("C23", A["exit_cap"], PCT)
-    S.put("B24", "Rental portfolio value at exit cap (today's NOI)"); S.calc("C24", f"=G{t + 1}/C23", USD)
-    S.put("B25", "Profit on cost (today's NOI)"); S.calc("C25", f"=C24/F{t + 1}-1", PCT1)
+    S.put("B24", "Rental portfolio value at exit cap (today’s NOI)"); S.calc("C24", f"=G{t + 1}/C23", USD)
+    S.put("B25", "Profit on cost (today’s NOI)"); S.calc("C25", f"=C24/F{t + 1}-1", PCT1)
     S.put("B26", "Quarters count from 1, the quarter of the first site control. Closings staggered one per quarter in rank order (input column M). Equity at risk before entitlement stays under 15% of equity per site.", font=F_NOTE)
 
     # capital deployment by quarter
     ws2 = wb.create_sheet("Capital Deployment"); S2 = Sheet(wb, ws2); ws2.sheet_view.showGridLines = False
     S2.widths({"A": 3, "B": 40, **{get_column_letter(c): 15 for c in range(3, 40)}})
     S2.put("B2", "Portfolio Capital Deployment by Quarter", font=F_TITLE)
-    S2.put("B3", "Each site's monthly draw schedule (equity first, then loan) rolled into quarters and offset by its closing quarter. Values from the site workbooks; totals are live.", font=F_NOTE)
+    S2.put("B3", "Each site’s monthly draw schedule (equity first, then loan) rolled into quarters and offset by its closing quarter. Values from the site workbooks; totals are live.", font=F_NOTE)
     plans = [(s, plan_static(s)) for s in short]
     nq = max(i * 1 + math.ceil((p["N"] + 1) / 3) for i, (s, p) in enumerate(plans)) + 1
     S2.header("B5", f"{get_column_letter(2 + nq)}5", "Equity draws by quarter")

@@ -98,7 +98,7 @@ export default function Method() {
             <h3>8. Data Gaps <span className="badge-i">I</span></h3>
             <p>{meta.note}</p>
             <ol>{gaps.map((g, i) => <li key={i}><Inline text={g} /></li>)}</ol>
-            <p className="small muted">Live layers on site pages (tax parcels from NJGIN, NYS ITS, and CT OPM; places from OpenStreetMap) load in the viewer&apos;s browser from public services and can lag official records.</p>
+            <p className="small muted">Live layers on site pages (tax parcels from NJGIN, NYS ITS, and CT OPM; places from OpenStreetMap) load in the viewer’s browser from public services and can lag official records.</p>
           </div>
         </section>
 

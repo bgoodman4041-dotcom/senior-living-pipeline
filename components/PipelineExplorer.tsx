@@ -8,6 +8,8 @@ import { pct, usdM } from "@/lib/format";
 type TaxKey = "full_tax" | "pilot" | "nonprofit_exempt";
 const TAX_LABEL: Record<TaxKey, string> = { full_tax: "Fully taxed", pilot: "PILOT", nonprofit_exempt: "Nonprofit" };
 const VERDICT_COLOR: Record<string, string> = { Pursue: "#1f4e8c", "Pursue-structured": "#8A5A33", Watch: "#B08D3F", Pass: "#A3A3A3" };
+/** Search text: phones type a curly apostrophe, keyboards a straight one; either finds the site. */
+const plain = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'");
 const VERDICTS = ["Pursue", "Pursue-structured", "Watch", "Pass"];
 const YOC_BANDS = [
   { label: "≥ 7.5% target", min: 0.075, color: "#1f4e8c" },
@@ -54,7 +56,7 @@ export default function PipelineExplorer({ rows, hurdle, target }: { rows: Row[]
     r.approval >= +minApproval &&
     r.yoc[tax] >= +minYoc / 100 &&
     r.drive <= (+maxDrive || 150) &&
-    `${r.name} ${r.municipality} ${r.county}`.toLowerCase().includes(q.trim().toLowerCase())
+    plain(`${r.name} ${r.municipality} ${r.county}`).includes(plain(q.trim()))
   ), [rows, state, county, verdicts, track, minApproval, minYoc, maxDrive, tax, q]);
 
   const sorted = useMemo(() => {

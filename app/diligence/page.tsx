@@ -9,7 +9,7 @@ import { waterfall, WF } from "@/lib/waterfall";
 import { pct, usdM, mult, int, dates, longDate } from "@/lib/format";
 import studies from "@/data/market-studies.json";
 
-export const metadata: Metadata = { title: "LP diligence", description: "The questions an institutional LP will ask, the public evidence behind each answer, and what still needs GCG's action." };
+export const metadata: Metadata = { title: "LP diligence", description: "The questions an institutional LP will ask, the public evidence behind each answer, and what still needs GCG’s action." };
 
 type Ctl = { owner: string; status: string; path: string; assessed?: string; src: [string, string][] };
 type Rdv = { status: string; text: string; src: [string, string][] };
@@ -30,10 +30,10 @@ export default function Diligence() {
     return { s, r, p, w, best };
   });
   const score: [string, "Closed" | "Partly closed" | "Needs GCG", string, string][] = [
-    ["Are the rents real?", "Partly closed", "Public comp set for every shortlist market. Florham Park and Whippany are supported on one-bedrooms, not studios (operators' prices, Dec 24, 2026); Montville matches the Morris set, but listed rents in its own market are far lower (see its market study); Cortlandt was cut to about 3% above the Class A median; Trumbull was cut and now sits about 20% above it; Poughkeepsie was cut 14% and dropped to Pass.", "#rents"],
+    ["Are the rents real?", "Partly closed", "Public comp set for every shortlist market. Florham Park and Whippany are supported on one-bedrooms, not studios (operators’ prices, Dec 24, 2026); Montville matches the Morris set, but listed rents in its own market are far lower (see its market study); Cortlandt was cut to about 3% above the Class A median; Trumbull was cut and now sits about 20% above it; Poughkeepsie was cut 14% and dropped to Pass.", "#rents"],
     ["Is the cost realistic?", "Partly closed", "Six public NJ/NY cost comps. Comps show about 969 SF a unit (Benchmark East Brunswick, the Cortlandt site plan); the model was raised from 828 to about 900 SF a unit on the AL/MC mix (AL 950, MC 800), adding about 8% to all-in cost. A Florham Park GC budget is ready to price.", "#costs"],
     ["Do you control the land?", "Partly closed", "Great Captain Group (GCG) develops the land, which it plans to buy and own outright in fee simple. These are acquisitions, not ground leases or JVs. This section gives the owner of record, deal status, and an acquisition path for each site. No site is under contract, LOI, or option yet.", "#control"],
-    ["Is the NJ PILOT real?", "Partly closed", "Florham Park (Ord. 26-03, March 11, 2026) and Montville (Ord. 2026-19, June 23, 2026) have adopted redevelopment plans, so a PILOT is legally possible at both. AL/MC needs a plan amendment at Montville and likely at Florham Park, and no PILOT was found for either. Whippany's approval is for a non-senior plan.", "#redevelopment"],
+    ["Is the NJ PILOT real?", "Partly closed", "Florham Park (Ord. 26-03, March 11, 2026) and Montville (Ord. 2026-19, June 23, 2026) have adopted redevelopment plans, so a PILOT is legally possible at both. AL/MC needs a plan amendment at Montville and likely at Florham Park, and no PILOT was found for either. Whippany’s approval is for a non-senior plan.", "#redevelopment"],
     ["What if it goes wrong?", "Closed", "Every rental site is tested against each shock, alone and combined, and shown with the structure that keeps it at breakeven and the cushion that is left.", "#cushion"],
     ["What do LPs actually net?", "Partly closed", `Illustrative waterfall: ${pct(WF.pref, 0)} preferred return, then ${Math.round(WF.lpSplit * 100)}/${Math.round((1 - WF.lpSplit) * 100)}. GCG to set final terms.`, "#waterfall"],
     ["Who operates it?", "Needs GCG", "A lead operator is named for each site, with draft outreach letters and term-sheet outlines (internal). None is signed.", "#operators"],
@@ -46,7 +46,7 @@ export default function Diligence() {
       <div className="wrap">
         <div className="section-head"><div>
           <div className="eyebrow">LP diligence</div><h1 className="page-h1">The Questions an LP Will Ask, Answered with Evidence</h1>
-          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators&apos; prices read {longDate(ev.rents_read)}, and the Florham Park, Montville, Cortlandt, Rye Brook, and Trumbull town records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked &quot;Needs GCG&quot; call for action by GCG rather than more research.</p>
+          <p>Each answer cites public sources pulled {longDate(ev.as_of)}, with operators’ prices read {longDate(ev.rents_read)}, and the Florham Park, Montville, Cortlandt, Rye Brook, and Trumbull town records read December 28, 2026. Where the evidence disagreed with the model, the model changed. The items marked “Needs GCG” call for action by GCG rather than more research.</p>
         </div></div>
 
         <div className="card" style={{ marginBottom: 18 }}><div className="table-wrap"><table className="t stack">
@@ -98,7 +98,7 @@ export default function Diligence() {
               <td data-th="Cushion, % of cost" className="num">{r && r.rec.key !== "fee" ? pct(r.rec.down.profit / r.rec.down.total, 1) : "n/m"}</td>
               <td data-th="What would raise it" className="small">{!r ? `Judged on fee coverage (${Math.round(s.uw.entrance_fee.coverage * 100)}%) and presales; it needs a nonprofit sponsor and 70% presales before construction.` : best && best.key !== r.rec.key && best.down.profit >= r.rec.down.profit + 50_000 ? `${best.label}: ${usdM(best.down.profit, 2)} downside profit, against ${usdM(r.rec.down.profit, 2)} as recommended. ${best.availability || ""}` : "Already the strongest available structure; a lower land basis and a rent premium confirmed by a rate shop are the remaining levers."}</td></tr>))}</tbody>
         </table></div></div>
-        <p className="small" style={{ marginBottom: 24 }}>Florham Park&apos;s cushion with a GMP alone is thin. The redevelopment plan adopted March 11, 2026, makes a PILOT possible, which is the cheapest way to widen it.</p>
+        <p className="small" style={{ marginBottom: 24 }}>Florham Park’s cushion with a GMP alone is thin. The redevelopment plan adopted March 11, 2026, makes a PILOT possible, which is the cheapest way to widen it.</p>
 
         <h2 id="waterfall" className="anchor as-h3">6 · What LPs Net</h2>
         <div className="card" style={{ marginBottom: 12 }}><div className="table-wrap"><table className="t">
@@ -122,16 +122,16 @@ export default function Diligence() {
         </table></div></div>
         <p className="small">{dates(ev.candidates._note)}</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t stack">
-          <thead><tr><th>New candidate</th><th>Program and status</th><th>Fit</th><th>GCG&apos;s way in</th></tr></thead>
+          <thead><tr><th>New candidate</th><th>Program and status</th><th>Fit</th><th>GCG’s way in</th></tr></thead>
           <tbody>{(ev.candidates.rows as { name: string; place: string; program: string; status: string; fit: string; route: string; tone: string; src: [string, string][] }[]).map((c) => (
             <tr key={c.name}><td style={{ minWidth: 150 }}><b>{c.name}</b><div className="xs muted">{c.place}</div><span className={`ic-chip ic-${c.tone}`} style={{ marginTop: 4 }}>{c.tone === "go" ? "Pursue as partner" : "Comp only"}</span></td>
-              <td data-th="Program and status" className="small">{c.program}. {c.status}<div className="xs muted"><Src s={c.src} /></div></td><td data-th="Fit" className="small">{c.fit}</td><td data-th="GCG&apos;s way in" className="small">{c.route}</td></tr>))}</tbody>
+              <td data-th="Program and status" className="small">{c.program}. {c.status}<div className="xs muted"><Src s={c.src} /></div></td><td data-th="Fit" className="small">{c.fit}</td><td data-th="GCG’s way in" className="small">{c.route}</td></tr>))}</tbody>
         </table></div></div>
 
         <p className="small" style={{ marginTop: -12, marginBottom: 24 }}>{ev.candidates.screened_out} <span className="xs muted"><Src s={ev.candidates.screened_src as [string, string][]} /></span></p>
 
         <h2 id="market-studies" className="anchor as-h3">9 · Market Studies</h2>
-        <p className="small">GCG&apos;s own market study for each active shortlist site, prepared {longDate(studies.as_of)}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps, and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to GCG, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
+        <p className="small">GCG’s own market study for each active shortlist site, prepared {longDate(studies.as_of)}: primary market area, age 75+ demographics and income-qualified demand, existing and pipeline supply (Woodmont Parsippany as contingent supply; Peapack and Benchmark Cedar Grove tracked), penetration and capture, rent comps, and absorption. <b>Internal studies, not third-party studies.</b> NIC MAP data is not available to GCG, so New York occupancy comes from state DOH filings and several Connecticut and New Jersey capacities are estimates. Whippany is on hold and has no study.</p>
         <div className="card" style={{ marginBottom: 24 }}><div className="table-wrap"><table className="t">
           <thead><tr><th>Site</th><th className="num">75+ qualified households</th><th className="num">AL/MC capture, 10% need</th><th className="num hide-sm">Penetration with project</th><th><span className="sr-only">Study</span></th></tr></thead>
           <tbody>{(studies.order as string[]).map((id) => { const m = (studies.studies as Record<string, { q75: number; base: { capture: number | null }; penetration: number }>)[id]; const s = sites.find((x) => x.id === id)!; return (
@@ -141,14 +141,14 @@ export default function Diligence() {
 
         <h2 id="gaps" className="anchor as-h3">10 · Still Open, and Who Closes It</h2>
         <div className="card card-pad"><ul className="list-clean small">
-          <li><b>NIC MAP pull or third-party market study</b> to confirm GCG&apos;s internal studies, starting with Florham Park: property-level occupancy, rents, and pipeline. <span className="muted">GCG: buy or commission.</span></li>
+          <li><b>NIC MAP pull or third-party market study</b> to confirm GCG’s internal studies, starting with Florham Park: property-level occupancy, rents, and pipeline. <span className="muted">GCG: buy or commission.</span></li>
           <li><b>GC pricing</b> of the Florham Park budget by KBE or IMC: replaces the model hard cost. <span className="muted">GCG: send the budget outline.</span></li>
           <li><b>Site control:</b> LOI, then a fee-simple purchase contract or option, with Garden Homes (Florham Park) and Diversified (Montville). <span className="muted">GCG.</span></li>
           <li><b>Plan amendments and PILOT conversations:</b> Florham Park redevelopment counsel, Montville administrator. First, get the adopted Florham Park plan from the Borough Clerk and read its permitted uses. <span className="muted">GCG or land-use counsel.</span></li>
           <li><b>Operator LOIs:</b> letters are drafted. <span className="muted">GCG: send.</span></li>
           <li><b>Fund terms:</b> pref, promote, fees, and GP commitment. <span className="muted">GCG.</span></li>
           <li><b>Partner calls:</b> Woodmont (Parsippany approval) and Peapack Senior Living (CN in hand) as JV, equity, or GC targets. <span className="muted">GCG.</span></li>
-          <li><b>Track record:</b> GCG&apos;s senior-housing or comparable ground-up history for the LP deck. <span className="muted">GCG.</span></li>
+          <li><b>Track record:</b> GCG’s senior-housing or comparable ground-up history for the LP deck. <span className="muted">GCG.</span></li>
         </ul></div>
       </div>
     </section>

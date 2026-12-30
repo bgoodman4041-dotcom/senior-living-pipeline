@@ -69,7 +69,7 @@ export default function HomeStory() {
           <div className="grid g4 mission-stats">
             <div><b>{int(homes)}</b><span>apartments on the active shortlist</span><em>{["IL", "AL", "MC"].filter((c) => byCare[c]).map((c) => `${byCare[c]} ${c}`).join(" · ")}</em></div>
             <div><b>{int(byCare.MC || 0)}</b><span>memory care apartments</span><em>in secured wings of each AL building</em></div>
-            <div><b>~{medicaid}</b><span>Medicaid assisted living apartments</span><em>New Jersey's 10% commitment on {int(njAL)} AL apartments, held permanently</em></div>
+            <div><b>~{medicaid}</b><span>Medicaid assisted living apartments</span><em>New Jersey’s 10% commitment on {int(njAL)} AL apartments, held permanently</em></div>
             <div><b>{int(abFP.q)}</b><span>qualified households 75+ near Florham Park</span><em>within 7 miles, with household income of $75,000 or more; most would also need home equity to pay privately</em></div>
           </div>
         </div>
@@ -80,13 +80,13 @@ export default function HomeStory() {
           <div className="section-head"><div>
             <div className="eyebrow">What we learned from RiverSpring</div>
             <h2>Four Ideas from Riverdale, and How Each One Travels</h2>
-            <p>RiverSpring's 32-acre campus on the Hudson brings housing, assisted living, memory care, rehabilitation, and nursing care together. Some of that can be carried to a suburban site by a developer, and some belongs with a mission-driven partner.</p>
+            <p>RiverSpring’s 32-acre campus on the Hudson brings housing, assisted living, memory care, rehabilitation, and nursing care together. Some of that can be carried to a suburban site by a developer, and some belongs with a mission-driven partner.</p>
           </div><a className="btn" href="/model">The model in full →</a></div>
           <div className="grid g4">
             {[
               ["Care in one place", "Residents move between levels of care without leaving their community.", "The lead pads sit inside planned, mostly age-restricted communities (305 homes in Florham Park, 266 in Montville), so assisted living and memory care would complete a continuum next door."],
-              ["Land held for the long term", "Long-owned land makes the economics work. River's Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside planned communities whose redevelopment plans still have to allow AL/MC. Each pro forma shows both a sale once the building fills and a long-term hold."],
-              ["Mission ownership for life plan communities", "River's Edge, New York City's first life plan community, was financed with about $633M of tax-exempt bonds, and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
+              ["Land held for the long term", "Long-owned land makes the economics work. River’s Edge sits on about 3 acres ground-leased within the campus.", "GCG plans to buy and own its pads fee simple, inside planned communities whose redevelopment plans still have to allow AL/MC. Each pro forma shows both a sale once the building fills and a long-term hold."],
+              ["Mission ownership for life plan communities", "River’s Edge, New York City’s first life plan community, was financed with about $633M of tax-exempt bonds, and more than 85% of its 260 apartments were reserved before construction.", "On the two entrance-fee campuses, a nonprofit sponsor owns and GCG develops and builds for a fee."],
               ["Clinical partnership", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus.", "Each operator agreement would name a clinical and referral partner, as Hauser does with NewYork-Presbyterian."],
             ].map(([t, rs, us]) => (
               <div key={t} className="card card-pad lesson">
@@ -123,7 +123,7 @@ export default function HomeStory() {
             <div className="card role role-hi">
               <div className="role-n">2</div>
               <h3>Nonprofit Sponsor of a Life Plan Community</h3>
-              <p className="small">Two approved campuses miss the {pct(HURDLE, 1)} floor as rentals but work as entrance-fee life plan communities. Tax-exempt ownership, the River&apos;s Edge structure, is what makes Rye Brook work and roughly triples Trumbull&apos;s result.</p>
+              <p className="small">Two approved campuses miss the {pct(HURDLE, 1)} floor as rentals but work as entrance-fee life plan communities. Tax-exempt ownership, the River’s Edge structure, is what makes Rye Brook work and roughly triples Trumbull’s result.</p>
               <table className="kv small"><tbody>
                 <tr><td>Rye Brook, NY · {rb.uw.units} apartments</td><td className="num">{Math.round(rb.uw.entrance_fee.coverage * 100)}% fee coverage</td></tr>
                 <tr><td>&nbsp;&nbsp;Profit if nonprofit-owned</td><td className="num">{usdM(cpRB.efCase!.nonprofit.profit, 1)}</td></tr>
@@ -132,7 +132,7 @@ export default function HomeStory() {
                 <tr><td>&nbsp;&nbsp;Profit if nonprofit-owned</td><td className="num">{usdM(cpTB.efCase!.nonprofit.profit, 1)}</td></tr>
                 <tr><td>&nbsp;&nbsp;Profit if for-profit-owned</td><td className="num">{usdM(cpTB.efCase!.taxable.profit, 1)}</td></tr>
               </tbody></table>
-              <p className="xs muted">GCG develops and builds for a fee (about {usdM(fee(rb), 1)} and {usdM(fee(tb), 1)}) and holds no ownership. Rye Brook&apos;s site is under contract to Sunrise; Trumbull&apos;s approved plan is called &ldquo;Rivers Edge&rdquo; and is unrelated to RiverSpring.</p>
+              <p className="xs muted">GCG develops and builds for a fee (about {usdM(fee(rb), 1)} and {usdM(fee(tb), 1)}) and holds no ownership. Rye Brook’s site is under contract to Sunrise; Trumbull’s approved plan is called &ldquo;Rivers Edge&rdquo; and is unrelated to RiverSpring.</p>
               <a href="/sites/NY-01#fees" className="role-link">Entrance-fee test →</a>
             </div>
             <div className="card role">

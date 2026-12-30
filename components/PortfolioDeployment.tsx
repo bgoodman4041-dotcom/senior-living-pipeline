@@ -97,7 +97,7 @@ export default function PortfolioDeployment({ shortlist, a }: { shortlist: any[]
           <ul className="list-clean small">
             <li><b>Pursuit capital only until approvals.</b> Each site gets its land deposit and design money; no further equity until the site plan or special permit is in hand.</li>
             <li><b>Pursue sites first.</b> PILOT sites close only with a signed PILOT term sheet; entrance-fee campuses only with a nonprofit sponsor and 70% presales.</li>
-            <li><b>Land discipline.</b> No LOI above the site&apos;s max land at a {pct(a.hurdle_yoc, 1)} yield on cost.</li>
+            <li><b>Land discipline.</b> No LOI above the site’s max land at a {pct(a.hurdle_yoc, 1)} yield on cost.</li>
             <li><b>Pacing.</b> One closing per quarter keeps the equity call even and lets each construction loan stand on its own, with no cross-collateral.</li>
             <li><b>Reporting.</b> Quarterly investor report and annual audit at portfolio and site level.</li>
           </ul>

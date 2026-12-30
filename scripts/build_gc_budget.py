@@ -35,7 +35,7 @@ DIVS = [
     ("26", "Electrical", "Service, distribution, lighting, generator", 0.09),
     ("27-28", "Communications and electronic safety", "Nurse call, access control, wander management, fire alarm, low voltage", 0.03),
     ("GC", "GC fee", "Fee on cost of work", 0.035),
-    ("GC", "Insurance and bond", "GL, builder's risk if GC-carried, P&P bond", 0.015),
+    ("GC", "Insurance and bond", "GL, builder’s risk if GC-carried, P&P bond", 0.015),
 ]
 assert abs(sum(d[3] for d in DIVS) - 1) < 1e-9
 

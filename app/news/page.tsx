@@ -33,7 +33,7 @@ export default function News() {
       <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
         <div className="section-head"><div><h2 className="rule-title">Coverage</h2><p>Brokerage and data houses (NIC MAP, CBRE, JLL, Greystone, PwC/ULI), trade press (Senior Housing News, Bisnow, Commercial Observer), and the business press (Bloomberg). Filter by theme.</p></div></div>
         <NewsFeed items={news.items} />
-        <p className="xs muted" style={{ marginTop: 16 }}>Sources: {sources.join(", ")}. Headlines and figures are as published by each outlet; summaries are GCG&apos;s. Some outlets require a subscription.</p>
+        <p className="xs muted" style={{ marginTop: 16 }}>Sources: {sources.join(", ")}. Headlines and figures are as published by each outlet; summaries are GCG’s. Some outlets require a subscription.</p>
       </div></section>
     </>
   );

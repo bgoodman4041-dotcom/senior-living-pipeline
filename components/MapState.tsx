@@ -6,7 +6,7 @@ export default function MapState({ state, still, alt }: { state: "loading" | "re
     <div className="map-fallback">
       {still && <img src={still} alt={alt} loading="lazy" decoding="async" />}
       <div className="map-fallback-note small">
-        This browser can't draw the interactive map (WebGL is off or unavailable){still ? ", so a still image is shown" : ""}. Everything else on the page works as normal.
+        This browser can’t draw the interactive map (WebGL is off or unavailable){still ? ", so a still image is shown" : ""}. Everything else on the page works as normal.
       </div>
     </div>
   );

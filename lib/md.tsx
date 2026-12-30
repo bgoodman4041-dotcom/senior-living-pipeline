@@ -4,7 +4,7 @@ import React from "react";
 import { dates } from "@/lib/format";
 
 export const readDoc = (rel: string) =>
-  readFileSync(path.join(process.cwd(), rel), "utf8").replace(/\bBen's\b/g, "GCG's").replace(/\bBen\b/g, "GCG");
+  readFileSync(path.join(process.cwd(), rel), "utf8").replace(/\bBen['’]s\b/g, "GCG’s").replace(/\bBen\b/g, "GCG");
 
 /** Section of a markdown file between a heading that starts with `start` and the next heading of the same or higher level. */
 export function section(md: string, start: string): string {

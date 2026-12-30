@@ -101,7 +101,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
   if (s.state === "NJ") risks.push({ t: "NJ Medicaid set-aside", d: "The expedited certificate of need (CN) requires 10% of AL residents to be on Medicaid within 3 years, held permanently. This is already priced into AL rates." });
   if (inHighlands(s)) risks.push({ t: "NJ Highlands", d: "The town is in the Highlands Region; Highlands Act review may limit disturbance and septic density." });
   // read from this site's own record, not its source links; Simsbury's appeal is over the McLean campus, a separate property
-  if (s.id === "NJ-12") risks.push({ t: "Active litigation", d: "The Zoning Board denied the project and a builder's remedy suit is pending; nothing is approved until it settles." });
+  if (s.id === "NJ-12") risks.push({ t: "Active litigation", d: "The Zoning Board denied the project and a builder’s remedy suit is pending; nothing is approved until it settles." });
   else if (s.id !== "CT-05" && /litigation|appeal|lawsuit/i.test(`${s.entitlement_status} ${s.approval_case}`)) risks.push({ t: "Litigation history", d: "Prior appeal or litigation noted in the record; confirm it is resolved and the approval vested." });
   if (u.land_cost_basis === "market comp/unit") risks.push({ t: "Land basis is a market comp", d: "No ask or estimate on file; the land cost is the county comp per unit. Price discovery is the first diligence step." });
   if (s.kills?.length) risks.push({ t: "Gate failure", d: `${s.kills.join("; ")}.` });
@@ -399,7 +399,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
 
         {ef && (
           <section className="section">
-            <SectionHead id="fees" n={N()} title="Entrance-Fee Test" sub="How the River's Edge (Riverdale, Bronx) and Broadview (Purchase, NY) campuses pencil: the IL is judged on first-generation fee coverage, not on stabilized YOC." />
+            <SectionHead id="fees" n={N()} title="Entrance-Fee Test" sub="How the River’s Edge (Riverdale, Bronx) and Broadview (Purchase, NY) campuses pencil: the IL is judged on first-generation fee coverage, not on stabilized YOC." />
             <div className="grid g4">
               <div className="card kpi"><div className="label">Average fee</div><div className="v">{usdK(ef.avg_fee)}</div><div className="s">{pct(a.entrance_fee.fee_to_home_value, 0)} of submarket home value</div></div>
               <div className="card kpi"><div className="label">Fee pool</div><div className="v">{usdM(ef.fee_pool)}</div><div className="s">{ilUnits} IL × {pct(a.entrance_fee.presale_occupancy, 0)} presold</div></div>
@@ -422,7 +422,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
           <div className="card card-pad" style={{ marginTop: 18 }}>
             <div className="label" style={{ marginBottom: 8 }}>Exit and take-out</div>
             <ul className="list-clean small">
-              <li><b>Stabilized sale to REIT or operator</b> at {pct(a.exit_cap)} cap: {usdM(cp.noi / a.exit_cap)} on today&apos;s NOI{pilot && ", with the PILOT"}, {pct(cp.noi / a.exit_cap / u.total_cost - 1, 1)} profit on cost.</li>
+              <li><b>Stabilized sale to REIT or operator</b> at {pct(a.exit_cap)} cap: {usdM(cp.noi / a.exit_cap)} on today’s NOI{pilot && ", with the PILOT"}, {pct(cp.noi / a.exit_cap / u.total_cost - 1, 1)} profit on cost.</li>
               <li><b>HUD 232 refinance</b> after stabilization; long-term, non-recourse take-out of the construction loan.</li>
               <li><b>Hold with operator</b> under a management agreement; DSCR {mult(cp.noi / u.annual_debt_service)} on construction-loan terms.</li>
               {ef && <li><b>Entrance-fee life plan campus</b>: first-generation fees retire temporary debt; a nonprofit sponsor plus a fee developer is the financeable form.</li>}
@@ -474,8 +474,8 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
               <div className="small">{gcr.alt.comps.slice(0, 2).map((c, i) => <span key={c.p}>{i ? "; " : ""}<a href={c.url} target="_blank" rel="noreferrer">{c.p}</a> ({c.where})</span>)}.</div>
             </div>
             <div className="card card-pad">
-              <div className="label">GCG&apos;s role in construction</div>
-              <div className={`gc-mode gc-${gcr.mode}`}>{gcr.mode === "self" ? "GCG self-performs" : gcr.mode === "jv" ? "GCG builds alongside a partner" : "Third-party GC, GCG as owner's rep"}</div>
+              <div className="label">GCG’s role in construction</div>
+              <div className={`gc-mode gc-${gcr.mode}`}>{gcr.mode === "self" ? "GCG self-performs" : gcr.mode === "jv" ? "GCG builds alongside a partner" : "Third-party GC, GCG as owner’s rep"}</div>
               <p className="small">{gcr.role}</p>
               <table className="kv small"><tbody>
                 <tr><td>Construction contract (hard, site work, contingency)</td><td className="tnum"><b>{usdM(u.hard + u.site_work + u.contingency, 1)}</b></td></tr>

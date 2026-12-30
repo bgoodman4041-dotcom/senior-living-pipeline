@@ -4,11 +4,11 @@
   "sites": {
     "NJ-04": {
       "researched_at": "2026-12-28",
-      "path_note": "The borough adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ord. 26-03), tied to its fourth-round Fair Share Plan: 305 homes, at least 62 of them affordable. Neither document mentions AL/MC on this site, so expect a plan amendment for the care pad: the Council refers it to the Planning Board, then votes on an ordinance. It needs Garden Homes' cooperation, then a site plan, with a DOH expedited CN running in parallel.",
-      "likelihood_note": "The borough already accepted senior housing on this site, and its Zoning Board approved Arbor Terrace's 92 AL/MC beds 6-1 on April 2, 2025, but only after a 2024 vote fell short and the applicant sued. Opposition is low to medium. The open question is whether Garden Homes and the borough will reopen a plan the town relies on for affordable-housing compliance.",
+      "path_note": "The borough adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ord. 26-03), tied to its fourth-round Fair Share Plan: 305 homes, at least 62 of them affordable. Neither document mentions AL/MC on this site, so expect a plan amendment for the care pad: the Council refers it to the Planning Board, then votes on an ordinance. It needs Garden Homes’ cooperation, then a site plan, with a DOH expedited CN running in parallel.",
+      "likelihood_note": "The borough already accepted senior housing on this site, and its Zoning Board approved Arbor Terrace’s 92 AL/MC beds 6-1 on April 2, 2025, but only after a 2024 vote fell short and the applicant sued. Opposition is low to medium. The open question is whether Garden Homes and the borough will reopen a plan the town relies on for affordable-housing compliance.",
       "contacts": [
         { "group": "Counterparty", "name": "Garden Homes", "role": "Owner of the 55-acre former ASCO site; the redevelopment plan allows 305 homes, mostly age-restricted", "src": "https://njbiz.com/garden-homes-florham-park-55-acre-305-units/" },
-        { "group": "Municipal staff", "name": "Borough Clerk's Office", "role": "Holds the adopted 50 Hanover Road Redevelopment Plan; the posted copy of Ord. 26-03 does not attach it", "phone": "973-410-5304", "email": "clerk@florhamparknj.gov", "src": "https://www.florhamparknj.gov/departments/clerk/boroughordinances" },
+        { "group": "Municipal staff", "name": "Borough Clerk’s Office", "role": "Holds the adopted 50 Hanover Road Redevelopment Plan; the posted copy of Ord. 26-03 does not attach it", "phone": "973-410-5304", "email": "clerk@florhamparknj.gov", "src": "https://www.florhamparknj.gov/departments/clerk/boroughordinances" },
         { "group": "Municipal staff", "name": "Alyssa Van Liew", "role": "Administrative Officer, Planning Board and Zoning Board of Adjustment", "phone": "973-410-5301", "email": "avanliew@florhamparknj.gov", "src": "https://www.florhamparknj.gov/departments/planningboard" },
         { "group": "Municipal staff", "name": "Kayla Kaplan", "role": "Borough Engineer and Zoning Official", "phone": "973-410-5334", "email": "kkaplan@florhamparknj.gov", "src": "https://www.florhamparknj.gov/directory/landusezoning" },
         { "group": "Elected", "name": "Mayor Mark Taylor", "role": "Mayor (term to December 31, 2027); Council President Scott Carpenter", "phone": "973-410-5300", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
@@ -17,8 +17,8 @@
       ],
       "methods": [
         "Get the adopted redevelopment plan from the Borough Clerk and read its permitted uses before anything else. If it already allows AL/MC, the pad needs only a site plan; if not, it needs a plan amendment.",
-        "Approach Garden Homes with a pad purchase that does not reduce their affordable-unit count. The borough's fair share compliance rides on this site, so any amendment must keep at least the 62 affordable homes.",
-        "Do not lead with fair share credit for the 10% Medicaid AL beds the CN requires. The borough's 2026 plan uses 68 of its 69 age-restricted credits, and AL beds count against that cap, so only one more would count unless another is released.",
+        "Approach Garden Homes with a pad purchase that does not reduce their affordable-unit count. The borough’s fair share compliance rides on this site, so any amendment must keep at least the 62 affordable homes.",
+        "Do not lead with fair share credit for the 10% Medicaid AL beds the CN requires. The borough’s 2026 plan uses 68 of its 69 age-restricted credits, and AL beds count against that cap, so only one more would count unless another is released.",
         "Meet the Administrative Officer, the Borough Engineer, and the Borough Planner (Sarmad Planning Group, which wrote the redevelopment plan) before a concept goes to the Planning Board. Ask whether the pad also needs a Fair Share Plan amendment.",
         "Brief Mayor Taylor and the council president before filing. The Council votes on the plan amendment, the redeveloper designation, and any PILOT; a change to the Fair Share Plan also goes back through the court-approved compliance process."
       ],
@@ -26,19 +26,19 @@
     },
     "NJ-06": {
       "path_note": "OB-RL3 permits licensed nursing homes and hospitals (2019 code). Before any amendment, ask the zoning officer for a written determination, or the Zoning Board for an interpretation under N.J.S.A. 40:55D-70b, that licensed AL/MC falls within that health-care use. If it does not, add AL as a permitted or conditional use in the JMF plan.",
-      "likelihood_note": "The health-care use is already permitted in the zone, opposition is low, and the township has worked with JMF on 400 homes and a hotel. The risk is a narrow reading of 'nursing home' that excludes assisted living.",
+      "likelihood_note": "The health-care use is already permitted in the zone, opposition is low, and the township has worked with JMF on 400 homes and a hotel. The risk is a narrow reading of “nursing home” that excludes assisted living.",
       "contacts": [
         { "group": "Counterparty", "name": "JMF Properties", "role": "Owner and master developer; plans for 400 homes and a hotel on the Whippany site", "src": "https://re-nj.com/forging-ahead-jmf-eyes-400-homes-hotel-in-whippany-after-acquiring-coveted-development-site/" },
         { "group": "Municipal staff", "name": "Land Use Office", "role": "Planning Board and Board of Adjustment applications", "phone": "973-428-2461", "src": "https://www.hanovertownship.com/directory" },
         { "group": "Municipal staff", "name": "Construction Code Official / Zoning Officer", "role": "Zoning determinations (Building & Zoning Department)", "phone": "973-428-2462", "src": "https://www.hanovertownship.com/directory" },
-        { "group": "Elected", "name": "Mayor Thomas \"Ace\" Gallagher", "role": "Mayor; Township Committee: Brian J. Cahill, Michael A. Mihalko, John L. Ferramosca, Ronald F. Francioli", "phone": "973-428-2500", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
+        { "group": "Elected", "name": "Mayor Thomas “Ace” Gallagher", "role": "Mayor; Township Committee: Brian J. Cahill, Michael A. Mihalko, John L. Ferramosca, Ronald F. Francioli", "phone": "973-428-2500", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
         { "group": "State and county", "name": "Morris County Planning Board", "role": "County site plan review (Route 10 / Whippany Road access and drainage)", "src": "https://www.morriscountynj.gov/" }
       ],
       "methods": [
-        "Ask for a zoning officer's determination first. It is cheap, fast, and appealable, and it can turn an amendment path into a site-plan-only path.",
+        "Ask for a zoning officer’s determination first. It is cheap, fast, and appealable, and it can turn an amendment path into a site-plan-only path.",
         "Structure the deal with JMF as a pad sale with shared infrastructure and reciprocal easements, so the AL/MC rides on their access, utilities, and stormwater approvals.",
-        "Frame the use as health care, not housing: licensed beds and clinical staff fit the OB-RL3 purpose next to the township's office and medical base.",
-        "Meet with the Land Use Office to confirm the Planning Board's submission checklist and escrow, and whether the township planner will support an interpretation."
+        "Frame the use as health care, not housing: licensed beds and clinical staff fit the OB-RL3 purpose next to the township’s office and medical base.",
+        "Meet with the Land Use Office to confirm the Planning Board’s submission checklist and escrow, and whether the township planner will support an interpretation."
       ],
       "sources": ["https://njbiz.com/cushman-wakefield-morris-county-development-site/"]
     },
@@ -50,19 +50,19 @@
         { "group": "Counterparty", "name": "Diversified Properties (Nicholas Minoia, managing member)", "role": "Owner, as DP Brookside LLC, and designated redeveloper; approved for 266 age-restricted units with about 15 acres of conservation land", "src": "https://www.roi-nj.com/2026/03/09/real_estate_development/diversified-properties-closes-on-montville-property-advancing-plans-for-55-community/" },
         { "group": "Municipal staff", "name": "Land Use Office", "role": "Planning Board and Zoning Board of Adjustment administration", "phone": "973-331-3319", "src": "https://www.montvillenj.org/directory" },
         { "group": "Elected", "name": "Mayor Frank W. Cooney", "role": "Mayor; Deputy Mayor Matthew S. Kayne; Committee: June Witty, Christopher Fano, Daria Senaldi. The Committee votes on any plan amendment or PILOT", "phone": "973-331-3300", "src": "https://www.morriscountyclerk.org/files/sharedassets/clerk/v/15/elections/2026-municipal-elected-officials-080726.pdf" },
-        { "group": "Opposition", "name": "Montville Residents for Responsible Growth LLC", "role": "Organized and funded against the 2023 Zoning Board approval; the court dismissed a resident's suit on June 30, 2025", "src": "https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal" },
+        { "group": "Opposition", "name": "Montville Residents for Responsible Growth LLC", "role": "Organized and funded against the 2023 Zoning Board approval; the court dismissed a resident’s suit on June 30, 2025", "src": "https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal" },
         { "group": "State and county", "name": "NJ Highlands Council", "role": "Montville is a Highlands municipality; a consistency review applies to major development", "src": "https://www.nj.gov/njhighlands/region/local/montville_township.shtml" }
       ],
       "methods": [
         "Have counsel read the 2026 settlement (Resolution 2026-100) and the deed of age restriction (Ord. 2026-22) before any LOI, and confirm that no appeal is open. If either bars a care building, stop there.",
         "Ask Diversified to request the plan amendment, and build it on lower impact: AL/MC trips are a fraction of those from the 266 units, and placing the care building on the already-disturbed footprint avoids new wetlands or conservation-area impacts.",
-        "Meet with the objectors' leadership before the Township Committee introduces an ordinance. Offer a conservation and tree-replacement package and a construction traffic plan.",
-        "Use Diversified's existing professionals and approved stormwater design, so the township reviews a delta rather than a new project."
+        "Meet with the objectors’ leadership before the Township Committee introduces an ordinance. Offer a conservation and tree-replacement package and a construction traffic plan.",
+        "Use Diversified’s existing professionals and approved stormwater design, so the township reviews a delta rather than a new project."
       ],
       "sources": ["https://www.montvillenj.org/DocumentCenter/View/14514/Ordinance-2026-19", "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_02102026-1510", "https://www.montvillenj.org/AgendaCenter/ViewFile/Minutes/_10132026-1588", "https://www.montvillenj.org/DocumentCenter/View/13492/Resolution-2025-294", "https://www.insidernj.com/montville-lawsuit-postmortem/", "https://www.gofundme.com/f/montville-residents-for-responsible-growth-appeal"]
     },
     "NY-10": {
-      "path_note": "Hudson Heritage's approved master plan includes assisted living. The pad needs Planning Board site plan approval within the approved plan, and SEQRA consistency with the master plan's findings, so a new EIS is not needed if the program fits the envelope. DOH ALR / EALR licensure runs in parallel.",
+      "path_note": "Hudson Heritage’s approved master plan includes assisted living. The pad needs Planning Board site plan approval within the approved plan, and SEQRA consistency with the master plan’s findings, so a new EIS is not needed if the program fits the envelope. DOH ALR / EALR licensure runs in parallel.",
       "likelihood_note": "The use and density are already approved, the master developer is building, and town staff are professionally led. The main risk is commercial: pad pricing and timing with EFG/Saber.",
       "contacts": [
         { "group": "Counterparty", "name": "EFG/Saber Heritage", "role": "Master developer of the $300M Hudson Heritage mixed-use project", "src": "https://www.prweb.com/releases/work-progresses-on-300m-hudson-heritage-project-in-town-of-poughkeepsie-n-y--800664038.html" },
@@ -74,7 +74,7 @@
       ],
       "methods": [
         "Negotiate the pad with EFG/Saber on a finished-pad basis (utilities, access, and stormwater delivered) so the town reviews only the building.",
-        "Meet with Michael Welti to confirm the program fits the master plan's SEQRA findings statement. If it does, the Planning Board can act on a consistency determination with no new EIS.",
+        "Meet with Michael Welti to confirm the program fits the master plan’s SEQRA findings statement. If it does, the Planning Board can act on a consistency determination with no new EIS.",
         "File the DOH ALR / EALR application at schematic design. Licensure usually takes longer than the site plan here.",
         "Present the project as the care component the town already approved, so the board is completing its own plan."
       ],
@@ -82,7 +82,7 @@
     },
     "NY-03": {
       "researched_at": "2026-12-28",
-      "path_note": "The Medical Oriented District (2023) encourages AL, IL, and skilled nursing (SNF) across from NYP Hudson Valley Hospital. VS Construction's assisted living at 2003 Crompond Road (about 97,700 SF) needs site plan approval plus tree, wetland, and steep-slope permits. The Planning Board closed the hearing on July 7, 2026, and asked staff to prepare an approval resolution. The application was listed for a resolution on December 1, 2026; no minutes were posted as of December 28, 2026, so the vote is not confirmed.",
+      "path_note": "The Medical Oriented District (2023) encourages AL, IL, and skilled nursing (SNF) across from NYP Hudson Valley Hospital. VS Construction’s assisted living at 2003 Crompond Road (about 97,700 SF) needs site plan approval plus tree, wetland, and steep-slope permits. The Planning Board closed the hearing on July 7, 2026, and asked staff to prepare an approval resolution. The application was listed for a resolution on December 1, 2026; no minutes were posted as of December 28, 2026, so the vote is not confirmed.",
       "likelihood_note": "The town created the district for this use. The open items are technical, not about the use itself, but neighbors along Route 202 have pushed back on projects in the district. Town counsel said the hearing could reopen if the new operator, Sunrise, brings significant changes.",
       "contacts": [
         { "group": "Counterparty", "name": "VS Construction Corporation", "role": "Applicant for the AL at 2003 Crompond Road (MOD): Val and Mandy Santucci", "src": "https://www.townofcortlandtny.gov/uppages/Planning%20Board%20Minutes%2007_07_2026.pdf" },
@@ -95,7 +95,7 @@
       ],
       "methods": [
         "Confirm the December 1, 2026, vote with the Planning Department. Once the approval is adopted and the stormwater and fire-access items are resolved, the project is buildable, and buying it with the site is cheaper than re-entitling.",
-        "If you partner rather than buy, keep the existing team (Zarin & Steinmetz, DTS Provident). They hold the board's confidence and the full record.",
+        "If you partner rather than buy, keep the existing team (Zarin & Steinmetz, DTS Provident). They hold the board’s confidence and the full record.",
         "Close the LaBella and Fire Advisory Board comments in writing before the resolution vote, so nothing reopens the hearing. This board adjourns rather than denies when technical items stay open.",
         "Frame the project around the hospital across the street and the Envision Cortlandt plan the town adopted unanimously."
       ],
@@ -103,8 +103,8 @@
     },
     "CT-02": {
       "researched_at": "2026-12-28",
-      "path_note": "The Planning & Zoning Commission approved a zone change and text amendments in January 2019 (Silver Heights Development), then a new zone change, special permit, and site plan 4-1, effective October 1, 2021 (Files 21-15 and 21-16), after a three-year process that included an appeal and an Inland Wetlands approval. CGS 8-3(i) gives five years to complete the work, to about October 1, 2026, and allows extensions up to ten. No extension appears in the Commission's posted agendas and minutes through December 2026, so get the town's position in writing first, including whether the appeals paused the clock. Then file any program changes as a site plan modification, and negotiate a CGS 12-65b tax abatement with the Town Council.",
-      "likelihood_note": "The use is decided and the record is built; the First Selectman said on October 1, 2026, that the project is fully approved and its appeals are cleared. There are two risks. The first is an expired or lapsed approval: the town's rules also void a special permit if work does not start within a year of approval or of the end of an appeal, with two one-year extensions at most. The second is the town's current posture: Trumbull leadership has publicly fought state housing mandates. Do not frame the project as housing policy.",
+      "path_note": "The Planning & Zoning Commission approved a zone change and text amendments in January 2019 (Silver Heights Development), then a new zone change, special permit, and site plan 4-1, effective October 1, 2021 (Files 21-15 and 21-16), after a three-year process that included an appeal and an Inland Wetlands approval. CGS 8-3(i) gives five years to complete the work, to about October 1, 2026, and allows extensions up to ten. No extension appears in the Commission’s posted agendas and minutes through December 2026, so get the town’s position in writing first, including whether the appeals paused the clock. Then file any program changes as a site plan modification, and negotiate a CGS 12-65b tax abatement with the Town Council.",
+      "likelihood_note": "The use is decided and the record is built; the First Selectman said on October 1, 2026, that the project is fully approved and its appeals are cleared. There are two risks. The first is an expired or lapsed approval: the town’s rules also void a special permit if work does not start within a year of approval or of the end of an appeal, with two one-year extensions at most. The second is the town’s current posture: Trumbull leadership has publicly fought state housing mandates. Do not frame the project as housing policy.",
       "contacts": [
         { "group": "Counterparty", "name": "Senior Living Development, LLC (Mark De Pecol)", "role": "Owner and entitlement holder for the 340-unit campus at 48 Monroe Turnpike", "src": "https://nerej.com/340-unit-senior-housing-campus-approved-in-trumbull" },
         { "group": "Municipal staff", "name": "Rob Librandi", "role": "Land Use Planner", "phone": "203-452-5047", "src": "https://trumbull-ct.gov/Directory.aspx?DID=17" },
@@ -115,15 +115,15 @@
       "methods": [
         "Before price talks, get the approval resolutions, the wetlands permit, and any extensions from the Land Use Planner, and confirm with the ZEO that they are vested and unexpired.",
         "Keep any changes inside the approved envelope (units, height, footprint) so they go to staff or the Commission as a minor modification, not a new public hearing.",
-        "Frame the deal as reuse of an empty office building with taxes, jobs, and no schoolchildren. Avoid affordable-housing framing given the town's stance on state mandates.",
-        "Negotiate the 12-65b abatement with the First Selectman's office alongside the purchase, since it decides whether the deal earns the fully taxed yield or the structured yield."
+        "Frame the deal as reuse of an empty office building with taxes, jobs, and no schoolchildren. Avoid affordable-housing framing given the town’s stance on state mandates.",
+        "Negotiate the 12-65b abatement with the First Selectman’s office alongside the purchase, since it decides whether the deal earns the fully taxed yield or the structured yield."
       ],
       "sources": ["https://trumbull-ct.gov/DocumentCenter/View/5370", "https://www.trumbull-ct.gov/489/Zoning-Regulations-PDF", "https://www.trumbull-ct.gov/m/newsflash/home/detail/3193", "https://commercialrecord.com/2019/01/developer-gets-ok-to-convert-trumbull-office-building-to-assisted-living-facility", "https://www.ctpublic.org/news/2025-05-01/we-got-a-lot-of-communists-in-the-state-trumbull-officials-blast-ct-affordable-housing-laws"]
     },
     "NY-01": {
       "researched_at": "2026-12-28",
-      "path_note": "The 900 King Street PUD is approved; the site plan's current expiry date is not confirmed. The Planning Board adopted second amended SEQRA findings and an amended PUD site plan on May 14, 2026, with no change in units or bedrooms and conditions on the school easement, path, and construction management. What remains: the Architectural Review Board, a construction management plan, and building permits. Sunrise Senior Living came in as the contract vendee in October 2024 and still held the contract on November 12, 2026, when the board extended the wetland and steep-slope permits to September 8, 2027 (Resolution PB 26-007).",
-      "likelihood_note": "The project is already approved. The practical question is access to the deal: Sunrise already has the site under contract. The village has also issued a positive declaration and is running a full SEQRA review of Erickson Living's 834-unit senior PUD at 975 Anderson Hill Road, which confirms appetite for senior use but adds competing supply.",
+      "path_note": "The 900 King Street PUD is approved; the site plan’s current expiry date is not confirmed. The Planning Board adopted second amended SEQRA findings and an amended PUD site plan on May 14, 2026, with no change in units or bedrooms and conditions on the school easement, path, and construction management. What remains: the Architectural Review Board, a construction management plan, and building permits. Sunrise Senior Living came in as the contract vendee in October 2024 and still held the contract on November 12, 2026, when the board extended the wetland and steep-slope permits to September 8, 2027 (Resolution PB 26-007).",
+      "likelihood_note": "The project is already approved. The practical question is access to the deal: Sunrise already has the site under contract. The village has also issued a positive declaration and is running a full SEQRA review of Erickson Living’s 834-unit senior PUD at 975 Anderson Hill Road, which confirms appetite for senior use but adds competing supply.",
       "contacts": [
         { "group": "Counterparty", "name": "900 King Street Owner, LLC / 900 King Associates", "role": "Owner of the approved PUD; Sunrise Senior Living is the contract vendee (October 2024)", "src": "https://web.archive.org/web/20241107034037/https://westmorenews.com/news/2024/oct/10/900-king-associates-partners-with-sunrise-to-develop-long-awaited-senior-housing/" },
         { "group": "Municipal staff", "name": "Christopher Bradbury", "role": "Village Administrator (SEQRA contact for village senior PUDs)", "phone": "914-939-0111", "src": "https://dec.ny.gov/news/environmental-notice-bulletin/2026-08-12/seqr/village-of-rye-brook-erickson-living-properties-llc" },

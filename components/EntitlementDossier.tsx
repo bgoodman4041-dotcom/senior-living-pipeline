@@ -55,7 +55,7 @@ export default function EntitlementDossier({ site, a, evidence }: { site: any; a
         <div className="card card-pad">
           <h3>Program Against Zoning</h3>
           <Items items={d.program} />
-          <div className="xs muted" style={{ marginTop: 8 }}>From the 3D concept massing. Height, coverage, setbacks, and parking must be checked against the district&apos;s bulk table in the zoning opinion.</div>
+          <div className="xs muted" style={{ marginTop: 8 }}>From the 3D concept massing. Height, coverage, setbacks, and parking must be checked against the district’s bulk table in the zoning opinion.</div>
           <h3 style={{ marginTop: 18 }}>Traffic</h3>
           <Items items={d.traffic} />
         </div>

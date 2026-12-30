@@ -84,7 +84,7 @@ REGULATORY = {
 }
 
 COMPS = [
-    {"name": "River's Edge (RiverSpring)", "town": "Riverdale, Bronx NY", "type": "Entrance-fee CCRC (IL)", "units": 260,
+    {"name": "River’s Edge (RiverSpring)", "town": "Riverdale, Bronx NY", "type": "Entrance-fee CCRC (IL)", "units": 260,
      "pricing": "$2.1M avg entrance fee, $9,200/mo", "status": "86% reserved at bond close; opening expected Dec 2028 (Multi-Housing News, not re-verified)",
      "url": "https://hjsims.com/riverspring-health-senior-living-inc-case-study-february-2026/"},
     {"name": "Broadview at Purchase College (LCS)", "town": "Purchase NY", "type": "Institutional ground-lease CCRC", "units": 220,

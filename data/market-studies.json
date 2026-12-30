@@ -31,7 +31,7 @@
  "studies": {
   "NJ-04": {
    "id": "NJ-04",
-   "pma_label": "7-mile radius (about 15\u201320 minutes) that takes in the Morris 'golden triangle', West Essex, and the Summit corridor",
+   "pma_label": "7-mile radius (about 15\u201320 minutes) that takes in the Morris \u201cgolden triangle,\u201d West Essex, and the Summit corridor",
    "pma_why": "It matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
    "towns": [
     {
@@ -557,7 +557,7 @@
   "NJ-10": {
    "id": "NJ-10",
    "pma_label": "7-mile radius (about 15 minutes): Montville, the Route 23 / Route 202 corridor, Wayne, and the Caldwells",
-   "pma_why": "I-287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
+   "pma_why": "I-287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris \u201cgolden triangle\u201d (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
    "towns": [
     {
      "name": "Montville (Towaco, Pine Brook)",
@@ -1016,7 +1016,7 @@
      "Sunrise of Mountain Lakes",
      "Mountain Lakes",
      8100,
-     "Class A; one-bedroom, operator's page, Dec 24, 2026 (studio $6,000)"
+     "Class A; one-bedroom, operator\u2019s page, Dec 24, 2026 (studio $6,000)"
     ],
     [
      "Sunrise of West Essex",
@@ -2112,7 +2112,7 @@
      "Sunrise of Scarsdale",
      "Scarsdale",
      12900,
-     "Class A; formerly The Ambassador; one-bedroom, operator's page, Dec 24, 2026 (studio $11,100)"
+     "Class A; formerly The Ambassador; one-bedroom, operator\u2019s page, Dec 24, 2026 (studio $11,100)"
     ],
     [
      "Waterstone at High Ridge",
@@ -2124,7 +2124,7 @@
      "Benchmark at Mount Pleasant",
      "Thornwood",
      9275,
-     "Class A, opened Nov 2025; one-bedroom, operator's page, Dec 24, 2026"
+     "Class A, opened Nov 2025; one-bedroom, operator\u2019s page, Dec 24, 2026"
     ],
     [
      "Monarch Coopers Corner",
@@ -2142,7 +2142,7 @@
      "Benchmark at Stamford",
      "Stamford",
      9580,
-     "One-bedroom, operator's page, Dec 24, 2026 (studio $7,605)"
+     "One-bedroom, operator\u2019s page, Dec 24, 2026 (studio $7,605)"
     ],
     [
      "High Point at Broadview",

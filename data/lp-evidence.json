@@ -63,7 +63,7 @@
    ],
    "classA_median": 9400,
    "model": 10780,
-   "verdict": "Supported only if the building is mostly one-bedrooms. The model's $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix before LOI.",
+   "verdict": "Supported only if the building is mostly one-bedrooms. The model’s $10,780 private-pay rate is about 15% above the Class A one-bedroom median ($9,400), the low end of the 15–20% premium CBRE says new development needs, but 33% above the Class A studio median ($8,100). Model rent unchanged; settle the unit mix before LOI.",
    "src": [
     [
      "Sunrise of Summit",
@@ -102,7 +102,7 @@
      "https://caring.com/senior-living/assisted-living/new-jersey/florham-park"
     ]
    ],
-   "basis": "One-bedroom starting prices from the operators' own pages, read December 24, 2026, unless the note says otherwise. Sunrise charges care on top; Benchmark's pages do not say what is included. Unconfirmed prices are left out of the median."
+   "basis": "One-bedroom starting prices from the operators’ own pages, read December 24, 2026, unless the note says otherwise. Sunrise charges care on top; Benchmark’s pages do not say what is included. Unconfirmed prices are left out of the median."
   },
   "NJ-06": {
    "same_as": "NJ-04",
@@ -112,7 +112,7 @@
   "NJ-10": {
    "same_as": "NJ-04",
    "model": 9680,
-   "verdict": "The model rent is 3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville's own market, where listings run mostly $4,500–6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
+   "verdict": "The model rent is 3% above the Class A one-bedroom median of the Morris comp set ($9,400), but that set sits outside Montville’s own market, where listings run mostly $4,500–6,000 (Wayne, Montville, Parsippany). The Montville market study flags rent as unconfirmed until a rate shop."
   },
   "NY-03": {
    "area": "Northern and central Westchester",
@@ -127,7 +127,7 @@
      "Benchmark at Mount Pleasant",
      "Thornwood",
      9275,
-     "Class A; one-bedroom, operator's page, Dec 24, 2026"
+     "Class A; one-bedroom, operator’s page, Dec 24, 2026"
     ],
     [
      "Atria Woodlands",
@@ -268,7 +268,7 @@
      "Maplewood at Southport",
      "Southport",
      null,
-     "Class A; operator does not publish its price (a directory's $9,475 could not be confirmed)"
+     "Class A; operator does not publish its price (a directory’s $9,475 could not be confirmed)"
     ],
     [
      "Monarch Spring Meadows",
@@ -291,7 +291,7 @@
    ],
    "classA_median": 8100,
    "model": 9680,
-   "verdict": "At the top of the range. The model's $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15–20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The project works only as an entrance-fee life plan campus, not as a rental.",
+   "verdict": "At the top of the range. The model’s $9,680 is about 20% above the Class A one-bedroom median ($8,100, three communities), the top of the 15–20% premium CBRE says new development needs, and well above the two published studio prices ($5,930 and $6,500). Model rent unchanged. The project works only as an entrance-fee life plan campus, not as a rental.",
    "src": [
     [
      "Sturges Ridge",
@@ -322,11 +322,11 @@
      "https://www.caring.com/senior-living/connecticut/trumbull"
     ]
    ],
-   "basis": "One-bedroom starting prices from the operators' own pages, read December 24, 2026, unless the note says otherwise. Sunrise charges care on top; Benchmark's pages do not say what is included. Unconfirmed prices are left out of the median."
+   "basis": "One-bedroom starting prices from the operators’ own pages, read December 24, 2026, unless the note says otherwise. Sunrise charges care on top; Benchmark’s pages do not say what is included. Unconfirmed prices are left out of the median."
   }
  },
  "costs": {
-  "_note": "Public cost evidence for new AL/MC in the region. CN 'total project cost' is the applicant's filed budget; loan amounts are construction loans, so total cost is higher.",
+  "_note": "Public cost evidence for new AL/MC in the region. CN “total project cost” is the applicant’s filed budget; loan amounts are construction loans, so total cost is higher.",
   "comps": [
    [
     "Peapack Senior Living, Peapack NJ",
@@ -401,14 +401,14 @@
    ]
   ],
   "psf_src": "https://seniorhousingnews.com/2026/02/03/assisted-living-construction-costs-rise-in-2026-independent-living-costs-remain-flat/",
-  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342–360/SF hard cost sits near or just above the top of Weitz's national mid-level AL range ($280–356) and below its high-level range ($363–452), before any New York-area premium. The +10% downside case takes it to about $376–396, near the bottom of the high-level range. A GC estimate is the remaining test (GCG to commission)."
+  "verdict": "Two independent comps (Benchmark East Brunswick and the Cortlandt site plan itself) show about 969 SF a unit for AL/MC, against the 828 we used. Building size was raised to AL 950 and MC 800 SF a unit (about 900 on the 114-unit mix, still about 7% under the comps), lifting all-in cost on a 114-unit pad from about $505K to about $547K a unit. That now sits between the Benchmark loan-implied figure and the Peapack CN budget. Our $342–360/SF hard cost sits near or just above the top of Weitz’s national mid-level AL range ($280–356) and below its high-level range ($363–452), before any New York-area premium. The +10% downside case takes it to about $376–396, near the bottom of the high-level range. A GC estimate is the remaining test (GCG to commission)."
  },
  "control": {
   "NJ-04": {
    "owner": "Garden Homes (bought from the Northern Trust Co., trustee of the Emerson Charitable Trust)",
    "status": "Closed Sept 2025; deed shows $33.43M (a second record shows $45.81M, so confirm with the county). Block 303, Lots 5 and 12.",
    "assessed": "2026 assessment per public records aggregator; confirm with the Florham Park assessor",
-   "path": "Fee-simple purchase of a 4–5-acre AL/MC pad subdivided from Garden Homes' site: a 90-day exclusive LOI at a fixed land price inside our max land, conditioned on a redevelopment-plan amendment and the AL CN.",
+   "path": "Fee-simple purchase of a 4–5-acre AL/MC pad subdivided from Garden Homes’ site: a 90-day exclusive LOI at a fixed land price inside our max land, conditioned on a redevelopment-plan amendment and the AL CN.",
    "src": [
     [
      "NJBIZ, Oct 29, 2025",
@@ -422,7 +422,7 @@
   },
   "NJ-06": {
    "owner": "JMF Properties (bought from Bayer)",
-   "status": "Closed; JMF's approved plan is 320 townhomes, 80 rentals, a hotel, office, and retail, with no senior housing.",
+   "status": "Closed; JMF’s approved plan is 320 townhomes, 80 rentals, a hotel, office, and retail, with no senior housing.",
    "path": "None now. An AL pad would need JMF to amend its approved plan. On hold.",
    "src": [
     [
@@ -482,7 +482,7 @@
   },
   "NY-01": {
    "owner": "900 King Street Owner, LLC",
-   "status": "The Village lists it as \"Awaiting Construction\"; Sunrise was still the contract vendee on November 12, 2026.",
+   "status": "The Village lists it as “Awaiting Construction”; Sunrise was still the contract vendee on November 12, 2026.",
    "path": "GC or fee developer to Sunrise or a nonprofit sponsor; not an ownership play.",
    "src": [
     [
@@ -503,7 +503,7 @@
  "redevelopment": {
   "NJ-04": {
    "status": "Designated",
-   "text": "The Borough declared the ASCO site an Area in Need of Redevelopment in 2020 (Resolution 20-94) and adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ordinance 26-03, by a 6-0 vote). The amended Fair Share Plan calls for at least 305 homes there, at least 62 of them affordable. Neither document mentions AL/MC on this site, and the posted ordinance does not attach the plan, so get it from the Borough Clerk, read its permitted uses, and expect an amendment for the pad. A long-term tax exemption (PILOT) under N.J.S.A. 40A:20 is now legally possible; it needs a redeveloper agreement and its own ordinance, and none was found in the Council's 2026 records.",
+   "text": "The Borough declared the ASCO site an Area in Need of Redevelopment in 2020 (Resolution 20-94) and adopted the 50 Hanover Road Redevelopment Plan on March 11, 2026 (Ordinance 26-03, by a 6-0 vote). The amended Fair Share Plan calls for at least 305 homes there, at least 62 of them affordable. Neither document mentions AL/MC on this site, and the posted ordinance does not attach the plan, so get it from the Borough Clerk, read its permitted uses, and expect an amendment for the pad. A long-term tax exemption (PILOT) under N.J.S.A. 40A:20 is now legally possible; it needs a redeveloper agreement and its own ordinance, and none was found in the Council’s 2026 records.",
    "src": [
     [
      "Florham Park Ordinance 26-03, adopted Mar 11, 2026",
@@ -521,7 +521,7 @@
   },
   "NJ-06": {
    "status": "Approved for another use",
-   "text": "The former Bayer property was approved under Ordinance 2-2025 for JMF's 400-home plan (320 townhomes and 80 rentals). No senior or AL component.",
+   "text": "The former Bayer property was approved under Ordinance 2-2025 for JMF’s 400-home plan (320 townhomes and 80 rentals). No senior or AL component.",
    "src": [
     [
      "GatherGov Hanover pipeline (page since removed)",
@@ -571,7 +571,7 @@
    [
     "NY-07",
     "Town of Hempstead",
-    "Below the floor fully taxed; clears only with a Nassau IDA PILOT. The Town rezoned the club for 55+ housing in December 2025, but AL/MC is not in that plan and the Town's approval record for AL is mixed. Promote on an IDA inducement."
+    "Below the floor fully taxed; clears only with a Nassau IDA PILOT. The Town rezoned the club for 55+ housing in December 2025, but AL/MC is not in that plan and the Town’s approval record for AL is mixed. Promote on an IDA inducement."
    ],
    [
     "CT-08",
@@ -581,14 +581,14 @@
   ]
  },
  "candidates": {
-  "_note": "These are new AL/MC pads in our geography, found in NJ DOH certificate-of-need letters and planning-board records checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG's way in is as capital, JV partner, GC, or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
+  "_note": "These are new AL/MC pads in our geography, found in NJ DOH certificate-of-need letters and planning-board records checked 2026-11-03. Each already has an approval or a CN held by someone else, so GCG’s way in is as capital, JV partner, GC, or buyer of the approval, not as ground-up sponsor. None is underwritten until a rent roll or budget is available.",
   "rows": [
    {
     "name": "Woodmont Senior Living, 79 Interpace Pkwy",
     "place": "Parsippany-Troy Hills, Morris County, NJ",
     "program": "150 units: 70 IL / 52 AL / 28 MC, three stories",
     "status": "Site plan approved unanimously in October 2022 under Ord. 2022-19 (continuum-of-care conditional use in the ROL zone). No construction or financing reported since.",
-    "fit": "Strongest fit on rents: same Morris County pocket, about 5 miles from Florham Park. A four-year-old approval with nothing built suggests the sponsor needs capital or a partner. It also sits inside Florham Park's 7-mile market: its 80 AL/MC units are not in the absorption count because nothing is built, but if they go ahead, Florham Park's capture gets harder. Control it or partner on it rather than compete with it.",
+    "fit": "Strongest fit on rents: same Morris County pocket, about 5 miles from Florham Park. A four-year-old approval with nothing built suggests the sponsor needs capital or a partner. It also sits inside Florham Park’s 7-mile market: its 80 AL/MC units are not in the absorption count because nothing is built, but if they go ahead, Florham Park’s capture gets harder. Control it or partner on it rather than compete with it.",
     "route": "Call Woodmont about JV equity, a purchase of the approved site, or a GC role. Confirm the approval is still valid and whether a CN was filed for the AL beds.",
     "tone": "go",
     "src": [
@@ -603,7 +603,7 @@
     "place": "Peapack-Gladstone, Somerset County, NJ",
     "program": "96 units / 115 AL beds, 32 of them secured dementia; $57.2M project cost",
     "status": "Expedited CN granted July 10, 2026, valid to July 2031. Applicant is a local entity (Peapack Senior Living, Inc.).",
-    "fit": "Good fit: a high-income Somerset Hills market and a CN already in hand. About $596K a unit, close to the $547K a unit on GCG's pad.",
+    "fit": "Good fit: a high-income Somerset Hills market and a CN already in hand. About $596K a unit, close to the $547K a unit on GCG’s pad.",
     "route": "Offer construction (GMP) and preferred or co-GP equity. A local sponsor with a fresh CN is the likeliest to need both.",
     "tone": "go",
     "src": [

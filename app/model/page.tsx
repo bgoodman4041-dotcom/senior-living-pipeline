@@ -4,7 +4,7 @@ import { readDoc, parseTable, Inline } from "@/lib/md";
 import { int } from "@/lib/format";
 import { NOT_AFFILIATED } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "The Model", description: "What RiverSpring Living's Riverdale campus teaches, what a developer can carry to suburban sites, the prototypes, the regulatory matrix, and the underwriting assumptions." };
+export const metadata: Metadata = { title: "The Model", description: "What RiverSpring Living’s Riverdale campus teaches, what a developer can carry to suburban sites, the prototypes, the regulatory matrix, and the underwriting assumptions." };
 
 const S = {
   ziegler: ["Ziegler, Feb 2026", "https://www.ziegler.com/media/n2apxp4y/ziegler-press-release_riversedge_final_022726.pdf"] as [string, string],
@@ -15,21 +15,21 @@ const S = {
   site: ["riverspringliving.org", "https://www.riverspringliving.org/"] as [string, string],
 };
 const RS: [string, string, [string, string][]][] = [
-  ["A full continuum on one campus", "Independent living, assisted living, memory care, short-term rehabilitation, the Hebrew Home's nursing care, home care, and hospice, so residents can move between levels of care without leaving the community.", [S.site, S.ny2019]],
-  ["New York City's first life plan community", "River's Edge: 260 independent living apartments financed with about $633M in February 2026, with more than 85% of the apartments reserved at financing. It shows deep demand for entrance-fee living in the region.", [S.ziegler]],
-  ["Land as a long-term asset", "River's Edge is built on about 3 acres of the campus under a long-term ground lease to an affiliate, so land held for decades supports the next generation of housing.", [S.buildnyc]],
+  ["A full continuum on one campus", "Independent living, assisted living, memory care, short-term rehabilitation, the Hebrew Home’s nursing care, home care, and hospice, so residents can move between levels of care without leaving the community.", [S.site, S.ny2019]],
+  ["New York City’s first life plan community", "River’s Edge: 260 independent living apartments financed with about $633M in February 2026, with more than 85% of the apartments reserved at financing. It shows deep demand for entrance-fee living in the region.", [S.ziegler]],
+  ["Land as a long-term asset", "River’s Edge is built on about 3 acres of the campus under a long-term ground lease to an affiliate, so land held for decades supports the next generation of housing.", [S.buildnyc]],
   ["Partnership with a hospital system", "The 79-bed Hauser Rehabilitation Center opened in 2025 with NewYork-Presbyterian clinicians on campus five days a week.", [S.nyp]],
-  ["Care contracted, not duplicated", "River's Edge owns no nursing beds; residents have priority access to assisted living, memory care, and nursing care on the campus by contract.", [S.ny2019]],
+  ["Care contracted, not duplicated", "River’s Edge owns no nursing beds; residents have priority access to assisted living, memory care, and nursing care on the campus by contract.", [S.ny2019]],
   ["Mission beyond housing", "The Harry and Jeanette Weinberg Center for Elder Justice, founded in 2005, was the first regional elder-abuse shelter based in a long-term care setting.", [S.weinberg]],
 ];
 const LEVERS: string[][] = [
   ["Continuum of care", "Every level of care on one campus", "AL and memory care pads inside planned age-restricted communities (Florham Park, Montville)", "GCG builds; operator runs care"],
   ["Land", "Long-owned land, ground-leased for new housing", "Pads inside planned communities, to be bought and owned fee simple; modeled as a sale once full and as a long-term hold", "GCG, with landowners"],
   ["Ownership and tax status", "Nonprofit ownership and tax-exempt bonds", "Entrance-fee campuses (Rye Brook, Trumbull) owned by a nonprofit sponsor; GCG as fee developer", "Nonprofit partner"],
-  ["Entrance fees", "Refundable entrance fees fund River's Edge", "Modeled on both campuses; fees must cover at least 70% of IL cost", "Nonprofit sponsor and manager"],
+  ["Entrance fees", "Refundable entrance fees fund River’s Edge", "Modeled on both campuses; fees must cover at least 70% of IL cost", "Nonprofit sponsor and manager"],
   ["Nursing care", "Existing licensed beds back the life-care promise", "New nursing beds are effectively unavailable in all three states; care by contract with an existing provider", "Operator or partner"],
   ["Clinical partnership", "Hauser Rehabilitation with NewYork-Presbyterian", "A clinical and referral partner named in each operator agreement", "Operator and partner"],
-  ["Philanthropy and mission programs", "Foundation support, elder justice, research", "Not modeled; a partner's to bring", "Nonprofit partner"],
+  ["Philanthropy and mission programs", "Foundation support, elder justice, research", "Not modeled; a partner’s to bring", "Nonprofit partner"],
 ];
 
 export default function Model() {

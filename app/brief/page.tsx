@@ -9,7 +9,7 @@ import { pct, usdM, int, longDate } from "@/lib/format";
 import { GcgLogo } from "@/components/BrandLockup";
 import { GCG, NOT_AFFILIATED } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Partnership brief", description: "One-page leave-behind: Great Captain Group's senior living pipeline, the Florham Park lead opportunity, and where a mission-driven partner fits.", robots: { index: false } };
+export const metadata: Metadata = { title: "Partnership brief", description: "One-page leave-behind: Great Captain Group’s senior living pipeline, the Florham Park lead opportunity, and where a mission-driven partner fits.", robots: { index: false } };
 
 export default function Brief() {
   const a = assumptions;
@@ -78,7 +78,7 @@ export default function Brief() {
           <div>
             <h2>What Great Captain Group Brings</h2>
             <ul>
-              <li>Land and approvals: GCG plans to buy and own the land fee simple, on pads inside planned communities, with a playbook for each town's approvals</li>
+              <li>Land and approvals: GCG plans to buy and own the land fee simple, on pads inside planned communities, with a playbook for each town’s approvals</li>
               <li>Construction at a guaranteed maximum price, with open books</li>
               <li>Capital: equity and construction debt, released in gates</li>
               <li>Underwriting a partner can check: every input listed with its source or marked as an estimate, and an Excel model for each site</li>
@@ -88,7 +88,7 @@ export default function Brief() {
             <p className="memo-note"><b>Contact:</b> Ben Goodman, {GCG.name} · <span style={{ whiteSpace: "nowrap" }}>{GCG.phone}</span> · {GCG.email}</p>
           </div>
         </div>
-        <div className="memo-foot"><span>Figures are screening outputs from GCG&apos;s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. The floor for owned rentals is a {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span></div>
+        <div className="memo-foot"><span>Figures are screening outputs from GCG’s underwriting model as of {longDate(meta.as_of)}, not appraisals or offers. The floor for owned rentals is a {pct(HURDLE, 1)} yield on cost. {NOT_AFFILIATED.replace(/\.$/, "")}; references to RiverSpring describe public information. Full detail: senior-living-pipeline-1cia.vercel.app</span></div>
       </article>
     </div>
   );

@@ -35,9 +35,9 @@ export function pilotPath(s: any): { available: boolean; note: string } {
   const tool = String(s.regulatory?.tax_tool || "");
   // site evidence (data/lp-evidence.json "redevelopment"), checked 2026-11-03; NJ-04 and NJ-10 on 2026-12-28
   const NJ: Record<string, string> = {
-    "NJ-04": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
-    "NJ-06": "The site's redevelopment approval (Ord. 2-2025) is for JMF's non-senior plan; an AL PILOT would need an amendment.",
-    "NJ-10": "Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
+    "NJ-04": "Florham Park adopted the ASCO site’s redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "NJ-06": "The site’s redevelopment approval (Ord. 2-2025) is for JMF’s non-senior plan; an AL PILOT would need an amendment.",
+    "NJ-10": "Montville adopted Brookside’s redevelopment plan on June 23, 2026 (Ord. 2026-19), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
   };
   if (NJ[s.id]) return { available: true, note: NJ[s.id] };
   if (structureOf(s) === "PILOT") return { available: true, note: "Already in the base case; close only on a signed term sheet." };
@@ -95,7 +95,7 @@ export function structuring(s: any, markets: any[], a: any): { opts: Opt[]; rec:
   {
     const o = mk("fee", "Fee development for a nonprofit", `A tax-exempt sponsor owns and finances it; GCG earns a ${(a.entrance_fee.developer_fee_pct * 100).toFixed(1)}% development fee plus the GC contract`, "Nonprofit exempt", (u) => u, STRUCT.gmpOwnerShare);
     const fee = s.uw.total_cost * a.entrance_fee.developer_fee_pct;
-    opts.push({ ...o, ok: o.down.profit >= 0, sponsorProfitDown: fee, note: `GCG's fee is about $${(fee / 1e6).toFixed(1)}M with no ownership equity. The sponsor's downside profit is ${o.down.profit < 0 ? "−" : ""}$${(Math.abs(o.down.profit) / 1e6).toFixed(1)}M${o.down.profit < 0 ? ", so a sponsor is unlikely to take it on" : ""}.` });
+    opts.push({ ...o, ok: o.down.profit >= 0, sponsorProfitDown: fee, note: `GCG’s fee is about $${(fee / 1e6).toFixed(1)}M with no ownership equity. The sponsor’s downside profit is ${o.down.profit < 0 ? "−" : ""}$${(Math.abs(o.down.profit) / 1e6).toFixed(1)}M${o.down.profit < 0 ? ", so a sponsor is unlikely to take it on" : ""}.` });
   }
   // a GMP at close is standard practice, so the recommendation starts there
   const order: OptKey[] = ["gmp", "gmp_pilot", "gmp_ground", "gmp_pilot_ground", "gmp_lease", "fee"];

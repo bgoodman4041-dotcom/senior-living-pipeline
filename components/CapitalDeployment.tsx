@@ -53,7 +53,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
     ["FF&E", p.uses.ffe], ["Soft costs", p.uses.soft], ["Construction interest reserve", p.uses.interest], ["Lease-up / operating deficit reserve", p.uses.leaseup],
   ];
   const ret: [string, string, string][] = [
-    ["Yield on cost", pct(p.yoc), `Today's rents, ${p.struct === "PILOT" ? "PILOT" : "fully taxed"}`],
+    ["Yield on cost", pct(p.yoc), `Today’s rents, ${p.struct === "PILOT" ? "PILOT" : "fully taxed"}`],
     ["Yield on cost, trended", pct(p.yocTrended), `${pct(CAP.trend, 0)} growth to stabilization`],
     ["Unlevered IRR", Number.isFinite(p.irrUnlevered) ? pct(p.irrUnlevered, 1) : "n/m", `Sale at month ${p.N}, ${pct(a.exit_cap)} cap`],
     ["Levered IRR", Number.isFinite(p.irrLevered) ? pct(p.irrLevered, 1) : "n/m", `${pct(a.debt.ltc, 0)} LTC, equity first`],
@@ -78,8 +78,8 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           </tbody></table></div>
           <div className={`callout${p.efCase.taxable.profit < 0 ? " warn" : ""}`} style={{ marginTop: 12 }}>
             {p.efCase.taxable.profit < 0
-              ? <>Under a for-profit owner, this campus does not return its cost even with entrance fees. It works the way the River&apos;s Edge (Riverdale, Bronx) and Broadview (Purchase, NY) campuses did: a nonprofit sponsor owns it tax-exempt, and GCG earns the {usdM(u.entrance_fee.developer_fee, 1)} development fee ({pct(a.entrance_fee.developer_fee_pct, 1)} of cost) with limited capital at risk.</>
-              : <>Entrance fees retire most of the construction loan, so the equity is back early. A nonprofit sponsor structure adds about {((p.efCase.nonprofit.irrL - p.efCase.taxable.irrL) * 100).toFixed(1)} percentage points of levered IRR; GCG&apos;s development fee would be {usdM(u.entrance_fee.developer_fee, 1)}.</>}
+              ? <>Under a for-profit owner, this campus does not return its cost even with entrance fees. It works the way the River’s Edge (Riverdale, Bronx) and Broadview (Purchase, NY) campuses did: a nonprofit sponsor owns it tax-exempt, and GCG earns the {usdM(u.entrance_fee.developer_fee, 1)} development fee ({pct(a.entrance_fee.developer_fee_pct, 1)} of cost) with limited capital at risk.</>
+              : <>Entrance fees retire most of the construction loan, so the equity is back early. A nonprofit sponsor structure adds about {((p.efCase.nonprofit.irrL - p.efCase.taxable.irrL) * 100).toFixed(1)} percentage points of levered IRR; GCG’s development fee would be {usdM(u.entrance_fee.developer_fee, 1)}.</>}
           </div>
         </div>
       )}
@@ -124,7 +124,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
 
       <div className="card card-pad">
         <div className="label" style={{ marginBottom: 4 }}>Exit cap sensitivity{ef ? " · rental basis" : ""}</div>
-        <p className="xs muted" style={{ marginTop: 0 }}>Base case {pct(a.exit_cap)} matches CBRE&apos;s H2 2026 Class A assisted living cap; Northeast AL/MC has traded 6.75–7.25%. Yield on cost and max land do not depend on the exit cap; value, profit, and IRR do. Values here use net operating income grown to the sale date, so they are higher than the pro forma value above, which uses today&apos;s income.</p>
+        <p className="xs muted" style={{ marginTop: 0 }}>Base case {pct(a.exit_cap)} matches CBRE’s H2 2026 Class A assisted living cap; Northeast AL/MC has traded 6.75–7.25%. Yield on cost and max land do not depend on the exit cap; value, profit, and IRR do. Values here use net operating income grown to the sale date, so they are higher than the pro forma value above, which uses today’s income.</p>
         <div className="table-wrap"><table className="t">
           <thead><tr><th>Exit cap</th><th className="num">Value at stabilization</th><th className="num">Profit on cost</th><th className="num">Unlevered IRR</th><th className="num">Levered IRR</th><th className="num">Equity multiple</th></tr></thead>
           <tbody>{[0.0625, 0.065, 0.0675, 0.07].map((c) => { const q = capitalPlan(site, { ...a, exit_cap: c }); const base = Math.abs(c - a.exit_cap) < 1e-9; return (
@@ -151,7 +151,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           <ul className="list-clean small">
             <li><b>GMP contract</b> with the general contractor; the {pct(a.contingency_pct, 0)} hard-cost contingency ({usdM(p.uses.contingency, 2)}) is held by the owner, not the GC.</li>
             <li><b>Carry and ramp-up are pre-funded:</b> a {usdM(p.uses.interest, 2)} interest reserve and a {usdM(p.uses.leaseup, 2)} operating deficit reserve cover them, and no capital calls are planned.</li>
-            <li><b>Draws certified</b> monthly by the lender&apos;s construction monitor, with {pct(CAP.retainagePct, 0)} retainage to substantial completion.</li>
+            <li><b>Draws certified</b> monthly by the lender’s construction monitor, with {pct(CAP.retainagePct, 0)} retainage to substantial completion.</li>
             <li><b>Change orders</b> above ${CAP.coRepThreshold.toLocaleString("en-US")} need investment-committee approval.</li>
             <li><b>GP completion and cost-overrun guarantee</b> through certificate of occupancy.</li>
           </ul>
@@ -166,7 +166,7 @@ export default function CapitalDeployment({ site, a }: { site: any; a: any }) {
           </ul>
         </div>
       </div>
-      <div className="xs muted">Schedule and release rules are GCG standard terms applied to this site&apos;s underwriting; the Excel model shows every month and lets you change any input.</div>
+      <div className="xs muted">Schedule and release rules are GCG standard terms applied to this site’s underwriting; the Excel model shows every month and lets you change any input.</div>
     </div>
   );
 }

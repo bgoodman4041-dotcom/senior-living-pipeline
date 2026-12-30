@@ -96,7 +96,7 @@ export default function ApprovalPlaybook({ site, a }: { site: any; a: any }) {
 
       <div className="card card-pad">
         <h3>Who to Talk To{p.curated ? "" : " (Roles to Staff)"}</h3>
-        {!p.curated && <div className="small muted" style={{ marginBottom: 10 }}>Named contacts are researched for the shortlist. For this site, the roles below map to the town&apos;s offices; pull names from the municipal directory before outreach.</div>}
+        {!p.curated && <div className="small muted" style={{ marginBottom: 10 }}>Named contacts are researched for the shortlist. For this site, the roles below map to the town’s offices; pull names from the municipal directory before outreach.</div>}
         <ContactBook contacts={p.contacts} site={site.name} />
         {p.curated && <div className="xs muted" style={{ marginTop: 10 }}>From official municipal, county, and state pages and the public record as of {longDate(p.asOf)}. Boards reorganize each January; confirm before outreach.</div>}
       </div>

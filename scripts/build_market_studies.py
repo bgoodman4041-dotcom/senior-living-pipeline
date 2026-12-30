@@ -64,7 +64,7 @@ STUDIES = {}
 
 STUDIES["NJ-04"] = dict(
     site=(40.79302, -74.37645),
-    pma_label="7-mile radius (about 15–20 minutes) that takes in the Morris 'golden triangle', West Essex, and the Summit corridor",
+    pma_label="7-mile radius (about 15–20 minutes) that takes in the Morris “golden triangle,” West Essex, and the Summit corridor",
     pma_why="It matches the 7-mile, tract-level market already used in the site dossier. Route 24 and I-287 tie Florham Park to Madison, Chatham, Morristown, and Summit; Route 10 to Livingston and East Hanover. Adult children in these towns are the main referral source.",
     tract=dict(pop75=28680, share75k=0.619, src="ACS 2024 5-year, census tracts within 7 miles (B01001, B19037), data/absorption.json"),
     towns=[
@@ -117,7 +117,7 @@ STUDIES["NJ-04"] = dict(
 STUDIES["NJ-10"] = dict(
     site=(40.91, -74.36),
     pma_label="7-mile radius (about 15 minutes): Montville, the Route 23 / Route 202 corridor, Wayne, and the Caldwells",
-    pma_why="I-287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris 'golden triangle' (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
+    pma_why="I-287, Route 46, and Route 23 converge near the site. The market runs north to Kinnelon and Butler, east into Wayne and the Caldwells, and south to Parsippany and East Hanover. The Morris “golden triangle” (Morristown, Madison, Florham Park) is outside it, and that matters for rents.",
     towns=[
         ("Montville (Towaco, Pine Brook)", "Morris NJ", 22450, 1, ["07045", "07082", "07058"]),
         ("Lincoln Park", "Morris NJ", 10915, 1, ["07035"]), ("Pequannock (Pompton Plains)", "Morris NJ", 15571, 1, ["07444"]),
@@ -155,7 +155,7 @@ STUDIES["NJ-10"] = dict(
     ],
     cedar_grove_almc=90,
     local_comps=[
-        ("Sunrise of Mountain Lakes", "Mountain Lakes", 8100, "Class A; one-bedroom, operator's page, Dec 24, 2026 (studio $6,000)"),
+        ("Sunrise of Mountain Lakes", "Mountain Lakes", 8100, "Class A; one-bedroom, operator’s page, Dec 24, 2026 (studio $6,000)"),
         ("Sunrise of West Essex", "Fairfield", 8238, "Class A"),
         ("Fox Trail Memory Care", "Montville", 7500, "Small MC home"),
         ("Brookdale Wayne", "Wayne", 5975, "Older"),
@@ -287,12 +287,12 @@ STUDIES["NY-01"] = dict(
         ("900 King Street (this site)", "IL/AL + townhomes", 211, "Rezoned and site plan approved: 126 IL / 85 AL / 20 townhomes; Sunrise is the contract vendee", "subject", (41.03312, -73.67591), "https://ryebrookny.gov/900-king-street"),
     ],
     local_comps=[
-        ("Sunrise of Scarsdale", "Scarsdale", 12900, "Class A; formerly The Ambassador; one-bedroom, operator's page, Dec 24, 2026 (studio $11,100)"),
+        ("Sunrise of Scarsdale", "Scarsdale", 12900, "Class A; formerly The Ambassador; one-bedroom, operator’s page, Dec 24, 2026 (studio $11,100)"),
         ("Waterstone at High Ridge", "Stamford", 9950, "Class A, IL/AL"),
-        ("Benchmark at Mount Pleasant", "Thornwood", 9275, "Class A, opened Nov 2025; one-bedroom, operator's page, Dec 24, 2026"),
+        ("Benchmark at Mount Pleasant", "Thornwood", 9275, "Class A, opened Nov 2025; one-bedroom, operator’s page, Dec 24, 2026"),
         ("Monarch Coopers Corner", "New Rochelle", 8900, "Class A, opened 2023"),
         ("Brightview Harrison", "Harrison", 7590, "Class A, opened Nov 2024"),
-        ("Benchmark at Stamford", "Stamford", 9580, "One-bedroom, operator's page, Dec 24, 2026 (studio $7,605)"),
+        ("Benchmark at Stamford", "Stamford", 9580, "One-bedroom, operator’s page, Dec 24, 2026 (studio $7,605)"),
         ("High Point at Broadview", "Purchase", 6847, "On an LCS CCRC campus"),
         ("The Bristal at White Plains", "White Plains", 6200, "Starting price"),
         ("The Bristal at Armonk", "Armonk", 5800, "Starting price"),

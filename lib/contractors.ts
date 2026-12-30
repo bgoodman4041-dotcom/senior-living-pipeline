@@ -14,7 +14,7 @@ export function gcFor(s: { id: string; state: string; county: string }) {
   const ov = (gc.override as Record<string, { role: string; mode: string }>)[s.id];
   const role = ov?.role ?? (near
     ? `Self-perform: GCG builds as GC/CM with its New York metro subcontractor base. Get a competitive bid from ${G[a].name} to benchmark the price, and draw on its senior-living preconstruction experience (licensure-driven MEP, nurse call, and memory care security).`
-    : `Hire ${G[a].name} as GC with GCG as owner's rep and construction monitor; the site sits outside the New York metro market where GCG self-performs, so a contractor with a local senior-living record carries less schedule risk.`);
+    : `Hire ${G[a].name} as GC with GCG as owner’s rep and construction monitor; the site sits outside the New York metro market where GCG self-performs, so a contractor with a local senior-living record carries less schedule risk.`);
   const mode = ov?.mode ?? (near ? "self" : "third");
   return { primary: { key: a, ...G[a], comps: comps(a) }, alt: { key: b, ...G[b], comps: comps(b) }, role, mode, note: gc.note };
 }

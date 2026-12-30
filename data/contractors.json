@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-28",
-  "note": "Every contractor listed here is named on a built or under-construction senior living project in the region, with the source linked. The pick for each site is GCG's judgment from those comparables; confirm capacity, bonding, and current backlog in preconstruction.",
+  "note": "Every contractor listed here is named on a built or under-construction senior living project in the region, with the source linked. The pick for each site is GCG’s judgment from those comparables; confirm capacity, bonding, and current backlog in preconstruction.",
   "gcs": {
     "KBE": { "name": "KBE Building Corporation", "hq": "Farmington, CT", "role": "Construction manager at risk",
       "projects": [
@@ -8,13 +8,13 @@
         { "p": "Sunrise of Tarrytown", "where": "Tarrytown, Westchester County, NY", "what": "85 AL/MC residences, 80,000 SF addition plus restoration of the Goebel House; started Nov 2025", "url": "https://www.kbebuilding.com/news/sunrise-senior-living-takes-shape-in-tarrytown" },
         { "p": "StoneRidge expansion", "where": "Mystic, CT", "what": "$51M, 68 new units (54 IL, 14 AL) plus amenity renovations; construction from June 2026", "url": "https://www.kbebuilding.com/news/kbe-begins-construction-on-expansion-at-stoneridge-senior-living" },
         { "p": "Maplewood at Princeton", "where": "Princeton, NJ", "what": "98,000 SF luxury senior living", "url": "https://www.kbebuilding.com/news/building-for-dignity-kbe-delivers-luxury-senior-living-in-princeton" },
-        { "p": "Jefferson's Ferry expansion", "where": "South Setauket, Suffolk County, NY", "what": "Nine-phase life plan community expansion and renovation", "url": "https://www.kbebuilding.com/news" }
+        { "p": "Jefferson’s Ferry expansion", "where": "South Setauket, Suffolk County, NY", "what": "Nine-phase life plan community expansion and renovation", "url": "https://www.kbebuilding.com/news" }
       ] },
     "IMC": { "name": "IMC Construction", "hq": "Malvern / Philadelphia, PA", "role": "General contractor",
       "projects": [
         { "p": "Benchmark at Scotch Plains", "where": "Scotch Plains, Union County, NJ", "what": "86 AL/MC units for National Development and Benchmark; started Jan 2025, opened by December 2026", "url": "https://www.benchmarkseniorliving.com/news-article/benchmark-senior-living-expanding-to-new-jersey/" },
         { "p": "Benchmark at Cedar Grove", "where": "Cedar Grove, Essex County, NJ", "what": "138 IL/AL/MC units; completion 2027", "url": "https://www.multihousingnews.com/benchmark-senior-living-breaks-ground-on-new-jersey-community/" },
-        { "p": "Brightview Joy's Farm", "where": "Paramus, Bergen County, NJ", "what": "332 units (162 IL, 170 AL/MC); under construction from 2025", "url": "https://seniorhousingnews.com/2025/06/26/in-the-pipeline-benchmark-starts-on-next-development-332-unit-new-jersey-project-now-underway/" }
+        { "p": "Brightview Joy’s Farm", "where": "Paramus, Bergen County, NJ", "what": "332 units (162 IL, 170 AL/MC); under construction from 2025", "url": "https://seniorhousingnews.com/2025/06/26/in-the-pipeline-benchmark-starts-on-next-development-332-unit-new-jersey-project-now-underway/" }
       ] },
     "OAP": { "name": "O.A. Peterson Construction", "hq": "Montclair, NJ", "role": "General contractor",
       "projects": [
@@ -50,9 +50,9 @@
   },
   "selfPerformNear": ["NY Westchester", "NY Rockland", "NY Nassau", "NY Richmond", "NJ Bergen", "NJ Passaic", "NJ Morris", "NJ Somerset", "NJ Middlesex", "CT Fairfield"],
   "override": {
-    "NY-03": { "role": "GCG as GC or capital alongside the site owner, VS Construction, and Sunrise (named as operator July 2026). Bring KBE's Benchmark at Mount Pleasant team as the pricing check.", "mode": "jv" },
-    "NY-01": { "role": "Sunrise is the contract vendee and used KBE at Tarrytown. GCG's best entry is as GC or fee developer; on the nonprofit route, GCG builds for the sponsor.", "mode": "jv" },
-    "NJ-04": { "role": "If B2K Development (The Bristal) takes the pad, they build in-house and GCG's money is in the land. If GCG keeps it, self-perform with IMC as the bid check; O.A. Peterson is building Arbor Terrace elsewhere in Florham Park.", "mode": "self" },
+    "NY-03": { "role": "GCG as GC or capital alongside the site owner, VS Construction, and Sunrise (named as operator July 2026). Bring KBE’s Benchmark at Mount Pleasant team as the pricing check.", "mode": "jv" },
+    "NY-01": { "role": "Sunrise is the contract vendee and used KBE at Tarrytown. GCG’s best entry is as GC or fee developer; on the nonprofit route, GCG builds for the sponsor.", "mode": "jv" },
+    "NJ-04": { "role": "If B2K Development (The Bristal) takes the pad, they build in-house and GCG’s money is in the land. If GCG keeps it, self-perform with IMC as the bid check; O.A. Peterson is building Arbor Terrace elsewhere in Florham Park.", "mode": "self" },
     "NJ-10": { "role": "If B2K Development (The Bristal) takes the pad, they build in-house. If GCG keeps it, self-perform with IMC as the bid check.", "mode": "self" }
   }
 }

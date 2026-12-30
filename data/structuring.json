@@ -74,10 +74,10 @@
    {
     "key": "gmp_pilot",
     "label": "GMP + PILOT",
-    "what": "PILOT at 50% of full taxes. Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "what": "PILOT at 50% of full taxes. Florham Park adopted the ASCO site’s redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "ok": true,
     "note": null,
-    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "availability": "Florham Park adopted the ASCO site’s redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "coverage": null,
     "base": {
      "yoc": 0.08019239532000312,
@@ -127,7 +127,7 @@
     "what": "Both of the above",
     "ok": true,
     "note": null,
-    "availability": "Florham Park adopted the ASCO site's redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
+    "availability": "Florham Park adopted the ASCO site’s redevelopment plan on March 11, 2026 (Ord. 26-03), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and AL/MC likely needs a plan amendment first.",
     "coverage": null,
     "base": {
      "yoc": 0.08222250996244673,
@@ -176,7 +176,7 @@
     "label": "Fee development for a nonprofit",
     "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "GCG's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $15.6M.",
+    "note": "GCG’s fee is about $2.8M with no ownership equity. The sponsor’s downside profit is $15.6M.",
     "availability": null,
     "coverage": null,
     "base": {
@@ -258,10 +258,10 @@
    {
     "key": "gmp_pilot",
     "label": "GMP + PILOT",
-    "what": "PILOT at 50% of full taxes. The site's redevelopment approval (Ord. 2-2025) is for JMF's non-senior plan; an AL PILOT would need an amendment.",
+    "what": "PILOT at 50% of full taxes. The site’s redevelopment approval (Ord. 2-2025) is for JMF’s non-senior plan; an AL PILOT would need an amendment.",
     "ok": true,
     "note": null,
-    "availability": "The site's redevelopment approval (Ord. 2-2025) is for JMF's non-senior plan; an AL PILOT would need an amendment.",
+    "availability": "The site’s redevelopment approval (Ord. 2-2025) is for JMF’s non-senior plan; an AL PILOT would need an amendment.",
     "coverage": null,
     "base": {
      "yoc": 0.07375054118439525,
@@ -311,7 +311,7 @@
     "what": "Both of the above",
     "ok": true,
     "note": null,
-    "availability": "The site's redevelopment approval (Ord. 2-2025) is for JMF's non-senior plan; an AL PILOT would need an amendment.",
+    "availability": "The site’s redevelopment approval (Ord. 2-2025) is for JMF’s non-senior plan; an AL PILOT would need an amendment.",
     "coverage": null,
     "base": {
      "yoc": 0.07514662935504031,
@@ -360,7 +360,7 @@
     "label": "Fee development for a nonprofit",
     "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "GCG's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $9.6M.",
+    "note": "GCG’s fee is about $2.8M with no ownership equity. The sponsor’s downside profit is $9.6M.",
     "availability": null,
     "coverage": null,
     "base": {
@@ -387,7 +387,7 @@
   "hold": false,
   "lead": "Recommended: GMP contract + PILOT",
   "nothing": false,
-  "verdict": "A GMP contract, on top of the PILOT already in the base case, keeps the deal above breakeven: the combined downside still returns $1.8M of profit (6.25% YOC, 1.5% levered IRR). Condition: Montville adopted Brookside's redevelopment plan on June 23, 2026 (Ord. 2026-19), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
+  "verdict": "A GMP contract, on top of the PILOT already in the base case, keeps the deal above breakeven: the combined downside still returns $1.8M of profit (6.25% YOC, 1.5% levered IRR). Condition: Montville adopted Brookside’s redevelopment plan on June 23, 2026 (Ord. 2026-19), so a PILOT under N.J.S.A. 40A:20 is legally possible; it needs its own ordinance, and the plan must first be amended to permit AL/MC.",
   "opts": [
    {
     "key": "none",
@@ -494,7 +494,7 @@
     "label": "Fee development for a nonprofit",
     "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "GCG's fee is about $2.8M with no ownership equity. The sponsor's downside profit is $8.1M.",
+    "note": "GCG’s fee is about $2.8M with no ownership equity. The sponsor’s downside profit is $8.1M.",
     "availability": null,
     "coverage": null,
     "base": {
@@ -628,7 +628,7 @@
     "label": "Fee development for a nonprofit",
     "what": "A tax-exempt sponsor owns and finances it; GCG earns a 4.5% development fee plus the GC contract",
     "ok": true,
-    "note": "GCG's fee is about $2.9M with no ownership equity. The sponsor's downside profit is $3.6M.",
+    "note": "GCG’s fee is about $2.9M with no ownership equity. The sponsor’s downside profit is $3.6M.",
     "availability": null,
     "coverage": null,
     "base": {

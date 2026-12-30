@@ -22,13 +22,13 @@ export default function Structuring({ site, markets, a }: { site: any; markets: 
             <td className="num">{pct(o.base.yoc)}</td><td className="num">{pct(o.base.irrL, 1)}</td><td className="num">{usdM(o.base.profit, 1)}</td>
             <td className="num">{pct(o.down.yoc)}</td><td className="num">{pct(o.down.irrL, 1)}</td>
             <td className="num" style={{ fontWeight: 700, color: o.down.profit < 0 ? "#7e2023" : "#1f4e8c" }}>{usdM(o.down.profit, 1)}</td>
-            <td className="num">{usdM(o.base.equity, 1)}{o.key === "fee" && <div className="xs muted">sponsor&apos;s</div>}</td>
+            <td className="num">{usdM(o.base.equity, 1)}{o.key === "fee" && <div className="xs muted">sponsor’s</div>}</td>
             <td>{o.ok ? (o.available ? "Yes" : "Yes, if available") : "No"}</td>
           </tr>))}</tbody>
       </table></div>
       <div className="xs muted card-pad" style={{ paddingTop: 8 }}>
         Combined downside: rents −10%, hard costs +10%, exit cap +50 bps, lease-up +6 months. A GMP signed at financial close leaves the owner about {Math.round(STRUCT.gmpOwnerShare * 100)}% of a hard-cost overrun. Ground rent is {Math.round(STRUCT.groundRentYield * 100)}% of land value. The master lease pays {Math.round(STRUCT.leaseRentShare * 100)}% of base NOI and is sold at a cap rate {Math.round(STRUCT.leaseCapPremium * 10000)} bps higher.
-        {" "}<b>Lower leverage</b> does not change project profit; at {pct(STRUCT.lowLtc, 0)} LTC {r.nothing ? "the nonprofit fee structure" : "the recommended structure"}&apos;s downside levered IRR is {pct(r.rec.down.irrL50, 1)} vs. {pct(r.rec.down.irrL, 1)} at {pct(a.debt.ltc, 0)}.
+        {" "}<b>Lower leverage</b> does not change project profit; at {pct(STRUCT.lowLtc, 0)} LTC {r.nothing ? "the nonprofit fee structure" : "the recommended structure"}’s downside levered IRR is {pct(r.rec.down.irrL50, 1)} vs. {pct(r.rec.down.irrL, 1)} at {pct(a.debt.ltc, 0)}.
         {" "}<b>Rate cap:</b> construction interest is underwritten at a fixed {pct(a.debt.rate, 2)}; buy a SOFR cap at close so a rate spike cannot add to this downside.
         {" "}<b>Phasing</b> does not apply: a {site.uw.units}-unit pad is one building.
       </div>
